@@ -6,4 +6,4 @@ if [ -n "${EN_LIGNE:-}" ] && ! grep -Eq "^export const FIREBASE = 'https://[^']+
   echo "js/config.js : l'adresse FIREBASE est vide" >&2; exit 1
 fi
 rm -rf www && mkdir www
-cp -R index.html style.css fond.webp js www/
+cp -R index.html style.css fond.webp icone.png js www/
