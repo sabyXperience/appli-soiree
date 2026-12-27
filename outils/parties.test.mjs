@@ -7,6 +7,7 @@ import { chemin, voisin, salleSceaux, salleChiffres, salleDalles, SCEAUX } from 
 import { juste } from '../js/jeux/avant.js';
 import { PAIRES, MOTS, DATES, NOMS_CRYPTE } from '../js/contenu.js';
 import { BARATINS, DESSINABLES, NOUS, CURSEURS } from '../js/contenu2.js';
+import { NOMBRES, THEMES, CATEGORIES } from '../js/contenu3.js';
 import { proche } from '../js/outils.js';
 import { point, chemin as trace } from '../js/trait.js';
 
@@ -29,8 +30,8 @@ function table(jeu, n, reglages = {}) {
 }
 const dessiner = v => { // l'écran se construit sans « undefined »
   const J = v.places.map(i => v.joueurs[i]);
-  const r = JEUX[v.jeu].ecran(v.g, { p: v.p, J, hote: v.hote, L: {}, envoi: a => JSON.stringify(a), attente: t => t, bouton: t => t, nom: i => J[i].nom, pastille: i => J[i].nom, suite: t => t, chrono: () => '', formulaire: () => '', curseur: () => '' });
-  const allege = JEUX[v.jeu].ecran(v.g, { p: v.p, tele: true, J, hote: v.hote, L: {}, envoi: a => JSON.stringify(a), attente: t => t, bouton: t => t, nom: i => J[i].nom, pastille: i => J[i].nom, suite: t => t, chrono: () => '', formulaire: () => '', curseur: () => '' });
+  const r = JEUX[v.jeu].ecran(v.g, { p: v.p, J, hote: v.hote, L: {}, envoi: a => JSON.stringify(a), attente: t => t, bouton: t => t, nom: i => J[i].nom, pastille: i => J[i].nom, suite: t => t, chrono: () => '', formulaire: () => '', curseur: () => '', bac: () => '', now: 2e12 });
+  const allege = JEUX[v.jeu].ecran(v.g, { p: v.p, tele: true, J, hote: v.hote, L: {}, envoi: a => JSON.stringify(a), attente: t => t, bouton: t => t, nom: i => J[i].nom, pastille: i => J[i].nom, suite: t => t, chrono: () => '', formulaire: () => '', curseur: () => '', bac: () => '', now: 0 });
   assert.ok(!/undefined|NaN|\[object/.test(allege.c + allege.pied), allege.c + allege.pied);
   assert.ok(!/undefined|NaN|\[object/.test(r.c + r.pied + r.haut), r.c);
 };
@@ -49,6 +50,10 @@ function verifierTele(T) {
   if (v.jeu === 'gribouille' && g.phase !== 'verdict') { assert.ok(!('mot' in g) && !('mots' in g)); assert.ok(!e.mots.some(m => texte.includes(m)), texte); }
   if (v.jeu === 'nous' && g.phase === 'vote') assert.ok(!('votes' in g) && g.vote === null);
   if (v.jeu === 'curseur' && g.phase !== 'verdict') assert.ok(!('cible' in g) && !('poses' in g));
+  if (v.jeu === 'nez' && g.phase === 'estimer') assert.ok(!('r' in g) && !('rep' in g) && g.moi === null);
+  if (v.jeu === 'idee' && g.phase === 'ecrire') assert.ok(!('groupes' in g) && g.moi === null);
+  if (v.jeu === 'reflexe' && g.phase === 'jouer') assert.ok(!('d' in g));
+  if (v.jeu === 'lettre' && g.phase === 'ecrire') assert.equal(g.moi, null);
   if (v.jeu === 'crypte') { assert.deepEqual(g.indices, []); assert.ok(!('code' in g) && !('mot' in g)); if (g.type === 'dalles' && !g.aide) assert.deepEqual(g.pieges, []); }
 }
 const toutDessiner = (T, n) => {
@@ -290,4 +295,83 @@ test('Gribouille, 3 à 12 joueurs', () => {
     }
     assert.equal(T.vue(0).phase, 'fin');
   }
+});
+
+const boucle = (jeu, n, f, reglages) => {
+  const T = table(jeu, n, reglages);
+  for (let g = 0; T.vue(0).phase === 'jeu'; g++) { assert.ok(g < 200); toutDessiner(T, n); if (g % 5 === 1) T.recharger(); f(T, T.vue(0).g, T.h.salon.etat); }
+  return T;
+};
+test('contenu des quatre derniers jeux', () => {
+  assert.ok(NOMBRES.every(x => x.q.endsWith('?') && Number.isInteger(x.r) && x.u));
+  for (const l of [NOMBRES.map(x => x.q), THEMES, CATEGORIES]) assert.equal(new Set(l).size, l.length);
+});
+test('À vue de nez, 2 à 12 joueurs', () => {
+  for (let n = 2; n <= 12; n++) {
+    const T = boucle('nez', n, (T, v, e) => {
+      if (v.phase === 'verdict') return T.joue(0, { a: 'suite' });
+      const r = NOMBRES[e.i].r;
+      for (const x of ['', 'abc', '-4', '1e5']) T.joue(1, { a: 'nombre', texte: x, m: v.m }); assert.equal(T.vue(1).g.moi, null);
+      if (v.m === 2) { T.passe(41000); assert.equal(T.vue(0).g.phase, 'verdict'); return; }
+      for (let i = 0; i < n; i++) T.joue(i, { a: 'nombre', texte: i ? String(r + i) : r.toLocaleString('fr-FR'), m: v.m });
+      assert.deepEqual(T.vue(0).g.gain, Array.from({ length: n }, (_, i) => [5, 2, 1][i] ?? 0));
+    });
+    assert.equal(T.vue(0).fin.pts[0], 25);
+  }
+});
+test('Même idée, 3 à 12 joueurs', () => {
+  for (let n = 3; n <= 12; n++) {
+    const T = boucle('idee', n, (T, v) => {
+      if (v.phase === 'verdict') return T.joue(0, { a: 'suite' });
+      if (v.m === 2) { T.passe(36000); assert.equal(T.vue(0).g.groupes.length, 0); return; }
+      for (let i = 0; i < n; i++) T.joue(i, { a: 'mot', texte: i ? ['une fraise', 'Fraises', 'FRAISE'][i % 3] : 'cerise', m: v.m });
+      const g = T.vue(0).g.gain; assert.equal(g[0], 0); assert.ok(g.slice(1).every(x => x === Math.min(4, n - 2)));
+    });
+    assert.equal(T.vue(0).phase, 'fin');
+  }
+});
+test('Réflexe, 2 à 12 joueurs', () => {
+  const vus = new Set();
+  for (let n = 2; n <= 12; n++) {
+    boucle('reflexe', n, (T, v, e) => {
+      if (v.phase === 'verdict') return T.joue(0, { a: 'suite' });
+      vus.add(v.type); const m = v.m, k = e.d.bon;
+      if (v.type === 'compte') assert.equal(new Set(e.d.choix).size, 4);
+      if (m === 2) { T.passe(25000); assert.equal(T.vue(0).g.phase, 'verdict'); return; }
+      T.joue(0, { a: 'tape', k, ms: 200, m }); assert.equal(T.vue(0).g.moi, 0, 'parti trop tôt');
+      T.passe(9000); if (T.vue(0).g.phase !== 'jouer') return;
+      for (let i = 1; i < n; i++) T.joue(i, { a: 'tape', k, ms: 200 + i * 10, m });
+      const g = T.vue(0).g; assert.equal(g.phase, 'verdict'); assert.equal(g.gain[0], 0); assert.equal(g.gain[1], 3);
+      if (n > 3) assert.deepEqual(g.gain.slice(1, 4), [3, 2, 1]);
+    }, { epreuves: 5 });
+  }
+  assert.equal(vus.size, 4);
+});
+test('La Bonne Lettre, 2 à 12 joueurs', () => {
+  for (let n = 2; n <= 12; n++) {
+    const T = boucle('lettre', n, (T, v, e) => {
+      const L = v.lettre, m = v.m;
+      if (v.phase === 'corriger') {
+        if (v.c === 0 && m === 1) {
+          assert.deepEqual(v.rep.map(r => r.pts), v.rep.map(r => (r.p === 0 ? 0 : n === 2 ? 2 : n === 3 || r.p > 2 ? (n === 3 ? 1 : 2) : 1)));
+          for (let i = 0; i < n; i++) T.joue(i, { a: 'refuser', q: 1, c: 0, m });
+          assert.equal(T.vue(0).g.rep.find(r => r.p === 1).pts, 0, 'refusé par la majorité'); toutDessiner(T, n);
+          T.joue(0, { a: 'refuser', q: 1, c: 3, m }); assert.equal(T.vue(0).g.rep.find(r => r.p === 1).refus.length, n - 1);
+        }
+        return T.joue(0, { a: 'suite' });
+      }
+      T.joue(0, { a: 'fini', m, l: ['x', '', '', '', ''] }); assert.equal(T.vue(0).g.prets.length, 0);
+      const mots = i => Array.from({ length: 5 }, (_, c) => (i === 0 ? 'zzz' : i < 3 ? `la ${L}arbre` : L + 'mot' + 'abcdefghijkl'[i].repeat(4)));
+      if (m === 2) { for (let i = 0; i < n; i++) T.joue(i, { a: 'remplir', m, l: mots(i) }); T.passe(90500); assert.equal(T.vue(0).g.phase, 'ecrire'); T.passe(1100); assert.equal(T.vue(0).g.rep.length, n, 'les brouillons comptent'); return; }
+      for (let i = 0; i < n; i++) { T.joue(i, { a: 'fini', m, l: mots(i) }); if (!i) assert.ok(T.vue(0).g.finA <= T.t + 15000); }
+      assert.equal(T.vue(0).g.phase, 'corriger');
+    });
+    assert.equal(T.vue(0).phase, 'fin'); assert.equal(T.vue(0).fin.pts[0], 0);
+  }
+});
+
+test('page de démarrage : un but pour chaque jeu', async () => {
+  const { BUTS, NB_JEUX, presentation } = await import('../js/presentation.js');
+  assert.deepEqual(Object.keys(BUTS).sort(), Object.keys(JEUX).sort());
+  for (let i = 0; i < NB_JEUX; i++) assert.ok(!/undefined|null|NaN/.test(presentation(i)));
 });

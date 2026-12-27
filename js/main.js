@@ -1,3 +1,4 @@
+import { presentation, NB_JEUX } from './presentation.js';
 import { BASE, SITE } from './config.js';
 import { creerNet } from './net.js';
 import { creerHote, creerSalon } from './hote.js';
@@ -22,7 +23,7 @@ const mem = {
 };
 const nouvelId = () => [...crypto.getRandomValues(new Uint8Array(12))].map(x => x.toString(36).padStart(2, '0')).join('');
 
-const E = { ecran: 'accueil', nom: mem.lire('nom') || '', erreur: '', occupe: false, vue: null, L: {}, cle: '', feuille: null, code: '' };
+const E = { ecran: 'accueil', nom: mem.lire('nom') || '', erreur: '', occupe: false, vue: null, L: {}, cle: '', feuille: null, code: '', intro: null };
 let session = null; // { code, id, hote, tele, moteur, stop }
 const surTele = url.has('tele') || /Chromecast|Google TV|Android TV|SMART-TV|SmartTV|BRAVIA|AFT[A-Z]/i.test(navigator.userAgent);
 // Dans l'APK, l'adresse de la page est interne au téléphone : on donne celle du site.
@@ -188,6 +189,8 @@ function recevoirVue(v) {
     E.cle = cle; E.L = {};
     if (v.phase === 'jeu' && v.p >= 0 && J.monTour(v.g, v.p)) navigator.vibrate?.(120);
     scrollTo(0, 0);
+    // Réflexe : tous les téléphones affichent l'épreuve au même instant.
+    if (v.g?.depart) { const s = session, k = cle; setTimeout(() => { if (session === s && E.cle === k) rendre(); }, Math.max(0, v.g.depart - net.maintenant()) + 5); }
   }
   rendre();
 }
@@ -213,7 +216,7 @@ async function occuper(f) {
   viserTele();
 }
 // À la télécommande, il faut toujours un bouton sélectionné.
-function viserTele() { if (surTele && document.activeElement === document.body) document.querySelector('.mode-tele, .t-barre .mini')?.focus(); }
+function viserTele() { if (surTele && document.activeElement === document.body) document.querySelector('.p-suivant, .mode-tele, .t-barre .mini')?.focus(); }
 
 /* ---------- Affichage ---------- */
 const attr = o => esc(JSON.stringify(o));
@@ -237,7 +240,8 @@ function outilsJeu(v) {
   const bouton = (t, a, cl = '') => `<button class="btn ${cl}" ${envoi(a)}>${esc(t)}</button>`;
   return {
     curseur: (a, bouts, val, plus) => `<form data-form="jeu" data-v="${attr({ a, ...plus })}" data-cle="${esc(E.cle)}"><div class="bouts"><b>${esc(bouts[0])}</b><b>${esc(bouts[1])}</b></div><input type="range" name="t" min="0" max="100" value="${val ?? 50}" aria-label="${esc(`De ${bouts[0]} à ${bouts[1]}`)}"><button class="btn">${val === null ? 'Placer ici' : 'Changer'}</button></form>`,
-    p: v.p, J, hote: v.hote, tele: v.tele && !E.ici && !session?.tele, L: E.L, envoi, attente, bouton,
+    bac: (cats, moi, m, fini) => `<form class="bac" data-form="bac" data-v="${m}" data-cle="${esc(E.cle)}">${cats.map((t, i) => `<label>${esc(t)}<input name="c${i}" value="${esc(moi[i])}" maxlength="26" autocomplete="off" enterkeyhint="next"></label>`).join('')}<button class="btn">${fini ? 'Corriger mes mots' : 'Terminé'}</button>${E.L.vide ? '<p class="erreur" role="alert">Remplis les cinq cases pour finir.</p>' : ''}</form>`,
+    now: net.maintenant(), p: v.p, J, hote: v.hote, tele: v.tele && !E.ici && !session?.tele, L: E.L, envoi, attente, bouton,
     nom: i => esc(J[i].nom),
     pastille: (i, cl) => jeton(J[i], cl),
     suite: t => (v.hote ? bouton(t, { a: 'suite' }) : attente("L'hôte lance la suite")),
@@ -260,7 +264,7 @@ function accueil() {
     </section>
     ${E.invite ? '<button class="btn second" data-a="autre">Lancer une autre partie</button>' : surTele ? '' : blocTele}
     </div>${E.invite ? '' : `<div class="a-droite">
-    <h2 class="titre">Lance une partie</h2>
+    <div class="a-titre"><h2 class="titre">Lance une partie</h2><button class="mini" data-a="intro" data-v="0">Voir les buts</button></div>
     <div class="cartes">${Object.entries(JEUX).map(([k, j]) => `<button class="carte j-${k}" data-a="creer" data-v="${k}" ${E.occupe ? 'disabled' : ''}>${DESSINS[k]}<b>${esc(j.nom)}</b><small>${esc(j.joueurs)}</small></button>`).join('')}</div></div>`}
   </main>`;
 }
@@ -280,7 +284,7 @@ function salon(v) {
 function partie(v) {
   const J = JEUX[v.jeu], x = outilsJeu(v), r = J.ecran(v.g, x);
   // Avec la télé, l'écran du téléphone est souvent presque vide : ta créature prend la place.
-  const calme = x.tele && v.p >= 0 && !/class="(toile|pile|reponses|grille|clavier|dalles|papier|colonnes|frise|mot|echelle|secret)/.test(r.c + r.pied);
+  const calme = x.tele && v.p >= 0 && !/class="(tuile|r-|bac|pret|toile|pile|reponses|grille|clavier|dalles|papier|colonnes|frise|mot|echelle|secret)/.test(r.c + r.pied);
   return `${barre(esc(r.haut), v)}<main class="partie ${calme ? 'calme' : ''}" data-cle="${esc(E.cle)}">${v.p < 0 ? '<p class="aide">La partie a déjà commencé. Tu joueras à la prochaine.</p>' : ''}${r.c}${calme ? `<div class="moi">${jeton(v.joueurs[v.moi], 'geant')}<b>${esc(v.joueurs[v.moi].nom)}</b></div>` : ''}</main>
   <footer class="pied">${r.pied}${v.hote && r.passer ? `<button class="lien" data-a="jeu" data-v="${attr({ a: 'passer' })}">Quelqu'un bloque ? Passer</button>` : ''}${v.tele ? `<button class="lien" data-a="ici">${E.ici ? 'Jouer avec la télé' : 'Tout afficher sur mon téléphone'}</button>` : ''}</footer>`;
 }
@@ -337,7 +341,7 @@ addEventListener('resize', () => { if (session?.tele) ajusterTele(); });
 function rendre() {
   const v = E.vue;
   let h;
-  if (E.ecran === 'accueil') h = accueil();
+  if (E.ecran === 'accueil') h = E.intro === null ? accueil() : presentation(E.intro);
   else if (session?.tele) h = (v && net.maintenant() - v.t > 35000 ? "<p class=\"coupure\" role=\"alert\">Le téléphone de l'hôte ne répond plus. La partie reprendra quand il rouvrira l'appli.</p>" : '') + tele(v);
   else if (!v) h = `<main class="vide"><h2>Connexion au salon ${esc(session?.code || '')}</h2><p class="doux">Si rien ne se passe, vérifie que l'appli de l'hôte est ouverte.</p><button class="btn second" data-a="quitter">Annuler</button></main>`;
   else {
@@ -345,11 +349,13 @@ function rendre() {
     h = (perdu || E.L.coupure ? `<p class="coupure" role="alert">${perdu ? "L'hôte ne répond plus. La partie reprendra quand il rouvrira l'appli." : 'Action non envoyée. Réessaie.'}</p>` : '')
       + (v.phase === 'salon' ? salon(v) : v.phase === 'jeu' ? partie(v) : fin(v)) + feuille(v);
   }
-  const etat = E.ecran === 'accueil' || !v ? E.ecran : v.phase;
+  const etat = E.ecran === 'accueil' && E.intro !== null ? 'intro' : E.ecran === 'accueil' || !v ? E.ecran : v.phase;
   document.documentElement.classList.toggle('mode-t', !!session?.tele && E.ecran !== 'accueil');
   app.className = v ? `j-${v.jeu}` : '';
   peindre(app, `<div class="page" data-cle="${etat}">${h}</div>`);
   if (session?.tele) ajusterTele();
+  // Le chrono de Réflexe part quand l'épreuve est vraiment à l'écran.
+  if (v?.g?.depart && !E.L.top && net.maintenant() >= v.g.depart) { const L = E.L; L.top = performance.now(); requestAnimationFrame(t => { L.top = Math.max(L.top, t); }); }
 }
 setInterval(() => {
   for (const c of document.querySelectorAll('.chrono')) {
@@ -362,10 +368,26 @@ setInterval(() => {
 
 /* ---------- Gestes ---------- */
 app.addEventListener('input', e => { if (e.target.dataset.champ === 'nom') { E.nom = e.target.value; mem.ecrire('nom', E.nom); } });
+// La Bonne Lettre : les mots partent tout seuls, pour ne rien perdre à la fin du chrono.
+let brouillon = 0;
+const motsBac = f => [...f.querySelectorAll('input')].map(i => i.value);
+app.addEventListener('input', e => {
+  const f = e.target.closest('[data-form=bac]');
+  if (!f) return;
+  clearTimeout(brouillon);
+  const m = +f.dataset.v;
+  brouillon = setTimeout(() => envoyer({ t: 'jeu', a: 'remplir', m, l: motsBac(f) }), 600);
+});
 app.addEventListener('submit', e => {
   e.preventDefault();
   const f = e.target, champs = Object.fromEntries(new FormData(f));
   if (f.dataset.form === 'rejoindre') { E.code = champs.code; return rejoindre(champs.code); }
+  if (f.dataset.form === 'bac') {
+    clearTimeout(brouillon);
+    const l = motsBac(f); E.L.vide = l.some(t => !t.trim());
+    envoyer({ t: 'jeu', a: E.L.vide ? 'remplir' : 'fini', m: +f.dataset.v, l });
+    return rendre();
+  }
   if (!champs.t.trim()) return;
   envoyer({ ...JSON.parse(f.dataset.v), texte: champs.t, t: 'jeu' });
   if (!f.querySelector('[type=range]')) f.reset();
@@ -375,7 +397,9 @@ app.addEventListener('click', async e => {
   if (!b || b.disabled) return;
   if (b.classList.contains('voile') && e.target !== b) return;
   const { a, v } = b.dataset;
-  if (a === 'creer') creer(v);
+  if (a === 'intro') { clearInterval(defile); E.intro = +v; rendre(); }
+  else if (a === 'passer-intro') { clearInterval(defile); E.intro = null; rendre(); scrollTo(0, 0); viserTele(); }
+  else if (a === 'creer') creer(v);
   else if (a === 'ici') { E.ici = !E.ici; rendre(); }
   else if (a === 'autre') { oublierLien(); E.code = ''; rendre(); }
   else if (a === 'tele') ouvrirTele(document.getElementById('code').value);
@@ -417,6 +441,14 @@ function ajouterPoint(e) {
   if (trait.liste.join('').length > MAX_DESSIN - 8) return;
   Object.assign(trait, { x, y }); trait.liste[trait.k] += point(x, y);
 }
+// Réflexe : on compte dès que le doigt touche l'écran, sans attendre qu'il se relève.
+app.addEventListener('pointerdown', e => {
+  const b = e.target.closest('[data-a=reflexe]'), g = E.vue?.g;
+  if (!b || E.L.tape || !g?.depart) return;
+  const k = +b.dataset.v, ms = E.L.top && k === g.d.bon ? Math.max(1, Math.round(performance.now() - E.L.top)) : 0;
+  Object.assign(E.L, { tape: true, ms: ms >= 100 ? ms : 0 });
+  envoyer({ t: 'jeu', a: 'tape', m: g.m, k: ms ? k : -1, ms }); rendre();
+});
 app.addEventListener('pointerdown', e => {
   const svg = e.target.closest('[data-toile]');
   if (!svg || trait || !E.vue?.g?.traits) return;
@@ -438,11 +470,17 @@ for (const n of ['pointerup', 'pointercancel']) app.addEventListener(n, e => { i
 addEventListener('keydown', e => { if (e.key === 'Escape' && E.feuille) { E.feuille = null; rendre(); } });
 
 /* ---------- Démarrage : reprise d'une partie en cours ---------- */
+let defile = 0;
+addEventListener('keydown', () => clearInterval(defile));
 async function demarrer() {
   E.code = (url.get('code') || '').toUpperCase().slice(0, 4);
+  let s = mem.lire('session');
+  // La présentation des jeux s'ouvre au lancement, sauf si une partie attend déjà.
+  if (!s && !E.code) E.intro = 0;
   rendre();
   viserTele();
-  let s = mem.lire('session');
+  // Sur la télé, les jeux défilent seuls jusqu'à ce qu'on touche à la télécommande.
+  if (surTele && E.intro !== null) defile = setInterval(() => { E.intro = (E.intro + 1) % NB_JEUX; rendre(); }, 8000);
   const h = mem.lire('hote');
   // Un code scanné passe avant une ancienne partie gardée en mémoire.
   if (s && E.code.length === 4 && s.code !== E.code) { mem.ecrire('session', null); s = null; }

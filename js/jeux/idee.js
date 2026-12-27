@@ -1,0 +1,54 @@
+import { THEMES } from '../contenu3.js';
+import { melanger, esc, norm, maj, pluriel, proche, presence } from '../outils.js';
+
+function poser(e, { n, now }) {
+  if (!e.pioche.length) e.pioche = melanger(THEMES.keys());
+  Object.assign(e, { m: e.m + 1, phase: 'ecrire', q: THEMES[e.pioche.pop()], textes: {}, groupes: [], gain: Array(n).fill(0), finA: now + 35000 });
+}
+function comparer(e) {
+  e.phase = 'verdict'; delete e.finA;
+  for (const [p, t] of Object.entries(e.textes)) { const g = e.groupes.find(x => proche(t, x.t) || proche(x.t, t)); if (g) g.q.push(+p); else e.groupes.push({ t, q: [+p] }); }
+  e.groupes.sort((a, b) => b.q.length - a.q.length);
+  for (const g of e.groupes) for (const p of g.q) { e.gain[p] = Math.min(4, g.q.length - 1); e.pts[p] += e.gain[p]; }
+}
+const groupes = (g, x) => `<ul class="reveles">${g.groupes.map(z => `<li class="${z.q.length > 1 ? 'juste' : ''}"><div><b>${esc(z.t)}</b><small>${z.q.length > 1 ? `+${Math.min(4, z.q.length - 1)} chacun` : 'réponse unique'}</small></div><span>${z.q.map(i => x.pastille(i)).join('')}</span></li>`).join('')}</ul>`;
+export default {
+  nom: 'Même idée', min: 3, max: 12, joueurs: '3 à 12 joueurs', genre: 'Télépathie',
+  resume: 'Un thème, un mot : écris la même chose que les autres.',
+  regles: ['Un thème apparaît. Écris le premier mot qui te vient, sans parler.', 'Le but n\'est pas d\'être original, mais de penser comme les autres !', 'Tu gagnes 1 point par personne qui a écrit la même chose que toi, jusqu\'à 4.'],
+  reglages: { themes: { nom: 'Thèmes', defaut: 8, choix: [[5, '5'], [8, '8'], [12, '12']] } },
+  debut(ctx) { const e = { m: 0, pioche: [], pts: Array(ctx.n).fill(0) }; poser(e, ctx); return e; },
+  action(e, p, a, ctx, hote) {
+    if (hote && a.a === 'passer' && e.phase === 'ecrire') comparer(e);
+    else if (hote && a.a === 'suite' && e.phase === 'verdict') { if (e.m >= ctx.reglages.themes) e.fin = { titre: 'Les grands esprits se rencontrent' }; else poser(e, ctx); }
+    else if (p >= 0 && a.a === 'mot' && e.phase === 'ecrire' && a.m === e.m) {
+      const t = String(a.texte || '').trim().slice(0, 24);
+      if (!norm(t)) return false;
+      e.textes[p] = maj(t); if (Object.keys(e.textes).length === ctx.n) comparer(e);
+    } else return false;
+  },
+  tic(e, { now }) { if (!e.finA || now < e.finA) return false; comparer(e); return true; },
+  vue(e, p, { reglages }) {
+    const v = { phase: e.phase, m: e.m, sur: reglages.themes, q: e.q, pts: e.pts, finA: e.finA, total: 35 };
+    return e.phase === 'ecrire' ? { ...v, faits: Object.keys(e.textes).map(Number), moi: e.textes[p] ?? null } : { ...v, groupes: e.groupes, gain: e.gain };
+  },
+  cle: g => `${g.phase}-${g.m}`,
+  monTour: g => g.phase === 'ecrire',
+  tele(g, x) {
+    const q = `<div class="evenement">${esc(g.q)}</div>`;
+    return { haut: `Thème ${g.m} sur ${g.sur}`, c: g.phase === 'ecrire' ? `${x.chrono(g.finA, g.total)}${q}<h1>Pensez comme les autres !</h1>${presence(x, g.faits)}` : `${q}${g.groupes.length ? groupes(g, x) : '<h1>Personne n\'a répondu</h1>'}` };
+  },
+  ecran(g, x) {
+    const q = `<div class="evenement">${esc(g.q)}</div>`;
+    let c, pied = '';
+    if (g.phase === 'ecrire') {
+      c = `${x.tele ? '' : x.chrono(g.finA, g.total)}${q}${g.moi ? `<p>Ton mot : <b>${esc(g.moi)}</b></p>` : '<p>Écris ce que les autres vont écrire.</p>'}`;
+      if (x.p >= 0) pied = x.formulaire('mot', g.moi ? 'Changer mon mot' : 'Ton mot', g.moi ? 'Changer' : 'Envoyer', 24, { m: g.m });
+    } else {
+      const gain = g.gain[x.p];
+      c = `<h2 class="${gain ? 'ok' : ''}">${x.p < 0 ? 'Les réponses' : gain ? `+${pluriel(gain, 'point')}` : 'Personne d\'autre n\'y a pensé'}</h2>${x.tele ? '' : q + groupes(g, x)}`;
+      pied = x.suite(g.m >= g.sur ? 'Voir le classement' : 'Thème suivant');
+    }
+    return { haut: `Thème ${g.m} sur ${g.sur}`, c, pied, passer: g.phase === 'ecrire' };
+  },
+};

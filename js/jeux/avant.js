@@ -67,7 +67,7 @@ export default {
     const date = (d, cl = '') => `<li class="date ${cl}"><b>${annee(d.a)}</b><span>${esc(d.t)}</span></li>`;
     let c, pied = '';
     if (x.tele && g.phase === 'placer') {
-      c = `<h2>Où le places-tu ?</h2><div class="reponses">${Array.from({ length: g.ligne.length + 1 }, (_, k) => `<button class="choix ${g.k === k ? 'pris' : ''}" ${p < 0 ? 'disabled' : ''} ${x.envoi({ a: 'place', k, i: g.i })}><b>${lettre(k)}</b><span>${ou(g.ligne, k)}</span></button>`).join('')}</div>`;
+      c = `<h2>Où places-tu l'événement ?</h2><p class="doux">Il est affiché sur la télé.</p><div class="reponses">${Array.from({ length: g.ligne.length + 1 }, (_, k) => `<button class="choix ${g.k === k ? 'pris' : ''}" ${p < 0 ? 'disabled' : ''} ${x.envoi({ a: 'place', k, i: g.i })}><b>${lettre(k)}</b><span>${ou(g.ligne, k)}</span></button>`).join('')}</div>`;
     } else if (g.phase === 'placer') {
       const trou = k => (p < 0 ? '' : `<li><button class="trou ${g.k === k ? 'pris' : ''}" ${x.envoi({ a: 'place', k, i: g.i })}>${g.k === k ? 'Placé ici' : k === 0 ? 'Avant' : k === g.ligne.length ? 'Après' : 'Entre les deux'}</button></li>`);
       c = `<div class="colle">${x.chrono(g.finA, g.total)}<div class="evenement">${esc(g.carte)}</div></div><ol class="frise">${g.ligne.map((d, k) => trou(k) + date(d)).join('')}${trou(g.ligne.length)}</ol>`;
