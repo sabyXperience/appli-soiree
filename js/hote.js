@@ -1,0 +1,112 @@
+// Le téléphone de l'hôte fait tourner la partie : il reçoit les actions, calcule,
+// et envoie à chaque joueur SA vue (personne ne reçoit les secrets des autres).
+import { JEUX } from './jeux/index.js';
+
+export const COULEURS = ['#e2574c', '#4aa3df', '#f0c060', '#58b98a', '#b07ce8', '#ef8f4b', '#e87fae', '#4fc4c4', '#a8c84e', '#8f9bf0', '#c9a183', '#dfe3ee'];
+export const MAX = 12;
+const ABSENT = 40000;
+
+export function creerSalon(code, jeu) {
+  return { code, jeu, reglages: defauts(jeu), phase: 'salon', joueurs: [], places: [], etat: null, fin: null, n: 0 };
+}
+const defauts = jeu => Object.fromEntries(Object.entries(JEUX[jeu].reglages || {}).map(([k, r]) => [k, r.defaut]));
+
+export function creerHote(salon, maintenant, publier) {
+  const S = salon;
+  const vues = {}; // dernier passage de chaque joueur
+  const J = () => JEUX[S.jeu];
+  const ctx = () => ({ n: S.places.length, now: maintenant(), reglages: S.reglages, noms: S.places.map(i => S.joueurs[i].nom) });
+  const actif = j => maintenant() - (vues[j.id] ?? 0) < ABSENT;
+
+  function vue(j) {
+    const i = S.joueurs.indexOf(j);
+    const v = {
+      code: S.code, phase: S.phase, jeu: S.jeu, reglages: S.reglages, moi: i, hote: i === 0,
+      joueurs: S.joueurs.map(p => ({ nom: p.nom, c: p.couleur, score: p.score, la: actif(p) })),
+    };
+    if (S.phase !== 'salon') {
+      v.places = S.places;
+      v.p = S.places.indexOf(i);
+      v.manche = S.n;
+    }
+    if (S.phase === 'jeu') v.g = J().vue(S.etat, v.p, ctx());
+    if (S.phase === 'fin') v.fin = S.fin;
+    return v;
+  }
+  const diffuser = () => publier(Object.fromEntries(S.joueurs.map(j => [j.id, { ...vue(j), t: maintenant() }])));
+
+  function verifierFin() {
+    if (S.phase !== 'jeu' || !S.etat.fin) return;
+    const pts = S.etat.pts || S.places.map(() => 0);
+    S.places.forEach((i, p) => { S.joueurs[i].score += pts[p]; });
+    S.fin = { ...S.etat.fin, pts };
+    S.phase = 'fin';
+    S.etat = null;
+  }
+
+  function recevoir(id, m) {
+    if (!m || typeof m !== 'object') return;
+    vues[id] = maintenant();
+    const j = S.joueurs.find(x => x.id === id);
+    if (m.t === 'entrer') return entrer(id, m, j);
+    if (!j) return publier({ [id]: { exclu: true, t: maintenant() } });
+    const hote = S.joueurs[0] === j;
+    if (m.t === 'coucou') { if (!j.la) { j.la = true; diffuser(); } return; }
+    if (m.t === 'partir' && !hote) {
+      if (S.phase === 'jeu') { vues[id] = 0; j.la = false; } else retirer(j);
+      return diffuser();
+    }
+    if (m.t === 'jeu' && S.phase === 'jeu') {
+      const p = S.places.indexOf(S.joueurs.indexOf(j));
+      if (p < 0 && !hote) return;
+      if (J().action(S.etat, p, m, ctx(), hote) === false) return;
+      verifierFin();
+      return diffuser();
+    }
+    if (!hote) return;
+    if (m.t === 'choisir' && S.phase !== 'jeu' && JEUX[m.jeu]) { S.jeu = m.jeu; S.reglages = defauts(m.jeu); S.phase = 'salon'; }
+    else if (m.t === 'regler' && S.phase === 'salon' && J().reglages?.[m.k]?.choix.some(c => c[0] === m.v)) S.reglages[m.k] = m.v;
+    else if (m.t === 'exclure' && S.phase === 'salon' && m.i > 0 && S.joueurs[m.i]) { const x = S.joueurs[m.i]; retirer(x); publier({ [x.id]: { exclu: true, t: maintenant() } }); }
+    else if (m.t === 'salon') { S.phase = 'salon'; S.etat = null; purger(); }
+    else if (m.t === 'lancer' && S.phase !== 'jeu') {
+      purger();
+      const places = S.joueurs.map((_, i) => i).slice(0, J().max);
+      if (places.length < J().min) { S.phase = 'salon'; return diffuser(); }
+      S.places = places; S.n++; S.fin = null; S.phase = 'jeu';
+      S.etat = J().debut(ctx());
+    } else return;
+    diffuser();
+  }
+  function entrer(id, m, j) {
+    const nom = String(m.nom || '').trim().slice(0, 14) || 'Joueur';
+    if (!j) {
+      if (S.joueurs.length >= MAX) return publier({ [id]: { plein: true, t: maintenant() } });
+      const pris = S.joueurs.map(x => x.couleur);
+      j = { id, nom: '', score: 0, couleur: COULEURS.find(c => !pris.includes(c)) };
+      S.joueurs.push(j);
+    }
+    let libre = nom;
+    for (let k = 2; S.joueurs.some(x => x !== j && x.nom.toLowerCase() === libre.toLowerCase()); k++) libre = `${nom} ${k}`;
+    j.nom = libre; j.la = true;
+    diffuser();
+  }
+  function retirer(j) {
+    const i = S.joueurs.indexOf(j);
+    S.joueurs.splice(i, 1);
+    // Écran de fin : les places doivent suivre les joueurs restants.
+    if (S.fin) S.fin.pts = S.fin.pts.filter((_, p) => S.places[p] !== i);
+    S.places = S.places.filter(x => x !== i).map(x => (x > i ? x - 1 : x));
+  }
+  const purger = () => { for (const j of S.joueurs.slice(1)) if (!actif(j)) retirer(j); };
+
+  let dernier = 0;
+  function battre() {
+    vues[S.joueurs[0]?.id] = maintenant();
+    let change = false;
+    if (S.phase === 'jeu' && J().tic?.(S.etat, ctx())) { verifierFin(); change = true; }
+    for (const j of S.joueurs) { const la = actif(j); if (la !== !!j.la) { j.la = la; change = true; } }
+    if (change || maintenant() - dernier > 15000) { dernier = maintenant(); diffuser(); }
+  }
+  S.joueurs.forEach(j => { vues[j.id] = maintenant(); });
+  return { recevoir, battre, diffuser, salon: S };
+}

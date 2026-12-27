@@ -1,0 +1,23 @@
+{
+  "rules": {
+    ".read": false,
+    ".write": false,
+    "horloge": {
+      "$id": { ".read": true, ".write": true, ".validate": "newData.isNumber() && newData.val() === now" }
+    },
+    "salons": {
+      "$code": {
+        ".write": "$code.matches(/^[A-Z]{4}$/)",
+        "meta": { ".read": true, ".validate": "newData.isString() && newData.val().length < 200" },
+        "entree": {
+          ".read": true,
+          "$k": { ".validate": "newData.isString() && newData.val().length < 1000" }
+        },
+        "sortie": {
+          "$id": { ".read": true, ".validate": "newData.isString() && newData.val().length < 30000" }
+        },
+        "$autre": { ".validate": false }
+      }
+    }
+  }
+}

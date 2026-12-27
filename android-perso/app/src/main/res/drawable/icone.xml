@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Porte de la crypte et serrure, dans la zone sûre des icônes Android. -->
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="108dp" android:height="108dp" android:viewportWidth="108" android:viewportHeight="108">
+    <path android:fillColor="#f0c060" android:pathData="M34,78 V50 a20,20 0,0 1,40 0 V78 z" />
+    <path android:fillColor="#0d0914" android:pathData="M54,46 m-6.500,0 a6.500,6.500 0,1 1,13 0 a6.500,6.500 0,1 1,-13 0" />
+    <path android:fillColor="#0d0914" android:pathData="M51.500,49 h5 l4,17 h-13 z" />
+</vector>

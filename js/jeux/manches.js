@@ -1,0 +1,83 @@
+import { MOTS } from '../contenu.js';
+import { melanger, esc, pluriel } from '../outils.js';
+
+export const ETAPES = [
+  ['Décris', 'Parle librement, sans dire le mot ni un mot de la même famille.'],
+  ['Un seul mot', 'Un mot unique par carte, et rien d\'autre.'],
+  ['Mime', 'Plus un son. Les gestes, c\'est tout.'],
+];
+const equipes = n => { const o = melanger(Array(n).keys()); return [o.filter((_, i) => i % 2 === 0), o.filter((_, i) => i % 2)]; };
+const parle = e => e.eq[e.tour][e.rang[e.tour] % e.eq[e.tour].length];
+function finTour(e) {
+  e.rang[e.tour]++;
+  e.dernier = { eq: e.tour, trouves: e.trouves };
+  e.tour = 1 - e.tour; e.trouves = []; e.phase = 'pret'; delete e.finA;
+  if (!e.tas.length) {
+    e.etape++;
+    if (e.etape > 2) {
+      const [a, b] = [0, 1].map(t => e.score[t].reduce((x, y) => x + y, 0));
+      e.eq.forEach((q, t) => q.forEach(p => { e.pts[p] = a === b ? 2 : (t === 0) === (a > b) ? 3 : 0; }));
+      e.fin = { titre: a === b ? 'Égalité parfaite' : `L'équipe ${a > b ? 'Or' : 'Violette'} l'emporte`, texte: `Or ${a} · Violette ${b}` };
+    } else { e.tas = melanger(e.cartes); e.neuf = true; }
+  } else { e.neuf = false; e.tas = melanger(e.tas); }
+}
+
+export default {
+  nom: 'Trois Manches', min: 4, max: 12, joueurs: '4 à 12 joueurs', genre: 'Mots et mime',
+  resume: 'Les mêmes cartes, trois fois : on décrit, puis un seul mot, puis on mime.',
+  regles: ['Deux équipes jouent avec les mêmes cartes pendant les trois manches.', 'Manche 1 : décris librement. Manche 2 : un seul mot. Manche 3 : mime.', 'Seuls la personne qui fait deviner et ses adversaires voient le mot. Tes coéquipiers crient la réponse.'],
+  reglages: {
+    cartes: { nom: 'Cartes', defaut: 20, choix: [[12, '12'], [20, '20'], [30, '30']] },
+    temps: { nom: 'Temps par tour', defaut: 40, choix: [[30, '30 s'], [40, '40 s'], [60, '60 s']] },
+  },
+  debut({ n, reglages }) {
+    const cartes = melanger(MOTS).slice(0, reglages.cartes);
+    return { phase: 'equipes', eq: equipes(n), cartes, tas: melanger(cartes), etape: 0, tour: 0, rang: [0, 0], score: [[0, 0, 0], [0, 0, 0]], trouves: [], dernier: null, neuf: true, pts: Array(n).fill(0) };
+  },
+  action(e, p, a, { n, now, reglages }, hote) {
+    const moi = parle(e) === p;
+    if (e.phase === 'equipes' && hote && a.a === 'melanger') e.eq = equipes(n);
+    else if (e.phase === 'equipes' && hote && a.a === 'suite') e.phase = 'pret';
+    else if (e.phase === 'pret' && moi && a.a === 'go') { e.phase = 'jeu'; e.finA = now + reglages.temps * 1000; }
+    else if (e.phase === 'pret' && hote && a.a === 'passer') e.rang[e.tour]++;
+    else if (e.phase === 'jeu' && hote && a.a === 'passer') finTour(e);
+    else if (e.phase === 'jeu' && moi && a.mot === e.tas[0] && a.a === 'trouve') { // a.mot évite les doubles appuis
+      e.trouves.push(e.tas.shift()); e.score[e.tour][e.etape]++;
+      if (!e.tas.length) finTour(e);
+    } else if (e.phase === 'jeu' && moi && a.mot === e.tas[0] && a.a === 'zap') e.tas.push(e.tas.shift());
+    else return false;
+  },
+  tic(e, { now }) { if (e.phase === 'jeu' && now >= e.finA) { finTour(e); return true; } },
+  vue(e, p, { reglages }) {
+    const mien = e.eq[0].includes(p) ? 0 : e.eq[1].includes(p) ? 1 : -1, qui = parle(e);
+    const v = { phase: e.phase, eq: e.eq, etape: e.etape, tour: e.tour, qui, score: e.score, reste: e.tas.length, dernier: e.dernier, neuf: e.neuf, mien, total: reglages.temps, k: e.rang.join('-') };
+    if (e.phase === 'jeu') { v.finA = e.finA; v.n = e.trouves.length; if (p === qui || (mien !== e.tour)) v.mot = e.tas[0]; }
+    return v;
+  },
+  cle: g => `${g.phase}-${g.etape}-${g.k}`,
+  monTour: (g, p) => g.phase === 'pret' && g.qui === p,
+  ecran(g, x) {
+    const { p, nom, pastille } = x;
+    const NOMS = ['Or', 'Violette'];
+    const s = t => g.score[t].reduce((a, b) => a + b, 0);
+    const tableau = `<div class="duel">${[0, 1].map(t => `<div class="eq${t} ${g.phase !== 'equipes' && g.tour === t ? 'actif' : ''}"><small>${NOMS[t]}${g.mien === t ? ' · toi' : ''}</small><b>${s(t)}</b></div>`).join('')}</div>`;
+    let c, pied = '';
+    if (g.phase === 'equipes') {
+      c = `<h2>Les équipes</h2><div class="colonnes">${[0, 1].map(t => `<div class="eq${t}"><h3>${NOMS[t]}</h3>${g.eq[t].map(i => `<p>${pastille(i)}${nom(i)}</p>`).join('')}</div>`).join('')}</div>`;
+      pied = x.hote ? x.bouton('C\'est parti', { a: 'suite' }) + x.bouton('Mélanger les équipes', { a: 'melanger' }, 'second') : x.attente('L\'hôte valide les équipes');
+    } else if (g.phase === 'pret') {
+      const d = g.dernier;
+      c = `${tableau}${d ? `<p class="doux">L'équipe ${NOMS[d.eq]} a trouvé ${d.trouves.length ? d.trouves.map(esc).join(', ') : 'zéro carte'}.</p>` : ''}
+      <div class="etape ${g.neuf ? 'neuf' : ''}"><small>Manche ${g.etape + 1} sur 3</small><h2>${ETAPES[g.etape][0]}</h2><p>${ETAPES[g.etape][1]}</p></div>
+      <p class="appel">${pastille(g.qui, 'xl')}<b>${g.qui === p ? 'À toi de faire deviner' : `${nom(g.qui)} fait deviner`}</b></p>`;
+      pied = g.qui === p ? x.bouton('Lancer le chrono', { a: 'go' }) : x.attente(g.mien === g.tour ? 'Prépare-toi à deviner' : 'Tu surveilles les fautes');
+    } else {
+      const chrono = x.chrono(g.finA, g.total);
+      if (g.mot) {
+        c = `${chrono}<p class="doux">${g.qui === p ? ETAPES[g.etape][0] : `Surveille ${nom(g.qui)}`} · ${pluriel(g.reste, 'carte')}</p><div class="mot"><b>${esc(g.mot)}</b></div><p class="doux">${pluriel(g.n, 'trouvée')} ce tour</p>`;
+        if (g.qui === p) pied = x.bouton('Trouvé', { a: 'trouve', mot: g.mot }, 'vert') + x.bouton('Passer ou faute', { a: 'zap', mot: g.mot }, 'second');
+      } else c = `${chrono}<div class="mot devine"><b>Devine !</b><span>${nom(g.qui)} : ${ETAPES[g.etape][0].toLowerCase()}</span></div><p class="doux">${pluriel(g.n, 'trouvée')} ce tour · ${pluriel(g.reste, 'carte')}</p>`;
+    }
+    return { haut: `Manche ${g.etape + 1} · ${ETAPES[g.etape][0]}`, c, pied, passer: g.phase !== 'equipes' };
+  },
+};

@@ -1,0 +1,16 @@
+Échappatoire, la soirée : 4 jeux, chacun sur son téléphone, avec un code.
+
+Essayer sur ce Mac (depuis ce dossier) :
+    node outils/serveur.mjs
+    http://localhost:4173                     l'appli
+    http://localhost:4173/outils/essai.html   4 téléphones côte à côte
+
+Essayer avec de vrais téléphones sur le même Wi-Fi :
+    RESEAU=1 node outils/serveur.mjs          puis http://<adresse IP du Mac>:4173
+
+Ajouter des mots, des paires ou des dates : js/contenu.js
+Vérifier que tout marche encore :            node --test outils/
+
+js/hote.js     le salon et les scores (tourne sur le téléphone de l'hôte)
+js/jeux/       un fichier par jeu
+js/config.js   l'adresse de la base en ligne, vide pour l'instant
