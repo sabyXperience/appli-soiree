@@ -3,6 +3,8 @@ import { creerNet } from './net.js';
 import { creerHote, creerSalon } from './hote.js';
 import { JEUX } from './jeux/index.js';
 import { DESSINS } from './dessins.js';
+import { visage } from './visages.js';
+import { COULEURS } from './couleurs.js';
 import { peindre } from './dom.js';
 import { dessinQR } from './qr.js';
 import { chemin, point, LARGE, HAUT, MAX_DESSIN } from './trait.js';
@@ -216,7 +218,15 @@ function viserTele() { if (surTele && document.activeElement === document.body) 
 /* ---------- Affichage ---------- */
 const attr = o => esc(JSON.stringify(o));
 const initiale = n => esc([...n][0]?.toUpperCase() || '?');
-const jeton = (j, cl = '') => `<i class="jeton ${cl} ${j.la ? '' : 'absent'}" style="--c:${j.c}">${initiale(j.nom)}</i>`;
+const jeton = (j, cl = '') => `<i class="jeton ${cl} ${j.la ? '' : 'absent'}" style="--c:${j.c}" data-i="${initiale(j.nom)}">${visage(j.c)}</i>`;
+const lettres = code => `<span class="lettres-code" aria-label="${esc(code)}">${[...code].map(l => `<i>${esc(l)}</i>`).join('')}</span>`;
+const bande = l => `<div class="bande" aria-hidden="true">${l.map(i => `<i class="jeton" style="--c:${COULEURS[i]}">${visage(COULEURS[i])}</i>`).join('')}</div>`;
+const confettis = () => `<div class="confettis" aria-hidden="true">${Array.from({ length: 28 }, (_, i) => `<i style="left:${(i * 37) % 100}%;background:${COULEURS[i % 11]};animation-delay:${(i * 13) % 17 / 10}s;animation-duration:${2.6 + (i * 7) % 9 / 5}s"></i>`).join('')}</div>`;
+// Les trois premiers sur leurs marches ; à égalité, même hauteur.
+function podium(v, rang, total) {
+  const trois = rang.slice(0, 3), place = i => 1 + rang.filter(k => total(k) > total(i)).length;
+  return `<ol class="marches">${[trois[1], trois[0], trois[2]].filter(i => i !== undefined).map(i => `<li class="m${place(i)}">${jeton(v.joueurs[i], 'geant')}<span>${esc(v.joueurs[i].nom)}</span><div><b>${place(i)}</b><small>${pluriel(total(i), 'point')}</small></div></li>`).join('')}</ol>`;
+}
 const restant = fin => Math.max(0, fin - net.maintenant());
 const temps = ms => { const s = Math.ceil(ms / 1000); return s >= 60 ? `${Math.floor(s / 60)}:${String(s % 60).padStart(2, '0')}` : String(s); };
 
@@ -237,19 +247,21 @@ function outilsJeu(v) {
 }
 
 function accueil() {
-  const blocTele = `<button class="mode-tele" data-a="tele" ${E.occupe ? 'disabled' : ''}><svg viewBox="0 0 48 40" aria-hidden="true"><path d="M5 5h38v24H5zM16 36h16" fill="none" stroke="currentColor" stroke-width="4" stroke-linejoin="round" stroke-linecap="round"/></svg><span><b>Mode télé</b><em>Cet écran affiche le code, les chronos et les scores. On joue sur les téléphones.</em></span></button>`;
-  return `<main class="accueil">
-    <header class="marque"><h1>Échappatoire</h1><p>la soirée</p></header>
+  const blocTele = `<button class="mode-tele" data-a="tele" ${E.occupe ? 'disabled' : ''}><svg viewBox="0 0 48 40" aria-hidden="true"><path d="M5 5h38v24H5zM16 36h16" fill="none" stroke="currentColor" stroke-width="4" stroke-linejoin="round" stroke-linecap="round"/></svg><span><b>Mode télé</b><em>Le jeu s'affiche ici, on répond sur les téléphones.</em></span></button>`;
+  return `<main class="accueil ${E.invite ? 'seul' : ''}">
+    <div class="a-gauche">
+    <header class="marque"><img src="icone.png" alt="" width="76" height="76"><div><h1>Échappatoire</h1><p>Les jeux de la soirée</p></div></header>
     ${surTele ? blocTele : ''}
-    <section class="rejoindre">
+    <section class="rejoindre">${bande([1, 6, 4, 0, 3])}
       <label for="nom">Ton prénom</label>
       <input id="nom" data-champ="nom" value="${esc(E.nom)}" maxlength="14" autocomplete="off" placeholder="Prénom ou surnom">
       <form data-form="rejoindre"><label for="code">${E.invite ? 'Code de la partie' : 'Rejoindre une partie'}</label><div class="ligne"><input id="code" name="code" value="${esc(E.code)}" maxlength="4" autocomplete="off" autocapitalize="characters" spellcheck="false" placeholder="CODE"><button class="btn" ${E.occupe ? 'disabled' : ''}>Rejoindre</button></div></form>
       ${E.erreur ? `<p class="erreur" role="alert">${esc(E.erreur)}</p>` : ''}
     </section>
-    ${E.invite ? '<button class="btn second" data-a="autre">Lancer une autre partie</button>' : `${surTele ? '' : blocTele}
-    <h2 class="titre">Ou lance une partie</h2>
-    <div class="cartes">${Object.entries(JEUX).map(([k, j]) => `<button class="carte j-${k}" data-a="creer" data-v="${k}" ${E.occupe ? 'disabled' : ''}>${DESSINS[k]}<b>${esc(j.nom)}</b><small>${esc(j.joueurs)}</small></button>`).join('')}</div>`}
+    ${E.invite ? '<button class="btn second" data-a="autre">Lancer une autre partie</button>' : surTele ? '' : blocTele}
+    </div>${E.invite ? '' : `<div class="a-droite">
+    <h2 class="titre">Lance une partie</h2>
+    <div class="cartes">${Object.entries(JEUX).map(([k, j]) => `<button class="carte j-${k}" data-a="creer" data-v="${k}" ${E.occupe ? 'disabled' : ''}>${DESSINS[k]}<b>${esc(j.nom)}</b><small>${esc(j.joueurs)}</small></button>`).join('')}</div></div>`}
   </main>`;
 }
 const barre = (gauche, v) => `<header class="barre"><span>${gauche}</span><button class="mini" data-a="feuille" data-v="menu">Salon ${esc(v.code)}</button></header>`;
@@ -258,7 +270,7 @@ const choisi = (r, x) => (r.choix.find(c => c[0] === x) || r.choix.find(c => c[0
 function salon(v) {
   const J = JEUX[v.jeu], manque = J.min - v.joueurs.length;
   return `${barre('Salon', v)}<main class="salon">
-    <section class="code"><small>Code de la partie</small><b>${esc(v.code)}</b><button class="btn second" data-a="partager">${E.L.copie ? 'Invitation copiée' : 'Inviter'}</button>${v.tele ? '<small class="avec-tele">Télé connectée</small>' : ''}</section>
+    <section class="code"><small>Code de la partie</small>${lettres(v.code)}<button class="btn" data-a="feuille" data-v="inviter">Inviter</button>${v.tele ? '<small class="avec-tele">Télé connectée</small>' : ''}</section>
     <ul class="joueurs">${v.joueurs.map((j, i) => `<li>${jeton(j, 'xl')}<span>${esc(j.nom)}</span><small>${i === 0 ? 'hôte' : i === v.moi ? 'toi' : ''}${j.score ? ` ${j.score} pt` : ''}</small>${v.hote && i ? `<button class="croix" data-a="env" data-v="${attr({ t: 'exclure', i })}" aria-label="Retirer ${esc(j.nom)}">×</button>` : ''}</li>`).join('')}</ul>
     ${v.hote ? `<div class="onglets">${Object.entries(JEUX).map(([k, j]) => `<button class="j-${k} ${k === v.jeu ? 'pris' : ''}" data-a="env" data-v="${attr({ t: 'choisir', jeu: k })}" aria-pressed="${k === v.jeu}">${DESSINS[k]}<span>${esc(j.nom)}</span></button>`).join('')}</div>` : ''}
     <section class="regles j-${v.jeu}"><h2>${esc(J.nom)}</h2>${v.tele && !E.ici ? '' : `<ol>${J.regles.map(r => `<li>${esc(r)}</li>`).join('')}</ol>`}
@@ -266,39 +278,47 @@ function salon(v) {
   </main><footer class="pied">${v.hote ? `<button class="btn" data-a="env" data-v="${attr({ t: 'lancer' })}" ${manque > 0 ? 'disabled' : ''}>${manque > 0 ? `Encore ${pluriel(manque, 'joueur')}` : 'Lancer la partie'}</button>` : '<p class="attente">L\'hôte choisit le jeu et lance la partie</p>'}</footer>`;
 }
 function partie(v) {
-  const J = JEUX[v.jeu], r = J.ecran(v.g, outilsJeu(v));
-  return `${barre(esc(r.haut), v)}<main class="partie" data-cle="${esc(E.cle)}">${v.p < 0 ? '<p class="aide">La partie a déjà commencé. Tu joueras à la prochaine.</p>' : ''}${r.c}</main>
+  const J = JEUX[v.jeu], x = outilsJeu(v), r = J.ecran(v.g, x);
+  // Avec la télé, l'écran du téléphone est souvent presque vide : ta créature prend la place.
+  const calme = x.tele && v.p >= 0 && !/class="(toile|pile|reponses|grille|clavier|dalles|papier|colonnes|frise|mot|echelle|secret)/.test(r.c + r.pied);
+  return `${barre(esc(r.haut), v)}<main class="partie ${calme ? 'calme' : ''}" data-cle="${esc(E.cle)}">${v.p < 0 ? '<p class="aide">La partie a déjà commencé. Tu joueras à la prochaine.</p>' : ''}${r.c}${calme ? `<div class="moi">${jeton(v.joueurs[v.moi], 'geant')}<b>${esc(v.joueurs[v.moi].nom)}</b></div>` : ''}</main>
   <footer class="pied">${r.pied}${v.hote && r.passer ? `<button class="lien" data-a="jeu" data-v="${attr({ a: 'passer' })}">Quelqu'un bloque ? Passer</button>` : ''}${v.tele ? `<button class="lien" data-a="ici">${E.ici ? 'Jouer avec la télé' : 'Tout afficher sur mon téléphone'}</button>` : ''}</footer>`;
 }
 function fin(v) {
   const rang = v.joueurs.map((_, i) => i).sort((a, b) => v.joueurs[b].score - v.joueurs[a].score);
   const gain = i => v.fin.pts[v.places.indexOf(i)];
-  return `${barre(esc(JEUX[v.jeu].nom), v)}<main class="fin"><h1 class="${v.fin.perdu ? 'perdu' : ''}">${esc(v.fin.titre)}</h1>${v.fin.texte ? `<p>${esc(v.fin.texte)}</p>` : ''}
-    <h2 class="titre">Classement de la soirée</h2><ol class="podium">${rang.map(i => { const j = v.joueurs[i]; return `<li class="${j.score && j.score === v.joueurs[rang[0]].score ? 'premier' : ''}">${jeton(j, 'xl')}<span>${esc(j.nom)}</span><small>${gain(i) ? '+' + gain(i) : ''}</small><b>${j.score}</b></li>`; }).join('')}</ol></main>
+  return `${barre(esc(JEUX[v.jeu].nom), v)}${v.fin.perdu ? '' : confettis()}<main class="fin"><h1 class="${v.fin.perdu ? 'perdu' : ''}">${esc(v.fin.titre)}</h1>${v.fin.texte ? `<p>${esc(v.fin.texte)}</p>` : ''}
+    ${podium(v, rang, i => v.joueurs[i].score)}<h2 class="titre">Classement de la soirée</h2><ol class="podium">${rang.map(i => { const j = v.joueurs[i]; return `<li class="${j.score && j.score === v.joueurs[rang[0]].score ? 'premier' : ''}">${jeton(j, 'xl')}<span>${esc(j.nom)}</span><small>${gain(i) ? '+' + gain(i) : ''}</small><b>${j.score}</b></li>`; }).join('')}</ol></main>
   <footer class="pied">${v.hote ? `<button class="btn" data-a="env" data-v="${attr({ t: 'lancer' })}">Rejouer</button><button class="btn second" data-a="env" data-v="${attr({ t: 'salon' })}">Changer de jeu</button>` : '<p class="attente">L\'hôte choisit la suite</p>'}</footer>`;
 }
 function feuille(v) {
   if (!E.feuille) return '';
+  if (E.feuille === 'inviter') {
+    const lien = lienPartie(v.code);
+    return `<div class="voile" data-a="fermer"><section class="feuille inviter" role="dialog" aria-label="Inviter"><h2>Invite tes amis</h2>${dessinQR(lien)}<p>Ils scannent avec l'appareil photo, ou tapent le code.</p>${lettres(v.code)}
+    <button class="btn" data-a="partager">${E.L.copie ? 'Invitation copiée' : 'Envoyer le lien'}</button><button class="btn second" data-a="fermer">Revenir</button></section></div>`;
+  }
   const J = JEUX[v.jeu];
   return `<div class="voile" data-a="fermer"><section class="feuille" role="dialog" aria-label="Menu du salon"><h2>${esc(J.nom)}</h2><ol>${J.regles.map(r => `<li>${esc(r)}</li>`).join('')}</ol>
+    <button class="btn" data-a="feuille" data-v="inviter">Inviter quelqu'un</button>
     ${v.hote && v.phase === 'jeu' ? `<button class="btn second" data-a="env" data-v="${attr({ t: 'salon' })}">Arrêter ce jeu</button>` : ''}
     <button class="btn danger" data-a="quitter">${v.hote ? 'Fermer le salon pour tous' : 'Quitter le salon'}</button><button class="btn second" data-a="fermer">Revenir</button></section></div>`;
 }
 function salonTele(v) {
   const code = v?.code || session.code, lien = lienPartie(code), J = v && JEUX[v.jeu];
   return `<div class="t-salon"><section>${dessinQR(lien)}<p>${lien ? `Scanne, ou ouvre <b>${esc(lien.replace(/^https?:\/\//, '').replace(/\/?\?.*/, ''))}</b>` : "Ouvre l'appli sur ton téléphone"}</p></section>
-    <section class="t-cote"><div class="t-ajuste"><p>Code de la partie</p><strong>${esc(code)}</strong>
-    ${v ? `<h1 class="j-${v.jeu}">${esc(J.nom)}</h1><p>${v.joueurs.length < J.min ? `Encore ${pluriel(J.min - v.joueurs.length, 'joueur')} pour commencer` : `${esc(v.joueurs[0].nom)} peut lancer la partie`}</p><div class="t-jetons">${v.joueurs.map(j => `<span>${jeton(j, 'xl')}${esc(j.nom)}</span>`).join('')}</div><p class="t-options">${Object.entries(J.reglages).map(([k, r]) => `${esc(r.nom)} : <b>${esc(choisi(r, v.reglages[k]))}</b>`).join(' · ')}</p><ol class="t-regles">${J.regles.map(r => `<li>${esc(r)}</li>`).join('')}</ol>` : '<h1>En attente du premier téléphone</h1><p>Le premier arrivé choisit le jeu.</p>'}</div></section></div>`;
+    <section class="t-cote"><div class="t-ajuste"><p>Code de la partie</p>${lettres(code)}
+    ${v ? `<h1 class="j-${v.jeu}">${esc(J.nom)}</h1><p>${v.joueurs.length < J.min ? `Encore ${pluriel(J.min - v.joueurs.length, 'joueur')} pour commencer` : `${esc(v.joueurs[0].nom)} peut lancer la partie`}</p><div class="t-jetons">${v.joueurs.map(j => `<span>${jeton(j, 'xl')}${esc(j.nom)}</span>`).join('')}</div><p class="t-options">${Object.entries(J.reglages).map(([k, r]) => `${esc(r.nom)} : <b>${esc(choisi(r, v.reglages[k]))}</b>`).join(' · ')}</p><ol class="t-regles">${J.regles.map(r => `<li>${esc(r)}</li>`).join('')}</ol>` : `<h1>À vous de jouer !</h1><p>Le premier téléphone arrivé choisit le jeu.</p>${bande([0, 1, 2, 3, 4, 5, 6, 8])}`}</div></section></div>`;
 }
 function tele(v) {
-  const barreT = (g, code) => `<header class="t-barre"><b>Échappatoire</b><span>${g}</span>${code ? `<span>Code <strong>${esc(code)}</strong></span>` : ''}<button class="mini" data-a="quitter">Quitter</button></header>`;
+  const barreT = g => `<header class="t-barre"><b>Échappatoire</b><span>${g}</span><button class="mini" data-a="quitter">Quitter</button></header>`;
   if (!v || v.phase === 'salon') return `<div class="tele">${barreT('Mode télé')}${salonTele(v)}</div>`;
   const enCours = v.phase === 'jeu', r = enCours ? JEUX[v.jeu].tele(v.g, outilsJeu(v)) : null;
   const total = i => v.joueurs[i].score + (enCours ? v.g.pts?.[v.places.indexOf(i)] ?? 0 : 0);
   const rang = v.joueurs.map((_, i) => i).sort((a, b) => total(b) - total(a));
   const scores = `<ol class="t-scores">${rang.map(i => `<li class="${total(i) && total(i) === total(rang[0]) ? 'premier' : ''}">${jeton(v.joueurs[i])}<span>${esc(v.joueurs[i].nom)}</span><b>${total(i)}</b></li>`).join('')}</ol>`;
-  const c = enCours ? r.c : `<h1 class="t-fin">${esc(v.fin.titre)}</h1>${v.fin.texte ? `<p>${esc(v.fin.texte)}</p>` : ''}<p>${esc(v.joueurs[0].nom)} choisit la suite.</p>`;
-  return `<div class="tele">${barreT(`${esc(JEUX[v.jeu].nom)}${enCours ? ' · ' + esc(r.haut) : ''}`, v.code)}<div class="t-corps"><main data-cle="${esc(E.cle)}"><div class="t-ajuste">${c}</div></main><aside><div class="t-ajuste"><h2>Scores</h2>${scores}</div></aside></div></div>`;
+  const c = enCours ? r.c : `<h1 class="t-fin">${esc(v.fin.titre)}</h1>${v.fin.texte ? `<p>${esc(v.fin.texte)}</p>` : ''}${podium(v, rang, total)}<p>${esc(v.joueurs[0].nom)} choisit la suite.</p>`;
+  return `<div class="tele">${enCours || v.fin.perdu ? '' : confettis()}${barreT(`${esc(JEUX[v.jeu].nom)}${enCours ? ' · ' + esc(r.haut) : ''}`)}<div class="t-corps ${v.joueurs.length > 7 ? 'nombreux' : ''}"><main data-cle="${esc(E.cle)}"><div class="t-ajuste">${c}</div></main><aside><div class="t-tableau"><div class="t-ajuste"><h2>Scores</h2>${scores}</div></div><div class="t-inviter">${dessinQR(lienPartie(v.code))}<p>Scanne ou tape<strong>${esc(v.code)}</strong></p></div></aside></div></div>`;
 }
 // Sur la télé on ne peut pas défiler : un contenu trop haut est réduit juste ce qu'il faut.
 function ajusterTele() {

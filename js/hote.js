@@ -1,8 +1,8 @@
 // Le téléphone de l'hôte fait tourner la partie : il reçoit les actions, calcule,
 // et envoie à chaque joueur SA vue (personne ne reçoit les secrets des autres).
+import { COULEURS } from './couleurs.js';
 import { JEUX } from './jeux/index.js';
 
-export const COULEURS = ['#e2574c', '#4aa3df', '#f0c060', '#58b98a', '#b07ce8', '#ef8f4b', '#e87fae', '#4fc4c4', '#a8c84e', '#8f9bf0', '#c9a183', '#dfe3ee'];
 export const MAX = 12;
 const ABSENT = 40000;
 
