@@ -1,3 +1,4 @@
+import { tr, toutes, versions, langueActuelle } from '../langue.js';
 import { DESSINABLES } from '../contenu2.js';
 import { melanger, esc, norm, pluriel, proche } from '../outils.js';
 import { toile, valide, ENCRES, MAX_DESSIN } from '../trait.js';
@@ -13,7 +14,7 @@ function finir(e) {
   for (const p in e.gain) e.pts[p] += e.gain[p];
 }
 const cases = m => [...m].map(l => (l === ' ' ? '<i></i>' : /[-']/.test(l) ? `<span class="nu">${l}</span>` : `<span>${l === '_' ? '' : esc(l)}</span>`)).join('');
-const essais = (g, x) => `<ul class="essais">${g.essais.map(z => `<li class="${z.ok ? 'juste' : ''}">${x.pastille(z.p)}<span>${z.ok ? `${x.nom(z.p)} a trouvé !` : esc(z.t)}</span></li>`).join('')}</ul>`;
+const essais = (g, x) => `<ul class="essais">${g.essais.map(z => `<li class="${z.ok ? 'juste' : ''}">${x.pastille(z.p)}<span>${z.ok ? tr`${x.nom(z.p)} a trouvé !` : esc(z.t)}</span></li>`).join('')}</ul>`;
 export default {
   nom: 'Gribouille', min: 3, max: 12, joueurs: '3 à 12 joueurs', genre: 'Dessin',
   resume: 'Dessine avec le doigt, les autres devinent en direct.',
@@ -37,7 +38,7 @@ export default {
     } else if (a.a === 'essai' && !e.trouve.includes(p)) {
       const t = String(a.texte || '').trim().slice(0, 30);
       if (!norm(t)) return false;
-      const ok = proche(t, e.mot);
+      const ok = toutes(e.mot).some(m => proche(t, m));
       e.essais = [...e.essais, ok ? { p, ok } : { p, t }].slice(-8);
       if (ok) { e.trouve.push(p); if (e.trouve.length === n - 1) finir(e); }
     } else return false;
@@ -46,7 +47,7 @@ export default {
   vue(e, p, { n, reglages }) {
     const v = { phase: e.phase, m: e.m, sur: n * reglages.tours, qui: e.qui, pts: e.pts, finA: e.finA, total: e.total, traits: e.traits, essais: e.essais, trouve: e.trouve };
     if (e.phase === 'choix' && p === e.qui) v.mots = e.mots;
-    if (e.phase === 'dessin') { v.masque = e.mot.replace(/[^\s'-]/g, '_'); if (p === e.qui || e.trouve.includes(p)) v.mot = e.mot; }
+    if (e.phase === 'dessin') { v.masques = Object.fromEntries(Object.entries(versions(e.mot)).map(([l, m]) => [l, m.replace(/[^\s'’-]/g, '_')])); if (p === e.qui || e.trouve.includes(p)) v.mot = e.mot; }
     if (e.phase === 'verdict') Object.assign(v, { mot: e.mot, gain: e.gain });
     return v;
   },
@@ -55,27 +56,27 @@ export default {
   tele(g, x) {
     const { nom, pastille } = x;
     let c;
-    if (g.phase === 'choix') c = `<p class="appel">${pastille(g.qui, 'xl')}<b>${nom(g.qui)} choisit son mot</b></p>${x.chrono(g.finA, g.total)}`;
-    else c = `<div class="t-dessin"><div>${toile(g.traits)}</div><div>${g.phase === 'dessin' ? `${x.chrono(g.finA, g.total)}<div class="cases">${cases(g.masque)}</div><p>${nom(g.qui)} dessine</p>` : `<h1>${esc(g.mot)}</h1><p>${g.trouve.length ? `Trouvé par ${g.trouve.map(i => `${nom(i)} (+${g.gain[i]})`).join(', ')}` : 'Personne n\'a trouvé'}</p>`}${essais(g, x)}</div></div>`;
-    return { haut: `Dessin ${g.m} sur ${g.sur}`, c };
+    if (g.phase === 'choix') c = `<p class="appel">${pastille(g.qui, 'xl')}<b>${tr`${nom(g.qui)} choisit son mot`}</b></p>${x.chrono(g.finA, g.total)}`;
+    else c = `<div class="t-dessin"><div>${toile(g.traits)}</div><div>${g.phase === 'dessin' ? `${x.chrono(g.finA, g.total)}<div class="cases">${cases(g.masques[langueActuelle()] ?? g.masques.fr)}</div><p>${tr`${nom(g.qui)} dessine`}</p>` : `<h1>${esc(tr(g.mot))}</h1><p>${g.trouve.length ? tr`Trouvé par ${g.trouve.map(i => `${nom(i)} (+${g.gain[i]})`).join(', ')}` : tr`Personne n'a trouvé`}</p>`}${essais(g, x)}</div></div>`;
+    return { haut: tr`Dessin ${g.m} sur ${g.sur}`, c };
   },
   ecran(g, x) {
     const { p, nom, L } = x, moi = p === g.qui, chrono = x.tele && !moi ? '' : x.chrono(g.finA, g.total);
     let c, pied = '';
     if (g.phase === 'choix') {
-      c = moi ? `${chrono}<h2>Que veux-tu dessiner ?</h2><div class="pile">${g.mots.map((m, k) => `<button class="choix" ${x.envoi({ a: 'mot', k })}><span>${esc(m)}</span></button>`).join('')}</div>` : `${chrono}<h2>${nom(g.qui)} choisit son mot</h2>`;
+      c = moi ? `${chrono}<h2>${tr`Que veux-tu dessiner ?`}</h2><div class="pile">${g.mots.map((m, k) => `<button class="choix" ${x.envoi({ a: 'mot', k })}><span>${esc(tr(m))}</span></button>`).join('')}</div>` : `${chrono}<h2>${tr`${nom(g.qui)} choisit son mot`}</h2>`;
     } else if (g.phase === 'dessin' && moi) {
-      c = `${chrono}<h2>Dessine : ${esc(g.mot)}</h2>${toile(L.traits || g.traits, true)}
-      <div class="encres">${ENCRES.map((e, i) => `<button data-a="encre" data-v="${i}" class="${(L.encre || 0) === i ? 'pris' : ''}" style="--e:${e}" aria-label="Couleur ${i + 1}"></button>`).join('')}<button class="mini" data-a="retirer">Retirer</button></div>
-      <p class="doux">${pluriel(g.trouve.length, 'personne')} ${g.trouve.length > 1 ? 'ont' : 'a'} trouvé</p>`;
+      c = `${chrono}<h2>${tr`Dessine : ${esc(tr(g.mot))}`}</h2>${toile(L.traits || g.traits, true)}
+      <div class="encres">${ENCRES.map((e, i) => `<button data-a="encre" data-v="${i}" class="${(L.encre || 0) === i ? 'pris' : ''}" style="--e:${e}" aria-label="${tr`Couleur ${i + 1}`}"></button>`).join('')}<button class="mini" data-a="retirer">${tr`Retirer`}</button></div>
+      <p class="doux">${g.trouve.length > 1 ? tr`${pluriel(g.trouve.length, 'personne')} ont trouvé` : tr`${pluriel(g.trouve.length, 'personne')} a trouvé`}</p>`;
     } else if (g.phase === 'dessin') {
       const ok = g.trouve.includes(p);
-      c = `${chrono}${x.tele ? '' : toile(g.traits)}<div class="cases">${cases(ok ? g.mot : g.masque)}</div>${ok ? '<h2 class="ok">Trouvé !</h2>' : x.tele ? '<h2>Que dessine-t-on ?</h2>' : ''}${x.tele ? '' : essais(g, x)}`;
-      if (p >= 0 && !ok) pied = x.formulaire('essai', 'Ta réponse', 'Proposer', 30, { m: g.m });
+      c = `${chrono}${x.tele ? '' : toile(g.traits)}<div class="cases">${cases(ok ? tr(g.mot) : g.masques[langueActuelle()] ?? g.masques.fr)}</div>${ok ? `<h2 class="ok">${tr`Trouvé !`}</h2>` : x.tele ? `<h2>${tr`Que dessine-t-on ?`}</h2>` : ''}${x.tele ? '' : essais(g, x)}`;
+      if (p >= 0 && !ok) pied = x.formulaire('essai', tr`Ta réponse`, tr`Proposer`, 30, { m: g.m });
     } else {
-      c = `<h2>C'était : ${esc(g.mot)}</h2>${p >= 0 && g.gain[p] ? `<p class="ok">+${pluriel(g.gain[p], 'point')}</p>` : ''}${x.tele ? '' : `${toile(g.traits)}<p>${g.trouve.length ? `Trouvé par ${g.trouve.map(nom).join(', ')}` : 'Personne n\'a trouvé'}</p>`}`;
-      pied = x.suite(g.m >= g.sur ? 'Voir le classement' : 'Dessin suivant');
+      c = `<h2>${tr`C'était : ${esc(tr(g.mot))}`}</h2>${p >= 0 && g.gain[p] ? `<p class="ok">+${pluriel(g.gain[p], 'point')}</p>` : ''}${x.tele ? '' : `${toile(g.traits)}<p>${g.trouve.length ? tr`Trouvé par ${g.trouve.map(nom).join(', ')}` : tr`Personne n'a trouvé`}</p>`}`;
+      pied = x.suite(g.m >= g.sur ? tr`Voir le classement` : tr`Dessin suivant`);
     }
-    return { haut: `Dessin ${g.m} sur ${g.sur}`, c, pied, passer: g.phase !== 'verdict' };
+    return { haut: tr`Dessin ${g.m} sur ${g.sur}`, c, pied, passer: g.phase !== 'verdict' };
   },
 };

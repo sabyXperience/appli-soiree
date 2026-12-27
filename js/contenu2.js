@@ -49,7 +49,7 @@ Le papier bulle a d'abord été inventé pour servir de…|Papier peint
 Le Velcro a été inventé en observant, sur les poils d'un chien, des…|Fleurs de bardane
 Le sport officiel du Maryland, aux États-Unis, est…|La joute à cheval
 De 1912 à 1948, on pouvait gagner une médaille olympique de…|Peinture
-Chaque hiver, en Suède, on reconstruit un hôtel entièrement en…|Glace
+Chaque hiver, en Suède, on reconstruit un hôtel entièrement en…|Neige et glace
 Le premier objet vendu sur eBay était un pointeur laser…|Cassé
 Pour les botanistes, la banane est…|Une baie
 À la naissance, le duvet des flamants roses est…|Gris

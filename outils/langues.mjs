@@ -1,0 +1,34 @@
+// Fabrique js/langues/*.js à partir de outils/traductions/*.txt. Lancer : npm run langues
+// Une ligne = un texte, dans l'ordre du français : anglais | espagnol | italien | allemand | portugais.
+import fs from 'node:fs';
+import { PAIRES, MOTS, DATES, NOMS_CRYPTE } from '../js/contenu.js';
+import { BARATINS, DESSINABLES, NOUS, CURSEURS } from '../js/contenu2.js';
+import { NOMBRES, THEMES, CATEGORIES } from '../js/contenu3.js';
+import { BLAGUES } from '../js/blagues.js';
+
+const ICI = new URL('./traductions/', import.meta.url), L = ['en', 'es', 'it', 'de', 'pt'], PIECES = { en: 'RQKBN', es: 'TDRAC', it: 'TDRAC', de: 'TDKLS', pt: 'TDRBC' };
+const lire = f => fs.readFileSync(new URL(f + '.txt', ICI), 'utf8').split('\n').filter(l => l && !l.startsWith('#')).map(l => l.split('|'));
+const T = new Map(), erreurs = [];
+const trous = s => [...new Set(s.match(/\{\d\}/g) || [])].sort().join();
+function poser(f, fr, ligne) {
+  if (ligne.length !== 5) return erreurs.push(`${f} : ${ligne.length} langues au lieu de 5 pour « ${fr} »`);
+  if (ligne.some(x => trous(x) !== trous(fr))) erreurs.push(`${f} : un {0} manque pour « ${fr} »`);
+  if (T.has(fr) && T.get(fr).join() !== ligne.join()) erreurs.push(`${f} : « ${fr} » est traduit de deux façons : ${T.get(fr)} / ${ligne}`);
+  else T.set(fr, ligne);
+}
+const suivre = (f, liste) => { const l = lire(f); if (l.length !== liste.length) erreurs.push(`${f} : ${l.length} lignes pour ${liste.length} textes`); liste.forEach((fr, i) => l[i] && (l[i][0] === '=' ? T.has(fr) || erreurs.push(`${f} : « ${fr} » n'est traduit nulle part`) : poser(f, fr, l[i]))); };
+// Fichiers qui portent leur français en première colonne : l'ordre est libre.
+for (const f of ['interface', 'dessins', 'divers']) for (const [fr, ...l] of lire(f)) poser(f, fr, l);
+const paires = lire('paires').map(l => l.map(x => x.split('/')));
+if (paires.length !== PAIRES.length) erreurs.push('paires : mauvais nombre de lignes');
+PAIRES.forEach((p, i) => p.forEach((m, k) => { const l = paires[i].map(x => x[k]); if (!T.has(m)) poser('paires', m, l); }));
+suivre('mots', MOTS); suivre('dates', DATES.map(d => d.t)); suivre('blagues', BLAGUES.flat()); suivre('baratins', BARATINS.flat()); suivre('nous', NOUS); suivre('curseurs', CURSEURS.flat());
+suivre('nombres', NOMBRES.map(n => n.q)); suivre('themes', THEMES); suivre('categories', CATEGORIES);
+const absents = [...PAIRES.flat(), ...DESSINABLES, ...NOMBRES.map(n => n.u)].filter(m => !T.has(m)); if (absents.length) erreurs.push('sans traduction : ' + absents.join('|'));
+// La Crypte : chaque langue a ses propres mots, sans accent, avec leur définition.
+const crypte = lire('crypte'); if (crypte.length !== NOMS_CRYPTE.length) erreurs.push('crypte : mauvais nombre de lignes');
+for (const l of crypte) l.forEach((x, i) => i < 5 && !/^[A-Z]{8,12}=./.test(x) && erreurs.push(`crypte : ${x}`));
+if (erreurs.length) { console.error(erreurs.join('\n')); process.exitCode = 1; }
+fs.mkdirSync(new URL('../js/langues/', import.meta.url), { recursive: true });
+L.forEach((l, i) => fs.writeFileSync(new URL(`../js/langues/${l}.js`, import.meta.url), `// Fabriqué par outils/langues.mjs : modifier plutôt outils/traductions.\nexport default ${JSON.stringify({ pieces: PIECES[l], crypte: Object.fromEntries(NOMS_CRYPTE.map(([m], k) => [m, crypte[k]?.[i]?.split('=')])), textes: Object.fromEntries([...T].map(([fr, x]) => [fr, x[i]])) }, null, 1)};\n`));
+console.log(`${T.size} textes en ${L.length} langues`);

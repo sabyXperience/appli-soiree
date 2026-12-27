@@ -1,0 +1,100 @@
+Coffee/Tea|Café/Té|Caffè/Tè|Kaffee/Tee|Café/Chá
+Beach/Swimming pool|Playa/Piscina|Spiaggia/Piscina|Strand/Schwimmbad|Praia/Piscina
+Cat/Rabbit|Gato/Conejo|Gatto/Coniglio|Katze/Kaninchen|Gato/Coelho
+Pizza/Quiche|Pizza/Quiche|Pizza/Quiche|Pizza/Quiche|Pizza/Quiche
+Guitar/Violin|Guitarra/Violín|Chitarra/Violino|Gitarre/Geige|Guitarra/Violino
+Vampire/Zombie|Vampiro/Zombi|Vampiro/Zombie|Vampir/Zombie|Vampiro/Zombie
+Castle/Manor|Castillo/Mansión|Castello/Villa|Schloss/Herrenhaus|Castelo/Solar
+Train/Underground|Tren/Metro|Treno/Metropolitana|Zug/U-Bahn|Comboio/Metro
+Snow/Hail|Nieve/Granizo|Neve/Grandine|Schnee/Hagel|Neve/Granizo
+Cheese/Butter|Queso/Mantequilla|Formaggio/Burro|Käse/Butter|Queijo/Manteiga
+Pirate/Privateer|Pirata/Corsario|Pirata/Corsaro|Pirat/Freibeuter|Pirata/Corsário
+Baker/Pastry chef|Panadero/Pastelero|Panettiere/Pasticciere|Bäcker/Konditor|Padeiro/Pasteleiro
+Moon/Star|Luna/Estrella|Luna/Stella|Mond/Stern|Lua/Estrela
+Wolf/Fox|Lobo/Zorro|Lupo/Volpe|Wolf/Fuchs|Lobo/Raposa
+Hotel/Campsite|Hotel/Camping|Albergo/Campeggio|Hotel/Campingplatz|Hotel/Parque de campismo
+Cinema/Theatre|Cine/Teatro|Cinema/Teatro|Kino/Theater|Cinema/Teatro
+Candle/Torch|Vela/Linterna|Candela/Torcia|Kerze/Taschenlampe|Vela/Lanterna
+Watch/Clock|Reloj de pulsera/Reloj de pared|Orologio da polso/Orologio a muro|Armbanduhr/Wanduhr|Relógio de pulso/Relógio de parede
+King/President|Rey/Presidente|Re/Presidente|König/Präsident|Rei/Presidente
+Honey/Jam|Miel/Mermelada|Miele/Marmellata|Honig/Marmelade|Mel/Compota
+Dentist/Hairdresser|Dentista/Peluquero|Dentista/Parrucchiere|Zahnarzt/Friseur|Dentista/Cabeleireiro
+Plane/Helicopter|Avión/Helicóptero|Aereo/Elicottero|Flugzeug/Hubschrauber|Avião/Helicóptero
+Wedding/Birthday|Boda/Cumpleaños|Matrimonio/Compleanno|Hochzeit/Geburtstag|Casamento/Aniversário
+Ghost/Skeleton|Fantasma/Esqueleto|Fantasma/Scheletro|Gespenst/Skelett|Fantasma/Esqueleto
+Magician/Clown|Mago/Payaso|Mago/Pagliaccio|Zauberer/Clown|Mágico/Palhaço
+Forest/Jungle|Bosque/Selva|Foresta/Giungla|Wald/Dschungel|Floresta/Selva
+River/Canal|Río/Canal|Fiume/Canale|Fluss/Kanal|Rio/Canal
+Library/Bookshop|Biblioteca/Librería|Biblioteca/Libreria|Bibliothek/Buchhandlung|Biblioteca/Livraria
+Umbrella/Raincoat|Paraguas/Chubasquero|Ombrello/Impermeabile|Regenschirm/Regenmantel|Guarda-chuva/Impermeável
+Pillow/Duvet|Almohada/Edredón|Cuscino/Piumone|Kopfkissen/Bettdecke|Almofada/Edredão
+Mosquito/Wasp|Mosquito/Avispa|Zanzara/Vespa|Mücke/Wespe|Mosquito/Vespa
+Shark/Orca|Tiburón/Orca|Squalo/Orca|Hai/Orca|Tubarão/Orca
+Ski/Sledge|Esquí/Trineo|Sci/Slittino|Ski/Schlitten|Esqui/Trenó
+Volcano/Geyser|Volcán/Géiser|Vulcano/Geyser|Vulkan/Geysir|Vulcão/Géiser
+Croissant/Brioche|Cruasán/Brioche|Cornetto/Brioche|Croissant/Brioche|Croissant/Brioche
+Detective/Spy|Detective/Espía|Detective/Spia|Detektiv/Spion|Detetive/Espião
+Treasure/Inheritance|Tesoro/Herencia|Tesoro/Eredità|Schatz/Erbe|Tesouro/Herança
+Key/Password|Llave/Contraseña|Chiave/Password|Schlüssel/Passwort|Chave/Palavra-passe
+Prison/Convent|Prisión/Convento|Prigione/Convento|Gefängnis/Kloster|Prisão/Convento
+Mirror/Window|Espejo/Ventana|Specchio/Finestra|Spiegel/Fenster|Espelho/Janela
+Dragon/Dinosaur|Dragón/Dinosaurio|Drago/Dinosauro|Drache/Dinosaurier|Dragão/Dinossauro
+Witch/Fairy|Bruja/Hada|Strega/Fata|Hexe/Fee|Bruxa/Fada
+Tattoo/Make-up|Tatuaje/Maquillaje|Tatuaggio/Trucco|Tattoo/Schminke|Tatuagem/Maquilhagem
+Lift/Escalator|Ascensor/Escalera mecánica|Ascensore/Scala mobile|Aufzug/Rolltreppe|Elevador/Escada rolante
+Suitcase/Backpack|Maleta/Mochila|Valigia/Zaino|Koffer/Rucksack|Mala/Mochila
+Football/Rugby|Fútbol/Rugby|Calcio/Rugby|Fußball/Rugby|Futebol/Râguebi
+Karaoke/Concert|Karaoke/Concierto|Karaoke/Concerto|Karaoke/Konzert|Karaoke/Concerto
+Barbecue/Raclette|Barbacoa/Raclette|Barbecue/Raclette|Grillfest/Raclette|Churrasco/Raclette
+Fir tree/Cactus|Abeto/Cactus|Abete/Cactus|Tanne/Kaktus|Abeto/Cato
+Pharaoh/Emperor|Faraón/Emperador|Faraone/Imperatore|Pharao/Kaiser|Faraó/Imperador
+Pancake/Waffle|Crep/Gofre|Crêpe/Waffel|Pfannkuchen/Waffel|Crepe/Waffle
+Motorbike/Bicycle|Moto/Bicicleta|Moto/Bicicletta|Motorrad/Fahrrad|Mota/Bicicleta
+Lake/Sea|Lago/Mar|Lago/Mare|See/Meer|Lago/Mar
+Winter/Autumn|Invierno/Otoño|Inverno/Autunno|Winter/Herbst|Inverno/Outono
+Sock/Glove|Calcetín/Guante|Calzino/Guanto|Socke/Handschuh|Meia/Luva
+Glasses/Binoculars|Gafas/Prismáticos|Occhiali/Binocolo|Brille/Fernglas|Óculos/Binóculos
+Firefighter/Police officer|Bombero/Policía|Pompiere/Poliziotto|Feuerwehrmann/Polizist|Bombeiro/Polícia
+Teacher/Coach|Profesor/Entrenador|Professore/Allenatore|Lehrer/Trainer|Professor/Treinador
+Bee/Butterfly|Abeja/Mariposa|Ape/Farfalla|Biene/Schmetterling|Abelha/Borboleta
+Tiger/Lion|Tigre/León|Tigre/Leone|Tiger/Löwe|Tigre/Leão
+Chips/Crisps|Patatas fritas/Patatas de bolsa|Patatine fritte/Patatine in busta|Pommes/Chips|Batatas fritas/Batatas de pacote
+Chocolate/Caramel|Chocolate/Caramelo|Cioccolato/Caramello|Schokolade/Karamell|Chocolate/Caramelo
+Sofa/Bed|Sofá/Cama|Divano/Letto|Sofa/Bett|Sofá/Cama
+Shower/Bath|Ducha/Baño|Doccia/Bagno|Dusche/Bad|Duche/Banho
+Painting/Drawing|Pintura/Dibujo|Pittura/Disegno|Gemälde/Zeichnung|Pintura/Desenho
+Newspaper/Magazine|Periódico/Revista|Giornale/Rivista|Zeitung/Zeitschrift|Jornal/Revista
+Opera/Musical|Ópera/Musical|Opera/Musical|Oper/Musical|Ópera/Musical
+Astronaut/Pilot|Astronauta/Piloto|Astronauta/Pilota|Astronaut/Pilot|Astronauta/Piloto
+Desert/Savanna|Desierto/Sabana|Deserto/Savana|Wüste/Savanne|Deserto/Savana
+Island/Peninsula|Isla/Península|Isola/Penisola|Insel/Halbinsel|Ilha/Península
+Tart/Cake|Tarta de fruta/Pastel|Crostata/Torta|Obstkuchen/Torte|Tarte/Bolo
+Lemonade/Cordial|Limonada/Sirope|Limonata/Sciroppo|Limonade/Sirup|Limonada/Xarope
+Computer/Tablet|Ordenador/Tableta|Computer/Tablet|Computer/Tablet|Computador/Tablet
+Camera/Camcorder|Cámara de fotos/Cámara de vídeo|Macchina fotografica/Videocamera|Fotoapparat/Videokamera|Máquina fotográfica/Câmara de vídeo
+Radio/Podcast|Radio/Pódcast|Radio/Podcast|Radio/Podcast|Rádio/Podcast
+Snail/Tortoise|Caracol/Tortuga|Lumaca/Tartaruga|Schnecke/Schildkröte|Caracol/Tartaruga
+Crow/Pigeon|Cuervo/Paloma|Corvo/Piccione|Rabe/Taube|Corvo/Pombo
+Frog/Toad|Rana/Sapo|Rana/Rospo|Frosch/Kröte|Rã/Sapo
+Zoo/Circus|Zoo/Circo|Zoo/Circo|Zoo/Zirkus|Jardim zoológico/Circo
+Cellar/Attic|Sótano/Desván|Cantina/Soffitta|Keller/Dachboden|Cave/Sótão
+Storm/Thunderstorm|Tempestad/Tormenta eléctrica|Tempesta/Temporale|Sturm/Gewitter|Tempestade/Trovoada
+Eclipse/Sunset|Eclipse/Puesta de sol|Eclissi/Tramonto|Sonnenfinsternis/Sonnenuntergang|Eclipse/Pôr do sol
+Necklace/Bracelet|Collar/Pulsera|Collana/Braccialetto|Halskette/Armband|Colar/Pulseira
+Cap/Hat|Gorra/Sombrero|Berretto/Cappello|Mütze/Hut|Boné/Chapéu
+Scarf/Tie|Bufanda/Corbata|Sciarpa/Cravatta|Schal/Krawatte|Cachecol/Gravata
+Pyjamas/Bathrobe|Pijama/Albornoz|Pigiama/Accappatoio|Schlafanzug/Bademantel|Pijama/Roupão
+Fork/Chopsticks|Tenedor/Palillos|Forchetta/Bacchette|Gabel/Essstäbchen|Garfo/Pauzinhos
+Mustard/Mayonnaise|Mostaza/Mayonesa|Senape/Maionese|Senf/Mayonnaise|Mostarda/Maionese
+Pear/Apple|Pera/Manzana|Pera/Mela|Birne/Apfel|Pera/Maçã
+Lemon/Grapefruit|Limón/Pomelo|Limone/Pompelmo|Zitrone/Grapefruit|Limão/Toranja
+Doctor/Vet|Médico/Veterinario|Medico/Veterinario|Arzt/Tierarzt|Médico/Veterinário
+Judge/Referee|Juez/Árbitro|Giudice/Arbitro|Richter/Schiedsrichter|Juiz/Árbitro
+Neighbour/Flatmate|Vecino/Compañero de piso|Vicino/Coinquilino|Nachbar/Mitbewohner|Vizinho/Colega de casa
+Twin/Lookalike|Gemelo/Doble|Gemello/Sosia|Zwilling/Doppelgänger|Gémeo/Sósia
+Dream/Memory|Sueño/Recuerdo|Sogno/Ricordo|Traum/Erinnerung|Sonho/Recordação
+Secret/Rumour|Secreto/Rumor|Segreto/Diceria|Geheimnis/Gerücht|Segredo/Boato
+Exam/Job interview|Examen/Entrevista de trabajo|Esame/Colloquio di lavoro|Prüfung/Vorstellungsgespräch|Exame/Entrevista de emprego
+Nap/Lie-in|Siesta/Levantarse tarde|Pisolino/Dormire fino a tardi|Mittagsschlaf/Ausschlafen|Sesta/Dormir até tarde
+Picnic/Barbecue|Pícnic/Barbacoa|Picnic/Barbecue|Picknick/Grillfest|Piquenique/Churrasco
+Nightclub/Bar|Discoteca/Bar|Discoteca/Bar|Nachtclub/Bar|Discoteca/Bar

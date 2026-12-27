@@ -1,8 +1,9 @@
+import { tr } from '../langue.js';
 import { CATEGORIES, LETTRES } from '../contenu3.js';
-import { esc, norm, maj, pluriel, proche, presence } from '../outils.js';
+import { ARTICLE, esc, norm, maj, pluriel, proche, presence } from '../outils.js';
 
 const NB = 5;
-const sansArticle = t => t.trim().replace(/^(?:l['’]|d['’]|(?:le|la|les|un|une|des|du)\s+)/i, '');
+const sansArticle = t => t.trim().replace(ARTICLE, '');
 function poser(e, { n, now, reglages, tirer }) {
   Object.assign(e, { m: e.m + 1, phase: 'ecrire', lettre: tirer('lettres', LETTRES)[0], liste: tirer('categories', CATEGORIES, NB), textes: Array.from({ length: n }, () => Array(NB).fill('')), prets: [], c: 0, refus: {}, bilan: Array(n).fill(0), finA: now + reglages.temps * 1000, total: reglages.temps });
 }
@@ -53,20 +54,20 @@ export default {
   tele(g, x) {
     const { nom, pastille } = x;
     let c;
-    if (g.phase === 'ecrire') c = `${x.chrono(g.finA, g.total)}<div class="t-lettre">${lettre(g.lettre)}<ol>${g.liste.map(t => `<li>${esc(t)}</li>`).join('')}</ol></div>${g.prets.length ? `<p><b>${nom(g.prets[0])} a tout trouvé, vite !</b></p>` : ''}${presence(x, g.prets)}`;
-    else c = `<div class="t-titre">${lettre(g.lettre)}<h1>${esc(g.liste[g.c])}</h1></div>${g.rep.length ? `<ul class="t-liste">${g.rep.map(r => `<li class="${r.pts ? 'juste' : 'barre-non'}">${pastille(r.p)}<span>${esc(r.t)}</span><b>${r.pts ? `+${r.pts}` : r.lettre ? 'refusé' : 'mauvaise lettre'}</b></li>`).join('')}</ul><p>Une réponse ne va pas ? Refusez-la sur votre téléphone.</p>` : '<p>Personne n\'a rien trouvé !</p>'}`;
-    return { haut: `Lettre ${g.m} sur ${g.sur}${g.phase === 'corriger' ? ` · Correction ${g.c + 1} sur ${g.liste.length}` : ''}`, c };
+    if (g.phase === 'ecrire') c = `${x.chrono(g.finA, g.total)}<div class="t-lettre">${lettre(g.lettre)}<ol>${g.liste.map(t => `<li>${esc(tr(t))}</li>`).join('')}</ol></div>${g.prets.length ? `<p><b>${tr`${nom(g.prets[0])} a tout trouvé, vite !`}</b></p>` : ''}${presence(x, g.prets)}`;
+    else c = `<div class="t-titre">${lettre(g.lettre)}<h1>${esc(tr(g.liste[g.c]))}</h1></div>${g.rep.length ? `<ul class="t-liste">${g.rep.map(r => `<li class="${r.pts ? 'juste' : 'barre-non'}">${pastille(r.p)}<span>${esc(r.t)}</span><b>${r.pts ? `+${r.pts}` : r.lettre ? tr`refusé` : tr`mauvaise lettre`}</b></li>`).join('')}</ul><p>${tr`Une réponse ne va pas ? Refusez-la sur votre téléphone.`}</p>` : `<p>${tr`Personne n'a rien trouvé !`}</p>`}`;
+    return { haut: tr`Lettre ${g.m} sur ${g.sur}${g.phase === 'corriger' ? tr` · Correction ${g.c + 1} sur ${g.liste.length}` : ''}`, c };
   },
   ecran(g, x) {
     const { p, nom, pastille } = x;
     let c, pied = '';
     if (g.phase === 'ecrire') {
-      c = `${x.tele ? '' : x.chrono(g.finA, g.total)}<div class="t-titre">${lettre(g.lettre)}<h2>${g.prets.includes(p) ? 'Bien joué, on attend les autres' : g.prets.length ? `${nom(g.prets[0])} a fini, vite !` : `Que des mots en ${g.lettre}`}</h2></div>`;
+      c = `${x.tele ? '' : x.chrono(g.finA, g.total)}<div class="t-titre">${lettre(g.lettre)}<h2>${g.prets.includes(p) ? tr`Bien joué, on attend les autres` : g.prets.length ? tr`${nom(g.prets[0])} a fini, vite !` : tr`Que des mots en ${g.lettre}`}</h2></div>`;
       if (p >= 0) c += x.bac(g.liste, g.moi, g.m, g.prets.includes(p));
     } else {
-      c = `<div class="t-titre">${lettre(g.lettre)}<h2>${esc(g.liste[g.c])}</h2></div>${g.rep.length ? `<p class="doux">Touche une réponse pour la refuser.</p><div class="pile">${g.rep.map(r => `<button class="choix ${r.refus.includes(p) ? 'refuse' : ''}" ${r.p === p || p < 0 ? 'disabled' : ''} ${x.envoi({ a: 'refuser', q: r.p, c: g.c, m: g.m })}><span>${pastille(r.p)} ${esc(r.t)}</span><small>${r.pts ? `+${r.pts}` : r.lettre ? 'refusé' : 'mauvaise lettre'}${r.refus.length && r.pts ? ` · ${pluriel(r.refus.length, 'refus').replace('refuss', 'refus')}` : ''}</small></button>`).join('')}</div>` : '<p>Personne n\'a rien trouvé !</p>'}`;
-      pied = x.suite(g.c + 1 < g.liste.length ? 'Catégorie suivante' : g.m >= g.sur ? 'Voir le classement' : 'Lettre suivante');
+      c = `<div class="t-titre">${lettre(g.lettre)}<h2>${esc(tr(g.liste[g.c]))}</h2></div>${g.rep.length ? `<p class="doux">${tr`Touche une réponse pour la refuser.`}</p><div class="pile">${g.rep.map(r => `<button class="choix ${r.refus.includes(p) ? 'refuse' : ''}" ${r.p === p || p < 0 ? 'disabled' : ''} ${x.envoi({ a: 'refuser', q: r.p, c: g.c, m: g.m })}><span>${pastille(r.p)} ${esc(r.t)}</span><small>${r.pts ? `+${r.pts}` : r.lettre ? tr`refusé` : tr`mauvaise lettre`}${r.refus.length && r.pts ? ` · ${pluriel(r.refus.length, 'refus').replace('refuss', 'refus')}` : ''}</small></button>`).join('')}</div>` : `<p>${tr`Personne n'a rien trouvé !`}</p>`}`;
+      pied = x.suite(g.c + 1 < g.liste.length ? tr`Catégorie suivante` : g.m >= g.sur ? tr`Voir le classement` : tr`Lettre suivante`);
     }
-    return { haut: `Lettre ${g.m} sur ${g.sur}`, c, pied, passer: g.phase === 'ecrire' };
+    return { haut: tr`Lettre ${g.m} sur ${g.sur}`, c, pied, passer: g.phase === 'ecrire' };
   },
 };

@@ -1,0 +1,83 @@
+Diablotin|Little imp|Diablillo|Diavoletto|Teufelchen|Diabinho
+Ourson|Bear cub|Osito|Orsetto|Bärchen|Ursinho
+Antennes|Antennae|Antenas|Antenne|Fühler|Antenas
+Jeune pousse|Sprout|Brote|Germoglio|Keimling|Rebento
+Flammèche|Spark|Chispa|Fiammella|Flämmchen|Faísca
+Poisson|Fish|Pez|Pesce|Fisch|Peixe
+Cyclope|Cyclops|Cíclope|Ciclope|Zyklop|Ciclope
+Trois-yeux|Three-eyes|Tres ojos|Tre occhi|Dreiauge|Três-olhos
+Marmotte|Groundhog|Marmota|Marmotta|Murmeltier|Marmota
+Joueur|Player|Jugador|Giocatore|Spieler|Jogador
+Aucune|None|Ninguna|Nessuna|Keine|Nenhuma
+Détente|Chill|Relax|Relax|Entspannt|Relaxe
+Fête|Party|Fiesta|Festa|Party|Festa
+Mystère|Mystery|Misterio|Mistero|Geheimnis|Mistério
+Arcade|Arcade|Arcade|Arcade|Arcade|Arcade
+Fini de baratiner|No more tall tales|Se acabó el cuento|Basta frottole|Schluss mit den Märchen|Acabou a peta
+Fini de rire|No more giggles|Se acabó la risa|Basta ridere|Schluss mit lustig|Acabou o riso
+la Lune|the Moon|la Luna|la Luna|Mond|a Lua
+le Soleil|the Sun|el Sol|il Sole|Sonne|o Sol
+l'Œil|the Eye|el Ojo|l'Occhio|Auge|o Olho
+la Clé|the Key|la Llave|la Chiave|Schlüssel|a Chave
+la Flamme|the Flame|la Llama|la Fiamma|Flamme|a Chama
+la Couronne|the Crown|la Corona|la Corona|Krone|a Coroa
+le Serpent|the Snake|la Serpiente|il Serpente|Schlange|a Serpente
+l'Étoile|the Star|la Estrella|la Stella|Stern|a Estrela
+Lune|Moon|Luna|Luna|Mond|Lua
+Soleil|Sun|Sol|Sole|Sonne|Sol
+Flamme|Flame|Llama|Fiamma|Flamme|Chama
+Étoile|Star|Estrella|Stella|Stern|Estrela
+est impair|is odd|es impar|è dispari|ist ungerade|é ímpar
+est pair|is even|es par|è pari|ist gerade|é par
+haut|up|arriba|su|hoch|cima
+bas|down|abajo|giù|runter|baixo
+gauche|left|izquierda|sinistra|links|esquerda
+droite|right|derecha|destra|rechts|direita
+1re lettre|1st letter|1.ª letra|1ª lettera|1. Buchstabe|1.ª letra
+dernière lettre|last letter|última letra|ultima lettera|letzter Buchstabe|última letra
+La porte aux sceaux|The door of seals|La puerta de los sellos|La porta dei sigilli|Die Siegeltür|A porta dos selos
+Les quatre poids|The four weights|Los cuatro pesos|I quattro pesi|Die vier Gewichte|Os quatro pesos
+Les dalles qui tombent|The falling slabs|Las losas que caen|Le lastre che crollano|Die fallenden Platten|As lajes que caem
+Le nom oublié|The forgotten name|El nombre olvidado|Il nome dimenticato|Der vergessene Name|O nome esquecido
+Vous êtes dehors !|You're out!|¡Estáis fuera!|Siete fuori!|Ihr seid draußen!|Estão cá fora!
+La crypte se referme|The crypt closes in|La cripta se cierra|La cripta si richiude|Die Krypta schließt sich|A cripta fecha-se
+Tout le monde voit maintenant toutes les dalles piégées.|Everyone can now see all the trapped slabs.|Ahora todos veis todas las losas trampa.|Ora tutti vedono tutte le lastre trappola.|Jetzt sehen alle sämtliche Fallenplatten.|Agora todos veem todas as lajes armadilhadas.
+Sur la même longueur d'onde|On the same wavelength|En la misma onda|Sulla stessa lunghezza d'onda|Auf einer Wellenlänge|Na mesma onda
+ (guide)| (guide)| (guía)| (guida)| (Guide)| (guia)
+Blancs|White|Blancas|Bianco|Weiß|Brancas
+Noirs|Black|Negras|Nero|Schwarz|Pretas
+roi|king|rey|re|König|rei
+dame|queen|dama|donna|Dame|dama
+tour|rook|torre|torre|Turm|torre
+fou|bishop|alfil|alfiere|Läufer|bispo
+cavalier|knight|caballo|cavallo|Springer|cavalo
+pion|pawn|peón|pedone|Bauer|peão
+L'ordi gagne|The computer wins|Gana el ordenador|Vince il computer|Der Computer gewinnt|O computador ganha
+L'ordi est battu !|The computer is beaten!|¡Ordenador derrotado!|Il computer è battuto!|Der Computer ist besiegt!|O computador foi vencido!
+Partie nulle|Draw|Tablas|Patta|Remis|Empate
+Échec et mat.|Checkmate.|Jaque mate.|Scacco matto.|Schachmatt.|Xeque-mate.
+Plus assez de pièces pour mater.|Not enough pieces left to checkmate.|No quedan piezas suficientes para dar mate.|Non ci sono più abbastanza pezzi per il matto.|Zu wenig Figuren für ein Matt.|Já não há peças suficientes para dar mate.
+La même position est revenue trois fois.|The same position came up three times.|La misma posición se ha repetido tres veces.|La stessa posizione si è ripetuta tre volte.|Dieselbe Stellung kam dreimal vor.|A mesma posição repetiu-se três vezes.
+Cinquante coups sans prise ni pion bougé.|Fifty moves without a capture or a pawn move.|Cincuenta jugadas sin capturas ni movimientos de peón.|Cinquanta mosse senza catture né mosse di pedone.|Fünfzig Züge ohne Schlagen oder Bauernzug.|Cinquenta jogadas sem capturas nem movimentos de peão.
+Les deux camps sont d'accord.|Both sides agree.|Ambos bandos están de acuerdo.|Le due parti sono d'accordo.|Beide Seiten sind einverstanden.|Os dois lados estão de acordo.
+Les crayons sont usés|The pencils are worn out|Los lápices están gastados|Le matite sono consumate|Die Stifte sind stumpf|Os lápis estão gastos
+Les grands esprits se rencontrent|Great minds think alike|Las grandes mentes piensan igual|Le grandi menti si incontrano|Zwei Dumme, ein Gedanke|Mentes brilhantes pensam igual
+Les masques tombent|The masks come off|Caen las máscaras|Cadono le maschere|Die Masken fallen|Caem as máscaras
+Le dernier mot|The last word|La última palabra|L'ultima parola|Das letzte Wort|A última palavra
+Décris|Describe|Describe|Descrivi|Beschreiben|Descreve
+Parle librement, sans dire le mot ni un mot de la même famille.|Speak freely, without saying the word or any related word.|Habla libremente, sin decir la palabra ni otra de la misma familia.|Parla liberamente, senza dire la parola né una della stessa famiglia.|Sprich frei, ohne das Wort oder ein verwandtes Wort zu sagen.|Fala livremente, sem dizer a palavra nem outra da mesma família.
+Un seul mot|One word|Una sola palabra|Una sola parola|Ein Wort|Uma só palavra
+Un mot unique par carte, et rien d'autre.|A single word per card, and nothing else.|Una única palabra por carta y nada más.|Una sola parola per carta, e nient'altro.|Ein einziges Wort pro Karte, sonst nichts.|Uma única palavra por carta, e mais nada.
+Mime|Mime|Mímica|Mimo|Pantomime|Mímica
+Plus un son. Les gestes, c'est tout.|Not a sound. Gestures only.|Ni un sonido. Solo gestos.|Neanche un suono. Solo gesti.|Kein Laut. Nur Gesten.|Nem um som. Só gestos.
+Égalité parfaite|Perfect tie|Empate perfecto|Parità perfetta|Genau unentschieden|Empate perfeito
+Quel flair !|What a nose!|¡Qué olfato!|Che fiuto!|Was für ein Riecher!|Que faro!
+Vous vous connaissez bien|You know each other well|Os conocéis bien|Vi conoscete bene|Ihr kennt euch gut|Conhecem-se bem
+Tape dès que ça s'allume|Tap as soon as it lights up|Toca en cuanto se encienda|Tocca appena si accende|Tippe, sobald es leuchtet|Toca assim que acender
+Tape la créature différente|Tap the odd creature out|Toca la criatura diferente|Tocca la creatura diversa|Tippe auf die andere Kreatur|Toca na criatura diferente
+Tape le plus grand nombre|Tap the biggest number|Toca el número más grande|Tocca il numero più grande|Tippe auf die größte Zahl|Toca no maior número
+Combien de créatures ?|How many creatures?|¿Cuántas criaturas?|Quante creature?|Wie viele Kreaturen?|Quantas criaturas?
+TAPE !|TAP!|¡TOCA!|TOCCA!|TIPP!|TOCA!
+Plus vite que son ombre|Faster than a shadow|Más rápido que su sombra|Più veloce della sua ombra|Schneller als der eigene Schatten|Mais rápido que a sombra
+{0} a trouvé|{0} got it|{0} ha acertado|{0} ha indovinato|{0} hat es erraten|{0} acertou
+{0} ont trouvé|{0} got it|{0} han acertado|{0} hanno indovinato|{0} haben es erraten|{0} acertaram

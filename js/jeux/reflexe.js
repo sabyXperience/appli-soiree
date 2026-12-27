@@ -1,3 +1,4 @@
+import { tr } from '../langue.js';
 import { alea, melanger, pluriel, presence } from '../outils.js';
 import { COULEURS } from '../couleurs.js';
 import { visage } from '../visages.js';
@@ -20,11 +21,11 @@ function classer(e, n) {
   for (const p of l) { const devant = l.filter(q => e.temps[q] < e.temps[p]).length; if (devant < n - 1) { e.gain[p] = Math.max(0, 3 - devant); e.pts[p] += e.gain[p]; } }
 }
 const sec = t => `${(t / 1000).toFixed(2).replace('.', ',')} s`;
-const tableau = (g, x) => `<ul class="t-liste">${x.J.map((_, i) => i).sort((a, b) => (g.temps[a] || 1e9) - (g.temps[b] || 1e9)).map(i => `<li class="${g.gain[i] === 3 ? 'juste' : ''}">${x.pastille(i)}<span>${x.nom(i)}</span><b>${g.temps[i] === undefined ? 'Trop tard' : g.temps[i] ? sec(g.temps[i]) : 'Raté'}${g.gain[i] ? ` · +${g.gain[i]}` : ''}</b></li>`).join('')}</ul>`;
+const tableau = (g, x) => `<ul class="t-liste">${x.J.map((_, i) => i).sort((a, b) => (g.temps[a] || 1e9) - (g.temps[b] || 1e9)).map(i => `<li class="${g.gain[i] === 3 ? 'juste' : ''}">${x.pastille(i)}<span>${x.nom(i)}</span><b>${g.temps[i] === undefined ? tr`Trop tard` : g.temps[i] ? sec(g.temps[i]) : tr`Raté`}${g.gain[i] ? ` · +${g.gain[i]}` : ''}</b></li>`).join('')}</ul>`;
 const mini = i => `<i class="jeton" style="--c:${COULEURS[i]}">${visage(COULEURS[i])}</i>`;
 const touche = (g, k, dedans, cl = '') => `<button class="tuile ${cl}" data-a="reflexe" data-v="${k}">${dedans}</button>`;
 const plateau = g => ({
-  vert: () => touche(g, 0, 'TAPE !', 'allume'),
+  vert: () => touche(g, 0, tr`TAPE !`, 'allume'),
   different: () => `<div class="r-grille r4">${Array.from({ length: 16 }, (_, k) => touche(g, k, mini(k === g.d.bon ? g.d.b : g.d.a))).join('')}</div>`,
   grand: () => `<div class="r-grille r3">${g.d.l.map((n, k) => touche(g, k, n)).join('')}</div>`,
   compte: () => `<div class="r-foule">${g.d.l.map(mini).join('')}</div><div class="r-grille r4">${g.d.choix.map((n, k) => touche(g, k, n)).join('')}</div>`,
@@ -54,21 +55,21 @@ export default {
   cle: g => `${g.phase}-${g.m}`,
   monTour: () => false,
   tele(g, x) {
-    return { haut: `Épreuve ${g.m} sur ${g.sur}`, c: g.phase === 'jouer' ? `<div class="evenement">${EPREUVES[g.type][0]}</div><h1>Les yeux sur ton téléphone !</h1>${presence(x, g.faits)}` : `<h1>${EPREUVES[g.type][0]}</h1>${tableau(g, x)}` };
+    return { haut: tr`Épreuve ${g.m} sur ${g.sur}`, c: g.phase === 'jouer' ? `<div class="evenement">${tr(EPREUVES[g.type][0])}</div><h1>${tr`Les yeux sur ton téléphone !`}</h1>${presence(x, g.faits)}` : `<h1>${tr(EPREUVES[g.type][0])}</h1>${tableau(g, x)}` };
   },
   ecran(g, x) {
     let c, pied = '';
     if (g.phase === 'jouer') {
-      const t = EPREUVES[g.type][0], fait = g.moi !== null || x.L.tape;
-      if (fait) c = `<h2>${(g.moi ?? x.L.ms) ? `<span class="ok">${sec(g.moi ?? x.L.ms)}</span>` : 'Raté !'}</h2><p class="doux centre">On attend les autres…</p>`;
+      const t = tr(EPREUVES[g.type][0]), fait = g.moi !== null || x.L.tape;
+      if (fait) c = `<h2>${(g.moi ?? x.L.ms) ? `<span class="ok">${sec(g.moi ?? x.L.ms)}</span>` : tr`Raté !`}</h2><p class="doux centre">${tr`On attend les autres…`}</p>`;
       else if (x.p < 0) c = `<h2>${t}</h2>`;
-      else if (x.now < g.depart) c = `<h2>${t}</h2>${g.type === 'vert' ? touche(g, -1, 'Attends…', 'eteint') : '<p class="pret">Prêt ?</p>'}`;
+      else if (x.now < g.depart) c = `<h2>${t}</h2>${g.type === 'vert' ? touche(g, -1, tr`Attends…`, 'eteint') : `<p class="pret">${tr`Prêt ?`}</p>`}`;
       else c = `<h2>${t}</h2>${plateau(g)}`;
     } else {
       const gain = g.gain[x.p], ms = g.temps[x.p];
-      c = `<h2 class="${gain ? 'ok' : ''}">${x.p < 0 ? 'Les temps' : gain ? `+${pluriel(gain, 'point')}` : ms ? 'Trop lent !' : ms === 0 ? 'Raté !' : 'Trop tard'}</h2>${ms ? `<p class="centre">${sec(ms)}</p>` : ''}${x.tele ? '' : tableau(g, x)}`;
-      pied = x.suite(g.m >= g.sur ? 'Voir le classement' : 'Épreuve suivante');
+      c = `<h2 class="${gain ? 'ok' : ''}">${x.p < 0 ? tr`Les temps` : gain ? `+${pluriel(gain, 'point')}` : ms ? tr`Trop lent !` : ms === 0 ? tr`Raté !` : tr`Trop tard`}</h2>${ms ? `<p class="centre">${sec(ms)}</p>` : ''}${x.tele ? '' : tableau(g, x)}`;
+      pied = x.suite(g.m >= g.sur ? tr`Voir le classement` : tr`Épreuve suivante`);
     }
-    return { haut: `Épreuve ${g.m} sur ${g.sur}`, c, pied, passer: g.phase === 'jouer' };
+    return { haut: tr`Épreuve ${g.m} sur ${g.sur}`, c, pied, passer: g.phase === 'jouer' };
   },
 };

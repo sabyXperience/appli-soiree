@@ -1,3 +1,4 @@
+import { tr, dire, LANGUES, choisirLangue, chargerTout, langueActuelle } from './langue.js';
 import { presentation, NB_JEUX } from './presentation.js';
 import { BASE, SITE } from './config.js';
 import { creerNet } from './net.js';
@@ -9,6 +10,7 @@ import { visage } from './visages.js';
 import { COULEURS, CREATURES } from './couleurs.js';
 import { bruit, sonsDe } from './sons.js';
 import { musique, AMBIANCES } from './musique.js';
+import { tuilesLangue } from './drapeaux.js';
 import { peindre } from './dom.js';
 import { dessinQR } from './qr.js';
 import { chemin, point, LARGE, HAUT, MAX_DESSIN } from './trait.js';
@@ -43,7 +45,7 @@ async function codeLibre() {
     await net.effacer(`salons/${code}`);
     return code;
   }
-  throw new Error('Aucun code libre');
+  throw new Error(tr`Aucun code libre`);
 }
 async function creer(jeu) {
   if (!verifierNom()) return;
@@ -86,6 +88,8 @@ function demarrerHote(salon, id) {
   });
   const battement = setInterval(() => moteur.battre(), 400);
   session = { code, id, hote: true, moteur, stop() { stopFlux(); clearInterval(battement); } };
+  chargerTout();
+  if (salon.langue !== langueActuelle()) salon.langue = langueActuelle();
   retenir({ code, id, hote: true });
   veiller();
 }
@@ -105,11 +109,11 @@ async function secours() {
 async function rejoindre(code, id = nouvelId()) {
   if (!verifierNom()) return;
   code = code.toUpperCase().replace(/[^A-Z]/g, '');
-  if (code.length !== 4) { E.erreur = 'Le code fait 4 lettres.'; return rendre(); }
+  if (code.length !== 4) { E.erreur = tr`Le code fait 4 lettres.`; return rendre(); }
   await occuper(async () => {
     await net.caler(id);
     const meta = await net.lire(`salons/${code}/meta`);
-    if (!meta) { mem.ecrire('session', null); E.erreur = `Aucune partie avec le code ${code}. Vérifie-le avec l'hôte.`; return; }
+    if (!meta) { mem.ecrire('session', null); E.erreur = tr`Aucune partie avec le code ${code}. Vérifie-le avec l'hôte.`; return; }
     if (meta.attente && await devenirHote(code, id, meta)) return;
     const envoyer = m => net.ajouter(`salons/${code}/entree`, { ...m, id });
     const stopFlux = net.ecouter(`salons/${code}/sortie/${id}`, (p, v) => { if (v) recevoirVue(JSON.parse(v)); });
@@ -135,13 +139,13 @@ async function devenirHote(code, id, meta) {
 // Cet écran devient la télé : il ouvre un salon, ou rejoint celui dont on a tapé le code.
 async function ouvrirTele(saisi = '', id = nouvelId(), reprise = false) {
   let code = saisi.toUpperCase().replace(/[^A-Z]/g, '');
-  if (saisi && code.length !== 4) { E.erreur = 'Le code fait 4 lettres.'; return rendre(); }
+  if (saisi && code.length !== 4) { E.erreur = tr`Le code fait 4 lettres.`; return rendre(); }
   await occuper(async () => {
     await net.caler(id);
     let meta = null;
     if (code) {
       meta = await net.lire(`salons/${code}/meta`);
-      if (!meta && !reprise) { E.erreur = `Aucune partie avec le code ${code}.`; return; }
+      if (!meta && !reprise) { E.erreur = tr`Aucune partie avec le code ${code}.`; return; }
     }
     if (!meta) {
       code = await codeLibre();
@@ -184,9 +188,11 @@ async function quitter() {
 }
 function recevoirVue(v) {
   if (!session) return;
-  const raison = v.exclu ? 'Tu ne fais plus partie de ce salon.' : v.plein ? 'Ce salon est complet.' : v.ferme ? "L'hôte a fermé le salon." : null;
+  const raison = v.exclu ? tr`Tu ne fais plus partie de ce salon.` : v.plein ? tr`Ce salon est complet.` : v.ferme ? tr`L'hôte a fermé le salon.` : null;
   if (v.ferme && session.tele) { session.stop(); session = null; E.vue = null; ouvrirTele(); return; } // la télé attend la partie suivante
   if (raison) { session.stop(); session = null; mem.ecrire('session', null); Object.assign(E, { ecran: 'accueil', vue: null, feuille: null, erreur: raison }); return rendre(); }
+  // Sans choix personnel, on suit la langue de l'hôte.
+  if (!mem.lire('langue') && v.langue && v.langue !== langueActuelle()) choisirLangue(v.langue).then(rendre);
   const son = sonsDe(E.vue, v, hautParleur(v), !v.tele);
   if (son) bruit(son);
   E.vue = v; E.ecran = 'salon'; session.attente = false;
@@ -211,14 +217,14 @@ document.addEventListener('visibilitychange', () => {
 
 const verifierNom = () => {
   if (E.nom.trim()) return true;
-  E.erreur = "Écris d'abord ton prénom.";
+  E.erreur = tr`Écris d'abord ton prénom.`;
   rendre(); document.getElementById('nom')?.focus();
   return false;
 };
 async function occuper(f) {
   if (E.occupe) return;
   E.occupe = true; E.erreur = ''; rendre();
-  try { await f(); } catch (e) { console.error(e); if (session) { session.stop(); session = null; } E.ecran = 'accueil'; E.erreur = 'Connexion impossible. Vérifie ton réseau et réessaie.'; }
+  try { await f(); } catch (e) { console.error(e); if (session) { session.stop(); session = null; } E.ecran = 'accueil'; E.erreur = tr`Connexion impossible. Vérifie ton réseau et réessaie.`; }
   E.occupe = false; rendre();
   viserTele();
 }
@@ -241,71 +247,72 @@ const restant = fin => Math.max(0, fin - net.maintenant());
 const temps = ms => { const s = Math.ceil(ms / 1000); return s >= 60 ? `${Math.floor(s / 60)}:${String(s % 60).padStart(2, '0')}` : String(s); };
 
 function outilsJeu(v) {
-  const J = v.places.map(i => v.joueurs[i] || { nom: 'Parti', c: '#777', la: false });
+  const J = v.places.map(i => v.joueurs[i] || { nom: tr`Parti`, c: '#777', la: false });
   const envoi = a => `data-a="jeu" data-v="${attr(a)}"`;
   const attente = t => `<p class="attente">${esc(t)}</p>`;
   const bouton = (t, a, cl = '') => `<button class="btn ${cl}" ${envoi(a)}>${esc(t)}</button>`;
   return {
-    curseur: (a, bouts, val, plus) => `<form data-form="jeu" data-v="${attr({ a, ...plus })}" data-cle="${esc(E.cle)}"><div class="bouts"><b>${esc(bouts[0])}</b><b>${esc(bouts[1])}</b></div><input type="range" name="t" min="0" max="100" value="${val ?? 50}" aria-label="${esc(`De ${bouts[0]} à ${bouts[1]}`)}"><button class="btn">${val === null ? 'Placer ici' : 'Changer'}</button></form>`,
-    bac: (cats, moi, m, fini) => `<form class="bac" data-form="bac" data-v="${m}" data-cle="${esc(E.cle)}">${cats.map((t, i) => `<label>${esc(t)}<input name="c${i}" value="${esc(moi[i])}" maxlength="26" autocomplete="off" enterkeyhint="next"></label>`).join('')}<button class="btn">${fini ? 'Corriger mes mots' : 'Terminé'}</button>${E.L.vide ? '<p class="erreur" role="alert">Remplis les cinq cases pour finir.</p>' : ''}</form>`,
+    curseur: (a, bouts, val, plus) => `<form data-form="jeu" data-v="${attr({ a, ...plus })}" data-cle="${esc(E.cle)}"><div class="bouts"><b>${esc(bouts[0])}</b><b>${esc(bouts[1])}</b></div><input type="range" name="t" min="0" max="100" value="${val ?? 50}" aria-label="${esc(tr`De ${bouts[0]} à ${bouts[1]}`)}"><button class="btn">${val === null ? tr`Placer ici` : tr`Changer`}</button></form>`,
+    bac: (cats, moi, m, fini) => `<form class="bac" data-form="bac" data-v="${m}" data-cle="${esc(E.cle)}">${cats.map((t, i) => `<label>${esc(t)}<input name="c${i}" value="${esc(moi[i])}" maxlength="26" autocomplete="off" enterkeyhint="next"></label>`).join('')}<button class="btn">${fini ? tr`Corriger mes mots` : tr`Terminé`}</button>${E.L.vide ? `<p class="erreur" role="alert">${tr`Remplis les cinq cases pour finir.`}</p>` : ''}</form>`,
     now: net.maintenant(), p: v.p, J, hote: v.hote, tele: v.tele && !E.ici && !session?.tele, L: E.L, envoi, attente, bouton,
     nom: i => esc(J[i].nom),
     pastille: (i, cl) => jeton(J[i], cl),
-    suite: t => (v.hote ? bouton(t, { a: 'suite' }) : attente("L'hôte lance la suite")),
+    suite: t => (v.hote ? bouton(t, { a: 'suite' }) : attente(tr`L'hôte lance la suite`)),
     chrono: (fin, total) => `<div class="chrono" data-fin="${fin}" data-total="${total}"><b>${temps(restant(fin))}</b><span><i style="width:${Math.min(100, restant(fin) / total / 10)}%"></i></span></div>`,
     formulaire: (a, texte, bt, max, plus = {}, mode = 'text') => `<form data-form="jeu" data-v="${attr({ a, ...plus })}" data-cle="${esc(E.cle)}"><input name="t" maxlength="${max}" inputmode="${mode}" placeholder="${esc(texte)}" aria-label="${esc(texte)}" autocomplete="off" required><button class="btn">${esc(bt)}</button></form>`,
   };
 }
 
 function accueil() {
-  const blocTele = `<button class="mode-tele" data-a="tele" ${E.occupe ? 'disabled' : ''}><svg viewBox="0 0 48 40" aria-hidden="true"><path d="M5 5h38v24H5zM16 36h16" fill="none" stroke="currentColor" stroke-width="4" stroke-linejoin="round" stroke-linecap="round"/></svg><span><b>Mode télé</b><em>Le jeu s'affiche ici, on répond sur les téléphones.</em></span></button>`;
+  const blocTele = `<button class="mode-tele" data-a="tele" ${E.occupe ? 'disabled' : ''}><svg viewBox="0 0 48 40" aria-hidden="true"><path d="M5 5h38v24H5zM16 36h16" fill="none" stroke="currentColor" stroke-width="4" stroke-linejoin="round" stroke-linecap="round"/></svg><span><b>${tr`Mode télé`}</b><em>${tr`Le jeu s'affiche ici, on répond sur les téléphones.`}</em></span></button>`;
   return `<main class="accueil ${E.invite ? 'seul' : ''}">
     <div class="a-gauche">
-    <header class="marque"><img src="icone.png" alt="" width="76" height="76"><div><h1>Échappatoire</h1><p>Les jeux de la soirée</p></div></header>
+    <header class="marque"><img src="icone.png" alt="" width="76" height="76"><div><h1>${tr`Échappatoire`}</h1><p>${tr`Les jeux de la soirée`}</p></div></header>
+    ${tuilesLangue()}
     ${surTele ? blocTele : ''}
     <section class="rejoindre">${bande([1, 6, 4, 0, 3])}
-      <label for="nom">Ton prénom</label>
-      <input id="nom" data-champ="nom" value="${esc(E.nom)}" maxlength="14" autocomplete="off" placeholder="Prénom ou surnom">
-      <form data-form="rejoindre"><label for="code">${E.invite ? 'Code de la partie' : 'Rejoindre une partie'}</label><div class="ligne"><input id="code" name="code" value="${esc(E.code)}" maxlength="4" autocomplete="off" autocapitalize="characters" spellcheck="false" placeholder="CODE"><button class="btn" ${E.occupe ? 'disabled' : ''}>Rejoindre</button></div></form>
+      <label for="nom">${tr`Ton prénom`}</label>
+      <input id="nom" data-champ="nom" value="${esc(E.nom)}" maxlength="14" autocomplete="off" placeholder="${tr`Prénom ou surnom`}">
+      <form data-form="rejoindre"><label for="code">${E.invite ? tr`Code de la partie` : tr`Rejoindre une partie`}</label><div class="ligne"><input id="code" name="code" value="${esc(E.code)}" maxlength="4" autocomplete="off" autocapitalize="characters" spellcheck="false" placeholder="${tr`CODE`}"><button class="btn" ${E.occupe ? 'disabled' : ''}>${tr`Rejoindre`}</button></div></form>
       ${E.erreur ? `<p class="erreur" role="alert">${esc(E.erreur)}</p>` : ''}
     </section>
-    ${E.invite ? '<button class="btn second" data-a="autre">Lancer une autre partie</button>' : surTele ? '' : blocTele}
+    ${E.invite ? `<button class="btn second" data-a="autre">${tr`Lancer une autre partie`}</button>` : surTele ? '' : blocTele}
     </div>${E.invite ? '' : `<div class="a-droite">
-    <div class="a-titre"><h2 class="titre">Lance une partie</h2><button class="mini" data-a="intro" data-v="0">Voir les buts</button></div>
-    <div class="cartes">${Object.entries(JEUX).map(([k, j]) => `<button class="carte j-${k}" data-a="creer" data-v="${k}" ${E.occupe ? 'disabled' : ''}>${DESSINS[k]}<b>${esc(j.nom)}</b><small>${esc(j.joueurs)}</small></button>`).join('')}</div></div>`}
+    <div class="a-titre"><h2 class="titre">${tr`Lance une partie`}</h2><button class="mini" data-a="intro" data-v="0">${tr`Voir les buts`}</button></div>
+    <div class="cartes">${Object.entries(JEUX).map(([k, j]) => `<button class="carte j-${k}" data-a="creer" data-v="${k}" ${E.occupe ? 'disabled' : ''}>${DESSINS[k]}<b>${esc(tr(j.nom))}</b><small>${esc(tr(j.joueurs))}</small></button>`).join('')}</div></div>`}
   </main>`;
 }
-const barre = (gauche, v) => `<header class="barre"><span>${gauche}</span><button class="mini" data-a="feuille" data-v="menu">Salon ${esc(v.code)}</button></header>`;
+const barre = (gauche, v) => `<header class="barre"><span>${gauche}</span><button class="mini" data-a="feuille" data-v="menu">${tr`Salon ${esc(v.code)}`}</button></header>`;
 
 const choisi = (r, x) => (r.choix.find(c => c[0] === x) || r.choix.find(c => c[0] === r.defaut))[1];
 function salon(v) {
   const J = JEUX[v.jeu], manque = minimum(v.jeu, v.reglages) - v.joueurs.length;
-  return `${barre('Salon', v)}<main class="salon">
-    <section class="code"><small>Code de la partie</small>${lettres(v.code)}<button class="btn" data-a="feuille" data-v="inviter">Inviter</button>${v.tele ? '<small class="avec-tele">Télé connectée</small>' : ''}</section>
-    <ul class="joueurs">${v.joueurs.map((j, i) => `<li>${jeton(j, 'xl')}<span>${esc(j.nom)}</span><small>${i === 0 ? 'hôte' : i === v.moi ? 'toi' : ''}${j.score ? ` ${j.score} pt` : ''}</small>${v.hote && i ? `<button class="croix" data-a="env" data-v="${attr({ t: 'exclure', i })}" aria-label="Retirer ${esc(j.nom)}">×</button>` : ''}</li>`).join('')}</ul>
+  return `${barre(tr`Salon`, v)}<main class="salon">
+    <section class="code"><small>${tr`Code de la partie`}</small>${lettres(v.code)}<button class="btn" data-a="feuille" data-v="inviter">${tr`Inviter`}</button>${v.tele ? `<small class="avec-tele">${tr`Télé connectée`}</small>` : ''}</section>
+    <ul class="joueurs">${v.joueurs.map((j, i) => `<li>${jeton(j, 'xl')}<span>${esc(j.nom)}</span><small>${i === 0 ? tr`hôte` : i === v.moi ? tr`toi` : ''}${j.score ? ` ${j.score} pt` : ''}</small>${v.hote && i ? `<button class="croix" data-a="env" data-v="${attr({ t: 'exclure', i })}" aria-label="${tr`Retirer ${esc(j.nom)}`}">×</button>` : ''}</li>`).join('')}</ul>
     ${v.moi >= 0 ? choixCreature(v) : ''}
-    ${v.hote ? `<div class="onglets">${Object.entries(JEUX).map(([k, j]) => `<button class="j-${k} ${k === v.jeu ? 'pris' : ''}" data-a="env" data-v="${attr({ t: 'choisir', jeu: k })}" aria-pressed="${k === v.jeu}">${DESSINS[k]}<span>${esc(j.nom)}</span></button>`).join('')}</div>` : ''}
-    <section class="regles j-${v.jeu}"><h2>${esc(J.nom)}</h2>${v.tele && !E.ici ? '' : `<ol>${J.regles.map(r => `<li>${esc(r)}</li>`).join('')}</ol>`}
-    ${Object.entries(J.reglages).map(([k, r]) => `<div class="reglage"><span>${esc(r.nom)}</span>${v.hote ? `<div>${r.choix.map(([x, t]) => `<button class="${v.reglages[k] === x ? 'pris' : ''}" aria-pressed="${v.reglages[k] === x}" data-a="env" data-v="${attr({ t: 'regler', k, v: x })}">${esc(t)}</button>`).join('')}</div>` : `<b>${esc(choisi(r, v.reglages[k]))}</b>`}</div>`).join('')}</section>${v.hote ? choixMusique(v) : ''}
-  </main><footer class="pied">${v.hote ? `<button class="btn" data-a="env" data-v="${attr({ t: 'lancer' })}" ${manque > 0 ? 'disabled' : ''}>${manque > 0 ? `Encore ${pluriel(manque, 'joueur')}${J.minimum ? ", ou l'ordi" : ''}` : 'Lancer la partie'}</button>` : '<p class="attente">L\'hôte choisit le jeu et lance la partie</p>'}</footer>`;
+    ${v.hote ? `<div class="onglets">${Object.entries(JEUX).map(([k, j]) => `<button class="j-${k} ${k === v.jeu ? 'pris' : ''}" data-a="env" data-v="${attr({ t: 'choisir', jeu: k })}" aria-pressed="${k === v.jeu}">${DESSINS[k]}<span>${esc(tr(j.nom))}</span></button>`).join('')}</div>` : ''}
+    <section class="regles j-${v.jeu}"><h2>${esc(tr(J.nom))}</h2>${v.tele && !E.ici ? '' : `<ol>${J.regles.map(r => `<li>${esc(tr(r))}</li>`).join('')}</ol>`}
+    ${Object.entries(J.reglages).map(([k, r]) => `<div class="reglage"><span>${esc(tr(r.nom))}</span>${v.hote ? `<div>${r.choix.map(([x, t]) => `<button class="${v.reglages[k] === x ? 'pris' : ''}" aria-pressed="${v.reglages[k] === x}" data-a="env" data-v="${attr({ t: 'regler', k, v: x })}">${esc(tr(t))}</button>`).join('')}</div>` : `<b>${esc(tr(choisi(r, v.reglages[k])))}</b>`}</div>`).join('')}</section>${v.hote ? choixMusique(v) : ''}
+  </main><footer class="pied">${v.hote ? `<button class="btn" data-a="env" data-v="${attr({ t: 'lancer' })}" ${manque > 0 ? 'disabled' : ''}>${manque > 0 ? tr`Encore ${pluriel(manque, 'joueur')}${J.minimum ? tr`, ou l'ordi` : ''}` : tr`Lancer la partie`}</button>` : `<p class="attente">${tr`L'hôte choisit le jeu et lance la partie`}</p>`}</footer>`;
 }
 function partie(v) {
   const J = JEUX[v.jeu], x = outilsJeu(v), r = J.ecran(v.g, x);
   // Avec la télé, l'écran du téléphone est souvent presque vide : ta créature prend la place.
   const calme = x.tele && v.p >= 0 && !/class="(tuile|r-|bac|pret|e-plateau|toile|pile|reponses|grille|clavier|dalles|papier|colonnes|frise|mot|echelle|secret)/.test(r.c + r.pied);
-  return `${barre(esc(r.haut), v)}<main class="partie ${calme ? 'calme' : ''}" data-cle="${esc(E.cle)}">${v.p < 0 ? '<p class="aide">La partie a déjà commencé. Tu joueras à la prochaine.</p>' : ''}${r.c}${calme ? `<div class="moi">${jeton(v.joueurs[v.moi], 'geant')}<b>${esc(v.joueurs[v.moi].nom)}</b></div>` : ''}</main>
-  <footer class="pied">${r.pied}${v.hote && r.passer ? `<button class="lien" data-a="jeu" data-v="${attr({ a: 'passer' })}">Quelqu'un bloque ? Passer</button>` : ''}${v.tele ? `<button class="lien" data-a="ici">${E.ici ? 'Jouer avec la télé' : 'Tout afficher sur mon téléphone'}</button>` : ''}</footer>`;
+  return `${barre(esc(r.haut), v)}<main class="partie ${calme ? 'calme' : ''}" data-cle="${esc(E.cle)}">${v.p < 0 ? `<p class="aide">${tr`La partie a déjà commencé. Tu joueras à la prochaine.`}</p>` : ''}${r.c}${calme ? `<div class="moi">${jeton(v.joueurs[v.moi], 'geant')}<b>${esc(v.joueurs[v.moi].nom)}</b></div>` : ''}</main>
+  <footer class="pied">${r.pied}${v.hote && r.passer ? `<button class="lien" data-a="jeu" data-v="${attr({ a: 'passer' })}">${tr`Quelqu'un bloque ? Passer`}</button>` : ''}${v.tele ? `<button class="lien" data-a="ici">${E.ici ? tr`Jouer avec la télé` : tr`Tout afficher sur mon téléphone`}</button>` : ''}</footer>`;
 }
 function fin(v) {
   const rang = v.joueurs.map((_, i) => i).sort((a, b) => v.joueurs[b].score - v.joueurs[a].score);
   const gain = i => v.fin.pts[v.places.indexOf(i)];
-  return `${barre(esc(JEUX[v.jeu].nom), v)}${v.fin.perdu ? '' : confettis()}<main class="fin"><h1 class="${v.fin.perdu ? 'perdu' : ''}">${esc(v.fin.titre)}</h1>${v.fin.texte ? `<p>${esc(v.fin.texte)}</p>` : ''}
-    ${podium(v, rang, i => v.joueurs[i].score)}<h2 class="titre">Classement de la soirée</h2><ol class="podium">${rang.map(i => { const j = v.joueurs[i]; return `<li class="${j.score && j.score === v.joueurs[rang[0]].score ? 'premier' : ''}">${jeton(j, 'xl')}<span>${esc(j.nom)}</span><small>${gain(i) ? '+' + gain(i) : ''}</small><b>${j.score}</b></li>`; }).join('')}</ol></main>
-  <footer class="pied">${v.hote ? `<button class="btn" data-a="env" data-v="${attr({ t: 'lancer' })}">Rejouer</button><button class="btn second" data-a="env" data-v="${attr({ t: 'salon' })}">Changer de jeu</button>` : '<p class="attente">L\'hôte choisit la suite</p>'}</footer>`;
+  return `${barre(esc(tr(JEUX[v.jeu].nom)), v)}${v.fin.perdu ? '' : confettis()}<main class="fin"><h1 class="${v.fin.perdu ? 'perdu' : ''}">${esc(dire(v.fin.titre))}</h1>${v.fin.texte ? `<p>${esc(dire(v.fin.texte))}</p>` : ''}
+    ${podium(v, rang, i => v.joueurs[i].score)}<h2 class="titre">${tr`Classement de la soirée`}</h2><ol class="podium">${rang.map(i => { const j = v.joueurs[i]; return `<li class="${j.score && j.score === v.joueurs[rang[0]].score ? 'premier' : ''}">${jeton(j, 'xl')}<span>${esc(j.nom)}</span><small>${gain(i) ? '+' + gain(i) : ''}</small><b>${j.score}</b></li>`; }).join('')}</ol></main>
+  <footer class="pied">${v.hote ? `<button class="btn" data-a="env" data-v="${attr({ t: 'lancer' })}">${tr`Rejouer`}</button><button class="btn second" data-a="env" data-v="${attr({ t: 'salon' })}">${tr`Changer de jeu`}</button>` : `<p class="attente">${tr`L'hôte choisit la suite`}</p>`}</footer>`;
 }
 // La musique sort de la télé si elle est là, sinon du téléphone de l'hôte.
-const choixMusique = v => `<section class="musique"><h3>Musique</h3><div>${AMBIANCES.map(([k, t]) => `<button class="${v.musique === k ? 'pris' : ''}" aria-pressed="${v.musique === k}" data-a="musique" data-v="${k}">${esc(t)}</button>`).join('')}</div><small>${v.tele ? 'Elle sort de la télé.' : 'Elle sort de ton téléphone.'}</small><h3>Bruitages</h3><div>${[[1, 'Avec'], [0, 'Sans']].map(([k, t]) => `<button class="${v.bruits === !!k ? 'pris' : ''}" aria-pressed="${v.bruits === !!k}" data-a="env" data-v="${attr({ t: 'bruits', v: !!k })}">${t}</button>`).join('')}</div></section>`;
-const choixCreature = v => `<section class="creatures"><h3>Ta créature</h3><div>${COULEURS.map((c, i) => { const q = v.joueurs.findIndex(j => j.c === c), moi = q === v.moi; return `<button class="${moi ? 'pris' : ''}" ${q >= 0 && !moi ? 'disabled' : ''} aria-pressed="${moi}" aria-label="${CREATURES[i]}${q >= 0 && !moi ? `, déjà prise par ${esc(v.joueurs[q].nom)}` : ''}" data-a="creature" data-v="${i}"><i class="jeton" style="--c:${c}">${visage(c)}</i></button>`; }).join('')}</div></section>`;
+const choixMusique = v => `<section class="musique"><h3>${tr`Musique`}</h3><div>${AMBIANCES.map(([k, t]) => `<button class="${v.musique === k ? 'pris' : ''}" aria-pressed="${v.musique === k}" data-a="musique" data-v="${k}">${esc(tr(t))}</button>`).join('')}</div><small>${v.tele ? tr`Elle sort de la télé.` : tr`Elle sort de ton téléphone.`}</small><h3>${tr`Bruitages`}</h3><div>${[[1, tr`Avec`], [0, tr`Sans`]].map(([k, t]) => `<button class="${v.bruits === !!k ? 'pris' : ''}" aria-pressed="${v.bruits === !!k}" data-a="env" data-v="${attr({ t: 'bruits', v: !!k })}">${t}</button>`).join('')}</div></section>`;
+const choixCreature = v => `<section class="creatures"><h3>${tr`Ta créature`}</h3><div>${COULEURS.map((c, i) => { const q = v.joueurs.findIndex(j => j.c === c), moi = q === v.moi; return `<button class="${moi ? 'pris' : ''}" ${q >= 0 && !moi ? 'disabled' : ''} aria-pressed="${moi}" aria-label="${tr(CREATURES[i])}${q >= 0 && !moi ? tr`, déjà prise par ${esc(v.joueurs[q].nom)}` : ''}" data-a="creature" data-v="${i}"><i class="jeton" style="--c:${c}">${visage(c)}</i></button>`; }).join('')}</div></section>`;
 // L'appareil qui fait entendre les sons communs : la télé, sinon le téléphone de l'hôte.
 const hautParleur = v => !!session?.tele || (v.hote && !v.tele);
 function sonner() {
@@ -317,31 +324,31 @@ function feuille(v) {
   if (!E.feuille) return '';
   if (E.feuille === 'inviter') {
     const lien = lienPartie(v.code);
-    return `<div class="voile" data-a="fermer"><section class="feuille inviter" role="dialog" aria-label="Inviter"><h2>Invite tes amis</h2>${dessinQR(lien)}<p>Ils scannent avec l'appareil photo, ou tapent le code.</p>${lettres(v.code)}
-    <button class="btn" data-a="partager">${E.L.copie ? 'Invitation copiée' : 'Envoyer le lien'}</button><button class="btn second" data-a="fermer">Revenir</button></section></div>`;
+    return `<div class="voile" data-a="fermer"><section class="feuille inviter" role="dialog" aria-label="${tr`Inviter`}"><h2>${tr`Invite tes amis`}</h2>${dessinQR(lien)}<p>${tr`Ils scannent avec l'appareil photo, ou tapent le code.`}</p>${lettres(v.code)}
+    <button class="btn" data-a="partager">${E.L.copie ? tr`Invitation copiée` : tr`Envoyer le lien`}</button><button class="btn second" data-a="fermer">${tr`Revenir`}</button></section></div>`;
   }
   const J = JEUX[v.jeu];
-  return `<div class="voile" data-a="fermer"><section class="feuille" role="dialog" aria-label="Menu du salon"><h2>${esc(J.nom)}</h2><ol>${J.regles.map(r => `<li>${esc(r)}</li>`).join('')}</ol>
-    ${v.hote ? choixMusique(v) : ''}
-    <button class="btn" data-a="feuille" data-v="inviter">Inviter quelqu'un</button>
-    ${v.hote && v.phase === 'jeu' ? `<button class="btn second" data-a="env" data-v="${attr({ t: 'salon' })}">Arrêter ce jeu</button>` : ''}
-    <button class="btn danger" data-a="quitter">${v.hote ? 'Fermer le salon pour tous' : 'Quitter le salon'}</button><button class="btn second" data-a="fermer">Revenir</button></section></div>`;
+  return `<div class="voile" data-a="fermer"><section class="feuille" role="dialog" aria-label="${tr`Menu du salon`}"><h2>${esc(tr(J.nom))}</h2><ol>${J.regles.map(r => `<li>${esc(tr(r))}</li>`).join('')}</ol>
+    ${tuilesLangue()}${v.hote ? choixMusique(v) : ''}
+    <button class="btn" data-a="feuille" data-v="inviter">${tr`Inviter quelqu'un`}</button>
+    ${v.hote && v.phase === 'jeu' ? `<button class="btn second" data-a="env" data-v="${attr({ t: 'salon' })}">${tr`Arrêter ce jeu`}</button>` : ''}
+    <button class="btn danger" data-a="quitter">${v.hote ? tr`Fermer le salon pour tous` : tr`Quitter le salon`}</button><button class="btn second" data-a="fermer">${tr`Revenir`}</button></section></div>`;
 }
 function salonTele(v) {
   const code = v?.code || session.code, lien = lienPartie(code), J = v && JEUX[v.jeu];
-  return `<div class="t-salon"><section>${dessinQR(lien)}<p>${lien ? `Scanne, ou ouvre <b>${esc(lien.replace(/^https?:\/\//, '').replace(/\/?\?.*/, ''))}</b>` : "Ouvre l'appli sur ton téléphone"}</p></section>
-    <section class="t-cote"><div class="t-ajuste"><p>Code de la partie</p>${lettres(code)}
-    ${v ? `<h1 class="j-${v.jeu}">${esc(J.nom)}</h1><p>${v.joueurs.length < minimum(v.jeu, v.reglages) ? `Encore ${pluriel(minimum(v.jeu, v.reglages) - v.joueurs.length, 'joueur')} pour commencer` : `${esc(v.joueurs[0].nom)} peut lancer la partie`}</p><div class="t-jetons">${v.joueurs.map(j => `<span>${jeton(j, 'xl')}${esc(j.nom)}</span>`).join('')}</div><p class="t-options">${Object.entries(J.reglages).map(([k, r]) => `${esc(r.nom)} : <b>${esc(choisi(r, v.reglages[k]))}</b>`).join(' · ')}</p><ol class="t-regles">${J.regles.map(r => `<li>${esc(r)}</li>`).join('')}</ol>` : `<h1>À vous de jouer !</h1><p>Le premier téléphone arrivé choisit le jeu.</p>${bande([0, 1, 2, 3, 4, 5, 6, 8])}`}</div></section></div>`;
+  return `<div class="t-salon"><section>${dessinQR(lien)}<p>${lien ? `${tr`Scanne, ou ouvre`} <b>${esc(lien.replace(/^https?:\/\//, '').replace(/\/?\?.*/, ''))}</b>` : tr`Ouvre l'appli sur ton téléphone`}</p></section>
+    <section class="t-cote"><div class="t-ajuste"><p>${tr`Code de la partie`}</p>${lettres(code)}
+    ${v ? `<h1 class="j-${v.jeu}">${esc(tr(J.nom))}</h1><p>${v.joueurs.length < minimum(v.jeu, v.reglages) ? tr`Encore ${pluriel(minimum(v.jeu, v.reglages) - v.joueurs.length, 'joueur')} pour commencer` : tr`${esc(v.joueurs[0].nom)} peut lancer la partie`}</p><div class="t-jetons">${v.joueurs.map(j => `<span>${jeton(j, 'xl')}${esc(j.nom)}</span>`).join('')}</div><p class="t-options">${Object.entries(J.reglages).map(([k, r]) => `${esc(tr(r.nom))} : <b>${esc(tr(choisi(r, v.reglages[k])))}</b>`).join(' · ')}</p><ol class="t-regles">${J.regles.map(r => `<li>${esc(tr(r))}</li>`).join('')}</ol>` : `<h1>${tr`À vous de jouer !`}</h1><p>${tr`Le premier téléphone arrivé choisit le jeu.`}</p>${bande([0, 1, 2, 3, 4, 5, 6, 8])}`}</div></section></div>`;
 }
 function tele(v) {
-  const barreT = g => `<header class="t-barre"><b>Échappatoire</b><span>${g}</span><button class="mini" data-a="quitter">Quitter</button></header>`;
-  if (!v || v.phase === 'salon') return `<div class="tele">${barreT('Mode télé')}${salonTele(v)}</div>`;
+  const barreT = g => `<header class="t-barre"><b>${tr`Échappatoire`}</b><span>${g}</span><button class="mini" data-a="quitter">${tr`Quitter`}</button></header>`;
+  if (!v || v.phase === 'salon') return `<div class="tele">${barreT(tr`Mode télé`)}${salonTele(v)}</div>`;
   const enCours = v.phase === 'jeu', r = enCours ? JEUX[v.jeu].tele(v.g, outilsJeu(v)) : null;
   const total = i => v.joueurs[i].score + (enCours ? v.g.pts?.[v.places.indexOf(i)] ?? 0 : 0);
   const rang = v.joueurs.map((_, i) => i).sort((a, b) => total(b) - total(a));
   const scores = `<ol class="t-scores">${rang.map(i => `<li class="${total(i) && total(i) === total(rang[0]) ? 'premier' : ''}">${jeton(v.joueurs[i])}<span>${esc(v.joueurs[i].nom)}</span><b>${total(i)}</b></li>`).join('')}</ol>`;
-  const c = enCours ? r.c : `<h1 class="t-fin">${esc(v.fin.titre)}</h1>${v.fin.texte ? `<p>${esc(v.fin.texte)}</p>` : ''}${podium(v, rang, total)}<p>${esc(v.joueurs[0].nom)} choisit la suite.</p>`;
-  return `<div class="tele">${enCours || v.fin.perdu ? '' : confettis()}${barreT(`${esc(JEUX[v.jeu].nom)}${enCours ? ' · ' + esc(r.haut) : ''}`)}<div class="t-corps ${v.joueurs.length > 7 ? 'nombreux' : ''}"><main data-cle="${esc(E.cle)}"><div class="t-ajuste">${c}</div></main><aside><div class="t-tableau"><div class="t-ajuste"><h2>Scores</h2>${scores}</div></div><div class="t-inviter">${dessinQR(lienPartie(v.code))}<p>Scanne ou tape<strong>${esc(v.code)}</strong></p></div></aside></div></div>`;
+  const c = enCours ? r.c : `<h1 class="t-fin">${esc(dire(v.fin.titre))}</h1>${v.fin.texte ? `<p>${esc(dire(v.fin.texte))}</p>` : ''}${podium(v, rang, total)}<p>${tr`${esc(v.joueurs[0].nom)} choisit la suite.`}</p>`;
+  return `<div class="tele">${enCours || v.fin.perdu ? '' : confettis()}${barreT(`${esc(tr(JEUX[v.jeu].nom))}${enCours ? ' · ' + esc(r.haut) : ''}`)}<div class="t-corps ${v.joueurs.length > 7 ? 'nombreux' : ''}"><main data-cle="${esc(E.cle)}"><div class="t-ajuste">${c}</div></main><aside><div class="t-tableau"><div class="t-ajuste"><h2>${tr`Scores`}</h2>${scores}</div></div><div class="t-inviter">${dessinQR(lienPartie(v.code))}<p>${tr`Scanne ou tape`}<strong>${esc(v.code)}</strong></p></div></aside></div></div>`;
 }
 // Sur la télé on ne peut pas défiler : un contenu trop haut est réduit juste ce qu'il faut.
 function ajusterTele() {
@@ -361,11 +368,11 @@ function rendre() {
   const v = E.vue;
   let h;
   if (E.ecran === 'accueil') h = E.intro === null ? accueil() : presentation(E.intro);
-  else if (session?.tele) h = (v && net.maintenant() - v.t > 35000 ? "<p class=\"coupure\" role=\"alert\">Le téléphone de l'hôte ne répond plus. La partie reprendra quand il rouvrira l'appli.</p>" : '') + tele(v);
-  else if (!v) h = `<main class="vide"><h2>Connexion au salon ${esc(session?.code || '')}</h2><p class="doux">Si rien ne se passe, vérifie que l'appli de l'hôte est ouverte.</p><button class="btn second" data-a="quitter">Annuler</button></main>`;
+  else if (session?.tele) h = (v && net.maintenant() - v.t > 35000 ? `<p class="coupure" role="alert">${tr`Le téléphone de l'hôte ne répond plus. La partie reprendra quand il rouvrira l'appli.`}</p>` : '') + tele(v);
+  else if (!v) h = `<main class="vide"><h2>${tr`Connexion au salon ${esc(session?.code || '')}`}</h2><p class="doux">${tr`Si rien ne se passe, vérifie que l'appli de l'hôte est ouverte.`}</p><button class="btn second" data-a="quitter">${tr`Annuler`}</button></main>`;
   else {
     const perdu = !session?.hote && net.maintenant() - v.t > 35000;
-    h = (perdu || E.L.coupure ? `<p class="coupure" role="alert">${perdu ? "L'hôte ne répond plus. La partie reprendra quand il rouvrira l'appli." : 'Action non envoyée. Réessaie.'}</p>` : '')
+    h = (perdu || E.L.coupure ? `<p class="coupure" role="alert">${perdu ? tr`L'hôte ne répond plus. La partie reprendra quand il rouvrira l'appli.` : tr`Action non envoyée. Réessaie.`}</p>` : '')
       + (v.phase === 'salon' ? salon(v) : v.phase === 'jeu' ? partie(v) : fin(v)) + feuille(v);
   }
   const etat = E.ecran === 'accueil' && E.intro !== null ? 'intro' : E.ecran === 'accueil' || !v ? E.ecran : v.phase;
@@ -449,6 +456,7 @@ app.addEventListener('click', async e => {
   }
   else if (a === 'promo') envoyer({ t: 'jeu', a: 'coup', de: E.L.de, vers: E.L.promo, p: v, n: E.vue.g.n });
   else if (a === 'abandon') { E.L.abandon = !E.L.abandon; rendre(); }
+  else if (a === 'langue') { mem.ecrire('langue', v); await choisirLangue(v).catch(() => {}); E.erreur = ''; if (session?.hote) envoyer({ t: 'langue', v }); rendre(); }
   else if (a === 'creature') { mem.ecrire('creature', +v); envoyer({ t: 'creature', c: +v }); }
   else if (a === 'musique') envoyer({ t: 'musique', v });
   else if (a === 'encre') { E.L.encre = +v; rendre(); }
@@ -460,8 +468,8 @@ app.addEventListener('click', async e => {
   else if (a === 'partager') {
     const lien = lienPartie(E.vue.code);
     const partage = natif() ? window.Capacitor.Plugins?.Share : null;
-    const texte = `Rejoins la partie avec le code ${E.vue.code}`;
-    try { if (partage) await partage.share({ title: 'Échappatoire, la soirée', text: texte, url: lien || undefined }); else if (navigator.share) await navigator.share({ title: 'Échappatoire, la soirée', text: texte, url: lien || undefined }); else { await navigator.clipboard.writeText(`${texte} ${lien}`); E.L.copie = true; rendre(); } } catch { /* partage annulé */ }
+    const texte = tr`Rejoins la partie avec le code ${E.vue.code}`;
+    try { if (partage) await partage.share({ title: tr`Échappatoire, la soirée`, text: texte, url: lien || undefined }); else if (navigator.share) await navigator.share({ title: tr`Échappatoire, la soirée`, text: texte, url: lien || undefined }); else { await navigator.clipboard.writeText(`${texte} ${lien}`); E.L.copie = true; rendre(); } } catch { /* partage annulé */ }
   }
 });
 /* ---------- Dessin au doigt ---------- */
@@ -516,7 +524,10 @@ addEventListener('keydown', e => { if (e.key === 'Escape' && E.feuille) { E.feui
 /* ---------- Démarrage : reprise d'une partie en cours ---------- */
 let defile = 0;
 addEventListener('keydown', () => clearInterval(defile));
+// La langue choisie avant tout, sinon celle de l'appareil.
+const langueDepart = () => mem.lire('langue') || (navigator.languages || [navigator.language]).map(l => l.slice(0, 2)).find(l => LANGUES[l]) || 'fr';
 async function demarrer() {
+  await choisirLangue(langueDepart()).catch(() => {});
   E.code = (url.get('code') || '').toUpperCase().slice(0, 4);
   let s = mem.lire('session');
   // La présentation des jeux s'ouvre au lancement, sauf si une partie attend déjà.

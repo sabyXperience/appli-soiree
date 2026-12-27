@@ -1,3 +1,4 @@
+import { tr, dif } from '../langue.js';
 import { MOTS } from '../contenu.js';
 import { melanger, esc, pluriel } from '../outils.js';
 
@@ -17,7 +18,7 @@ function finTour(e) {
     if (e.etape > 2) {
       const [a, b] = [0, 1].map(t => e.score[t].reduce((x, y) => x + y, 0));
       e.eq.forEach((q, t) => q.forEach(p => { e.pts[p] = a === b ? 2 : (t === 0) === (a > b) ? 3 : 0; }));
-      e.fin = { titre: a === b ? 'Égalité parfaite' : `L'équipe ${a > b ? 'Or' : 'Violette'} l'emporte`, texte: `Or ${a} · Violette ${b}` };
+      e.fin = { titre: a === b ? 'Égalité parfaite' : dif`L'équipe ${a > b ? 'Or' : 'Violette'} l'emporte`, texte: dif`Or ${a} · Violette ${b}` };
     } else { e.tas = melanger(e.cartes); e.neuf = true; }
   } else { e.neuf = false; e.tas = melanger(e.tas); }
 }
@@ -57,36 +58,36 @@ export default {
   cle: g => `${g.phase}-${g.etape}-${g.k}`,
   monTour: (g, p) => g.phase === 'pret' && g.qui === p,
   tele(g, x) {
-    const { nom, pastille } = x, NOMS = ['Or', 'Violette'];
+    const { nom, pastille } = x, NOMS = [tr`Or`, tr`Violette`];
     const duel = `<div class="duel">${[0, 1].map(t => `<div class="eq${t} ${g.phase !== 'equipes' && g.tour === t ? 'actif' : ''}"><span>${NOMS[t]}</span><b>${g.score[t].reduce((a, b) => a + b, 0)}</b></div>`).join('')}</div>`;
     let c;
-    if (g.phase === 'equipes') c = `<h1>Les équipes</h1><div class="colonnes">${[0, 1].map(t => `<div class="eq${t}"><h3>${NOMS[t]}</h3>${g.eq[t].map(i => `<p>${pastille(i)}${nom(i)}</p>`).join('')}</div>`).join('')}</div>`;
-    else if (g.phase === 'pret') c = `${duel}<div class="etape ${g.neuf ? 'neuf' : ''}"><h1>${ETAPES[g.etape][0]}</h1><p>${ETAPES[g.etape][1]}</p></div><p class="appel">${pastille(g.qui, 'xl')}<b>${nom(g.qui)} fait deviner l'équipe ${NOMS[g.tour]}</b></p>${g.dernier ? `<p>Dernier tour : ${g.dernier.trouves.length ? '' : 'aucune carte'}</p>${g.dernier.trouves.length ? `<ul class="t-mots">${g.dernier.trouves.map(t => `<li>${esc(t)}</li>`).join('')}</ul>` : ''}` : ''}`;
-    else c = `${duel}<div class="t-chrono">${x.chrono(g.finA, g.total)}</div><p class="appel">${pastille(g.qui, 'xl')}<b>${nom(g.qui)} fait deviner</b></p><p>${pluriel(g.n, 'trouvée')} ce tour · ${pluriel(g.reste, 'carte')} à trouver</p>${g.trouves.length ? `<ul class="t-mots">${g.trouves.map(t => `<li>${esc(t)}</li>`).join('')}</ul>` : ''}`;
-    return { haut: `Manche ${g.etape + 1} sur 3 · ${ETAPES[g.etape][0]}`, c };
+    if (g.phase === 'equipes') c = `<h1>${tr`Les équipes`}</h1><div class="colonnes">${[0, 1].map(t => `<div class="eq${t}"><h3>${NOMS[t]}</h3>${g.eq[t].map(i => `<p>${pastille(i)}${nom(i)}</p>`).join('')}</div>`).join('')}</div>`;
+    else if (g.phase === 'pret') c = `${duel}<div class="etape ${g.neuf ? 'neuf' : ''}"><h1>${tr(ETAPES[g.etape][0])}</h1><p>${tr(ETAPES[g.etape][1])}</p></div><p class="appel">${pastille(g.qui, 'xl')}<b>${tr`${nom(g.qui)} fait deviner l'équipe ${NOMS[g.tour]}`}</b></p>${g.dernier ? `<p>${tr`Dernier tour : ${g.dernier.trouves.length ? '' : tr`aucune carte`}`}</p>${g.dernier.trouves.length ? `<ul class="t-mots">${g.dernier.trouves.map(t => `<li>${esc(tr(t))}</li>`).join('')}</ul>` : ''}` : ''}`;
+    else c = `${duel}<div class="t-chrono">${x.chrono(g.finA, g.total)}</div><p class="appel">${pastille(g.qui, 'xl')}<b>${tr`${nom(g.qui)} fait deviner`}</b></p><p>${tr`${pluriel(g.n, 'trouvée')} ce tour · ${pluriel(g.reste, 'carte')} à trouver`}</p>${g.trouves.length ? `<ul class="t-mots">${g.trouves.map(t => `<li>${esc(tr(t))}</li>`).join('')}</ul>` : ''}`;
+    return { haut: tr`Manche ${g.etape + 1} sur 3 · ${tr(ETAPES[g.etape][0])}`, c };
   },
   ecran(g, x) {
     const { p, nom, pastille } = x;
-    const NOMS = ['Or', 'Violette'];
+    const NOMS = [tr`Or`, tr`Violette`];
     const s = t => g.score[t].reduce((a, b) => a + b, 0);
-    const tableau = `<div class="duel">${[0, 1].map(t => `<div class="eq${t} ${g.phase !== 'equipes' && g.tour === t ? 'actif' : ''}"><small>${NOMS[t]}${g.mien === t ? ' · toi' : ''}</small><b>${s(t)}</b></div>`).join('')}</div>`;
+    const tableau = `<div class="duel">${[0, 1].map(t => `<div class="eq${t} ${g.phase !== 'equipes' && g.tour === t ? 'actif' : ''}"><small>${NOMS[t]}${g.mien === t ? tr` · toi` : ''}</small><b>${s(t)}</b></div>`).join('')}</div>`;
     let c, pied = '';
     if (g.phase === 'equipes') {
-      c = x.tele ? (g.mien < 0 ? '' : `<h2>Tu es dans l'équipe ${NOMS[g.mien]}</h2>`) : `<h2>Les équipes</h2><div class="colonnes">${[0, 1].map(t => `<div class="eq${t}"><h3>${NOMS[t]}</h3>${g.eq[t].map(i => `<p>${pastille(i)}${nom(i)}</p>`).join('')}</div>`).join('')}</div>`;
-      pied = x.hote ? x.bouton('C\'est parti', { a: 'suite' }) + x.bouton('Mélanger les équipes', { a: 'melanger' }, 'second') : x.attente('L\'hôte valide les équipes');
+      c = x.tele ? (g.mien < 0 ? '' : `<h2>${tr`Tu es dans l'équipe ${NOMS[g.mien]}`}</h2>`) : `<h2>${tr`Les équipes`}</h2><div class="colonnes">${[0, 1].map(t => `<div class="eq${t}"><h3>${NOMS[t]}</h3>${g.eq[t].map(i => `<p>${pastille(i)}${nom(i)}</p>`).join('')}</div>`).join('')}</div>`;
+      pied = x.hote ? x.bouton(tr`C'est parti`, { a: 'suite' }) + x.bouton(tr`Mélanger les équipes`, { a: 'melanger' }, 'second') : x.attente(tr`L'hôte valide les équipes`);
     } else if (g.phase === 'pret') {
       const d = g.dernier;
-      c = x.tele ? `<p class="appel">${pastille(g.qui, 'xl')}<b>${g.qui === p ? 'À toi de faire deviner' : `${nom(g.qui)} fait deviner`}</b></p>` : `${tableau}${d ? `<p class="doux">L'équipe ${NOMS[d.eq]} a trouvé ${d.trouves.length ? d.trouves.map(esc).join(', ') : 'zéro carte'}.</p>` : ''}
-      <div class="etape ${g.neuf ? 'neuf' : ''}"><small>Manche ${g.etape + 1} sur 3</small><h2>${ETAPES[g.etape][0]}</h2><p>${ETAPES[g.etape][1]}</p></div>
-      <p class="appel">${pastille(g.qui, 'xl')}<b>${g.qui === p ? 'À toi de faire deviner' : `${nom(g.qui)} fait deviner`}</b></p>`;
-      pied = g.qui === p ? x.bouton('Lancer le chrono', { a: 'go' }) : x.attente(g.mien === g.tour ? 'Prépare-toi à deviner' : 'Tu surveilles les fautes');
+      c = x.tele ? `<p class="appel">${pastille(g.qui, 'xl')}<b>${g.qui === p ? tr`À toi de faire deviner` : tr`${nom(g.qui)} fait deviner`}</b></p>` : `${tableau}${d ? `<p class="doux">${tr`L'équipe ${NOMS[d.eq]} a trouvé ${d.trouves.length ? d.trouves.map(esc).join(', ') : tr`zéro carte`}.`}</p>` : ''}
+      <div class="etape ${g.neuf ? 'neuf' : ''}"><small>${tr`Manche ${g.etape + 1} sur 3`}</small><h2>${tr(ETAPES[g.etape][0])}</h2><p>${tr(ETAPES[g.etape][1])}</p></div>
+      <p class="appel">${pastille(g.qui, 'xl')}<b>${g.qui === p ? tr`À toi de faire deviner` : tr`${nom(g.qui)} fait deviner`}</b></p>`;
+      pied = g.qui === p ? x.bouton(tr`Lancer le chrono`, { a: 'go' }) : x.attente(g.mien === g.tour ? tr`Prépare-toi à deviner` : tr`Tu surveilles les fautes`);
     } else {
       const chrono = x.tele && g.qui !== p ? '' : x.chrono(g.finA, g.total);
       if (g.mot) {
-        c = `${chrono}<p class="doux">${g.qui === p ? ETAPES[g.etape][0] : `Surveille ${nom(g.qui)}`} · ${pluriel(g.reste, 'carte')}</p><div class="mot"><b>${esc(g.mot)}</b></div><p class="doux">${pluriel(g.n, 'trouvée')} ce tour</p>`;
-        if (g.qui === p) pied = x.bouton('Trouvé', { a: 'trouve', mot: g.mot }, 'vert') + x.bouton('Passer ou faute', { a: 'zap', mot: g.mot }, 'second');
-      } else c = `${chrono}<div class="mot devine"><b>Devine !</b><span>${nom(g.qui)} : ${ETAPES[g.etape][0].toLowerCase()}</span></div><p class="doux">${pluriel(g.n, 'trouvée')} ce tour · ${pluriel(g.reste, 'carte')}</p>`;
+        c = `${chrono}<p class="doux">${g.qui === p ? tr(ETAPES[g.etape][0]) : tr`Surveille ${nom(g.qui)}`} · ${pluriel(g.reste, 'carte')}</p><div class="mot"><b>${esc(tr(g.mot))}</b></div><p class="doux">${tr`${pluriel(g.n, 'trouvée')} ce tour`}</p>`;
+        if (g.qui === p) pied = x.bouton(tr`Trouvé`, { a: 'trouve', mot: g.mot }, 'vert') + x.bouton(tr`Passer ou faute`, { a: 'zap', mot: g.mot }, 'second');
+      } else c = `${chrono}<div class="mot devine"><b>${tr`Devine !`}</b><span>${nom(g.qui)} : ${tr(ETAPES[g.etape][0]).toLowerCase()}</span></div><p class="doux">${tr`${pluriel(g.n, 'trouvée')} ce tour · ${pluriel(g.reste, 'carte')}`}</p>`;
     }
-    return { haut: `Manche ${g.etape + 1} · ${ETAPES[g.etape][0]}`, c, pied, passer: g.phase !== 'equipes' };
+    return { haut: tr`Manche ${g.etape + 1} · ${tr(ETAPES[g.etape][0])}`, c, pied, passer: g.phase !== 'equipes' };
   },
 };

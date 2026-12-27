@@ -1,0 +1,49 @@
+A first name|Un nombre de pila|Un nome di persona|Ein Vorname|Um nome próprio
+An animal|Un animal|Un animale|Ein Tier|Um animal
+A country or a city|Un país o una ciudad|Un paese o una città|Ein Land oder eine Stadt|Um país ou uma cidade
+A job|Un oficio|Un mestiere|Ein Beruf|Uma profissão
+A fruit or a vegetable|Una fruta o una verdura|Un frutto o una verdura|Obst oder Gemüse|Um fruto ou um legume
+A household object|Un objeto de la casa|Un oggetto della casa|Ein Gegenstand im Haus|Um objeto da casa
+A sport or a hobby|Un deporte o una afición|Uno sport o un passatempo|Ein Sport oder Hobby|Um desporto ou um passatempo
+A dish or a dessert|Un plato o un postre|Un piatto o un dolce|Ein Gericht oder ein Nachtisch|Um prato ou uma sobremesa
+A celebrity|Un famoso|Una celebrità|Ein Promi|Uma celebridade
+A film or a series|Una película o una serie|Un film o una serie|Ein Film oder eine Serie|Um filme ou uma série
+A brand|Una marca|Una marca|Eine Marke|Uma marca
+A body part|Una parte del cuerpo|Una parte del corpo|Ein Körperteil|Uma parte do corpo
+An item of clothing|Una prenda de ropa|Un capo d'abbigliamento|Ein Kleidungsstück|Uma peça de roupa
+Something found at the beach|Algo que hay en la playa|Una cosa che si trova in spiaggia|Etwas am Strand|Uma coisa que há na praia
+An excuse for running late|Una excusa por llegar tarde|Una scusa per il ritardo|Eine Ausrede für Verspätung|Uma desculpa para o atraso
+A very gentle insult|Un insulto muy suave|Un insulto molto gentile|Eine ganz liebe Beleidigung|Um insulto muito carinhoso
+A failed present|Un regalo fallido|Un regalo sbagliato|Ein misslungenes Geschenk|Um presente falhado
+Something scary|Algo que da miedo|Una cosa che fa paura|Etwas Gruseliges|Uma coisa que mete medo
+Something in a bag|Algo que hay en un bolso|Una cosa in una borsa|Etwas in einer Tasche|Uma coisa numa mala
+A boat name|Un nombre de barco|Un nome di barca|Ein Bootsname|Um nome de barco
+A sweet nothing|Una palabra cariñosa|Una parola dolce|Ein Kosewort|Uma palavra carinhosa
+Something smelly|Algo que huele mal|Una cosa che puzza|Etwas, das stinkt|Uma coisa que cheira mal
+A fictional character|Un personaje de ficción|Un personaggio di fantasia|Eine erfundene Figur|Uma personagem de ficção
+Something smaller than a hand|Algo más pequeño que una mano|Una cosa più piccola di una mano|Etwas, das kleiner als eine Hand ist|Uma coisa mais pequena do que uma mão
+A bird|Un pájaro|Un uccello|Ein Vogel|Uma ave
+A historical figure|Un personaje histórico|Un personaggio storico|Eine historische Person|Uma figura histórica
+A song or a band|Una canción o un grupo|Una canzone o un gruppo|Ein Lied oder eine Band|Uma canção ou uma banda
+A book title|Un título de libro|Un titolo di libro|Ein Buchtitel|Um título de livro
+A means of transport|Un medio de transporte|Un mezzo di trasporto|Ein Verkehrsmittel|Um meio de transporte
+A drink|Una bebida|Una bevanda|Ein Getränk|Uma bebida
+A cooking ingredient|Un ingrediente de cocina|Un ingrediente di cucina|Eine Zutat zum Kochen|Um ingrediente de cozinha
+A tool|Una herramienta|Un attrezzo|Ein Werkzeug|Uma ferramenta
+Something at the office|Algo que hay en la oficina|Una cosa che si trova in ufficio|Etwas im Büro|Uma coisa que há no escritório
+Something at school|Algo que hay en la escuela|Una cosa che si trova a scuola|Etwas in der Schule|Uma coisa que há na escola
+Something noisy|Algo que hace ruido|Una cosa che fa rumore|Etwas, das Lärm macht|Uma coisa que faz barulho
+Something expensive|Algo que cuesta caro|Una cosa che costa cara|Etwas Teures|Uma coisa cara
+An adjective for your neighbour|Un adjetivo para tu vecino|Un aggettivo per il tuo vicino|Ein Adjektiv für deinen Nachbarn|Um adjetivo para o teu vizinho
+A superpower|Un superpoder|Un superpotere|Eine Superkraft|Um superpoder
+A magic potion name|Un nombre de poción mágica|Un nome di pozione magica|Ein Name für einen Zaubertrank|Um nome de poção mágica
+A reason to laugh|Un motivo para reír|Un motivo per ridere|Ein Grund zu lachen|Uma razão para rir
+Something you do on holiday|Algo que se hace en vacaciones|Una cosa che si fa in vacanza|Etwas, das man im Urlaub macht|Uma coisa que se faz nas férias
+A verb|Un verbo|Un verbo|Ein Verb|Um verbo
+Something made of wood|Algo de madera|Una cosa di legno|Etwas aus Holz|Uma coisa de madeira
+Something round|Algo redondo|Una cosa rotonda|Etwas Rundes|Uma coisa redonda
+A dog's name|Un nombre de perro|Un nome da cane|Ein Hundename|Um nome de cão
+A game or a toy|Un juego o un juguete|Un gioco o un giocattolo|Ein Spiel oder Spielzeug|Um jogo ou um brinquedo
+Something in the woods|Algo que hay en el bosque|Una cosa che si trova nel bosco|Etwas im Wald|Uma coisa que há na mata
+A bad fancy-dress idea|Una mala idea de disfraz|Una pessima idea di travestimento|Eine schlechte Kostümidee|Uma má ideia de disfarce
+Something you hide|Algo que se esconde|Una cosa che si nasconde|Etwas, das man versteckt|Uma coisa que se esconde

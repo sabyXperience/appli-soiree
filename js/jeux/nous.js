@@ -1,3 +1,4 @@
+import { tr } from '../langue.js';
 import { NOUS } from '../contenu2.js';
 import { melanger, esc, pluriel, presence } from '../outils.js';
 
@@ -17,7 +18,7 @@ function urne(g, { J, nom, pastille }) {
   const pour = J.map((_, i) => Object.keys(g.votes).filter(q => g.votes[q] === i).map(Number));
   return `<ul class="reveles">${J.map((_, i) => i).filter(i => pour[i].length).sort((a, b) => pour[b].length - pour[a].length).map(i => `<li class="${g.elus.includes(i) ? 'juste' : ''}"><div>${pastille(i)}<b>${nom(i)}</b><small>${pluriel(pour[i].length, 'vote')}</small></div><span>${pour[i].map(q => pastille(q)).join('')}</span></li>`).join('')}</ul>`;
 }
-const titre = (g, nom) => (!g.elus.length ? 'Personne n\'a voté' : g.elus.length === 1 ? `C'est ${nom(g.elus[0])} !` : `Égalité : ${g.elus.map(nom).join(', ')}`);
+const titre = (g, nom) => (!g.elus.length ? tr`Personne n'a voté` : g.elus.length === 1 ? tr`C'est ${nom(g.elus[0])} !` : tr`Égalité : ${g.elus.map(nom).join(', ')}`);
 export default {
   nom: 'Qui de nous\u00a0?', min: 3, max: 12, joueurs: '3 à 12 joueurs', genre: 'Entre amis',
   resume: 'Une question sur le groupe, un vote secret : pensez-vous tous à la même personne ?',
@@ -40,19 +41,19 @@ export default {
   cle: g => `${g.phase}-${g.m}`,
   monTour: g => g.phase === 'vote',
   tele(g, x) {
-    const q = `<div class="evenement">${esc(g.q)}</div>`;
-    return { haut: `Question ${g.m} sur ${g.sur}`, c: g.phase === 'vote' ? `${x.chrono(g.finA, g.total)}${q}<p>Votez en secret sur votre téléphone.</p>${presence(x, g.faits)}` : `${q}<h1>${titre(g, x.nom)}</h1>${urne(g, x)}` };
+    const q = `<div class="evenement">${esc(tr(g.q))}</div>`;
+    return { haut: tr`Question ${g.m} sur ${g.sur}`, c: g.phase === 'vote' ? `${x.chrono(g.finA, g.total)}${q}<p>${tr`Votez en secret sur votre téléphone.`}</p>${presence(x, g.faits)}` : `${q}<h1>${titre(g, x.nom)}</h1>${urne(g, x)}` };
   },
   ecran(g, x) {
     const { p, J, nom, pastille } = x;
-    let c = x.tele && g.phase !== 'vote' ? '' : `<div class="evenement">${esc(g.q)}</div>`, pied = '';
+    let c = x.tele && g.phase !== 'vote' ? '' : `<div class="evenement">${esc(tr(g.q))}</div>`, pied = '';
     if (g.phase === 'vote') {
       c = `${x.tele ? '' : x.chrono(g.finA, g.total)}${c}<div class="reponses">${J.map((_, i) => `<button class="choix ${g.vote === i ? 'pris' : ''}" ${p < 0 ? 'disabled' : ''} ${x.envoi({ a: 'vote', v: i, m: g.m })}>${pastille(i)}<span>${nom(i)}</span></button>`).join('')}</div>`;
     } else {
       const gain = gainDe(g, p);
-      c += `<h2>${titre(g, nom)}</h2>${p < 0 ? '' : `<p class="${gain ? 'ok' : 'doux'}">${gain ? `Comme la majorité, +${gain}` : 'Tu n\'as pas voté comme la majorité.'}</p>`}${x.tele ? '' : urne(g, x)}`;
-      pied = x.suite(g.m >= g.sur ? 'Voir le classement' : 'Question suivante');
+      c += `<h2>${titre(g, nom)}</h2>${p < 0 ? '' : `<p class="${gain ? 'ok' : 'doux'}">${gain ? tr`Comme la majorité, +${gain}` : tr`Tu n'as pas voté comme la majorité.`}</p>`}${x.tele ? '' : urne(g, x)}`;
+      pied = x.suite(g.m >= g.sur ? tr`Voir le classement` : tr`Question suivante`);
     }
-    return { haut: `Question ${g.m} sur ${g.sur}`, c, pied, passer: g.phase === 'vote' };
+    return { haut: tr`Question ${g.m} sur ${g.sur}`, c, pied, passer: g.phase === 'vote' };
   },
 };

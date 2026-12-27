@@ -1,3 +1,4 @@
+import { tr } from '../langue.js';
 import { THEMES } from '../contenu3.js';
 import { melanger, esc, norm, maj, pluriel, proche, presence } from '../outils.js';
 
@@ -10,7 +11,7 @@ function comparer(e) {
   e.groupes.sort((a, b) => b.q.length - a.q.length);
   for (const g of e.groupes) for (const p of g.q) { e.gain[p] = Math.min(4, g.q.length - 1); e.pts[p] += e.gain[p]; }
 }
-const groupes = (g, x) => `<ul class="reveles">${g.groupes.map(z => `<li class="${z.q.length > 1 ? 'juste' : ''}"><div><b>${esc(z.t)}</b><small>${z.q.length > 1 ? `+${Math.min(4, z.q.length - 1)} chacun` : 'réponse unique'}</small></div><span>${z.q.map(i => x.pastille(i)).join('')}</span></li>`).join('')}</ul>`;
+const groupes = (g, x) => `<ul class="reveles">${g.groupes.map(z => `<li class="${z.q.length > 1 ? 'juste' : ''}"><div><b>${esc(z.t)}</b><small>${z.q.length > 1 ? tr`+${Math.min(4, z.q.length - 1)} chacun` : tr`réponse unique`}</small></div><span>${z.q.map(i => x.pastille(i)).join('')}</span></li>`).join('')}</ul>`;
 export default {
   nom: 'Même idée', min: 3, max: 12, joueurs: '3 à 12 joueurs', genre: 'Télépathie',
   resume: 'Un thème, un mot : écris la même chose que les autres.',
@@ -34,20 +35,20 @@ export default {
   cle: g => `${g.phase}-${g.m}`,
   monTour: g => g.phase === 'ecrire',
   tele(g, x) {
-    const q = `<div class="evenement">${esc(g.q)}</div>`;
-    return { haut: `Thème ${g.m} sur ${g.sur}`, c: g.phase === 'ecrire' ? `${x.chrono(g.finA, g.total)}${q}<h1>Pensez comme les autres !</h1>${presence(x, g.faits)}` : `${q}${g.groupes.length ? groupes(g, x) : '<h1>Personne n\'a répondu</h1>'}` };
+    const q = `<div class="evenement">${esc(tr(g.q))}</div>`;
+    return { haut: tr`Thème ${g.m} sur ${g.sur}`, c: g.phase === 'ecrire' ? `${x.chrono(g.finA, g.total)}${q}<h1>${tr`Pensez comme les autres !`}</h1>${presence(x, g.faits)}` : `${q}${g.groupes.length ? groupes(g, x) : `<h1>${tr`Personne n'a répondu`}</h1>`}` };
   },
   ecran(g, x) {
-    const q = `<div class="evenement">${esc(g.q)}</div>`;
+    const q = `<div class="evenement">${esc(tr(g.q))}</div>`;
     let c, pied = '';
     if (g.phase === 'ecrire') {
-      c = `${x.tele ? '' : x.chrono(g.finA, g.total)}${q}${g.moi ? `<p>Ton mot : <b>${esc(g.moi)}</b></p>` : '<p>Écris ce que les autres vont écrire.</p>'}`;
-      if (x.p >= 0) pied = x.formulaire('mot', g.moi ? 'Changer mon mot' : 'Ton mot', g.moi ? 'Changer' : 'Envoyer', 24, { m: g.m });
+      c = `${x.tele ? '' : x.chrono(g.finA, g.total)}${q}${g.moi ? `<p>${tr`Ton mot :`} <b>${esc(g.moi)}</b></p>` : `<p>${tr`Écris ce que les autres vont écrire.`}</p>`}`;
+      if (x.p >= 0) pied = x.formulaire('mot', g.moi ? tr`Changer mon mot` : tr`Ton mot`, g.moi ? tr`Changer` : tr`Envoyer`, 24, { m: g.m });
     } else {
       const gain = g.gain[x.p];
-      c = `<h2 class="${gain ? 'ok' : ''}">${x.p < 0 ? 'Les réponses' : gain ? `+${pluriel(gain, 'point')}` : 'Personne d\'autre n\'y a pensé'}</h2>${x.tele ? '' : q + groupes(g, x)}`;
-      pied = x.suite(g.m >= g.sur ? 'Voir le classement' : 'Thème suivant');
+      c = `<h2 class="${gain ? 'ok' : ''}">${x.p < 0 ? tr`Les réponses` : gain ? `+${pluriel(gain, 'point')}` : tr`Personne d'autre n'y a pensé`}</h2>${x.tele ? '' : q + groupes(g, x)}`;
+      pied = x.suite(g.m >= g.sur ? tr`Voir le classement` : tr`Thème suivant`);
     }
-    return { haut: `Thème ${g.m} sur ${g.sur}`, c, pied, passer: g.phase === 'ecrire' };
+    return { haut: tr`Thème ${g.m} sur ${g.sur}`, c, pied, passer: g.phase === 'ecrire' };
   },
 };

@@ -1,12 +1,15 @@
+import { tr, langueActuelle } from './langue.js';
+// Articles des six langues, ignorés quand on compare deux réponses.
+export const ARTICLE = /^(?:l['’]|d['’]|un['’]|(?:le|la|les|un|une|des|du|the|an?|el|los|las|una|unos|unas|il|lo|gli|i|uno|der|die|das|den|ein|eine|einen|o|os|as|um|uma)\s+)/i;
 export const alea = n => Math.floor(Math.random() * n);
 export const melanger = a => { a = [...a]; for (let i = a.length - 1; i > 0; i--) { const j = alea(i + 1); [a[i], a[j]] = [a[j], a[i]]; } return a; };
 export const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
 export const norm = s => String(s ?? '').normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase().replace(/œ/g, 'oe').replace(/[^a-z0-9]/g, '');
 export const maj = s => s[0].toUpperCase() + s.slice(1);
-export const pluriel = (n, mot) => `${n} ${mot}${Math.abs(n) > 1 ? 's' : ''}`;
+export const pluriel = (n, mot) => tr(`{0} ${mot}${(langueActuelle() === 'fr' ? Math.abs(n) > 1 : Math.abs(n) !== 1) ? 's' : ''}`, n);
 // Une faute de frappe est pardonnée dans les mots d'au moins 5 lettres.
 export function proche(a, b) {
-  [a, b] = [a, b].map(x => norm(String(x ?? '').trim().replace(/^(?:l['’]|d['’]|(?:le|la|les|un|une|des|du)\s+)/i, '')));
+  [a, b] = [a, b].map(x => norm(String(x ?? '').trim().replace(ARTICLE, '')));
   if (!a || !b) return false;
   if (a === b) return true;
   if (b.length < 5 || Math.abs(a.length - b.length) > 1) return false;

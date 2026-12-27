@@ -1,3 +1,4 @@
+import { tr, dif, dire, coupLocal } from '../langue.js';
 import { alea, melanger, esc } from '../outils.js';
 import { choisir } from '../ordi.js';
 import { DEPART, camp, nomCase, roi, enEchec, legaux, jouer, promeut, cle, insuffisant, notation } from '../echecs.js';
@@ -24,13 +25,13 @@ function finir(e, gagne, titre, raison) {
   if (e.finA) { delete e.finA; }
   e.eq.forEach((q, s) => q.forEach(p => { e.pts[p] = gagne === null ? 1 : gagne === s ? 3 : 0; }));
 }
-const gagner = (e, s, raison) => finir(e, s, !e.ordi ? `Les ${CAMPS[s]} gagnent !` : s === e.ordi.s ? 'L\'ordi gagne' : 'L\'ordi est battu !', raison);
+const gagner = (e, s, raison) => finir(e, s, !e.ordi ? dif`Les ${CAMPS[s]} gagnent !` : s === e.ordi.s ? 'L\'ordi gagne' : 'L\'ordi est battu !', raison);
 const nulle = (e, raison) => finir(e, null, 'Partie nulle', raison);
 function tomber(e) {
   const s = e.pos.t; e.temps[s] = 0;
   // Un roi tout seul ne peut pas gagner, même au temps.
-  if ([...e.pos.b].filter(c => camp(c) === 1 - s).length === 1) nulle(e, `Temps écoulé, mais les ${CAMPS[1 - s]} n'ont plus que leur roi.`);
-  else gagner(e, 1 - s, `Temps écoulé pour les ${CAMPS[s]}.`);
+  if ([...e.pos.b].filter(c => camp(c) === 1 - s).length === 1) nulle(e, dif`Temps écoulé, mais les ${CAMPS[1 - s]} n'ont plus que leur roi.`);
+  else gagner(e, 1 - s, dif`Temps écoulé pour les ${CAMPS[s]}.`);
 }
 // Contre l'ordi, on garde de quoi reprendre les derniers coups.
 const garder = e => { (e.passe ||= []).push(JSON.stringify({ pos: e.pos, rang: e.rang, n: e.n, der: e.der, notes: e.notes, prises: e.prises, vues: e.vues })); e.passe = e.passe.slice(-6); };
@@ -51,7 +52,7 @@ function deplacer(e, de, vers, promo, now) {
   if (e.ordi?.s === p.t) e.ordi.a = now + 900; // il fait semblant de réfléchir
   if (p.d === 0) e.vues = {};
   const k = cle(p); e.vues[k] = (e.vues[k] || 0) + 1;
-  if (!legaux(p).length) { if (enEchec(p)) gagner(e, s, 'Échec et mat.'); else nulle(e, `Pat : les ${CAMPS[p.t]} ne peuvent plus bouger.`); }
+  if (!legaux(p).length) { if (enEchec(p)) gagner(e, s, 'Échec et mat.'); else nulle(e, dif`Pat : les ${CAMPS[p.t]} ne peuvent plus bouger.`); }
   else if (insuffisant(p.b)) nulle(e, 'Plus assez de pièces pour mater.');
   else if (e.vues[k] >= 3) nulle(e, 'La même position est revenue trois fois.');
   else if (p.d >= 100) nulle(e, 'Cinquante coups sans prise ni pion bougé.');
@@ -60,19 +61,19 @@ function deplacer(e, de, vers, promo, now) {
 const heure = ms => { const s = Math.ceil(ms / 1000); return `${Math.floor(s / 60)}:${String(s % 60).padStart(2, '0')}`; };
 function plateau(g, x, retourne, actif) {
   const L = x.L, vers = actif && L.de != null ? g.leg[L.de] || [] : [];
-  return `<div class="e-plateau" role="group" aria-label="Échiquier">${Array.from({ length: 64 }, (_, i) => {
+  return `<div class="e-plateau" role="group" aria-label="${tr`Échiquier`}">${Array.from({ length: 64 }, (_, i) => {
     const k = retourne ? 63 - i : i, c = g.b[k], noire = ((k >> 3) + k) % 2;
     const cl = [noire ? 'n' : 'b', g.der?.includes(k) && 'der', k === g.echec && 'echec', g.phase === 'jeu' && (k === g.conseil?.de || k === g.conseil?.vers) && 'conseil', actif && L.de === k && 'pris', vers.includes(k) && (c === '.' ? 'va' : 'mange')].filter(Boolean).join(' ');
     const reperes = `${i % 8 === 0 ? `<i class="lig">${8 - (k >> 3)}</i>` : ''}${i > 55 ? `<i class="col">${'abcdefgh'[k % 8]}</i>` : ''}`;
     const dedans = `${reperes}${c === '.' ? '' : piece(c)}`;
-    return actif ? `<button class="${cl}" data-a="echec" data-v="${k}" aria-label="${nomCase(k)}${c === '.' ? '' : `, ${NOMS[c.toLowerCase()]} ${camp(c) ? 'noir' : 'blanc'}`}">${dedans}</button>` : `<div class="${cl}">${dedans}</div>`;
+    return actif ? `<button class="${cl}" data-a="echec" data-v="${k}" aria-label="${nomCase(k)}${c === '.' ? '' : `, ${tr(NOMS[c.toLowerCase()])} ${camp(c) ? tr`noir` : tr`blanc`}`}">${dedans}</button>` : `<div class="${cl}">${dedans}</div>`;
   }).join('')}</div>`;
 }
 function bandeau(g, x, s, tous = false) {
   const tour = g.phase === 'jeu' && g.t === s, valeur = 'qrbnp';
   const temps = !g.temps ? '' : tour ? x.chrono(g.finA, g.total) : `<b class="e-temps">${heure(g.temps[s])}</b>`;
   const prises = [...g.prises[s]].sort((a, b) => valeur.indexOf(a.toLowerCase()) - valeur.indexOf(b.toLowerCase()));
-  return `<div class="e-camp ${tour ? 'actif' : ''} ${g.gagne === s ? 'gagne' : ''}"><div class="e-qui">${g.qui[s] < 0 ? ROBOT : (tous ? g.eq[s] : [g.qui[s]]).map(i => x.pastille(i)).join('')}<span><b>${g.qui[s] < 0 ? `Ordi ${g.ordi}` : x.nom(g.qui[s])}</b><small>${CAMPS[s]}${g.eq[s].length > 1 && !tous ? ` · ${g.eq[s].length} joueurs` : ''}${prises.length ? `<em class="e-prises">${prises.map(piece).join('')}</em>` : ''}</small></span></div>${temps}</div>`;
+  return `<div class="e-camp ${tour ? 'actif' : ''} ${g.gagne === s ? 'gagne' : ''}"><div class="e-qui">${g.qui[s] < 0 ? ROBOT : (tous ? g.eq[s] : [g.qui[s]]).map(i => x.pastille(i)).join('')}<span><b>${g.qui[s] < 0 ? tr`Ordi ${tr(g.ordi)}` : x.nom(g.qui[s])}</b><small>${tr(CAMPS[s])}${g.eq[s].length > 1 && !tous ? tr` · ${g.eq[s].length} joueurs` : ''}${prises.length ? `<em class="e-prises">${prises.map(piece).join('')}</em>` : ''}</small></span></div>${temps}</div>`;
 }
 export default {
   nom: 'Échecs', min: 2, max: 12, joueurs: '1 à 12 joueurs', genre: 'Stratégie',
@@ -96,7 +97,7 @@ export default {
       if (promeut(e.pos.b, a.de, a.vers) && !['q', 'r', 'b', 'n'].includes(a.p)) return false;
       if (e.ordi) garder(e);
       deplacer(e, a.de, a.vers, a.p || 'q', now);
-    } else if (moi && a.a === 'abandon' && a.n === e.n) gagner(e, 1 - s, `Les ${CAMPS[s]} abandonnent.`);
+    } else if (moi && a.a === 'abandon' && a.n === e.n) gagner(e, 1 - s, dif`Les ${CAMPS[s]} abandonnent.`);
     else if (moi && e.ordi && a.a === 'conseil' && a.n === e.n && !e.conseil) { const c = choisir(e.pos, 'fort', e.vues); e.conseil = { de: c.de, vers: c.vers, t: notation(e.pos, c.de, c.vers, c.p) }; }
     else if (moi && !e.ordi && a.a === 'nulle' && a.n === e.n && e.offre === null) e.offre = s;
     else if (mien >= 0 && e.offre === 1 - mien && a.a === 'accepter') nulle(e, 'Les deux camps sont d\'accord.');
@@ -121,22 +122,22 @@ export default {
   monTour: (g, p) => g.phase === 'jeu' && g.qui[g.t] === p,
   tele(g, x) {
     const debut = g.n - g.notes.length;
-    const notes = g.notes.map((t, i) => { const k = debut + i; return `${k % 2 === 0 ? `<i>${k / 2 + 1}.</i> ` : ''}${esc(t)}`; }).join(' ');
-    const texte = g.phase === 'verdict' ? `<h1>${esc(g.titre)}</h1><p>${esc(g.raison)}</p>` : `<h1>${g.echec !== null ? 'Échec !' : `Aux ${CAMPS[g.t]}`}</h1>${g.offre !== null ? `<p>Les ${CAMPS[g.offre]} proposent la nulle.</p>` : ''}${g.conseil ? `<p>Conseil : ${esc(g.conseil.t)}</p>` : ''}`;
-    return { haut: `Coup ${Math.floor(g.n / 2) + 1}`, c: `<div class="t-echecs">${plateau(g, x, false, false)}<div class="t-camps">${bandeau(g, x, 1, true)}<div class="t-dit">${texte}${notes ? `<p class="e-notes">${notes}</p>` : ''}</div>${bandeau(g, x, 0, true)}</div></div>` };
+    const notes = g.notes.map((t, i) => { const k = debut + i; return `${k % 2 === 0 ? `<i>${k / 2 + 1}.</i> ` : ''}${esc(coupLocal(t))}`; }).join(' ');
+    const texte = g.phase === 'verdict' ? `<h1>${esc(dire(g.titre))}</h1><p>${esc(dire(g.raison))}</p>` : `<h1>${g.echec !== null ? tr`Échec !` : tr`Aux ${tr(CAMPS[g.t])}`}</h1>${g.offre !== null ? `<p>${tr`Les ${tr(CAMPS[g.offre])} proposent la nulle.`}</p>` : ''}${g.conseil ? `<p>${tr`Conseil : ${esc(coupLocal(g.conseil.t))}`}</p>` : ''}`;
+    return { haut: tr`Coup ${Math.floor(g.n / 2) + 1}`, c: `<div class="t-echecs">${plateau(g, x, false, false)}<div class="t-camps">${bandeau(g, x, 1, true)}<div class="t-dit">${texte}${notes ? `<p class="e-notes">${notes}</p>` : ''}</div>${bandeau(g, x, 0, true)}</div></div>` };
   },
   ecran(g, x) {
     const { p, L } = x, bas = g.mien === 1 ? 1 : 0, actif = !!g.leg, qui = g.qui[g.t];
     let titre, pied = '';
-    if (g.phase === 'verdict') { titre = `<h2 class="${g.gagne === g.mien && g.mien >= 0 ? 'ok' : ''}">${esc(g.titre)}</h2><p>${esc(g.raison)}</p>`; pied = x.hote && g.ordi && g.reprise ? `<div class="e-deux">${x.bouton('Reprendre', { a: 'annuler', n: g.n }, 'second')}${x.suite('Classement')}</div>` : x.suite('Voir le classement'); }
+    if (g.phase === 'verdict') { titre = `<h2 class="${g.gagne === g.mien && g.mien >= 0 ? 'ok' : ''}">${esc(dire(g.titre))}</h2><p>${esc(dire(g.raison))}</p>`; pied = x.hote && g.ordi && g.reprise ? `<div class="e-deux">${x.bouton(tr`Reprendre`, { a: 'annuler', n: g.n }, 'second')}${x.suite(tr`Classement`)}</div>` : x.suite(tr`Voir le classement`); }
     else {
-      titre = `<h2>${g.echec !== null ? 'Échec ! ' : ''}${actif ? 'À toi de jouer' : `${qui < 0 ? 'L\'ordi' : x.nom(qui)} réfléchit`}</h2>`;
-      if (g.offre !== null && g.mien === 1 - g.offre) pied = `<p class="attente">Les ${CAMPS[g.offre]} proposent la nulle.</p><div class="e-deux">${x.bouton('Accepter', { a: 'accepter' })}${x.bouton('Refuser', { a: 'refuser' }, 'second')}</div>`;
-      else if (actif && L.promo != null) pied = `<p class="attente">Ton pion devient :</p><div class="e-promo">${[...'qrbn'].map(c => `<button data-a="promo" data-v="${c}" aria-label="${NOMS[c]}">${piece(g.t ? c : c.toUpperCase())}</button>`).join('')}</div>`;
-      else if (actif && L.abandon) pied = `<p class="attente">Abandonner la partie ?</p><div class="e-deux">${x.bouton('Oui, j\'abandonne', { a: 'abandon', n: g.n }, 'danger')}<button class="btn second" data-a="abandon">Non</button></div>`;
-      else if (actif && g.ordi) pied = `<div class="e-trois"><button class="btn second" ${x.envoi({ a: 'annuler', n: g.n })} ${g.reprise ? '' : 'disabled'}>Annuler</button><button class="btn" ${x.envoi({ a: 'conseil', n: g.n })} ${g.conseil ? 'disabled' : ''}>${g.conseil ? esc(g.conseil.t) : 'Conseil'}</button><button class="btn second" data-a="abandon">Abandon</button></div>`;
-      else if (actif) pied = `<div class="e-deux">${g.offre === g.mien ? '<p class="attente">Nulle proposée</p>' : x.bouton('Proposer nulle', { a: 'nulle', n: g.n }, 'second')}<button class="btn second" data-a="abandon">Abandonner</button></div>`;
+      titre = `<h2>${g.echec !== null ? tr`Échec ! ` : ''}${actif ? tr`À toi de jouer` : tr`${qui < 0 ? tr`L'ordi` : x.nom(qui)} réfléchit`}</h2>`;
+      if (g.offre !== null && g.mien === 1 - g.offre) pied = `<p class="attente">${tr`Les ${tr(CAMPS[g.offre])} proposent la nulle.`}</p><div class="e-deux">${x.bouton(tr`Accepter`, { a: 'accepter' })}${x.bouton(tr`Refuser`, { a: 'refuser' }, 'second')}</div>`;
+      else if (actif && L.promo != null) pied = `<p class="attente">${tr`Ton pion devient :`}</p><div class="e-promo">${[...'qrbn'].map(c => `<button data-a="promo" data-v="${c}" aria-label="${tr(NOMS[c])}">${piece(g.t ? c : c.toUpperCase())}</button>`).join('')}</div>`;
+      else if (actif && L.abandon) pied = `<p class="attente">${tr`Abandonner la partie ?`}</p><div class="e-deux">${x.bouton(tr`Oui, j'abandonne`, { a: 'abandon', n: g.n }, 'danger')}<button class="btn second" data-a="abandon">${tr`Non`}</button></div>`;
+      else if (actif && g.ordi) pied = `<div class="e-trois"><button class="btn second" ${x.envoi({ a: 'annuler', n: g.n })} ${g.reprise ? '' : 'disabled'}>${tr`Annuler`}</button><button class="btn" ${x.envoi({ a: 'conseil', n: g.n })} ${g.conseil ? 'disabled' : ''}>${g.conseil ? esc(coupLocal(g.conseil.t)) : tr`Conseil`}</button><button class="btn second" data-a="abandon">${tr`Abandon`}</button></div>`;
+      else if (actif) pied = `<div class="e-deux">${g.offre === g.mien ? `<p class="attente">${tr`Nulle proposée`}</p>` : x.bouton(tr`Proposer nulle`, { a: 'nulle', n: g.n }, 'second')}<button class="btn second" data-a="abandon">${tr`Abandonner`}</button></div>`;
     }
-    return { haut: `Coup ${Math.floor(g.n / 2) + 1}`, c: `${titre}${bandeau(g, x, 1 - bas)}${plateau(g, x, bas === 1, actif)}${bandeau(g, x, bas)}`, pied, passer: g.phase === 'jeu' && g.eq[g.t].length > 1 && qui !== p };
+    return { haut: tr`Coup ${Math.floor(g.n / 2) + 1}`, c: `${titre}${bandeau(g, x, 1 - bas)}${plateau(g, x, bas === 1, actif)}${bandeau(g, x, bas)}`, pied, passer: g.phase === 'jeu' && g.eq[g.t].length > 1 && qui !== p };
   },
 };

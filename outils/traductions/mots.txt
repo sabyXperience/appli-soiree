@@ -1,0 +1,240 @@
+Astronaut|Astronauta|Astronauta|Astronaut|Astronauta
+Corkscrew|Sacacorchos|Cavatappi|Korkenzieher|Saca-rolhas
+Bat|Murciélago|Pipistrello|Fledermaus|Morcego
+Eiffel Tower|Torre Eiffel|Torre Eiffel|Eiffelturm|Torre Eiffel
+Dentist|Dentista|Dentista|Zahnarzt|Dentista
+Snail|Caracol|Lumaca|Schnecke|Caracol
+Lawnmower|Cortacésped|Tagliaerba|Rasenmäher|Corta-relva
+Santa Claus|Papá Noel|Babbo Natale|Weihnachtsmann|Pai Natal
+Trampoline|Cama elástica|Trampolino|Trampolin|Trampolim
+Kangaroo|Canguro|Canguro|Känguru|Canguru
+Vacuum cleaner|Aspiradora|Aspirapolvere|Staubsauger|Aspirador
+Pirate|Pirata|Pirata|Pirat|Pirata
+Bagpipes|Gaita|Cornamusa|Dudelsack|Gaita de foles
+Parachute|Paracaídas|Paracadute|Fallschirm|Paraquedas
+Mosquito|Mosquito|Zanzara|Mücke|Mosquito
+Sumo|Sumo|Sumo|Sumo|Sumo
+Baguette|Baguete|Baguette|Baguette|Baguete
+Vampire|Vampiro|Vampiro|Vampir|Vampiro
+Karaoke|Karaoke|Karaoke|Karaoke|Karaoke
+Toothbrush|Cepillo de dientes|Spazzolino da denti|Zahnbürste|Escova de dentes
+Penguin|Pingüino|Pinguino|Pinguin|Pinguim
+Rubber ring|Flotador|Salvagente|Schwimmring|Boia
+Conductor|Director de orquesta|Direttore d'orchestra|Dirigent|Maestro
+Jackhammer|Martillo neumático|Martello pneumatico|Presslufthammer|Martelo pneumático
+Giraffe|Jirafa|Giraffa|Giraffe|Girafa
+Unicorn|Unicornio|Unicorno|Einhorn|Unicórnio
+Selfie|Selfi|Selfie|Selfie|Selfie
+Sleepwalker|Sonámbulo|Sonnambulo|Schlafwandler|Sonâmbulo
+Slide|Tobogán|Scivolo|Rutsche|Escorrega
+Raclette|Raclette|Raclette|Raclette|Raclette
+Cleopatra|Cleopatra|Cleopatra|Kleopatra|Cleópatra
+Sherlock Holmes|Sherlock Holmes|Sherlock Holmes|Sherlock Holmes|Sherlock Holmes
+Napoleon|Napoleón|Napoleone|Napoleon|Napoleão
+Dracula|Drácula|Dracula|Dracula|Drácula
+Zorro|El Zorro|Zorro|Zorro|Zorro
+Robin Hood|Robin Hood|Robin Hood|Robin Hood|Robin dos Bosques
+Tarzan|Tarzán|Tarzan|Tarzan|Tarzan
+Frankenstein|Frankenstein|Frankenstein|Frankenstein|Frankenstein
+Charlie Chaplin|Charlie Chaplin|Charlie Chaplin|Charlie Chaplin|Charlie Chaplin
+Mona Lisa|La Mona Lisa|La Gioconda|Mona Lisa|Mona Lisa
+Einstein|Einstein|Einstein|Einstein|Einstein
+Cinderella|Cenicienta|Cenerentola|Aschenputtel|Cinderela
+King Kong|King Kong|King Kong|King Kong|King Kong
+Julius Caesar|Julio César|Giulio Cesare|Julius Cäsar|Júlio César
+Mozart|Mozart|Mozart|Mozart|Mozart
+Pharaoh|Faraón|Faraone|Pharao|Faraó
+Labyrinth|Laberinto|Labirinto|Labyrinth|Labirinto
+Compass|Brújula|Bussola|Kompass|Bússola
+Safe|Caja fuerte|Cassaforte|Tresor|Cofre-forte
+Ghost|Fantasma|Fantasma|Gespenst|Fantasma
+Sarcophagus|Sarcófago|Sarcofago|Sarkophag|Sarcófago
+Magnifying glass|Lupa|Lente d'ingrandimento|Lupe|Lupa
+Handcuffs|Esposas|Manette|Handschellen|Algemas
+Padlock|Candado|Lucchetto|Vorhängeschloss|Cadeado
+Treasure|Tesoro|Tesoro|Schatz|Tesouro
+Spell book|Libro de hechizos|Libro degli incantesimi|Zauberbuch|Livro de feitiços
+Witch|Bruja|Strega|Hexe|Bruxa
+Mummy|Momia|Mummia|Mumie|Múmia
+Secret passage|Pasadizo secreto|Passaggio segreto|Geheimgang|Passagem secreta
+Fingerprint|Huella|Impronta|Fingerabdruck|Impressão digital
+Washing machine|Lavadora|Lavatrice|Waschmaschine|Máquina de lavar
+Traffic jam|Atasco|Ingorgo|Stau|Engarrafamento
+Photocopier|Fotocopiadora|Fotocopiatrice|Kopierer|Fotocopiadora
+Ticket inspector|Revisor|Controllore|Schaffner|Revisor
+Moving house|Mudanza|Trasloco|Umzug|Mudança de casa
+Sunburn|Quemadura de sol|Scottatura|Sonnenbrand|Escaldão
+Fireworks|Fuegos artificiales|Fuochi d'artificio|Feuerwerk|Fogo de artifício
+Toilet flush|Cadena del váter|Sciacquone|Klospülung|Autoclismo
+Treadmill|Cinta de correr|Tapis roulant|Laufband|Passadeira rolante
+Hi-vis vest|Chaleco reflectante|Gilet catarifrangente|Warnweste|Colete refletor
+Earplug|Tapón para los oídos|Tappo per le orecchie|Ohrstöpsel|Tampão para os ouvidos
+Snow globe|Bola de nieve|Palla di vetro con la neve|Schneekugel|Globo de neve
+Wedding cake|Tarta nupcial|Torta nuziale|Hochzeitstorte|Bolo de casamento
+Kite|Cometa|Aquilone|Papierdrachen|Papagaio de papel
+Candyfloss|Algodón de azúcar|Zucchero filato|Zuckerwatte|Algodão-doce
+Judoka|Yudoca|Judoka|Judoka|Judoca
+Ventriloquist|Ventrílocuo|Ventriloquo|Bauchredner|Ventríloquo
+Diver|Buceador|Sommozzatore|Taucher|Mergulhador
+Lumberjack|Leñador|Boscaiolo|Holzfäller|Lenhador
+Acrobat|Acróbata|Acrobata|Akrobat|Acrobata
+Postman|Cartero|Postino|Briefträger|Carteiro
+Firefighter|Bombero|Pompiere|Feuerwehrmann|Bombeiro
+Hypnotist|Hipnotizador|Ipnotizzatore|Hypnotiseur|Hipnotizador
+Beekeeper|Apicultor|Apicoltore|Imker|Apicultor
+Lifeguard|Socorrista|Bagnino|Bademeister|Nadador-salvador
+Gardener|Jardinero|Giardiniere|Gärtner|Jardineiro
+Cowboy|Vaquero|Cowboy|Cowboy|Cowboy
+Ninja|Ninja|Ninja|Ninja|Ninja
+Magician|Mago|Mago|Zauberer|Mágico
+Sculptor|Escultor|Scultore|Bildhauer|Escultor
+Ostrich|Avestruz|Struzzo|Strauß|Avestruz
+Crocodile|Cocodrilo|Coccodrillo|Krokodil|Crocodilo
+Hedgehog|Erizo|Riccio|Igel|Ouriço
+Jellyfish|Medusa|Medusa|Qualle|Alforreca
+Sloth|Perezoso|Bradipo|Faultier|Preguiça
+Chameleon|Camaleón|Camaleonte|Chamäleon|Camaleão
+Octopus|Pulpo|Polpo|Krake|Polvo
+Rooster|Gallo|Gallo|Hahn|Galo
+Squirrel|Ardilla|Scoiattolo|Eichhörnchen|Esquilo
+Hippopotamus|Hipopótamo|Ippopotamo|Nilpferd|Hipopótamo
+Mole|Topo|Talpa|Maulwurf|Toupeira
+Seal|Foca|Foca|Robbe|Foca
+Flamingo|Flamenco|Fenicottero|Flamingo|Flamingo
+Scorpion|Escorpión|Scorpione|Skorpion|Escorpião
+Gorilla|Gorila|Gorilla|Gorilla|Gorila
+Lift|Ascensor|Ascensore|Aufzug|Elevador
+Hammock|Hamaca|Amaca|Hängematte|Cama de rede
+Fire extinguisher|Extintor|Estintore|Feuerlöscher|Extintor
+Skateboard|Monopatín|Skateboard|Skateboard|Skate
+Stilts|Zancos|Trampoli|Stelzen|Andas
+Accordion|Acordeón|Fisarmonica|Akkordeon|Acordeão
+Fondue|Fondue|Fonduta|Fondue|Fondue
+Sushi|Sushi|Sushi|Sushi|Sushi
+Spaghetti|Espaguetis|Spaghetti|Spaghetti|Esparguete
+Chewing gum|Chicle|Gomma da masticare|Kaugummi|Pastilha elástica
+Hourglass|Reloj de arena|Clessidra|Sanduhr|Ampulheta
+Catapult|Catapulta|Catapulta|Katapult|Catapulta
+Fishing rod|Caña de pescar|Canna da pesca|Angel|Cana de pesca
+Chainsaw|Motosierra|Motosega|Kettensäge|Motosserra
+Remote control|Mando a distancia|Telecomando|Fernbedienung|Comando
+Insomnia|Insomnio|Insonnia|Schlaflosigkeit|Insónia
+Vertigo|Vértigo|Vertigini|Höhenangst|Vertigem
+Love at first sight|Flechazo|Colpo di fulmine|Liebe auf den ersten Blick|Amor à primeira vista
+Sneeze|Estornudo|Starnuto|Niesen|Espirro
+Yawn|Bostezo|Sbadiglio|Gähnen|Bocejo
+Lie-in|Levantarse tarde|Dormire fino a tardi|Ausschlafen|Dormir até tarde
+Tickling|Cosquillas|Solletico|Kitzeln|Cócegas
+Giggles|Ataque de risa|Ridarella|Lachkrampf|Ataque de riso
+Hiccups|Hipo|Singhiozzo|Schluckauf|Soluços
+Stage fright|Miedo escénico|Ansia da palcoscenico|Lampenfieber|Nervosismo
+Jet lag|Jet lag|Jet lag|Jetlag|Jet lag
+Hangover|Resaca|Postumi della sbornia|Kater|Ressaca
+Diet|Dieta|Dieta|Diät|Dieta
+Bet|Apuesta|Scommessa|Wette|Aposta
+Lie|Mentira|Bugia|Lüge|Mentira
+Scooter|Patinete|Monopattino|Tretroller|Trotinete
+Hot-air balloon|Globo aerostático|Mongolfiera|Heißluftballon|Balão de ar quente
+Submarine|Submarino|Sottomarino|U-Boot|Submarino
+Cable car|Teleférico|Funivia|Seilbahn|Teleférico
+Caravan|Caravana|Roulotte|Wohnwagen|Caravana
+Limousine|Limusina|Limousine|Limousine|Limusina
+Digger|Excavadora|Escavatore|Bagger|Escavadora
+Pedalo|Hidropedal|Pedalò|Tretboot|Gaivota a pedais
+Gondola|Góndola|Gondola|Gondel|Gôndola
+Wheelchair|Silla de ruedas|Sedia a rotelle|Rollstuhl|Cadeira de rodas
+Pushchair|Cochecito de bebé|Passeggino|Kinderwagen|Carrinho de bebé
+Tricycle|Triciclo|Triciclo|Dreirad|Triciclo
+Ambulance|Ambulancia|Ambulanza|Krankenwagen|Ambulância
+Airship|Dirigible|Dirigibile|Zeppelin|Dirigível
+Trailer|Remolque|Rimorchio|Anhänger|Reboque
+Platypus|Ornitorrinco|Ornitorinco|Schnabeltier|Ornitorrinco
+Armadillo|Armadillo|Armadillo|Gürteltier|Tatu
+Skunk|Mofeta|Puzzola|Stinktier|Doninha-fedorenta
+Lobster|Bogavante|Astice|Hummer|Lavagante
+Ladybird|Mariquita|Coccinella|Marienkäfer|Joaninha
+Parrot|Loro|Pappagallo|Papagei|Papagaio
+Mammoth|Mamut|Mammut|Mammut|Mamute
+Meerkat|Suricata|Suricato|Erdmännchen|Suricata
+Beaver|Castor|Castoro|Biber|Castor
+Llama|Llama|Lama|Lama|Lama
+Hyena|Hiena|Iena|Hyäne|Hiena
+Koala|Koala|Koala|Koala|Coala
+Dromedary|Dromedario|Dromedario|Dromedar|Dromedário
+Dragonfly|Libélula|Libellula|Libelle|Libélula
+Hamster|Hámster|Criceto|Hamster|Hamster
+Wizard of Oz|Mago de Oz|Mago di Oz|Zauberer von Oz|Feiticeiro de Oz
+Puss in Boots|Gato con botas|Gatto con gli stivali|Der gestiefelte Kater|Gato das Botas
+Bluebeard|Barba Azul|Barbablù|Blaubart|Barba-Azul
+Pinocchio|Pinocho|Pinocchio|Pinocchio|Pinóquio
+Peter Pan|Peter Pan|Peter Pan|Peter Pan|Peter Pan
+Aladdin|Aladino|Aladino|Aladdin|Aladino
+Merlin|Merlín|Merlino|Merlin|Merlim
+Robinson Crusoe|Robinson Crusoe|Robinson Crusoe|Robinson Crusoe|Robinson Crusoé
+D'Artagnan|D'Artagnan|D'Artagnan|D'Artagnan|D'Artagnan
+Arsène Lupin|Arsène Lupin|Arsenio Lupin|Arsène Lupin|Arsène Lupin
+Louis XIV|Luis XIV|Luigi XIV|Ludwig XIV.|Luís XIV
+Joan of Arc|Juana de Arco|Giovanna d'Arco|Johanna von Orléans|Joana d'Arc
+Marie Curie|Marie Curie|Marie Curie|Marie Curie|Marie Curie
+Vercingetorix|Vercingétorix|Vercingetorige|Vercingetorix|Vercingétorix
+Leonardo da Vinci|Leonardo da Vinci|Leonardo da Vinci|Leonardo da Vinci|Leonardo da Vinci
+Ham and cheese toastie|Sándwich mixto|Toast al prosciutto|Schinken-Käse-Toast|Tosta mista
+Ratatouille|Ratatouille|Ratatouille|Ratatouille|Ratatouille
+Chocolate mousse|Mousse de chocolate|Mousse al cioccolato|Schokoladenmousse|Mousse de chocolate
+Sauerkraut|Chucrut|Crauti|Sauerkraut|Chucrute
+Guacamole|Guacamole|Guacamole|Guacamole|Guacamole
+Boiled egg|Huevo pasado por agua|Uovo alla coque|Weichgekochtes Ei|Ovo quente
+Ketchup|Kétchup|Ketchup|Ketchup|Ketchup
+Popcorn|Palomitas|Popcorn|Popcorn|Pipocas
+Omelette|Tortilla|Frittata|Omelett|Omelete
+Camembert|Camembert|Camembert|Camembert|Camembert
+Soufflé|Suflé|Soufflé|Soufflé|Soufflé
+Gherkin|Pepinillo|Cetriolino|Essiggurke|Pickle
+Salad dressing|Vinagreta|Vinaigrette|Salatsoße|Vinagrete
+Twelfth Night cake|Roscón de Reyes|Torta dei re|Dreikönigskuchen|Bolo-rei
+Wasabi|Wasabi|Wasabi|Wasabi|Wasabi
+Scarecrow|Espantapájaros|Spaventapasseri|Vogelscheuche|Espantalho
+Weathervane|Veleta|Banderuola|Wetterhahn|Cata-vento
+Lightning rod|Pararrayos|Parafulmine|Blitzableiter|Para-raios
+Flashing light|Luz giratoria|Lampeggiante|Blaulicht|Luz rotativa
+Tape measure|Cinta métrica|Metro a nastro|Maßband|Fita métrica
+Drill|Taladro|Trapano|Bohrmaschine|Berbequim
+Rear-view mirror|Retrovisor|Specchietto retrovisore|Rückspiegel|Retrovisor
+Pressure cooker|Olla a presión|Pentola a pressione|Schnellkochtopf|Panela de pressão
+Windscreen wiper|Limpiaparabrisas|Tergicristallo|Scheibenwischer|Limpa-para-brisas
+Thermometer|Termómetro|Termometro|Thermometer|Termómetro
+Stethoscope|Estetoscopio|Stetoscopio|Stethoskop|Estetoscópio
+Trombone|Trombón|Trombone|Posaune|Trombone
+Stapler|Grapadora|Spillatrice|Tacker|Agrafador
+Boomerang|Bumerán|Boomerang|Bumerang|Bumerangue
+Kaleidoscope|Caleidoscopio|Caleidoscopio|Kaleidoskop|Caleidoscópio
+Undertaker|Sepulturero|Becchino|Bestatter|Cangalheiro
+Tightrope walker|Funambulista|Funambolo|Seiltänzer|Funâmbulo
+Stuntman|Especialista de cine|Cascatore|Stuntman|Duplo de cinema
+Understudy|Doble de actor|Controfigura|Double|Substituto
+Mannequin|Maniquí|Manichino|Schaufensterpuppe|Manequim
+Referee|Árbitro|Arbitro|Schiedsrichter|Árbitro
+Surgeon|Cirujano|Chirurgo|Chirurg|Cirurgião
+Glass blower|Soplador de vidrio|Soffiatore di vetro|Glasbläser|Soprador de vidro
+Chimney sweep|Deshollinador|Spazzacamino|Schornsteinfeger|Limpa-chaminés
+Croupier|Crupier|Croupier|Croupier|Croupier
+Bodyguard|Guardaespaldas|Guardia del corpo|Leibwächter|Guarda-costas
+Flight attendant|Auxiliar de vuelo|Assistente di volo|Flugbegleiter|Comissário de bordo
+Bin man|Basurero|Netturbino|Müllmann|Homem do lixo
+Notary|Notario|Notaio|Notar|Notário
+Plumber|Fontanero|Idraulico|Klempner|Canalizador
+April Fool's joke|Broma de los Inocentes|Pesce d'aprile|Aprilscherz|Mentira de 1 de abril
+Car boot sale|Mercadillo|Mercatino dell'usato|Flohmarkt|Feira da ladra
+Stag night|Despedida de soltero|Addio al celibato|Junggesellenabschied|Despedida de solteiro
+Masked ball|Baile de máscaras|Ballo in maschera|Maskenball|Baile de máscaras
+House-warming|Fiesta de inauguración|Festa di inaugurazione della casa|Einweihungsparty|Festa de inauguração da casa
+Postcard|Postal|Cartolina|Postkarte|Postal
+Queue|Cola de espera|Fila|Warteschlange|Fila de espera
+Oversleeping|Quedarse dormido|Sveglia non suonata|Verschlafen|Despertador que não tocou
+Forgotten password|Contraseña olvidada|Password dimenticata|Vergessenes Passwort|Palavra-passe esquecida
+Missed call|Llamada perdida|Chiamata persa|Verpasster Anruf|Chamada perdida
+Summer camp|Campamento de verano|Campo estivo|Ferienlager|Campo de férias
+Lucky charm|Amuleto de la suerte|Portafortuna|Glücksbringer|Amuleto da sorte
+Musical chairs|Juego de las sillas|Gioco delle sedie|Reise nach Jerusalem|Jogo das cadeiras
+Pillow fight|Guerra de almohadas|Battaglia di cuscini|Kissenschlacht|Luta de almofadas
+Class photo|Foto de clase|Foto di classe|Klassenfoto|Fotografia de turma

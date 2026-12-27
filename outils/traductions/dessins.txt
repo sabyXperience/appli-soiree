@@ -1,0 +1,166 @@
+Sirène|Mermaid|Sirena|Sirena|Meerjungfrau|Sereia
+Fusée|Rocket|Cohete|Razzo|Rakete|Foguetão
+Bonhomme de neige|Snowman|Muñeco de nieve|Pupazzo di neve|Schneemann|Boneco de neve
+Baignoire|Bathtub|Bañera|Vasca da bagno|Badewanne|Banheira
+Tente|Tent|Tienda de campaña|Tenda|Zelt|Tenda
+Ananas|Pineapple|Piña|Ananas|Ananas|Ananás
+Robot|Robot|Robot|Robot|Roboter|Robô
+Phare|Lighthouse|Faro|Faro|Leuchtturm|Farol
+Lampe|Lamp|Lámpara|Lampada|Lampe|Candeeiro
+Araignée|Spider|Araña|Ragno|Spinne|Aranha
+Arc-en-ciel|Rainbow|Arcoíris|Arcobaleno|Regenbogen|Arco-íris
+Montagne|Mountain|Montaña|Montagna|Berg|Montanha
+Moulin|Windmill|Molino|Mulino|Windmühle|Moinho
+Couronne|Crown|Corona|Corona|Krone|Coroa
+Échelle|Ladder|Escalera de mano|Scala a pioli|Leiter|Escadote
+Hibou|Owl|Búho|Gufo|Eule|Coruja
+Ciseaux|Scissors|Tijeras|Forbici|Schere|Tesoura
+Balançoire|Swing|Columpio|Altalena|Schaukel|Baloiço
+Glace|Ice cream|Helado|Gelato|Eis|Gelado
+Ballon|Ball|Pelota|Palla|Ball|Bola
+Marteau|Hammer|Martillo|Martello|Hammer|Martelo
+Pyramide|Pyramid|Pirámide|Piramide|Pyramide|Pirâmide
+Canard|Duck|Pato|Anatra|Ente|Pato
+Tasse|Cup|Taza|Tazza|Tasse|Chávena
+Igloo|Igloo|Iglú|Igloo|Iglu|Iglu
+Éléphant|Elephant|Elefante|Elefante|Elefant|Elefante
+Banane|Banana|Plátano|Banana|Banane|Banana
+Champignon|Mushroom|Seta|Fungo|Pilz|Cogumelo
+Moustache|Moustache|Bigote|Baffi|Schnurrbart|Bigode
+Serpent|Snake|Serpiente|Serpente|Schlange|Cobra
+Hamburger|Hamburger|Hamburguesa|Hamburger|Hamburger|Hambúrguer
+Bateau|Boat|Barco|Barca|Boot|Barco
+Télévision|Television|Televisión|Televisione|Fernseher|Televisão
+Pont|Bridge|Puente|Ponte|Brücke|Ponte
+Poubelle|Dustbin|Cubo de basura|Bidone della spazzatura|Mülleimer|Caixote do lixo
+Trompette|Trumpet|Trompeta|Tromba|Trompete|Trompete
+Carotte|Carrot|Zanahoria|Carota|Karotte|Cenoura
+Vache|Cow|Vaca|Mucca|Kuh|Vaca
+Palmier|Palm tree|Palmera|Palma|Palme|Palmeira
+Ampoule|Light bulb|Bombilla|Lampadina|Glühbirne|Lâmpada
+Cheminée|Chimney|Chimenea|Camino|Schornstein|Chaminé
+Cadeau|Present|Regalo|Regalo|Geschenk|Presente
+Camion|Lorry|Camión|Camion|Lastwagen|Camião
+Tracteur|Tractor|Tractor|Trattore|Traktor|Trator
+Épée|Sword|Espada|Spada|Schwert|Espada
+Livre|Book|Libro|Libro|Buch|Livro
+Nuage|Cloud|Nube|Nuvola|Wolke|Nuvem
+Fraise|Strawberry|Fresa|Fragola|Erdbeere|Morango
+Souris|Mouse|Ratón|Topo|Maus|Rato
+Extraterrestre|Alien|Extraterrestre|Extraterrestre|Außerirdischer|Extraterrestre
+Baleine|Whale|Ballena|Balena|Wal|Baleia
+Téléphone|Telephone|Teléfono|Telefono|Telefon|Telefone
+Mouton|Sheep|Oveja|Pecora|Schaf|Ovelha
+Maison|House|Casa|Casa|Haus|Casa
+Étoile de mer|Starfish|Estrella de mar|Stella marina|Seestern|Estrela-do-mar
+Ancre|Anchor|Ancla|Ancora|Anker|Âncora
+Cerise|Cherry|Cereza|Ciliegia|Kirsche|Cereja
+Pastèque|Watermelon|Sandía|Anguria|Wassermelone|Melancia
+Aubergine|Aubergine|Berenjena|Melanzana|Aubergine|Beringela
+Raisin|Grapes|Uvas|Uva|Weintrauben|Uvas
+Œuf|Egg|Huevo|Uovo|Ei|Ovo
+Sucette|Lollipop|Piruleta|Lecca-lecca|Lutscher|Chupa-chupa
+Théière|Teapot|Tetera|Teiera|Teekanne|Bule de chá
+Casserole|Saucepan|Cazo|Pentola|Kochtopf|Tacho
+Couteau|Knife|Cuchillo|Coltello|Messer|Faca
+Bouteille|Bottle|Botella|Bottiglia|Flasche|Garrafa
+Parasol|Beach umbrella|Sombrilla|Ombrellone|Sonnenschirm|Guarda-sol
+Seau|Bucket|Cubo|Secchio|Eimer|Balde
+Pelle|Shovel|Pala|Pala|Schaufel|Pá
+Râteau|Rake|Rastrillo|Rastrello|Rechen|Ancinho
+Arrosoir|Watering can|Regadera|Annaffiatoio|Gießkanne|Regador
+Scie|Saw|Sierra|Sega|Säge|Serrote
+Tournevis|Screwdriver|Destornillador|Cacciavite|Schraubenzieher|Chave de fendas
+Pinceau|Paintbrush|Pincel|Pennello|Pinsel|Pincel
+Crayon|Pencil|Lápiz|Matita|Bleistift|Lápis
+Règle|Ruler|Regla|Righello|Lineal|Régua
+Cartable|Schoolbag|Cartera escolar|Cartella|Schulranzen|Pasta da escola
+Globe|Globe|Globo terráqueo|Mappamondo|Globus|Globo terrestre
+Microscope|Microscope|Microscopio|Microscopio|Mikroskop|Microscópio
+Tambour|Drum|Tambor|Tamburo|Trommel|Tambor
+Piano|Piano|Piano|Pianoforte|Klavier|Piano
+Micro|Microphone|Micrófono|Microfono|Mikrofon|Microfone
+Casque|Helmet|Casco|Casco|Helm|Capacete
+Manette|Game controller|Mando de consola|Joypad|Spielcontroller|Comando de consola
+Réveil|Alarm clock|Despertador|Sveglia|Wecker|Despertador
+Bague|Ring|Anillo|Anello|Ring|Anel
+Botte|Boot|Bota|Stivale|Stiefel|Bota
+Robe|Dress|Vestido|Vestito|Kleid|Vestido
+Bikini|Bikini|Bikini|Bikini|Bikini|Biquíni
+Couche|Nappy|Pañal|Pannolino|Windel|Fralda
+Biberon|Baby bottle|Biberón|Biberon|Babyflasche|Biberão
+Berceau|Cradle|Cuna|Culla|Wiege|Berço
+Fauteuil|Armchair|Sillón|Poltrona|Sessel|Poltrona
+Escalier|Stairs|Escaleras|Scale|Treppe|Escadas
+Porte|Door|Puerta|Porta|Tür|Porta
+Toilettes|Toilet|Váter|Gabinetto|Toilette|Sanita
+Savon|Soap|Jabón|Sapone|Seife|Sabonete
+Peigne|Comb|Peine|Pettine|Kamm|Pente
+Rouge à lèvres|Lipstick|Pintalabios|Rossetto|Lippenstift|Batom
+Bombe|Bomb|Bomba|Bomba|Bombe|Bomba
+Canon|Cannon|Cañón|Cannone|Kanone|Canhão
+Bouclier|Shield|Escudo|Scudo|Schild|Escudo
+Casque de chevalier|Knight's helmet|Yelmo de caballero|Elmo da cavaliere|Ritterhelm|Elmo de cavaleiro
+Ange|Angel|Ángel|Angelo|Engel|Anjo
+Diable|Devil|Diablo|Diavolo|Teufel|Diabo
+Pêcheur|Fisherman|Pescador|Pescatore|Fischer|Pescador
+Cygne|Swan|Cisne|Cigno|Schwan|Cisne
+Panda|Panda|Panda|Panda|Panda|Panda
+Zèbre|Zebra|Cebra|Zebra|Zebra|Zebra
+Rhinocéros|Rhinoceros|Rinoceronte|Rinoceronte|Nashorn|Rinoceronte
+Chameau|Camel|Camello|Cammello|Kamel|Camelo
+Crabe|Crab|Cangrejo|Granchio|Krabbe|Caranguejo
+Dauphin|Dolphin|Delfín|Delfino|Delfin|Golfinho
+Mouche|Fly|Mosca|Mosca|Fliege|Mosca
+Ver de terre|Earthworm|Lombriz|Lombrico|Regenwurm|Minhoca
+Toile d'araignée|Spider web|Telaraña|Ragnatela|Spinnennetz|Teia de aranha
+Os|Bone|Hueso|Osso|Knochen|Osso
+Cœur|Heart|Corazón|Cuore|Herz|Coração
+Œil|Eye|Ojo|Occhio|Auge|Olho
+Oreille|Ear|Oreja|Orecchio|Ohr|Orelha
+Pied|Foot|Pie|Piede|Fuß|Pé
+Dent|Tooth|Diente|Dente|Zahn|Dente
+Éclair|Lightning|Relámpago|Fulmine|Blitz|Relâmpago
+Tornade|Tornado|Tornado|Tornado|Tornado|Tornado
+Île déserte|Desert island|Isla desierta|Isola deserta|Einsame Insel|Ilha deserta
+Feu de camp|Campfire|Hoguera|Falò|Lagerfeuer|Fogueira
+Pont-levis|Drawbridge|Puente levadizo|Ponte levatoio|Zugbrücke|Ponte levadiça
+Gratte-ciel|Skyscraper|Rascacielos|Grattacielo|Wolkenkratzer|Arranha-céus
+Église|Church|Iglesia|Chiesa|Kirche|Igreja
+Feu rouge|Traffic light|Semáforo|Semaforo|Ampel|Semáforo
+os|bones|huesos|ossa|Knochen|ossos
+touches|keys|teclas|tasti|Tasten|teclas
+mètres|metres|metros|metri|Meter|metros
+secondes|seconds|segundos|secondi|Sekunden|segundos
+minutes|minutes|minutos|minuti|Minuten|minutos
+kilomètres|kilometres|kilómetros|chilometri|Kilometer|quilómetros
+dominos|dominoes|fichas|tessere|Steine|peças
+points|dots|puntos|punti|Punkte|pontos
+départements|departments|departamentos|dipartimenti|Départements|departamentos
+États|states|Estados|Stati|Staaten|Estados
+degrés|degrees|grados|gradi|Grad|graus
+cordes|strings|cuerdas|corde|Saiten|cordas
+carrés|squares|cuadrados|quadratini|Felder|quadrados
+cases|spaces|casillas|caselle|Felder|casas
+jours|days|días|giorni|Tage|dias
+lettres|letters|letras|lettere|Buchstaben|letras
+jetons|tiles|fichas|lettere|Steine|peças
+centimètres|centimetres|centímetros|centimetri|Zentimeter|centímetros
+ans|years|años|anni|Jahre|anos
+cartes|cards|cartas|carte|Karten|cartas
+heures|hours|horas|ore|Stunden|horas
+dents|teeth|dientes|denti|Zähne|dentes
+mois|months|meses|mesi|Monate|meses
+éléments|elements|elementos|elementi|Elemente|elementos
+numéros|numbers|números|numeri|Zahlen|números
+pièces|pieces|piezas|pezzi|Figuren|peças
+marches|steps|escalones|gradini|Stufen|degraus
+millions de km|million km|millones de km|milioni di km|Millionen km|milhões de km
+grammes|grams|gramos|grammi|Gramm|gramas
+pays|countries|países|paesi|Länder|países
+cantons|cantons|cantones|cantoni|Kantone|cantões
+régions|regions|regiones|regioni|Regionen|regiões
+chromosomes|chromosomes|cromosomas|cromosomi|Chromosomen|cromossomas
+hertz|hertz|hercios|hertz|Hertz|hertz
+bouteilles|bottles|botellas|bottiglie|Flaschen|garrafas
+caractères|characters|caracteres|caratteri|Zeichen|caracteres

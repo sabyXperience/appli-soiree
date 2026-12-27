@@ -1,0 +1,142 @@
+Freezing|Helado|Gelido|Eiskalt|Gelado
+Scorching|Ardiente|Bollente|Glühend heiß|A escaldar
+Useless|Inútil|Inutile|Nutzlos|Inútil
+Essential|Indispensable|Indispensabile|Unentbehrlich|Indispensável
+Boring|Aburrido|Noioso|Langweilig|Aborrecido
+Exciting|Apasionante|Appassionante|Spannend|Apaixonante
+Easy to do|Fácil de hacer|Facile da fare|Leicht zu machen|Fácil de fazer
+Impossible to do|Imposible de hacer|Impossibile da fare|Unmöglich zu machen|Impossível de fazer
+Cheap|Barato|Economico|Billig|Barato
+Overpriced|Carísimo|Carissimo|Unbezahlbar|Caríssimo
+Silent|Silencioso|Silenzioso|Still|Silencioso
+Deafening|Ensordecedor|Assordante|Ohrenbetäubend|Ensurdecedor
+Bad present|Mal regalo|Brutto regalo|Schlechtes Geschenk|Mau presente
+Perfect present|Regalo perfecto|Regalo perfetto|Perfektes Geschenk|Presente perfeito
+Old-fashioned|Pasado de moda|Fuori moda|Altmodisch|Fora de moda
+Trendy|De moda|Alla moda|Angesagt|Na moda
+Mild|Muy suave|Delicato|Ganz mild|Muito suave
+Very spicy|Muy picante|Molto piccante|Sehr scharf|Muito picante
+Tiny|Minúsculo|Minuscolo|Winzig|Minúsculo
+Gigantic|Gigantesco|Gigantesco|Riesig|Gigantesco
+Harmless|Sin peligro|Senza pericolo|Harmlos|Sem perigo
+Very dangerous|Muy peligroso|Molto pericoloso|Sehr gefährlich|Muito perigoso
+Ugly animal|Animal feo|Animale brutto|Hässliches Tier|Animal feio
+Beautiful animal|Animal precioso|Animale magnifico|Wunderschönes Tier|Animal lindíssimo
+Sad meal|Plato triste|Piatto triste|Trauriges Essen|Prato triste
+Feast|Plato de fiesta|Piatto da festa|Festessen|Prato de festa
+Smells bad|Huele mal|Puzza|Riecht schlecht|Cheira mal
+Smells great|Huele muy bien|Profuma|Riecht sehr gut|Cheira muito bem
+Slow|Lento|Lento|Langsam|Lento
+Fast|Rápido|Veloce|Schnell|Rápido
+Film to avoid|Película que evitar|Film da evitare|Film zum Vergessen|Filme a evitar
+Cult film|Película de culto|Film cult|Kultfilm|Filme de culto
+Relaxed job|Trabajo tranquilo|Mestiere tranquillo|Entspannter Beruf|Profissão tranquila
+Stressful job|Trabajo estresante|Mestiere stressante|Stressiger Beruf|Profissão stressante
+Bad habit|Mala costumbre|Cattiva abitudine|Schlechte Angewohnheit|Mau hábito
+Good habit|Buena costumbre|Buona abitudine|Gute Angewohnheit|Bom hábito
+Not funny|Sin gracia|Non divertente|Nicht lustig|Sem graça
+Hilarious|Graciosísimo|Esilarante|Zum Totlachen|Hilariante
+For children|Para niños|Per bambini|Für Kinder|Para crianças
+For adults|Para adultos|Per adulti|Für Erwachsene|Para adultos
+Light|Ligero|Leggero|Leicht im Gewicht|Leve
+Very heavy|Muy pesado|Molto pesante|Sehr schwer|Muito pesado
+Rare|Raro|Raro|Selten|Raro
+Everywhere|En todas partes|Ovunque|Überall|Em todo o lado
+Not scary|No da miedo|Non fa paura|Nicht gruselig|Não mete medo
+Terrifying|Terrorífico|Terrificante|Furchterregend|Aterrador
+Bad superpower|Mal superpoder|Pessimo superpotere|Schlechte Superkraft|Mau superpoder
+Brilliant superpower|Superpoder genial|Superpotere geniale|Geniale Superkraft|Superpoder genial
+Worst holiday|Peores vacaciones|Vacanze da incubo|Schlimmster Urlaub|Piores férias
+Dream holiday|Vacaciones de ensueño|Vacanze da sogno|Traumurlaub|Férias de sonho
+Eaten with your hands|Se come con las manos|Si mangia con le mani|Isst man mit den Händen|Come-se com as mãos
+Eaten with cutlery|Se come con cubiertos|Si mangia con le posate|Isst man mit Besteck|Come-se com talheres
+Fragile|Frágil|Fragile|Zerbrechlich|Frágil
+Unbreakable|Irrompible|Infrangibile|Unzerbrechlich|Inquebrável
+Forgotten tomorrow|Olvidado mañana|Dimenticato domani|Morgen vergessen|Esquecido amanhã
+Memory for life|Recuerdo para toda la vida|Ricordo per la vita|Erinnerung fürs Leben|Recordação para a vida
+Morning|Mañana|Mattina|Morgen|Manhã
+Evening|Noche|Sera|Abend|Noite
+Rude|Maleducado|Maleducato|Unhöflich|Mal-educado
+Very polite|Muy educado|Molto educato|Sehr höflich|Muito educado
+As old as time|Viejo como el mundo|Vecchio come il mondo|Uralt|Velho como o mundo
+Brand new|Muy reciente|Recentissimo|Brandneu|Muito recente
+Pleasant sound|Ruido agradable|Rumore piacevole|Angenehmes Geräusch|Som agradável
+Unbearable noise|Ruido insoportable|Rumore insopportabile|Unerträglicher Lärm|Barulho insuportável
+Simple|Sencillo|Semplice|Einfach|Simples
+Complicated|Complicado|Complicato|Kompliziert|Complicado
+Not romantic|Nada romántico|Per niente romantico|Unromantisch|Nada romântico
+Very romantic|Muy romántico|Molto romantico|Sehr romantisch|Muito romântico
+Soft|Blando|Molle|Weich|Mole
+Hard|Duro|Duro|Hart|Duro
+Kind|Bueno|Buono|Nett|Bom
+Nasty|Malo|Cattivo|Böse|Mau
+Sweet|Dulce|Dolce|Süß|Doce
+Salty|Salado|Salato|Salzig|Salgado
+Little noise|Ruidito|Piccolo rumore|Kleines Geräusch|Barulhinho
+Huge racket|Gran estruendo|Gran baccano|Riesenkrach|Grande barulheira
+Done alone|Se hace a solas|Si fa da soli|Macht man allein|Faz-se sozinho
+Done in a group|Se hace en grupo|Si fa in gruppo|Macht man in der Gruppe|Faz-se em grupo
+For summer|Para el verano|Per l'estate|Für den Sommer|Para o verão
+For winter|Para el invierno|Per l'inverno|Für den Winter|Para o inverno
+Bad excuse|Mala excusa|Pessima scusa|Schlechte Ausrede|Má desculpa
+Perfect excuse|Excusa perfecta|Scusa perfetta|Perfekte Ausrede|Desculpa perfeita
+Discreet|Discreto|Discreto|Unauffällig|Discreto
+Flashy|Muy llamativo|Molto vistoso|Sehr auffällig|Muito vistoso
+Natural|Natural|Naturale|Natürlich|Natural
+Artificial|Artificial|Artificiale|Künstlich|Artificial
+Quickly done|Se hace enseguida|Si fa in un attimo|Schnell erledigt|Faz-se depressa
+Endless|Interminable|Interminabile|Endlos|Interminável
+Underrated|Infravalorado|Sottovalutato|Unterschätzt|Subestimado
+Overrated|Sobrevalorado|Sopravvalutato|Überschätzt|Sobrestimado
+Healthy|Sano|Sano|Gesund|Saudável
+Bad for your health|Malo para la salud|Fa male alla salute|Schlecht für die Gesundheit|Mau para a saúde
+Clean|Limpio|Pulito|Sauber|Limpo
+Disgusting|Asqueroso|Disgustoso|Ekelhaft|Nojento
+Makes you sad|Pone triste|Rende tristi|Macht traurig|Deixa triste
+Makes you happy|Hace feliz|Rende felici|Macht glücklich|Deixa feliz
+Rare first name|Nombre raro|Nome raro|Seltener Vorname|Nome raro
+Very common first name|Nombre muy común|Nome molto comune|Sehr häufiger Vorname|Nome muito comum
+Easy to draw|Fácil de dibujar|Facile da disegnare|Leicht zu zeichnen|Fácil de desenhar
+Impossible to draw|Imposible de dibujar|Impossibile da disegnare|Unmöglich zu zeichnen|Impossível de desenhar
+Restful|Relajante|Riposante|Erholsam|Repousante
+Exhausting|Agotador|Sfiancante|Anstrengend|Esgotante
+Used only once|Solo sirve una vez|Serve una volta sola|Nur einmal brauchbar|Só serve uma vez
+Lasts a lifetime|Dura toda la vida|Dura tutta la vita|Hält ein Leben lang|Dura a vida toda
+Quiet town|Ciudad tranquila|Città tranquilla|Ruhige Stadt|Cidade calma
+Hectic city|Ciudad ajetreada|Città frenetica|Hektische Stadt|Cidade agitada
+Present for an enemy|Regalo para un enemigo|Regalo per un nemico|Geschenk für einen Feind|Presente para um inimigo
+Present for a friend|Regalo para un amigo|Regalo per un amico|Geschenk für einen Freund|Presente para um amigo
+No big deal|No es grave|Niente di grave|Nicht schlimm|Nada de grave
+Catastrophic|Catastrófico|Catastrofico|Katastrophal|Catastrófico
+Song to sleep to|Canción para dormir|Canzone per dormire|Lied zum Einschlafen|Canção para dormir
+Song to dance to|Canción para bailar|Canzone per ballare|Lied zum Tanzen|Canção para dançar
+You can say it to a child|Se le dice a un niño|Si dice a un bambino|Sagt man zu einem Kind|Diz-se a uma criança
+You can't say it to a child|No se le dice a un niño|Non si dice a un bambino|Sagt man nicht zu einem Kind|Não se diz a uma criança
+Easy to hide|Fácil de esconder|Facile da nascondere|Leicht zu verstecken|Fácil de esconder
+Impossible to hide|Imposible de esconder|Impossibile da nascondere|Unmöglich zu verstecken|Impossível de esconder
+Stupid animal|Animal tonto|Animale stupido|Dummes Tier|Animal pateta
+Very clever animal|Animal muy listo|Animale molto furbo|Sehr schlaues Tier|Animal muito esperto
+Dry|Seco|Asciutto|Trocken|Seco
+Soaked|Empapado|Fradicio|Klatschnass|Encharcado
+Bad first date|Mala primera cita|Pessimo primo appuntamento|Schlechtes erstes Date|Mau primeiro encontro
+Perfect first date|Primera cita perfecta|Primo appuntamento perfetto|Perfektes erstes Date|Primeiro encontro perfeito
+Down-to-earth|Terrenal|Terra terra|Bodenständig|Terra a terra
+Magical|Mágico|Magico|Magisch|Mágico
+Weird|Raro y extraño|Strano|Seltsam|Esquisito
+Perfectly normal|Totalmente normal|Del tutto normale|Ganz normal|Totalmente normal
+Small treat|Pequeño placer|Piccolo piacere|Kleine Freude|Pequeno prazer
+Great luxury|Gran lujo|Gran lusso|Großer Luxus|Grande luxo
+Done sitting down|Se hace sentado|Si fa da seduti|Macht man im Sitzen|Faz-se sentado
+Done standing up|Se hace de pie|Si fa in piedi|Macht man im Stehen|Faz-se de pé
+Easy to steal|Fácil de robar|Facile da rubare|Leicht zu stehlen|Fácil de roubar
+Impossible to steal|Imposible de robar|Impossibile da rubare|Unmöglich zu stehlen|Impossível de roubar
+Reassuring|Tranquilizador|Rassicurante|Beruhigend|Tranquilizador
+Worrying|Inquietante|Inquietante|Beunruhigend|Inquietante
+Straight|Recto|Dritto|Gerade|Direito
+Crooked|Torcido|Storto|Krumm|Torto
+Nobody knows it|Nadie lo conoce|Nessuno lo conosce|Kennt niemand|Ninguém conhece
+Everyone knows it|Todos lo conocen|Tutti lo conoscono|Kennt jeder|Toda a gente conhece
+Sticky|Pegajoso|Appiccicoso|Klebrig|Pegajoso
+Slippery|Resbaladizo|Scivoloso|Rutschig|Escorregadio
+Bad name for a dog|Mal nombre de perro|Pessimo nome per un cane|Schlechter Hundename|Mau nome para cão
+Perfect name for a dog|Nombre de perro perfecto|Nome perfetto per un cane|Perfekter Hundename|Nome perfeito para cão

@@ -1,6 +1,7 @@
 // Le téléphone de l'hôte fait tourner la partie : il reçoit les actions, calcule,
 // et envoie à chaque joueur SA vue (personne ne reçoit les secrets des autres).
 import { COULEURS } from './couleurs.js';
+import { LANGUES } from './langue.js';
 import { tirer } from './memoire.js';
 import { AMBIANCES } from './musique.js';
 import { JEUX, minimum } from './jeux/index.js';
@@ -26,7 +27,7 @@ export function creerHote(salon, maintenant, publier) {
 
   function vue(i) {
     const v = {
-      code: S.code, phase: S.phase, jeu: S.jeu, reglages: S.reglages, moi: i, hote: i === 0, musique: S.musique || 'aucune', bruits: S.bruits !== false, tele: S.ecrans.some(id => maintenant() - (vues[id] ?? 0) < ABSENT),
+      code: S.code, phase: S.phase, jeu: S.jeu, reglages: S.reglages, moi: i, hote: i === 0, musique: S.musique || 'aucune', bruits: S.bruits !== false, langue: S.langue || 'fr', tele: S.ecrans.some(id => maintenant() - (vues[id] ?? 0) < ABSENT),
       joueurs: S.joueurs.map(p => ({ nom: p.nom, c: p.couleur, score: p.score, la: actif(p) })),
     };
     if (S.phase !== 'salon') {
@@ -82,6 +83,7 @@ export function creerHote(salon, maintenant, publier) {
     if (m.t === 'creature') { if (S.phase !== 'jeu' && libre(m.c, j)) { j.couleur = COULEURS[m.c]; diffuser(); } return; }
     if (!hote) return;
     if (m.t === 'choisir' && S.phase !== 'jeu' && JEUX[m.jeu]) { S.jeu = m.jeu; S.reglages = defauts(m.jeu); S.phase = 'salon'; }
+    else if (m.t === 'langue' && LANGUES[m.v]) S.langue = m.v;
     else if (m.t === 'bruits') S.bruits = !!m.v;
     else if (m.t === 'musique' && AMBIANCES.some(a => a[0] === m.v)) S.musique = m.v;
     else if (m.t === 'regler' && S.phase === 'salon' && J().reglages?.[m.k]?.choix.some(c => c[0] === m.v)) S.reglages[m.k] = m.v;

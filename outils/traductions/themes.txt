@@ -1,0 +1,100 @@
+A red fruit|Una fruta roja|Un frutto rosso|Eine rote Frucht|Um fruto vermelho
+A farm animal|Un animal de granja|Un animale della fattoria|Ein Bauernhoftier|Um animal da quinta
+A hot country|Un país donde hace calor|Un paese dove fa caldo|Ein heißes Land|Um país onde faz calor
+An ice cream flavour|Un sabor de helado|Un gusto di gelato|Eine Eissorte|Um sabor de gelado
+Something you take to the beach|Algo que se lleva a la playa|Una cosa che si porta in spiaggia|Etwas, das man an den Strand mitnimmt|Uma coisa que se leva para a praia
+A dangerous job|Un oficio peligroso|Un mestiere pericoloso|Ein gefährlicher Beruf|Uma profissão perigosa
+A superhero|Un superhéroe|Un supereroe|Ein Superheld|Um super-herói
+A pizza topping|Un ingrediente de pizza|Un condimento della pizza|Ein Pizzabelag|Um ingrediente de pizza
+A sport played with a ball|Un deporte que se juega con pelota|Uno sport che si gioca con la palla|Eine Ballsportart|Um desporto que se joga com bola
+A city in Italy|Una ciudad de Italia|Una città d'Italia|Eine Stadt in Italien|Uma cidade de Itália
+A vegetable children hate|Una verdura que odian los niños|Una verdura che i bambini odiano|Ein Gemüse, das Kinder hassen|Um legume que as crianças detestam
+Something that makes noise at night|Algo que hace ruido por la noche|Una cosa che fa rumore di notte|Etwas, das nachts Lärm macht|Uma coisa que faz barulho à noite
+An object in a bathroom|Un objeto del cuarto de baño|Un oggetto in bagno|Ein Gegenstand im Badezimmer|Um objeto da casa de banho
+A scary animal|Un animal que da miedo|Un animale che fa paura|Ein Tier, das Angst macht|Um animal que mete medo
+A car colour|Un color de coche|Un colore di automobile|Eine Autofarbe|Uma cor de carro
+A musical instrument|Un instrumento de música|Uno strumento musicale|Ein Musikinstrument|Um instrumento musical
+Something round|Algo redondo|Una cosa rotonda|Etwas Rundes|Uma coisa redonda
+A Christmas dessert|Un postre de Navidad|Un dolce di Natale|Ein Weihnachtsdessert|Uma sobremesa de Natal
+A means of transport|Un medio de transporte|Un mezzo di trasporto|Ein Verkehrsmittel|Um meio de transporte
+A morning drink|Una bebida de la mañana|Una bevanda del mattino|Ein Morgengetränk|Uma bebida da manhã
+Winter clothing|Una prenda de invierno|Un capo invernale|Ein Winterkleidungsstück|Uma peça de roupa de inverno
+A fairy-tale character|Un personaje de cuento|Un personaggio delle fiabe|Eine Märchenfigur|Uma personagem de conto
+Something you lose all the time|Algo que se pierde siempre|Una cosa che si perde sempre|Etwas, das man ständig verliert|Uma coisa que se perde sempre
+An African animal|Un animal de África|Un animale dell'Africa|Ein Tier aus Afrika|Um animal de África
+An excuse for being late|Una excusa para llegar tarde|Una scusa per arrivare in ritardo|Eine Ausrede fürs Zuspätkommen|Uma desculpa para chegar atrasado
+Something yellow|Algo amarillo|Una cosa gialla|Etwas Gelbes|Uma coisa amarela
+A day of the week|Un día de la semana|Un giorno della settimana|Ein Wochentag|Um dia da semana
+A planet|Un planeta|Un pianeta|Ein Planet|Um planeta
+A cheese|Un queso|Un formaggio|Ein Käse|Um queijo
+Something in a fridge|Algo de la nevera|Una cosa nel frigo|Etwas im Kühlschrank|Uma coisa no frigorífico
+A word that rhymes with cat|Una palabra que rima con gato|Una parola che fa rima con gatto|Ein Wort, das sich auf Maus reimt|Uma palavra que rima com gato
+A birthday present|Un regalo de cumpleaños|Un regalo di compleanno|Ein Geburtstagsgeschenk|Um presente de aniversário
+A part of the face|Una parte de la cara|Una parte del viso|Ein Teil des Gesichts|Uma parte da cara
+A school canteen dish|Un plato de comedor escolar|Un piatto della mensa|Ein Kantinenessen|Um prato de cantina
+Something sticky|Algo que se pega|Una cosa che si appiccica|Etwas, das klebt|Uma coisa que cola
+A dance|Un baile|Un ballo|Ein Tanz|Uma dança
+An insect|Un insecto|Un insetto|Ein Insekt|Um inseto
+A tool|Una herramienta|Un attrezzo|Ein Werkzeug|Uma ferramenta
+Something you do on Sundays|Algo que se hace el domingo|Una cosa che si fa la domenica|Etwas, das man sonntags macht|Uma coisa que se faz ao domingo
+A flower|Una flor|Un fiore|Eine Blume|Uma flor
+A number from 1 to 10|Un número del 1 al 10|Un numero da 1 a 10|Eine Zahl von 1 bis 10|Um número de 1 a 10
+A grandma's first name|Un nombre de abuela|Un nome da nonna|Ein Oma-Vorname|Um nome de avó
+A dog's name|Un nombre de perro|Un nome da cane|Ein Hundename|Um nome de cão
+Something that flies|Algo que vuela|Una cosa che vola|Etwas, das fliegt|Uma coisa que voa
+Something that stings or pricks|Algo que pincha o pica|Una cosa che punge|Etwas, das sticht|Uma coisa que pica
+A famous monument|Un monumento famoso|Un monumento famoso|Ein berühmtes Bauwerk|Um monumento famoso
+A board game|Un juego de mesa|Un gioco da tavolo|Ein Brettspiel|Um jogo de tabuleiro
+Something cold|Algo frío|Una cosa fredda|Etwas Kaltes|Uma coisa fria
+A spice|Una especia|Una spezia|Ein Gewürz|Uma especiaria
+An animal noise|Un sonido de animal|Un verso di animale|Ein Tierlaut|Um som de animal
+Something white|Algo blanco|Una cosa bianca|Etwas Weißes|Uma coisa branca
+A European country|Un país de Europa|Un paese d'Europa|Ein Land in Europa|Um país da Europa
+A French city|Una ciudad de Francia|Una città della Francia|Eine Stadt in Frankreich|Uma cidade de França
+A fish|Un pez|Un pesce|Ein Fisch|Um peixe
+A bird|Un pájaro|Un uccello|Ein Vogel|Uma ave
+A tree|Un árbol|Un albero|Ein Baum|Uma árvore
+Something in a pencil case|Algo que hay en un estuche|Una cosa in un astuccio|Etwas im Federmäppchen|Uma coisa num estojo
+A toy|Un juguete|Un giocattolo|Ein Spielzeug|Um brinquedo
+Something that turns|Algo que gira|Una cosa che gira|Etwas, das sich dreht|Uma coisa que gira
+A car part|Una parte del coche|Una parte dell'automobile|Ein Teil eines Autos|Uma parte de um carro
+A sweet|Un caramelo|Una caramella|Eine Süßigkeit|Uma guloseima
+A cake|Un pastel|Una torta|Ein Kuchen|Um bolo
+A sauce|Una salsa|Una salsa|Eine Soße|Um molho
+Something you eat with your fingers|Algo que se come con los dedos|Una cosa che si mangia con le dita|Etwas, das man mit den Fingern isst|Uma coisa que se come com os dedos
+A winter sport|Un deporte de invierno|Uno sport invernale|Ein Wintersport|Um desporto de inverno
+An Olympic sport|Un deporte olímpico|Uno sport olimpico|Eine olympische Sportart|Um desporto olímpico
+A job with a uniform|Un oficio con uniforme|Un mestiere in uniforme|Ein Beruf mit Uniform|Uma profissão com uniforme
+A school subject|Una asignatura|Una materia scolastica|Ein Schulfach|Uma disciplina da escola
+Something you do before sleeping|Algo que se hace antes de dormir|Una cosa che si fa prima di dormire|Etwas, das man vor dem Schlafen macht|Uma coisa que se faz antes de dormir
+A piece of furniture|Un mueble|Un mobile|Ein Möbelstück|Um móvel
+A room in the house|Una habitación de la casa|Una stanza della casa|Ein Zimmer im Haus|Uma divisão da casa
+A kitchen appliance|Un aparato de cocina|Un elettrodomestico da cucina|Ein Küchengerät|Um aparelho de cozinha
+Something you often break|Algo que se rompe a menudo|Una cosa che si rompe spesso|Etwas, das oft kaputtgeht|Uma coisa que se parte muitas vezes
+A liquid|Un líquido|Un liquido|Eine Flüssigkeit|Um líquido
+Something green|Algo verde|Una cosa verde|Etwas Grünes|Uma coisa verde
+A green vegetable|Una verdura verde|Una verdura verde|Ein grünes Gemüse|Um legume verde
+A pet|Un animal doméstico|Un animale domestico|Ein Haustier|Um animal de estimação
+A sea animal|Un animal marino|Un animale marino|Ein Meerestier|Um animal marinho
+An imaginary creature|Una criatura imaginaria|Una creatura immaginaria|Ein Fabelwesen|Uma criatura imaginária
+A famous villain|Un villano famoso|Un cattivo famoso|Ein berühmter Bösewicht|Um vilão famoso
+A king or a queen|Un rey o una reina|Un re o una regina|Ein König oder eine Königin|Um rei ou uma rainha
+Something shiny|Algo que brilla|Una cosa che brilla|Etwas, das glänzt|Uma coisa que brilha
+Something heavy|Algo pesado|Una cosa pesante|Etwas Schweres|Uma coisa pesada
+Something you give on Valentine's Day|Algo que se regala en San Valentín|Una cosa che si regala a San Valentino|Etwas, das man zum Valentinstag schenkt|Uma coisa que se oferece no Dia dos Namorados
+Something found in a forest|Algo que hay en un bosque|Una cosa che si trova in una foresta|Etwas, das es im Wald gibt|Uma coisa que há numa floresta
+A piece of jewellery|Una joya|Un gioiello|Ein Schmuckstück|Uma joia
+A type of shoe|Un tipo de zapato|Una scarpa|Ein Schuh|Um tipo de calçado
+A fabric|Una tela|Un tessuto|Ein Stoff|Um tecido
+A geometric shape|Una forma geométrica|Una forma geometrica|Eine geometrische Form|Uma forma geométrica
+A month of the year|Un mes del año|Un mese dell'anno|Ein Monat|Um mês do ano
+A feeling|Un sentimiento|Un sentimento|Ein Gefühl|Um sentimento
+Something that smells good|Algo que huele bien|Una cosa che profuma|Etwas, das gut riecht|Uma coisa que cheira bem
+Something you buy at a bakery|Algo que se compra en la panadería|Una cosa che si compra in panetteria|Etwas aus der Bäckerei|Uma coisa que se compra na padaria
+A phobia|Una fobia|Una fobia|Eine Phobie|Uma fobia
+A superpower|Un superpoder|Un superpotere|Eine Superkraft|Um superpoder
+Something you lend and never see again|Algo que prestas y no vuelves a ver|Una cosa che presti e non rivedi più|Etwas, das man verleiht und nie wiedersieht|Uma coisa que se empresta e nunca mais se vê
+An excuse to hang up|Un pretexto para colgar|Una scusa per riattaccare|Ein Vorwand, um aufzulegen|Um pretexto para desligar o telefone
+Something you say to a baby|Algo que se le dice a un bebé|Una cosa che si dice a un neonato|Etwas, das man zu einem Baby sagt|Uma coisa que se diz a um bebé
+Something at a funfair|Algo que hay en la feria|Una cosa che si trova al luna park|Etwas auf dem Jahrmarkt|Uma coisa que há na feira popular
+A pancake topping|Un ingrediente para crepes|Un ingrediente per le crêpe|Etwas auf einem Pfannkuchen|Um ingrediente de crepe

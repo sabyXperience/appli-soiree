@@ -1,3 +1,4 @@
+import { tr, toutes } from '../langue.js';
 import { BARATINS } from '../contenu2.js';
 import { alea, melanger, esc, norm, maj, pluriel, proche, presence } from '../outils.js';
 
@@ -34,7 +35,7 @@ export default {
     else if (a.a === 'mentir' && e.phase === 'ecrire') {
       const t = String(a.texte || '').trim().replace(/[.…]+$/, '').slice(0, 40);
       if (!norm(t)) return false;
-      if (proche(t, e.r)) { e.refus[p] = 1; return; }
+      if (toutes(e.r).some(r => proche(t, r))) { e.refus[p] = 1; return; }
       delete e.refus[p]; e.textes[p] = maj(t);
       if (Object.keys(e.textes).length === n) ouvrirVote(e, now);
     } else if (a.a === 'vote' && e.phase === 'voter' && a.m === e.m && e.choix[a.k] && !e.choix[a.k].q.includes(p)) {
@@ -52,28 +53,28 @@ export default {
   cle: g => `${g.phase}-${g.m}`,
   monTour: g => g.phase !== 'verdict',
   tele(g, x) {
-    const { nom, pastille } = x, q = `<div class="evenement">${esc(g.q)}</div>`;
+    const { nom, pastille } = x, q = `<div class="evenement">${esc(tr(g.q))}</div>`;
     let c;
-    if (g.phase === 'ecrire') c = `${x.chrono(g.finA, g.total)}${q}<h1>Inventez une réponse crédible</h1>${presence(x, g.faits)}`;
-    else if (g.phase === 'voter') c = `${x.chrono(g.finA, g.total)}${q}<ul class="t-choix">${g.choix.map(z => `<li>${esc(z.t)}</li>`).join('')}</ul>${presence(x, g.faits)}`;
+    if (g.phase === 'ecrire') c = `${x.chrono(g.finA, g.total)}${q}<h1>${tr`Inventez une réponse crédible`}</h1>${presence(x, g.faits)}`;
+    else if (g.phase === 'voter') c = `${x.chrono(g.finA, g.total)}${q}<ul class="t-choix">${g.choix.map(z => `<li>${esc(tr(z.t))}</li>`).join('')}</ul>${presence(x, g.faits)}`;
     else c = `${q}${revele(g, nom, pastille)}`;
-    return { haut: `Question ${g.m} sur ${g.sur}`, c };
+    return { haut: tr`Question ${g.m} sur ${g.sur}`, c };
   },
   ecran(g, x) {
     const { p, nom, pastille } = x;
-    const q = `<div class="evenement">${esc(g.q)}</div>`, chrono = x.tele ? '' : x.chrono(g.finA, g.total);
+    const q = `<div class="evenement">${esc(tr(g.q))}</div>`, chrono = x.tele ? '' : x.chrono(g.finA, g.total);
     let c, pied = '';
     if (g.phase === 'ecrire') {
-      c = `${chrono}${q}${g.refus ? '<p class="annonce non">C\'est la vraie réponse ! Invente autre chose.</p>' : ''}${g.moi ? `<p>Ton mensonge : <b>${esc(g.moi)}</b></p>` : '<p>Invente une fin qui a l\'air vraie.</p>'}`;
-      if (p >= 0) pied = x.formulaire('mentir', g.moi ? 'Changer ma réponse' : 'Ton mensonge', g.moi ? 'Changer' : 'Envoyer', 40);
+      c = `${chrono}${q}${g.refus ? `<p class="annonce non">${tr`C'est la vraie réponse ! Invente autre chose.`}</p>` : ''}${g.moi ? `<p>${tr`Ton mensonge :`} <b>${esc(g.moi)}</b></p>` : `<p>${tr`Invente une fin qui a l'air vraie.`}</p>`}`;
+      if (p >= 0) pied = x.formulaire('mentir', g.moi ? tr`Changer ma réponse` : tr`Ton mensonge`, g.moi ? tr`Changer` : tr`Envoyer`, 40);
     } else if (g.phase === 'voter') {
-      c = `${chrono}${x.tele ? '' : q}<h2>Laquelle est vraie ?</h2><div class="pile">${g.choix.map((z, k) => `<button class="choix ${g.vote === k ? 'pris' : ''}" ${z.mien || p < 0 ? 'disabled' : ''} ${x.envoi({ a: 'vote', k, m: g.m })}><span>${esc(z.t)}</span>${z.mien ? '<small>ton mensonge</small>' : ''}</button>`).join('')}</div>`;
+      c = `${chrono}${x.tele ? '' : q}<h2>${tr`Laquelle est vraie ?`}</h2><div class="pile">${g.choix.map((z, k) => `<button class="choix ${g.vote === k ? 'pris' : ''}" ${z.mien || p < 0 ? 'disabled' : ''} ${x.envoi({ a: 'vote', k, m: g.m })}><span>${esc(tr(z.t))}</span>${z.mien ? `<small>${tr`ton mensonge`}</small>` : ''}</button>`).join('')}</div>`;
     } else {
       const gain = g.gain[p];
-      c = `<h2 class="${gain ? 'ok' : ''}">${p < 0 ? 'La réponse' : gain ? `+${pluriel(gain, 'point')}` : 'Aucun point cette fois'}</h2>${x.tele ? '' : q + revele(g, nom, pastille)}`;
-      pied = x.suite(g.m >= g.sur ? 'Voir le classement' : 'Question suivante');
+      c = `<h2 class="${gain ? 'ok' : ''}">${p < 0 ? tr`La réponse` : gain ? `+${pluriel(gain, 'point')}` : tr`Aucun point cette fois`}</h2>${x.tele ? '' : q + revele(g, nom, pastille)}`;
+      pied = x.suite(g.m >= g.sur ? tr`Voir le classement` : tr`Question suivante`);
     }
-    return { haut: `Question ${g.m} sur ${g.sur}`, c, pied, passer: g.phase !== 'verdict' };
+    return { haut: tr`Question ${g.m} sur ${g.sur}`, c, pied, passer: g.phase !== 'verdict' };
   },
 };
-const revele = (g, nom, pastille) => `<ul class="reveles">${[...g.choix].filter(z => z.vrai || z.q.length || z.v.length).sort((a, b) => !!b.vrai - !!a.vrai || b.v.length - a.v.length).map(z => `<li class="${z.vrai ? 'juste' : ''}"><div><b>${esc(z.t)}</b><small>${z.vrai ? 'La vraie réponse' : z.q.length ? `Mensonge de ${z.q.map(nom).join(' et ')}` : 'Réponse ajoutée par le jeu'}</small></div><span>${z.v.map(i => pastille(i)).join('')}</span></li>`).join('')}</ul>`;
+const revele = (g, nom, pastille) => `<ul class="reveles">${[...g.choix].filter(z => z.vrai || z.q.length || z.v.length).sort((a, b) => !!b.vrai - !!a.vrai || b.v.length - a.v.length).map(z => `<li class="${z.vrai ? 'juste' : ''}"><div><b>${esc(tr(z.t))}</b><small>${z.vrai ? tr`La vraie réponse` : z.q.length ? tr`Mensonge de ${z.q.map(nom).join(tr` et `)}` : tr`Réponse ajoutée par le jeu`}</small></div><span>${z.v.map(i => pastille(i)).join('')}</span></li>`).join('')}</ul>`;
