@@ -15,17 +15,24 @@ const signe = i => `<svg class="sceau" viewBox="0 0 48 48" role="img" aria-label
 const nomS = i => SCEAUX[i][0], NomS = i => maj(SCEAUX[i][0]);
 const apres = i => { const s = nomS(i); return s.startsWith('le ') ? 'du ' + s.slice(3) : 'de ' + s; }; // « de la Lune », « du Soleil »
 
+// Trois niveaux : facile, normal, difficile. Chaque valeur est rangée dans cet ordre.
+const NIVEAUX = ['Facile', 'Normal', 'Difficile'];
+const COUT = { erreur: [10, 20, 30], pas: [5, 15, 20], aide: [20, 45, 60] }; // secondes perdues
+const PIEGES = [[8, 11], [14, 13], [16, 15]]; // nombre de dalles piégées, longueur minimale du chemin
+const POINTS = [2, 3, 5];
+
 // Ajoute des indices vrais jusqu'à ce qu'une seule solution reste, retire les inutiles, puis en garde assez pour tout le monde.
+// Les indices marqués « sur » (donnés tels quels en facile) passent en premier.
 function deduire(mondes, candidats, n) {
   let reste = mondes, choisis = [];
-  const file = melanger(candidats);
+  const file = melanger(candidats).sort((a, b) => !!b.sur - !!a.sur);
   for (const c of file) {
     if (reste.length === 1) break;
     const r = reste.filter(c.f);
     if (r.length < reste.length) { choisis.push(c); reste = r; }
   }
   if (reste.length !== 1) return null;
-  for (const c of [...choisis]) {
+  for (const c of choisis.filter(x => !x.sur)) {
     const sans = choisis.filter(x => x !== c);
     if (mondes.filter(m => sans.every(x => x.f(m))).length === 1) choisis = sans;
   }
@@ -34,16 +41,18 @@ function deduire(mondes, candidats, n) {
 }
 const dalles = g => `<div class="dalles">${Array.from({ length: COTE * COTE }, (_, i) => `<i class="${i === g.but ? 'but' : ''} ${g.pieges.includes(i) || g.connus.includes(i) ? 'piege' : ''} ${i === g.pion ? 'pion' : ''}"></i>`).join('')}</div>`;
 const ORD = ['premier', 'deuxième', 'troisième', 'dernier'];
-export function salleSceaux(n) {
+export function salleSceaux(n, niv = 1) {
   const mondes = [];
   for (let a = 0; a < 8; a++) for (let b = 0; b < 8; b++) for (let c = 0; c < 8; c++) for (let d = 0; d < 8; d++) if (new Set([a, b, c, d]).size === 4) mondes.push([a, b, c, d]);
   for (;;) {
     const code = melanger(Array(8).keys()).slice(0, 4), hors = [...Array(8).keys()].filter(i => !code.includes(i)), cand = [];
     for (let i = 0; i < 4; i++) for (let j = i + 1; j < 4; j++) {
       const [x, y] = [code[i], code[j]];
-      if (j === i + 1) cand.push({ t: `Juste après ${nomS(x)}, touche ${nomS(y)}.`, f: m => m.includes(x) && m.indexOf(y) === m.indexOf(x) + 1 });
+      if (niv === 2) cand.push({ t: `${NomS(x)} se touche avant ${nomS(y)}.`, f: m => m.includes(x) && m.indexOf(x) < m.indexOf(y) });
+      else if (j === i + 1) cand.push({ t: `Juste après ${nomS(x)}, touche ${nomS(y)}.`, f: m => m.includes(x) && m.indexOf(y) === m.indexOf(x) + 1 });
       else cand.push({ t: `${NomS(x)} et ${nomS(y)} servent, mais ne se suivent pas.`, f: m => m.includes(x) && m.includes(y) && Math.abs(m.indexOf(x) - m.indexOf(y)) > 1 });
     }
+    if (!niv) for (const i of melanger([0, 1, 2, 3]).slice(0, 2)) cand.push({ sur: true, t: `Le ${ORD[i]} sceau est ${nomS(code[i])}.`, f: m => m[i] === code[i] });
     code.forEach((x, i) => {
       const faux = melanger(hors.concat(code.filter(c => c !== x)))[0], paire = melanger([x, faux]);
       cand.push({ t: `Le ${ORD[i]} sceau est ${nomS(paire[0])} ou ${nomS(paire[1])}.`, f: m => paire.includes(m[i]) });
@@ -54,16 +63,18 @@ export function salleSceaux(n) {
     if (indices) return { type: 'sceaux', code, indices };
   }
 }
-export function salleChiffres(n) {
+export function salleChiffres(n, niv = 1) {
   const mondes = [];
   for (let a = 1; a < 10; a++) for (let b = 1; b < 10; b++) for (let c = 1; c < 10; c++) for (let d = 1; d < 10; d++) mondes.push([a, b, c, d]);
   for (;;) {
     const s = melanger(Array(8).keys()).slice(0, 4), v = [0, 0, 0, 0].map(() => 1 + alea(9)), cand = [];
+    if (!niv) for (const i of melanger([0, 1, 2, 3]).slice(0, 2)) cand.push({ sur: true, t: [s[i], `pèse ${v[i]}`], f: m => m[i] === v[i] });
     for (let i = 0; i < 4; i++) {
+      if (niv === 2) { const [a, b, c] = [0, 1, 2, 3].filter(k => k !== i); cand.push({ t: [s[a], '+', s[b], '+', s[c], `= ${v[a] + v[b] + v[c]}`], f: m => m[a] + m[b] + m[c] === v[a] + v[b] + v[c] }); }
       cand.push({ t: [s[i], v[i] % 2 ? 'est impair' : 'est pair'], f: m => m[i] % 2 === v[i] % 2 });
       for (let j = 0; j < 4; j++) if (i !== j) {
-        if (i < j) cand.push({ t: [s[i], '+', s[j], `= ${v[i] + v[j]}`], f: m => m[i] + m[j] === v[i] + v[j] });
-        if (v[i] > v[j]) cand.push({ t: [s[i], '−', s[j], `= ${v[i] - v[j]}`], f: m => m[i] - m[j] === v[i] - v[j] });
+        if (i < j && niv < 2) cand.push({ t: [s[i], '+', s[j], `= ${v[i] + v[j]}`], f: m => m[i] + m[j] === v[i] + v[j] });
+        if (v[i] > v[j] && niv) cand.push({ t: [s[i], '−', s[j], `= ${v[i] - v[j]}`], f: m => m[i] - m[j] === v[i] - v[j] });
         if (v[i] === 2 * v[j]) cand.push({ t: [s[i], 'est le double', apres(s[j])], f: m => m[i] === 2 * m[j] });
       }
     }
@@ -83,43 +94,44 @@ export function chemin(pieges, depart, but) {
   for (const c of f) { if (c === but) { const r = []; for (let x = c; x !== -1; x = vu[x]) r.unshift(x); return r; } for (const d of DIRS) { const x = voisin(c, d); if (x >= 0 && !(x in vu) && !pieges.includes(x)) { vu[x] = c; f.push(x); } } }
   return null;
 }
-export function salleDalles() {
+export function salleDalles(n, niv = 1) {
   const depart = COTE * (COTE - 1), but = COTE - 1;
   for (;;) {
-    const pieges = melanger(Array(COTE * COTE).keys()).filter(c => c !== depart && c !== but).slice(0, 14);
+    const pieges = melanger(Array(COTE * COTE).keys()).filter(c => c !== depart && c !== but).slice(0, PIEGES[niv][0]);
     const r = chemin(pieges, depart, but);
-    if (r && r.length >= 13) return { type: 'dalles', pieges, depart, but, pion: depart, connus: [] };
+    if (r && r.length >= PIEGES[niv][1]) return { type: 'dalles', pieges, depart, but, pion: depart, connus: [] };
   }
 }
-export function salleNom() {
+export function salleNom(n, niv = 1) {
   const [mot, def] = NOMS_CRYPTE[alea(NOMS_CRYPTE.length)];
   const L = mot.length, rang = k => (k === 1 ? '1re' : k + 'e');
   const indices = melanger([...mot].map((l, i) => ({ l, t: Math.random() < .5 ? `${rang(i + 1)} lettre` : i === L - 1 ? 'dernière lettre' : `${rang(L - i)} lettre en partant de la fin` })));
+  if (niv === 2) for (const i of indices.slice(0, 2)) i.l = '?'; // deux lettres effacées : il faut deviner
   return { type: 'nom', mot, def, indices };
 }
 const FABRIQUE = [salleSceaux, salleChiffres, salleDalles, salleNom];
 const TITRES = ['La porte aux sceaux', 'Les quatre poids', 'Les dalles qui tombent', 'Le nom oublié'];
 const annonce = (e, t, ton) => { e.msg = { k: (e.msg?.k || 0) + 1, t, ton }; };
-function ouvrir(e, n) { e.salle++; e.indice = false; if (e.salle < 4) e.s = FABRIQUE[e.salle](n); }
+function ouvrir(e, n) { e.salle++; e.indice = false; if (e.salle < 4) e.s = FABRIQUE[e.salle](n, e.niv); }
 
 export default {
   nom: 'La Crypte', min: 2, max: 8, joueurs: '2 à 8 joueurs', genre: 'Mini escape game',
   resume: 'Quatre salles, un chrono. Chaque téléphone a un indice différent : parlez-vous !',
-  regles: ['Vous jouez tous ensemble contre le temps. Quatre salles à ouvrir.', 'Chaque téléphone montre des indices que les autres n\'ont pas. Lis les tiens à voix haute, ne montre pas ton écran.', 'Une erreur coûte 20 secondes, un coup de pouce 45. Les énigmes changent à chaque partie.'],
-  reglages: { minutes: { nom: 'Temps', defaut: 12, choix: [[8, '8 min'], [12, '12 min'], [18, '18 min']] } },
-  debut({ n, now, reglages }) { const e = { salle: -1, msg: null, erreurs: 0, aides: 0, debut: now, finA: now + reglages.minutes * 60000, pts: Array(n).fill(0) }; ouvrir(e, n); return e; },
+  regles: ['Vous jouez tous ensemble contre le temps. Quatre salles à ouvrir.', 'Chaque téléphone montre des indices que les autres n\'ont pas. Lis les tiens à voix haute, ne montre pas ton écran.', 'Chaque erreur et chaque coup de pouce font perdre du temps, plus ou moins selon la difficulté. Les énigmes changent à chaque partie.'],
+  reglages: { niveau: { nom: 'Difficulté', defaut: 1, choix: NIVEAUX.map((t, i) => [i, t]) }, minutes: { nom: 'Temps', defaut: 12, choix: [[8, '8 min'], [12, '12 min'], [18, '18 min']] } },
+  debut({ n, now, reglages }) { const e = { niv: reglages.niveau ?? 1, salle: -1, msg: null, erreurs: 0, aides: 0, debut: now, finA: now + reglages.minutes * 60000, pts: Array(n).fill(0) }; ouvrir(e, n); return e; },
   action(e, p, a, { n, now, noms, reglages }, hote) {
-    const s = e.s;
-    const erreur = (t, sec = 20) => { e.erreurs++; e.finA -= sec * 1000; annonce(e, `${t} −${sec} s`, 'non'); };
+    const s = e.s, niv = e.niv ?? 1;
+    const erreur = (t, sec = COUT.erreur[niv]) => { e.erreurs++; e.finA -= sec * 1000; annonce(e, `${t} −${sec} s`, 'non'); };
     const gagner = () => {
       if (e.salle === 3) {
         const r = Math.max(0, Math.round((e.finA - now) / 1000));
-        e.pts.fill(3);
+        e.pts.fill(POINTS[niv]);
         e.fin = { titre: 'Vous êtes dehors !', texte: `Il restait ${Math.floor(r / 60)} min ${String(r % 60).padStart(2, '0')} s. Erreurs : ${e.erreurs}. Coups de pouce : ${e.aides}.`, equipe: true };
       } else { annonce(e, `Salle ${e.salle + 1} ouverte !`, 'oui'); ouvrir(e, n); }
     };
     if (a.salle !== e.salle) return false; // action partie avant l'ouverture de la salle
-    if (a.a === 'aide' && hote) { if (e.indice) return false; e.indice = true; e.aides++; e.finA -= 45000; annonce(e, 'Coup de pouce demandé. −45 s', 'non'); return; }
+    if (a.a === 'aide' && hote) { if (e.indice) return false; e.indice = true; e.aides++; e.finA -= COUT.aide[niv] * 1000; annonce(e, `Coup de pouce demandé. −${COUT.aide[niv]} s`, 'non'); return; }
     if (p < 0) return false;
     const qui = noms[p];
     const noter = t => { s.essais = [...(s.essais || []), { p, t }].slice(-6); }; // essais ratés, visibles de tous
@@ -129,18 +141,19 @@ export default {
     else if (a.a === 'pas' && s.type === 'dalles' && a.de === s.pion && dirs(p, n).includes(a.d)) {
       const c = voisin(s.pion, a.d);
       if (c < 0) return false;
-      if (s.pieges.includes(c)) { if (!s.connus.includes(c)) s.connus.push(c); s.pion = s.depart; erreur(`La dalle s'effondre sous les pas de ${qui}.`, 15); }
+      if (s.pieges.includes(c)) { if (!s.connus.includes(c)) s.connus.push(c); if (niv) s.pion = s.depart; /* en facile, on ne repart pas du début */ erreur(`La dalle s'effondre sous les pas de ${qui}.`, COUT.pas[niv]); }
       else { s.pion = c; if (c === s.but) gagner(); }
     } else return false;
   },
   tic(e, { now }) { if (now >= e.finA) { e.fin = { titre: 'La crypte se referme', texte: `Vous étiez dans la salle ${e.salle + 1} sur 4 : ${TITRES[e.salle].toLowerCase()}.`, equipe: true, perdu: true }; return true; } },
   vue(e, p, { n, reglages }) {
     const s = e.s, miens = s.indices?.filter((_, i) => i % n === p) ?? [];
-    const v = { salle: e.salle, type: s.type, finA: e.finA, total: reglages.minutes * 60, msg: e.msg, indices: miens, aide: null, essais: s.essais || [] };
+    const v = { salle: e.salle, type: s.type, finA: e.finA, total: reglages.minutes * 60, msg: e.msg, indices: miens, aide: null, essais: s.essais || [], niv: e.niv ?? 1, cout: COUT.aide[e.niv ?? 1] };
+    if (s.type === 'nom' && e.niv === 0) v.def = s.def;
     if (s.type === 'chiffres') v.porte = s.porte;
     if (s.type === 'dalles') Object.assign(v, { pion: s.pion, but: s.but, connus: s.connus, pieges: e.indice ? s.pieges : s.pieges.filter((_, i) => i % n === p), dirs: p < 0 ? [] : dirs(p, n) });
     if (s.type === 'nom') v.L = s.mot.length;
-    if (e.indice) v.aide = { sceaux: () => `Le premier sceau est ${nomS(s.code[0])}, le dernier ${nomS(s.code[3])}.`, chiffres: () => `Le code commence par ${s.code.slice(0, 2)}.`, dalles: () => 'Tout le monde voit maintenant toutes les dalles piégées.', nom: () => s.def }[s.type]();
+    if (e.indice) v.aide = { sceaux: () => `Le premier sceau est ${nomS(s.code[0])}, le dernier ${nomS(s.code[3])}.`, chiffres: () => `Le code commence par ${s.code.slice(0, 2)}.`, dalles: () => 'Tout le monde voit maintenant toutes les dalles piégées.', nom: () => (e.niv === 0 ? `Le nom commence par ${s.mot.slice(0, 3)}.` : s.def) }[s.type]();
     return v;
   },
   cle: g => `s${g.salle}`,
@@ -150,11 +163,11 @@ export default {
       sceaux: () => '<p>Quatre sceaux, dans le bon ordre. Lisez vos indices à voix haute.</p><div class="fentes"><span>?</span><span>?</span><span>?</span><span>?</span></div>',
       chiffres: () => `<p>Trouvez le poids de chaque sceau, de 1 à 9.</p><div class="fentes">${g.porte.map(i => `<span>${signe(i)}<small>${maj(nomS(i).replace(/^(la |le |l')/, ''))}</small></span>`).join('')}</div>`,
       dalles: () => dalles(g),
-      nom: () => `<p>Un nom de ${g.L} lettres. Chacun en lit une partie.</p><div class="t-lettres">${'<span></span>'.repeat(g.L)}</div>`,
+      nom: () => `<p>Un nom de ${g.L} lettres. Chacun en lit une partie.${g.niv === 2 ? ' Deux lettres sont effacées.' : ''}</p>${g.def ? `<p class="aide">${esc(g.def)}</p>` : ''}<div class="t-lettres">${'<span></span>'.repeat(g.L)}</div>`,
     }[g.type]();
     const msg = g.msg ? `<p class="annonce ${g.msg.ton}" data-cle="m${g.msg.k}">${esc(g.msg.t)}</p>` : '';
     const essais = g.essais.length ? `<h3>Déjà essayé</h3><ul class="t-liste">${g.essais.map(z => `<li>${x.pastille(z.p)}<span>${x.nom(z.p)}</span><b>${Array.isArray(z.t) ? z.t.map(signe).join('') : esc(z.t)}</b></li>`).join('')}</ul>` : '';
-    return { haut: `Salle ${g.salle + 1} sur 4`, c: `<div class="${g.type === 'dalles' ? 't-deux' : 't-un'}"><div>${x.chrono(g.finA, g.total)}<h1>${TITRES[g.salle]}</h1>${msg}${g.aide ? `<p class="aide">${esc(g.type === 'dalles' ? 'Toutes les dalles piégées sont visibles.' : g.aide)}</p>` : ''}</div><div>${salle}${essais}</div></div>` };
+    return { haut: `Salle ${g.salle + 1} sur 4 · ${NIVEAUX[g.niv ?? 1]}`, c: `<div class="${g.type === 'dalles' ? 't-deux' : 't-un'}"><div>${x.chrono(g.finA, g.total)}<h1>${TITRES[g.salle]}</h1>${msg}${g.aide ? `<p class="aide">${esc(g.type === 'dalles' ? 'Toutes les dalles piégées sont visibles.' : g.aide)}</p>` : ''}</div><div>${salle}${essais}</div></div>` };
   },
   ecran(g, x) {
     const { p, L } = x;
@@ -177,12 +190,12 @@ export default {
       ${dalles(g)}`;
       pied = `<div class="deux">${g.dirs.map(d => `<button class="btn" aria-label="${d}" ${env({ a: 'pas', d, de: g.pion })}><svg viewBox="0 0 24 24"><path d="${F[d]}"/></svg>${maj(d)}</button>`).join('')}</div>`;
     } else {
-      c = `<p>Un nom de ${g.L} lettres est gravé dans la pierre, mais chacun n'en lit qu'une partie.</p>${papier(`<div class="lettres">${g.indices.map(i => `<span><b>${i.l}</b><small>${i.t}</small></span>`).join('')}</div>`)}`;
+      c = `<p>Un nom de ${g.L} lettres est gravé dans la pierre, mais chacun n'en lit qu'une partie.${g.niv === 2 ? ' Deux lettres sont effacées.' : ''}</p>${g.def && !x.tele ? `<p class="aide">${esc(g.def)}</p>` : ''}${papier(`<div class="lettres">${g.indices.map(i => `<span><b>${i.l}</b><small>${i.t}</small></span>`).join('')}</div>`)}`;
       if (p >= 0) pied = x.formulaire('texte', `Le nom, ${g.L} lettres`, 'Prononcer', 16, { salle: g.salle });
     }
     if (x.tele) c = c.replace(/^<p>.*?<\/p>/, g.type === 'dalles' && g.dirs.length ? `<p>Tu commandes : ${g.dirs.join(' et ')}.</p>` : ''); // la consigne est sur la télé
     else c = `<div class="colle">${x.chrono(g.finA, g.total)}</div><h2>${TITRES[g.salle]}</h2>${g.msg ? `<p class="annonce ${g.msg.ton}" data-cle="m${g.msg.k}">${esc(g.msg.t)}</p>` : ''}${g.aide ? `<p class="aide">${esc(g.aide)}</p>` : ''}${c}`;
-    if (x.hote && !g.aide) pied += `<button class="lien" ${env({ a: 'aide' })}>Coup de pouce (−45 s)</button>`;
+    if (x.hote && !g.aide) pied += `<button class="lien" ${env({ a: 'aide' })}>Coup de pouce (−${g.cout ?? 45} s)</button>`;
     return { haut: `Salle ${g.salle + 1} sur 4`, c, pied };
   },
 };

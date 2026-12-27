@@ -13,6 +13,7 @@ const defauts = jeu => Object.fromEntries(Object.entries(JEUX[jeu].reglages || {
 
 export function creerHote(salon, maintenant, publier) {
   const S = salon;
+  S.reglages = { ...defauts(S.jeu), ...S.reglages }; // un salon ouvert avant une mise à jour
   S.ecrans ||= []; // télés : elles reçoivent la vue d'un spectateur, sans aucun secret
   const vues = {}; // dernier passage de chaque joueur
   for (const id of S.ecrans) vues[id] = maintenant();

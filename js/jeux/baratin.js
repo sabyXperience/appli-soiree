@@ -1,0 +1,80 @@
+import { BARATINS } from '../contenu2.js';
+import { alea, melanger, esc, norm, maj, pluriel, proche, presence } from '../outils.js';
+
+function poser(e, { n, now, reglages }) {
+  if (!e.pioche.length) e.pioche = melanger(BARATINS.keys());
+  const [q, r] = BARATINS[e.pioche.pop()];
+  Object.assign(e, { m: e.m + 1, phase: 'ecrire', q, r, textes: {}, refus: {}, choix: [], votes: {}, gain: Array(n).fill(0), finA: now + reglages.temps * 1000, total: reglages.temps });
+}
+function ouvrirVote(e, now) {
+  const choix = [{ t: e.r, q: [], vrai: true }];
+  for (const [p, t] of Object.entries(e.textes)) { const d = choix.find(c => norm(c.t) === norm(t)); if (d) d.q.push(+p); else choix.push({ t, q: [+p] }); }
+  // S'il manque des mensonges, on complète avec les réponses d'autres questions.
+  while (choix.length < 4) { const t = BARATINS[alea(BARATINS.length)][1]; if (!choix.some(c => norm(c.t) === norm(t))) choix.push({ t, q: [] }); }
+  Object.assign(e, { choix: melanger(choix), phase: 'voter', finA: now + 45000, total: 45 });
+}
+function reveler(e) {
+  e.phase = 'verdict'; delete e.finA;
+  for (const [p, k] of Object.entries(e.votes)) {
+    const c = e.choix[k];
+    if (c.vrai) e.gain[p] += 2; else for (const q of c.q) e.gain[q]++;
+  }
+  e.gain.forEach((g, p) => { e.pts[p] += g; });
+}
+export default {
+  nom: 'Le Baratin', min: 3, max: 12, joueurs: '3 à 12 joueurs', genre: 'Bluff',
+  resume: 'Une question insolite : invente un mensonge crédible, puis trouve la vraie réponse.',
+  regles: ['Une phrase vraie, mais incroyable, apparaît sans sa fin. Invente une fin qui a l\'air vraie.', 'Toutes les réponses s\'affichent, avec la vraie cachée au milieu. Vote pour celle que tu crois vraie.', 'Trouver la vraie rapporte 2 points. Chaque personne qui croit ton mensonge t\'en rapporte 1.'],
+  reglages: { questions: { nom: 'Questions', defaut: 5, choix: [[3, '3'], [5, '5'], [8, '8']] }, temps: { nom: 'Écriture', defaut: 60, choix: [[45, '45 s'], [60, '60 s'], [90, '90 s']] } },
+  debut(ctx) { const e = { m: 0, pioche: [], pts: Array(ctx.n).fill(0) }; poser(e, ctx); return e; },
+  action(e, p, a, ctx, hote) {
+    const { n, now, reglages } = ctx;
+    if (hote && a.a === 'passer' && e.phase !== 'verdict') e.phase === 'ecrire' ? ouvrirVote(e, now) : reveler(e);
+    else if (hote && a.a === 'suite' && e.phase === 'verdict') { if (e.m >= reglages.questions) e.fin = { titre: 'Fini de baratiner' }; else poser(e, ctx); }
+    else if (p < 0) return false;
+    else if (a.a === 'mentir' && e.phase === 'ecrire') {
+      const t = String(a.texte || '').trim().replace(/[.…]+$/, '').slice(0, 40);
+      if (!norm(t)) return false;
+      if (proche(t, e.r)) { e.refus[p] = 1; return; }
+      delete e.refus[p]; e.textes[p] = maj(t);
+      if (Object.keys(e.textes).length === n) ouvrirVote(e, now);
+    } else if (a.a === 'vote' && e.phase === 'voter' && a.m === e.m && e.choix[a.k] && !e.choix[a.k].q.includes(p)) {
+      e.votes[p] = a.k; if (Object.keys(e.votes).length === n) reveler(e);
+    } else return false;
+  },
+  tic(e, { now }) { if (!e.finA || now < e.finA) return false; e.phase === 'ecrire' ? ouvrirVote(e, now) : reveler(e); return true; },
+  vue(e, p, { reglages }) {
+    const v = { phase: e.phase, m: e.m, sur: reglages.questions, q: e.q, pts: e.pts, finA: e.finA, total: e.total };
+    if (e.phase === 'ecrire') Object.assign(v, { faits: Object.keys(e.textes).map(Number), moi: e.textes[p] ?? null, refus: !!e.refus[p] });
+    else if (e.phase === 'voter') Object.assign(v, { faits: Object.keys(e.votes).map(Number), choix: e.choix.map(c => ({ t: c.t, mien: c.q.includes(p) })), vote: e.votes[p] ?? null });
+    else Object.assign(v, { gain: e.gain, choix: e.choix.map((c, k) => ({ ...c, v: Object.keys(e.votes).filter(q => e.votes[q] === k).map(Number) })) });
+    return v;
+  },
+  cle: g => `${g.phase}-${g.m}`,
+  monTour: g => g.phase !== 'verdict',
+  tele(g, x) {
+    const { nom, pastille } = x, q = `<div class="evenement">${esc(g.q)}</div>`;
+    let c;
+    if (g.phase === 'ecrire') c = `${x.chrono(g.finA, g.total)}${q}<h1>Inventez une réponse crédible</h1>${presence(x, g.faits)}`;
+    else if (g.phase === 'voter') c = `${x.chrono(g.finA, g.total)}${q}<ul class="t-choix">${g.choix.map(z => `<li>${esc(z.t)}</li>`).join('')}</ul>${presence(x, g.faits)}`;
+    else c = `${q}${revele(g, nom, pastille)}`;
+    return { haut: `Question ${g.m} sur ${g.sur}`, c };
+  },
+  ecran(g, x) {
+    const { p, nom, pastille } = x;
+    const q = `<div class="evenement">${esc(g.q)}</div>`, chrono = x.tele ? '' : x.chrono(g.finA, g.total);
+    let c, pied = '';
+    if (g.phase === 'ecrire') {
+      c = `${chrono}${q}${g.refus ? '<p class="annonce non">C\'est la vraie réponse ! Invente autre chose.</p>' : ''}${g.moi ? `<p>Ton mensonge : <b>${esc(g.moi)}</b></p>` : '<p>Invente une fin qui a l\'air vraie.</p>'}`;
+      if (p >= 0) pied = x.formulaire('mentir', g.moi ? 'Changer ma réponse' : 'Ton mensonge', g.moi ? 'Changer' : 'Envoyer', 40);
+    } else if (g.phase === 'voter') {
+      c = `${chrono}${x.tele ? '' : q}<h2>Laquelle est vraie ?</h2><div class="pile">${g.choix.map((z, k) => `<button class="choix ${g.vote === k ? 'pris' : ''}" ${z.mien || p < 0 ? 'disabled' : ''} ${x.envoi({ a: 'vote', k, m: g.m })}><span>${esc(z.t)}</span>${z.mien ? '<small>ton mensonge</small>' : ''}</button>`).join('')}</div>`;
+    } else {
+      const gain = g.gain[p];
+      c = `<h2 class="${gain ? 'ok' : ''}">${p < 0 ? 'La réponse' : gain ? `+${pluriel(gain, 'point')}` : 'Aucun point cette fois'}</h2>${x.tele ? '' : q + revele(g, nom, pastille)}`;
+      pied = x.suite(g.m >= g.sur ? 'Voir le classement' : 'Question suivante');
+    }
+    return { haut: `Question ${g.m} sur ${g.sur}`, c, pied, passer: g.phase !== 'verdict' };
+  },
+};
+const revele = (g, nom, pastille) => `<ul class="reveles">${[...g.choix].filter(z => z.vrai || z.q.length || z.v.length).sort((a, b) => !!b.vrai - !!a.vrai || b.v.length - a.v.length).map(z => `<li class="${z.vrai ? 'juste' : ''}"><div><b>${esc(z.t)}</b><small>${z.vrai ? 'La vraie réponse' : z.q.length ? `Mensonge de ${z.q.map(nom).join(' et ')}` : 'Réponse ajoutée par le jeu'}</small></div><span>${z.v.map(i => pastille(i)).join('')}</span></li>`).join('')}</ul>`;
