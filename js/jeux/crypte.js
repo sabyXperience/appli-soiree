@@ -122,9 +122,10 @@ export default {
     if (a.a === 'aide' && hote) { if (e.indice) return false; e.indice = true; e.aides++; e.finA -= 45000; annonce(e, 'Coup de pouce demandé. −45 s', 'non'); return; }
     if (p < 0) return false;
     const qui = noms[p];
-    if (a.a === 'code' && s.type === 'sceaux' && Array.isArray(a.v) && a.v.length === 4) a.v.every((x, i) => x === s.code[i]) ? gagner() : erreur(`${qui} a touché les mauvais sceaux.`);
-    else if (a.a === 'texte' && s.type === 'chiffres' && /^\d{4}$/.test(String(a.texte ?? '').trim())) String(a.texte ?? '').trim() === s.code ? gagner() : erreur(`${qui} a essayé ${String(a.texte ?? '').trim()}.`);
-    else if (a.a === 'texte' && s.type === 'nom' && norm(a.texte)) norm(a.texte) === norm(s.mot) ? gagner() : erreur(`${qui} a dit « ${String(a.texte ?? '').trim().slice(0, 16)} ».`);
+    const noter = t => { s.essais = [...(s.essais || []), { p, t }].slice(-6); }; // essais ratés, visibles de tous
+    if (a.a === 'code' && s.type === 'sceaux' && Array.isArray(a.v) && a.v.length === 4 && a.v.every(z => Number.isInteger(z) && z >= 0 && z < SCEAUX.length)) a.v.every((x, i) => x === s.code[i]) ? gagner() : (noter(a.v), erreur(`${qui} a touché les mauvais sceaux.`));
+    else if (a.a === 'texte' && s.type === 'chiffres' && /^\d{4}$/.test(String(a.texte ?? '').trim())) String(a.texte ?? '').trim() === s.code ? gagner() : (noter(String(a.texte).trim()), erreur(`${qui} a essayé ${String(a.texte ?? '').trim()}.`));
+    else if (a.a === 'texte' && s.type === 'nom' && norm(a.texte)) norm(a.texte) === norm(s.mot) ? gagner() : (noter(String(a.texte).trim().slice(0, 16)), erreur(`${qui} a dit « ${String(a.texte ?? '').trim().slice(0, 16)} ».`));
     else if (a.a === 'pas' && s.type === 'dalles' && a.de === s.pion && dirs(p, n).includes(a.d)) {
       const c = voisin(s.pion, a.d);
       if (c < 0) return false;
@@ -135,7 +136,7 @@ export default {
   tic(e, { now }) { if (now >= e.finA) { e.fin = { titre: 'La crypte se referme', texte: `Vous étiez dans la salle ${e.salle + 1} sur 4 : ${TITRES[e.salle].toLowerCase()}.`, equipe: true, perdu: true }; return true; } },
   vue(e, p, { n, reglages }) {
     const s = e.s, miens = s.indices?.filter((_, i) => i % n === p) ?? [];
-    const v = { salle: e.salle, type: s.type, finA: e.finA, total: reglages.minutes * 60, msg: e.msg, indices: miens, aide: null };
+    const v = { salle: e.salle, type: s.type, finA: e.finA, total: reglages.minutes * 60, msg: e.msg, indices: miens, aide: null, essais: s.essais || [] };
     if (s.type === 'chiffres') v.porte = s.porte;
     if (s.type === 'dalles') Object.assign(v, { pion: s.pion, but: s.but, connus: s.connus, pieges: e.indice ? s.pieges : s.pieges.filter((_, i) => i % n === p), dirs: p < 0 ? [] : dirs(p, n) });
     if (s.type === 'nom') v.L = s.mot.length;
@@ -152,7 +153,8 @@ export default {
       nom: () => `<p>Un nom de ${g.L} lettres. Chacun en lit une partie.</p><div class="t-lettres">${'<span></span>'.repeat(g.L)}</div>`,
     }[g.type]();
     const msg = g.msg ? `<p class="annonce ${g.msg.ton}" data-cle="m${g.msg.k}">${esc(g.msg.t)}</p>` : '';
-    return { haut: `Salle ${g.salle + 1} sur 4`, c: `<div class="${g.type === 'dalles' ? 't-deux' : 't-un'}"><div>${x.chrono(g.finA, g.total)}<h1>${TITRES[g.salle]}</h1>${msg}${g.aide ? `<p class="aide">${esc(g.type === 'dalles' ? 'Toutes les dalles piégées sont visibles.' : g.aide)}</p>` : ''}</div><div>${salle}</div></div>` };
+    const essais = g.essais.length ? `<h3>Déjà essayé</h3><ul class="t-liste">${g.essais.map(z => `<li>${x.pastille(z.p)}<span>${x.nom(z.p)}</span><b>${Array.isArray(z.t) ? z.t.map(signe).join('') : esc(z.t)}</b></li>`).join('')}</ul>` : '';
+    return { haut: `Salle ${g.salle + 1} sur 4`, c: `<div class="${g.type === 'dalles' ? 't-deux' : 't-un'}"><div>${x.chrono(g.finA, g.total)}<h1>${TITRES[g.salle]}</h1>${msg}${g.aide ? `<p class="aide">${esc(g.type === 'dalles' ? 'Toutes les dalles piégées sont visibles.' : g.aide)}</p>` : ''}</div><div>${salle}${essais}</div></div>` };
   },
   ecran(g, x) {
     const { p, L } = x;
@@ -178,7 +180,8 @@ export default {
       c = `<p>Un nom de ${g.L} lettres est gravé dans la pierre, mais chacun n'en lit qu'une partie.</p>${papier(`<div class="lettres">${g.indices.map(i => `<span><b>${i.l}</b><small>${i.t}</small></span>`).join('')}</div>`)}`;
       if (p >= 0) pied = x.formulaire('texte', `Le nom, ${g.L} lettres`, 'Prononcer', 16, { salle: g.salle });
     }
-    c = `<div class="colle">${x.chrono(g.finA, g.total)}</div><h2>${TITRES[g.salle]}</h2>${g.msg ? `<p class="annonce ${g.msg.ton}" data-cle="m${g.msg.k}">${esc(g.msg.t)}</p>` : ''}${g.aide ? `<p class="aide">${esc(g.aide)}</p>` : ''}${c}`;
+    if (x.tele) c = c.replace(/^<p>.*?<\/p>/, g.type === 'dalles' && g.dirs.length ? `<p>Tu commandes : ${g.dirs.join(' et ')}.</p>` : ''); // la consigne est sur la télé
+    else c = `<div class="colle">${x.chrono(g.finA, g.total)}</div><h2>${TITRES[g.salle]}</h2>${g.msg ? `<p class="annonce ${g.msg.ton}" data-cle="m${g.msg.k}">${esc(g.msg.t)}</p>` : ''}${g.aide ? `<p class="aide">${esc(g.aide)}</p>` : ''}${c}`;
     if (x.hote && !g.aide) pied += `<button class="lien" ${env({ a: 'aide' })}>Coup de pouce (−45 s)</button>`;
     return { haut: `Salle ${g.salle + 1} sur 4`, c, pied };
   },

@@ -26,6 +26,8 @@ function table(jeu, n) {
 const dessiner = v => { // l'écran se construit sans « undefined »
   const J = v.places.map(i => v.joueurs[i]);
   const r = JEUX[v.jeu].ecran(v.g, { p: v.p, J, hote: v.hote, L: {}, envoi: a => JSON.stringify(a), attente: t => t, bouton: t => t, nom: i => J[i].nom, pastille: i => J[i].nom, suite: t => t, chrono: () => '', formulaire: () => '' });
+  const allege = JEUX[v.jeu].ecran(v.g, { p: v.p, tele: true, J, hote: v.hote, L: {}, envoi: a => JSON.stringify(a), attente: t => t, bouton: t => t, nom: i => J[i].nom, pastille: i => J[i].nom, suite: t => t, chrono: () => '', formulaire: () => '' });
+  assert.ok(!/undefined|NaN|\[object/.test(allege.c + allege.pied), allege.c + allege.pied);
   assert.ok(!/undefined|NaN|\[object/.test(r.c + r.pied + r.haut), r.c);
 };
 // La télé est vue par tous : elle ne doit contenir aucun secret de la partie en cours.
@@ -181,4 +183,12 @@ test('télé : départ, limite et rôle', () => {
   T.h.recevoir('tele', { t: 'partir' }); assert.equal(T.vue(0).tele, false);
   for (let i = 0; i < 5; i++) T.h.recevoir('t' + i, { t: 'ecran' });
   assert.equal(T.h.salon.ecrans.length, 3);
+});
+
+test('télé éteinte : les téléphones retrouvent tout l\'affichage', () => {
+  const T = table('avant', 2); assert.ok(T.vue(0).tele);
+  assert.ok(Array.isArray(T.vues.tele.g.rep)); assert.equal(T.vues.tele.g.choix, undefined, 'réponses cachées tant que tout le monde n\'a pas joué');
+  T.passe(30000); T.h.recevoir('tele', { t: 'ecran' }); T.passe(30000); assert.ok(T.vue(0).tele, 'signe de vie');
+  T.passe(30000); T.passe(30000); assert.equal(T.vue(0).tele, false);
+  T.h.recevoir('tele', { t: 'ecran' }); assert.ok(T.vue(0).tele, 'elle revient');
 });

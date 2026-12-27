@@ -2,6 +2,8 @@
 --titre:Georgia,"Noto Serif",serif;--texte:system-ui,-apple-system,Roboto,sans-serif;color-scheme:dark}
 *{box-sizing:border-box;margin:0}
 html{background:var(--fond);-webkit-text-size-adjust:100%}
+/* Fond étoilé, assombri pour que les textes restent lisibles. */
+html::before{content:'';position:fixed;inset:0;z-index:-1;background:linear-gradient(rgba(13,9,20,.5),rgba(13,9,20,.62)),url(fond.webp) center/cover no-repeat}
 body{color:var(--t1);font:400 1rem/1.45 var(--texte);overscroll-behavior-y:none}
 button,input{font:inherit;color:inherit}
 button{cursor:pointer;border:0;background:none;touch-action:manipulation;-webkit-tap-highlight-color:transparent}
@@ -47,7 +49,7 @@ form{display:flex;flex-direction:column;gap:.6rem}
 
 .barre{display:flex;justify-content:space-between;align-items:center;gap:1rem;padding:.7rem 1.15rem;color:var(--t2);font-weight:600}
 .mini{background:var(--s2);color:var(--t1);border-radius:.8rem;padding:.55rem .9rem;min-height:2.75rem;flex:none}
-.pied{position:sticky;bottom:0;padding:.8rem 1.15rem calc(.8rem + var(--safe-area-inset-bottom,env(safe-area-inset-bottom)));background:var(--fond);display:grid;gap:.5rem;z-index:2}
+.pied{position:sticky;bottom:0;padding:.8rem 1.15rem calc(.8rem + var(--safe-area-inset-bottom,env(safe-area-inset-bottom)));background:linear-gradient(transparent,rgba(13,9,20,.92) 1.2rem);display:grid;gap:.5rem;z-index:2}
 .pied:empty{display:none}
 .coupure{background:var(--non);color:#200a08;padding:.7rem 1.15rem;font-weight:600}
 
@@ -108,7 +110,7 @@ form{display:flex;flex-direction:column;gap:.6rem}
 .mot b{font:700 clamp(1.9rem,9vw,2.9rem)/1.1 var(--titre);overflow-wrap:anywhere}
 .mot.devine{background:color-mix(in srgb,var(--ton) 20%,var(--s1));color:var(--t1)}
 
-.colle{position:sticky;top:0;background:var(--fond);padding:.5rem 0;z-index:2;display:grid;gap:.7rem}
+.colle{position:sticky;top:0;background:rgba(18,9,40,.94);border-radius:0 0 1rem 1rem;padding:.5rem .6rem;z-index:2;display:grid;gap:.7rem}
 .evenement{background:var(--or);color:#160e20;border-radius:1.2rem;padding:1rem 1.15rem;font:700 1.35rem/1.2 var(--titre)}
 .frise{display:grid;gap:.45rem;border-left:3px solid var(--bord);padding-left:1rem}
 .date{display:grid;padding:.35rem 0}.date b{font:700 1.25rem var(--titre);color:var(--or)}
@@ -185,7 +187,7 @@ form{display:flex;flex-direction:column;gap:.6rem}
 .t-salon strong{font:700 4.8rem/1 var(--titre);letter-spacing:.08em;color:var(--or)}
 .t-salon h1{color:var(--ton)}
 .t-jetons{display:flex;flex-wrap:wrap;gap:.6rem 1.1rem}.t-jetons span{display:grid;justify-items:center;font-size:.85rem;font-weight:600}
-.t-jetons .attend{opacity:.3}.t-salon .jeton.xl{width:2.3rem;height:2.3rem}
+.t-jetons .attend{opacity:.5}.t-salon .jeton.xl{width:2.3rem;height:2.3rem}
 .t-liste{display:grid;grid-template-columns:1fr 1fr;gap:.4rem .8rem}
 .t-liste li{display:flex;align-items:center;gap:.5rem;padding:.35rem .7rem;border-radius:.7rem;background:var(--s1);min-width:0}
 .t-liste li.actif{box-shadow:inset 0 0 0 .15rem var(--ton)}
@@ -205,3 +207,17 @@ form{display:flex;flex-direction:column;gap:.6rem}
 .tele .fentes{max-width:26rem}.tele .fentes span{font:700 2rem var(--titre)}.tele .fentes small{font:400 .8rem var(--texte)}
 .t-lettres{display:flex;gap:.4rem}.t-lettres span{flex:1;max-width:3rem;height:3.6rem;border-radius:.6rem;background:var(--s2);border-bottom:.2rem solid var(--ton)}
 .t-fin{font-size:3.4rem!important;color:var(--ton)}
+
+.t-regles{display:grid;gap:.3rem;padding-left:1.3rem;list-style:decimal;font-size:.85rem;color:#d5c8e8}
+.lettre{font:700 1.3rem/1 var(--titre);color:var(--fond);background:var(--ton);border-radius:.45rem;width:1.7rem;height:1.7rem;display:grid;place-items:center;flex:none}
+.t-frise li:has(.lettre){background:none;padding:0;display:flex;gap:.35rem;align-items:stretch}.t-frise .lettre{align-self:center}
+.t-frise li:has(.lettre) div{background:var(--s1);border-radius:.7rem;padding:.3rem .45rem;flex:1;min-width:0}.t-frise b{display:block}
+.t-liste .juste{background:var(--ok);color:#0b1f15}.t-liste .faux b{color:#d5c8e8}
+.t-liste .sceau{width:1.5rem;height:1.5rem;vertical-align:middle}
+.t-mots{display:flex;flex-wrap:wrap;gap:.4rem}.t-mots li{background:var(--ok);color:#0b1f15;font-weight:700;border-radius:.6rem;padding:.2rem .7rem}
+.reponses{display:grid;grid-template-columns:1fr 1fr;gap:.6rem}.reponses .choix{min-height:4.2rem}.reponses .choix b{font:700 1.7rem/1 var(--titre)}
+.t-frise:has(.lettre){grid-template-columns:repeat(4,minmax(0,1fr));gap:.5rem}
+.t-frise .lettre{width:1.35rem;height:1.5rem;font-size:1.1rem}
+
+/* Sur le fond étoilé, les textes secondaires sont un peu plus clairs. */
+:root{--t2:#d3c5ea}

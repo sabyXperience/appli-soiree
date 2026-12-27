@@ -14,6 +14,10 @@ function reveler(e, now) {
 }
 function suivre(e, ctx) { if (e.i >= ctx.reglages.cartes) e.fin = { titre: 'L\'histoire est écrite' }; else poser(e, ctx); }
 
+// Les places possibles portent une lettre : la télé les montre, le téléphone les propose.
+const lettre = k => String.fromCharCode(65 + k);
+const ou = (l, k) => (k === 0 ? `Avant ${annee(l[0].a)}` : k === l.length ? `Après ${annee(l[k - 1].a)}` : `${annee(l[k - 1].a)} à ${annee(l[k].a)}`);
+
 export default {
   nom: 'Avant / Après', min: 1, max: 12, joueurs: '1 à 12 joueurs', genre: 'Quiz',
   resume: 'Une frise, un événement : place-le au bon moment de l\'histoire.',
@@ -43,31 +47,35 @@ export default {
   },
   vue(e, p, { reglages, n }) {
     const v = { phase: e.phase, i: e.i, sur: reglages.cartes, ligne: e.ligne, finA: e.finA, pts: e.pts };
-    if (e.phase === 'placer') Object.assign(v, { carte: e.carte.t, k: e.choix[p]?.k ?? null, faits: Object.keys(e.choix).length, n, total: reglages.temps });
-    else Object.assign(v, { carte: e.carte.t, a: e.carte.a, pose: e.pose, gain: e.gain, total: 12, repondu: p in e.choix });
+    if (e.phase === 'placer') Object.assign(v, { carte: e.carte.t, k: e.choix[p]?.k ?? null, faits: Object.keys(e.choix).length, rep: Object.keys(e.choix).map(Number), n, total: reglages.temps });
+    else Object.assign(v, { carte: e.carte.t, a: e.carte.a, pose: e.pose, gain: e.gain, total: 12, repondu: p in e.choix, choix: Object.fromEntries(Object.entries(e.choix).map(([q, c]) => [q, c.k])) });
     return v;
   },
   cle: g => `${g.phase}-${g.i}`,
   monTour: g => g.phase === 'placer',
   tele(g, x) {
-    const { J, nom } = x, place = g.phase === 'placer';
-    const frise = `<ol class="t-frise">${g.ligne.map((d, k) => `<li class="${!place && k === g.pose ? 'neuve' : ''}"><b>${annee(d.a)}</b><span>${esc(d.t)}</span></li>`).join('')}</ol>`;
-    const bons = place ? [] : J.map((_, i) => i).filter(i => g.gain[i]).sort((a, b) => g.gain[b] - g.gain[a]);
+    const { J, nom, pastille } = x, place = g.phase === 'placer';
+    const frise = `<ol class="t-frise">${g.ligne.map((d, k) => `<li class="${!place && k === g.pose ? 'neuve' : ''}">${place ? `<i class="lettre">${lettre(k)}</i>` : ''}<div><b>${annee(d.a)}</b><span>${esc(d.t)}</span></div></li>`).join('')}${place ? `<li class="bout"><i class="lettre">${lettre(g.ligne.length)}</i></li>` : ''}</ol>`;
+    const avant = place ? [] : g.ligne.filter((_, k) => k !== g.pose);
+    const reponses = place ? '' : `<ul class="t-liste">${J.map((_, i) => i).sort((a, b) => (g.gain[b] || 0) - (g.gain[a] || 0)).map(i => { const k = g.choix[i]; return `<li class="${g.gain[i] ? 'juste' : 'faux'}">${pastille(i)}<span>${nom(i)}</span><b>${k === undefined ? 'Pas de réponse' : `${lettre(k)} · ${ou(avant, k)}`}${g.gain[i] ? ` +${g.gain[i]}` : ''}</b></li>`; }).join('')}</ul>`;
     return { haut: `${g.i} sur ${g.sur}${place ? ` · Réponses : ${g.faits} sur ${g.n}` : ''}`, c: place
-      ? `${x.chrono(g.finA, g.total)}<div class="evenement">${esc(g.carte)}</div>${frise}`
-      : `<h1>${annee(g.a)}</h1><p>${bons.length ? `Bien placé par ${bons.map(i => `${nom(i)} (+${g.gain[i]})`).join(', ')}` : 'Personne ne l\'a bien placé'}</p>${frise}` };
+      ? `${x.chrono(g.finA, g.total)}<div class="evenement">${esc(g.carte)}</div>${frise}<div class="t-jetons">${J.map((_, i) => `<span class="${g.rep.includes(i) ? '' : 'attend'}">${pastille(i, 'xl')}</span>`).join('')}</div>`
+      : `<h1>${annee(g.a)} : ${esc(g.carte)}</h1>${reponses}${frise}` };
   },
   ecran(g, x) {
     const { p, J, nom, pastille } = x;
     const date = (d, cl = '') => `<li class="date ${cl}"><b>${annee(d.a)}</b><span>${esc(d.t)}</span></li>`;
     let c, pied = '';
-    if (g.phase === 'placer') {
+    if (x.tele && g.phase === 'placer') {
+      c = `<h2>Où le places-tu ?</h2><div class="reponses">${Array.from({ length: g.ligne.length + 1 }, (_, k) => `<button class="choix ${g.k === k ? 'pris' : ''}" ${p < 0 ? 'disabled' : ''} ${x.envoi({ a: 'place', k, i: g.i })}><b>${lettre(k)}</b><span>${ou(g.ligne, k)}</span></button>`).join('')}</div>`;
+    } else if (g.phase === 'placer') {
       const trou = k => (p < 0 ? '' : `<li><button class="trou ${g.k === k ? 'pris' : ''}" ${x.envoi({ a: 'place', k, i: g.i })}>${g.k === k ? 'Placé ici' : k === 0 ? 'Avant' : k === g.ligne.length ? 'Après' : 'Entre les deux'}</button></li>`);
       c = `<div class="colle">${x.chrono(g.finA, g.total)}<div class="evenement">${esc(g.carte)}</div></div><ol class="frise">${g.ligne.map((d, k) => trou(k) + date(d)).join('')}${trou(g.ligne.length)}</ol>`;
       pied = g.n > 1 ? `<p class="doux centre">${pluriel(g.faits, 'réponse')} sur ${g.n}</p>` : '';
     } else {
       const g0 = g.gain[p];
-      c = `<h2 class="${g0 ? 'ok' : ''}">${p < 0 ? 'La réponse' : g0 ? `Bien placé, +${g0}` : g.repondu ? 'Raté' : 'Trop tard'}</h2><ol class="frise">${g.ligne.map((d, k) => date(d, k === g.pose ? 'neuve' : '')).join('')}</ol>
+      c = `<h2 class="${g0 ? 'ok' : ''}">${p < 0 ? 'La réponse' : g0 ? `Bien placé, +${g0}` : g.repondu ? 'Raté' : 'Trop tard'}</h2>`;
+      if (!x.tele) c += `<ol class="frise">${g.ligne.map((d, k) => date(d, k === g.pose ? 'neuve' : '')).join('')}</ol>
       ${J.length > 1 ? `<ul class="lignes">${J.map((_, i) => i).sort((a, b) => g.pts[b] - g.pts[a]).map(i => `<li>${pastille(i)}<span>${nom(i)}</span><small>${g.gain[i] ? '+' + g.gain[i] : ''}</small><b>${g.pts[i]} pt</b></li>`).join('')}</ul>` : ''}`;
       pied = x.suite(g.i >= g.sur ? 'Voir le classement' : 'Événement suivant');
     }

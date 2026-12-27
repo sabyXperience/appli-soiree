@@ -15,13 +15,14 @@ export function creerHote(salon, maintenant, publier) {
   const S = salon;
   S.ecrans ||= []; // télés : elles reçoivent la vue d'un spectateur, sans aucun secret
   const vues = {}; // dernier passage de chaque joueur
+  for (const id of S.ecrans) vues[id] = maintenant();
   const J = () => JEUX[S.jeu];
   const ctx = () => ({ n: S.places.length, now: maintenant(), reglages: S.reglages, noms: S.places.map(i => S.joueurs[i].nom) });
   const actif = j => maintenant() - (vues[j.id] ?? 0) < ABSENT;
 
   function vue(i) {
     const v = {
-      code: S.code, phase: S.phase, jeu: S.jeu, reglages: S.reglages, moi: i, hote: i === 0, tele: S.ecrans.length > 0,
+      code: S.code, phase: S.phase, jeu: S.jeu, reglages: S.reglages, moi: i, hote: i === 0, tele: S.ecrans.some(id => maintenant() - (vues[id] ?? 0) < ABSENT),
       joueurs: S.joueurs.map(p => ({ nom: p.nom, c: p.couleur, score: p.score, la: actif(p) })),
     };
     if (S.phase !== 'salon') {
@@ -50,9 +51,11 @@ export function creerHote(salon, maintenant, publier) {
 
   function recevoir(id, m) {
     if (!m || typeof m !== 'object') return;
+    const connu = maintenant() - (vues[id] ?? 0) < ABSENT;
     vues[id] = maintenant();
     const j = S.joueurs.find(x => x.id === id);
     if (m.t === 'entrer') return entrer(id, m, j);
+    if (m.t === 'ecran' && connu && S.ecrans.includes(id)) return; // simple signe de vie d'une télé
     if (m.t === 'ecran' && !j) { S.ecrans = [...S.ecrans.filter(x => x !== id), id].slice(-3); return diffuser(); }
     if (S.ecrans.includes(id)) {
       if (m.t === 'partir') { S.ecrans = S.ecrans.filter(x => x !== id); diffuser(); }
