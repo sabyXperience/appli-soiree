@@ -8,6 +8,11 @@ import { juste } from '../js/jeux/avant.js';
 import { PAIRES, MOTS, DATES, NOMS_CRYPTE } from '../js/contenu.js';
 import { BARATINS, DESSINABLES, NOUS, CURSEURS } from '../js/contenu2.js';
 import { NOMBRES, THEMES, CATEGORIES } from '../js/contenu3.js';
+import { choisir, coupsLegaux } from '../js/ordi.js';
+import { tirer, empreinte } from '../js/memoire.js';
+import { sonsDe } from '../js/sons.js';
+import { COULEURS, CREATURES } from '../js/couleurs.js';
+import * as R from '../js/echecs.js';
 import { proche } from '../js/outils.js';
 import { point, chemin as trace } from '../js/trait.js';
 
@@ -374,4 +379,192 @@ test('page de démarrage : un but pour chaque jeu', async () => {
   const { BUTS, NB_JEUX, presentation } = await import('../js/presentation.js');
   assert.deepEqual(Object.keys(BUTS).sort(), Object.keys(JEUX).sort());
   for (let i = 0; i < NB_JEUX; i++) assert.ok(!/undefined|null|NaN/.test(presentation(i)));
+});
+
+const FEN = f => {
+  const [b, t, r, ep] = f.split(' ');
+  return { b: b.replace(/\//g, '').replace(/\d/g, d => '.'.repeat(d)), t: t === 'w' ? 0 : 1, r: r === '-' ? '' : r, ep: ep === '-' ? -1 : (8 - ep[1]) * 8 + ep.charCodeAt(0) - 97, d: 0 };
+};
+const compter = (p, n) => n === 0 ? 1 : R.legaux(p).reduce((s, [d, v]) => s + (R.promeut(p.b, d, v) ? [...'qrbn'] : ['q']).reduce((x, c) => x + compter(R.jouer(p, d, v, c), n - 1), 0), 0);
+test('échecs : nombre de coups possibles, valeurs de référence', () => {
+  assert.equal(compter(R.DEPART, 3), 8902);
+  assert.equal(compter(FEN('r3k2r/p1ppqpb1/bn2pnp1/3PN3/1p2P3/2N2Q1p/PPPBBPPP/R3K2R w KQkq -'), 3), 97862); // roques
+  assert.equal(compter(FEN('8/2p5/3p4/KP5r/1R3p1k/8/4P1P1/8 w - -'), 4), 43238); // en passant
+  assert.equal(compter(FEN('r3k2r/Pppp1ppp/1b3nbN/nP6/BBP1P3/q4N2/Pp1P2PP/R2Q1RK1 w kq -'), 3), 9467); // promotions
+  assert.equal(compter(FEN('rnbq1k1r/pp1Pbppp/2p5/8/2B5/8/PPP1NnPP/RNBQK2R w KQ -'), 3), 62379);
+});
+const case_ = s => (8 - s[1]) * 8 + s.charCodeAt(0) - 97;
+const echiquier = (n, reglages) => {
+  const T = table('echecs', n, reglages);
+  T.coup = (a, b, p) => { const g = T.vue(0).g; T.joue(g.qui[g.t], { a: 'coup', de: case_(a), vers: case_(b), p, n: g.n }); };
+  return T;
+};
+test('échecs : mats, nulles, temps, abandon', () => {
+  let T = echiquier(2); const e = () => T.h.salon.etat;
+  T.coup('e2', 'e5'); assert.equal(T.vue(0).g.n, 0, 'coup interdit');
+  const noir = e().eq[1][0]; T.joue(noir, { a: 'coup', de: case_('e7'), vers: case_('e5'), n: 0 }); assert.equal(T.vue(0).g.n, 0, 'pas son tour');
+  for (const c of ['e2e4', 'e7e5', 'd1h5', 'b8c6', 'f1c4', 'g8f6', 'h5f7']) { T.coup(c.slice(0, 2), c.slice(2)); toutDessiner(T, 2); T.recharger(); }
+  assert.equal(T.vue(0).g.raison, 'Échec et mat.'); assert.equal(T.vue(0).g.gagne, 0); assert.deepEqual(e().notes, ['e4', 'e5', 'Dh5', 'Cc6', 'Fc4', 'Cf6', 'Dxf7#']);
+  toutDessiner(T, 2); const blanc = e().eq[0][0]; T.joue(0, { a: 'suite' }); assert.equal(T.vue(0).phase, 'fin'); assert.equal(T.vue(0).fin.pts[blanc], 3); assert.equal(T.vue(0).fin.pts[1 - blanc], 0);
+  T = echiquier(2); for (let k = 0; k < 2; k++) for (const c of ['g1f3', 'g8f6', 'f3g1', 'f6g8']) T.coup(c.slice(0, 2), c.slice(2));
+  assert.match(T.vue(0).g.raison, /trois fois/); assert.deepEqual(T.vue(0).g.pts, [1, 1]);
+  T = echiquier(2); T.coup('e2', 'e4'); T.passe(599000); assert.equal(T.vue(0).g.phase, 'jeu'); T.passe(2000); assert.equal(T.vue(0).g.gagne, 0, 'les Noirs perdent au temps');
+  T = echiquier(2, { temps: 0 }); T.passe(9e6); assert.equal(T.vue(0).g.phase, 'jeu'); toutDessiner(T, 2);
+  const q = T.vue(0).g.qui; T.joue(q[1], { a: 'abandon', n: 0 }); assert.equal(T.vue(0).g.phase, 'jeu');
+  T.joue(q[0], { a: 'nulle', n: 0 }); toutDessiner(T, 2); T.joue(q[0], { a: 'accepter' }); assert.equal(T.vue(0).g.phase, 'jeu', 'on ne peut pas accepter sa propre offre');
+  T.joue(q[1], { a: 'refuser' }); assert.equal(T.vue(0).g.offre, null); T.joue(q[0], { a: 'nulle', n: 0 }); T.joue(q[1], { a: 'accepter' }); assert.equal(T.vue(0).g.gagne, null);
+  T = echiquier(2); T.joue(T.vue(0).g.qui[0], { a: 'abandon', n: 0 }); assert.equal(T.vue(0).g.gagne, 1);
+  const fin = (f, de, vers, p) => { T = echiquier(2); T.h.salon.etat.pos = FEN(f); T.coup(de, vers, p); toutDessiner(T, 2); return T.vue(0).g; };
+  assert.match(fin('7k/8/5KQ1/8/8/8/8/8 w - -', 'g6', 'f7').raison, /Pat/);
+  assert.match(fin('7k/8/8/8/8/8/6p1/7K w - -', 'h1', 'g2').raison, /assez de pièces/);
+  assert.equal(fin('8/P6k/8/8/8/8/8/K7 w - -', 'a7', 'a8').n, 0, 'il faut choisir la pièce');
+  assert.equal(fin('8/P6k/8/8/8/8/8/K7 w - -', 'a7', 'a8', 'n').b[0], 'N');
+});
+test('échecs : parties au hasard, 2 à 12 joueurs', () => {
+  for (let n = 2; n <= 12; n++) {
+    const T = table('echecs', n, { temps: 0 }), vus = new Set();
+    for (let k = 0; T.vue(0).phase === 'jeu'; k++) {
+      assert.ok(k < 2000); const g = T.vue(0).g;
+      if (k < 30 || k % 25 === 0 || g.phase === 'verdict') toutDessiner(T, n);
+      if (k % 40 === 1) T.recharger();
+      if (g.phase === 'verdict') { T.joue(0, { a: 'suite' }); continue; }
+      const qui = g.qui[g.t], leg = T.vue(qui).g.leg; vus.add(qui);
+      for (let i = 0; i < n; i++) if (i !== qui) assert.equal(T.vue(i).g.leg, undefined);
+      const l = Object.entries(leg).flatMap(([d, z]) => z.map(v => [+d, v])), [de, vers] = l[Math.floor(Math.random() * l.length)];
+      T.joue(qui, { a: 'coup', de, vers, p: R.promeut(g.b, de, vers) ? 'q' : undefined, n: g.n });
+      if (T.vue(0).g) assert.equal(T.vue(0).g.n, g.n + 1);
+    }
+    assert.ok(vus.size === n || T.vue(0).fin, 'tout le monde joue');
+  }
+});
+
+const memes = pos => {
+  const a = R.legaux(pos).flatMap(([d, v]) => (R.promeut(pos.b, d, v) ? [...'qrbn'] : ['q']).map(p => `${d}-${v}-${p}`)).sort();
+  assert.deepEqual(coupsLegaux(pos).map(c => `${c.de}-${c.vers}-${c.p}`).sort(), a, JSON.stringify(pos));
+  return a;
+};
+test('ordi : il connaît exactement les mêmes règles', () => {
+  for (const f of ['r3k2r/p1ppqpb1/bn2pnp1/3PN3/1p2P3/2N2Q1p/PPPBBPPP/R3K2R w KQkq -', '8/2p5/3p4/KP5r/1R3p1k/8/4P1P1/8 w - -', 'r3k2r/Pppp1ppp/1b3nbN/nP6/BBP1P3/q4N2/Pp1P2PP/R2Q1RK1 w kq -']) {
+    const p = FEN(f); for (const [d, v] of R.legaux(p)) { const q = R.jouer(p, d, v); memes(q); for (const [e, w] of R.legaux(q)) memes(R.jouer(q, e, w)); }
+  }
+  for (let g = 0; g < 40; g++) { let p = R.DEPART; for (let k = 0; k < 120; k++) { const l = memes(p); if (!l.length) break; const [d, v, c] = l[Math.floor(Math.random() * l.length)].split('-'); p = R.jouer(p, +d, +v, c); } }
+});
+test('ordi : il voit les mats et les pièces à prendre', () => {
+  const joue = (f, niveau) => { const p = FEN(f), c = choisir(p, niveau, {}, 300); return R.notation(p, c.de, c.vers, c.p); };
+  for (const n of ['moyen', 'fort']) {
+    assert.equal(joue('6k1/5ppp/8/8/8/8/5PPP/R5K1 w - -', n), 'Ta8#');
+    assert.equal(joue('r5k1/5ppp/8/8/8/8/5PPP/6K1 b - -', n), 'Ta1#');
+    assert.equal(joue('4k3/8/8/3q4/8/2N5/8/4K3 w - -', n), 'Cxd5');
+  }
+  assert.equal(joue('kbK5/pp6/1P6/8/8/8/8/R7 w - -', 'fort'), 'Ta6'); // mat en deux coups
+});
+const duel = (blanc, noir, ms) => {
+  let p = R.DEPART; const vues = {};
+  for (let k = 0; k < 160; k++) {
+    const l = R.legaux(p); if (!l.length) return R.enEchec(p) ? 1 - p.t : -1;
+    if (R.insuffisant(p.b) || p.d >= 100) return -1;
+    const c = choisir(p, p.t ? noir : blanc, vues, ms); assert.ok(l.some(([d, v]) => d === c.de && v === c.vers));
+    p = R.jouer(p, c.de, c.vers, c.p); const cl = R.cle(p); vues[cl] = (vues[cl] || 0) + 1; if (vues[cl] >= 3) return -1;
+  }
+  const v = [...p.b].reduce((s, c) => s + ({ p: 1, n: 3, b: 3, r: 5, q: 9 }[c.toLowerCase()] || 0) * (R.camp(c) ? -1 : 1), 0);
+  return v > 2 ? 0 : v < -2 ? 1 : -1;
+};
+test('ordi : chaque niveau bat le précédent', () => {
+  const bilan = (fort, faible, n, ms) => { let s = 0; for (let k = 0; k < n; k++) { const g = k % 2 ? duel(faible, fort, ms) : duel(fort, faible, ms); s += g < 0 ? 0 : g === k % 2 ? 1 : -1; } return s; };
+  const a = bilan('moyen', 'facile', 10, 100), b = bilan('fort', 'moyen', 8, 25);
+  console.log('moyen-facile', a, '/ 10 · fort-moyen', b, '/ 8');
+  assert.ok(a >= 5 && b >= 3, `${a} ${b}`);
+});
+test('échecs contre l\'ordi, 1 à 12 joueurs', () => {
+  const seul = table('echecs', 1); assert.equal(seul.vue(0).phase, 'salon', 'seul, il faut choisir l\'ordi');
+  for (let n = 1; n <= 12; n++) {
+    const T = table('echecs', n, { temps: n % 2 ? 10 : 0, ordi: 'facile' }); assert.equal(T.vue(0).phase, 'jeu');
+    for (let k = 0; T.vue(0).phase === 'jeu'; k++) {
+      assert.ok(k < 1500); const g = T.vue(0).g; if (k < 30 || g.phase === 'verdict') toutDessiner(T, n); if (k % 20 === 3) T.recharger();
+      if (g.phase === 'verdict') { assert.ok(!g.ordi || g.pts.every(x => x === (g.gagne === null ? 1 : g.eq[g.gagne].length ? 3 : 0))); T.joue(0, { a: 'suite' }); continue; }
+      const qui = g.qui[g.t];
+      if (qui < 0) { T.passe(300); if (k > 1) assert.equal(T.vue(0).g.n, g.n, 'il attend un peu'); T.passe(2000); assert.equal(T.vue(0).g.n, g.n + 1); continue; }
+      const l = Object.entries(T.vue(qui).g.leg).flatMap(([d, z]) => z.map(v => [+d, v])), [de, vers] = l[Math.floor(Math.random() * l.length)];
+      T.joue(qui, { a: 'nulle', n: g.n }); assert.equal(T.vue(0).g.offre, null);
+      T.joue(qui, { a: 'coup', de, vers, p: R.promeut(g.b, de, vers) ? 'q' : undefined, n: g.n });
+    }
+  }
+});
+
+test('musique : choisie par l\'hôte, gardée d\'un jeu à l\'autre', () => {
+  const T = table('idee', 3); assert.equal(T.vue(0).musique, 'aucune');
+  T.dit(1, { t: 'musique', v: 'fete' }); assert.equal(T.vue(0).musique, 'aucune', 'réservé à l\'hôte');
+  T.dit(0, { t: 'musique', v: 'nimporte' }); assert.equal(T.vue(0).musique, 'aucune');
+  T.dit(0, { t: 'musique', v: 'fete' }); assert.equal(T.vues.tele.musique, 'fete'); assert.equal(T.vue(0).phase, 'jeu');
+  T.dit(0, { t: 'salon' }); T.dit(0, { t: 'choisir', jeu: 'nez' }); T.recharger(); T.h.diffuser(); assert.equal(T.vue(2).musique, 'fete');
+});
+
+test('mémoire : tout passe avant de revenir', () => {
+  const l = Array.from({ length: 30 }, (_, i) => 'q' + i), vus = {}; let sorties = [];
+  for (let k = 0; k < 10; k++) sorties.push(...tirer(vus, 'x', l, 3));
+  assert.equal(new Set(sorties).size, 30);
+  const recentes = new Set(sorties.slice(15)); // le tour suivant pioche dans les plus anciennes
+  assert.ok(tirer(vus, 'x', l, 3).every(q => !recentes.has(q)));
+  assert.equal(tirer(vus, 'x', [...l, 'neuve'])[0], 'neuve', 'une question ajoutée passe devant');
+  assert.equal(tirer(vus, 'x', l.slice(0, 5), 9).length, 5); assert.equal(new Set(tirer({}, 'x', l, 30)).size, 30);
+  for (const c of [PAIRES, MOTS, DATES.map(d => d), NOMS_CRYPTE, BARATINS, DESSINABLES, NOUS, CURSEURS, NOMBRES, THEMES, CATEGORIES]) assert.equal(new Set(c.map(empreinte)).size, c.length);
+});
+test('mémoire : aucune question en double sur plusieurs parties, même après un nouveau salon', () => {
+  const lu = { nous: e => e.q, nez: e => e.i, idee: e => e.q, curseur: e => String(e.bouts), baratin: e => e.q, avant: e => e.carte.t };
+  for (const jeu in lu) {
+    let vus = {}; const sorties = [];
+    for (let soir = 0; soir < 2; soir++) {
+      const s = creerSalon('TEST', jeu); s.vus = vus; let t = 1e12;
+      const h = creerHote(s, () => t, () => {}); for (let i = 0; i < 3; i++) h.recevoir('id' + i, { t: 'entrer', nom: 'J' + i });
+      for (let k = 0; k < 3; k++) {
+        h.recevoir('id0', { t: 'lancer' }); let vu = -1;
+        for (let g = 0; s.phase === 'jeu'; g++) {
+          assert.ok(g < 400, jeu); const e = s.etat, m = e.m ?? e.i;
+          if (m !== vu) { vu = m; sorties.push(lu[jeu](e)); }
+          for (let i = 1; i < 3; i++) h.recevoir('id' + i, { t: 'coucou' });
+          h.recevoir('id0', { t: 'jeu', a: ['verdict'].includes(e.phase) ? 'suite' : 'passer' }); t += 500; h.battre();
+        }
+      }
+      vus = JSON.parse(JSON.stringify(s.vus)); assert.ok(!JSON.stringify(s.vus).includes(' '));
+    }
+    assert.ok(sorties.length >= 18, jeu); assert.equal(new Set(sorties).size, sorties.length, jeu);
+  }
+});
+test('créatures : chacun la sienne', () => {
+  assert.equal(CREATURES.length, COULEURS.length);
+  const T = table('idee', 3); T.dit(0, { t: 'creature', c: 8 }); assert.notEqual(T.h.salon.joueurs[0].couleur, COULEURS[8], 'pas en pleine partie');
+  T.dit(0, { t: 'salon' });
+  T.dit(1, { t: 'creature', c: 8 }); assert.equal(T.vue(0).joueurs[1].c, COULEURS[8]);
+  T.dit(2, { t: 'creature', c: 8 }); assert.notEqual(T.vue(0).joueurs[2].c, COULEURS[8], 'déjà prise');
+  for (const c of [-1, 12, 'a', null, undefined]) T.dit(2, { t: 'creature', c });
+  assert.ok(COULEURS.includes(T.vue(0).joueurs[2].c));
+  T.dit(3, { t: 'entrer', nom: 'Zoé', c: 11 }); assert.equal(T.vue(0).joueurs[3].c, COULEURS[11]);
+  T.dit(4, { t: 'entrer', nom: 'Léo', c: 11 }); assert.equal(new Set(T.vue(0).joueurs.map(j => j.c)).size, 5);
+});
+test('échecs : annuler et conseil', () => {
+  const T = table('echecs', 2, { ordi: 'facile', temps: 10 }), tour = () => { while (T.vue(0).g.qui[T.vue(0).g.t] < 0) T.passe(1000); return T.vue(0).g; };
+  let g = tour(); const debut = g.b, un = g.qui[g.t];
+  T.joue(un, { a: 'annuler', n: g.n }); assert.equal(T.vue(0).g.n, g.n, 'rien à annuler');
+  T.joue(1 - un, { a: 'conseil', n: g.n }); assert.equal(T.vue(0).g.conseil, null);
+  T.joue(un, { a: 'conseil', n: g.n }); const c = T.vue(1 - un).g.conseil; assert.ok(T.vue(un).g.leg[c.de].includes(c.vers)); toutDessiner(T, 2);
+  T.joue(un, { a: 'coup', de: c.de, vers: c.vers, n: g.n }); assert.equal(T.vue(0).g.conseil, null);
+  const suite = tour(); assert.equal(suite.qui[suite.t], 1 - un); T.recharger(); toutDessiner(T, 2);
+  T.joue(1 - un, { a: 'annuler', n: suite.n }); assert.equal(T.vue(0).g.b, debut); assert.equal(T.vue(0).g.qui[g.t], un); assert.equal(T.vue(0).g.n, g.n);
+  T.joue(1 - un, { a: 'annuler', n: suite.n }); assert.equal(T.vue(0).g.n, g.n);
+  // Après une défaite, l'hôte peut reprendre le dernier coup.
+  const [de, vers] = R.legaux(T.h.salon.etat.pos)[0]; T.joue(un, { a: 'coup', de, vers, p: 'q', n: T.vue(0).g.n });
+  g = tour(); T.joue(g.qui[g.t], { a: 'abandon', n: g.n }); assert.equal(T.vue(0).g.phase, 'verdict'); toutDessiner(T, 2);
+  T.joue(1, { a: 'annuler', n: T.vue(0).g.n }); assert.equal(T.vue(0).g.phase, 'verdict');
+  T.joue(0, { a: 'annuler', n: T.vue(0).g.n }); assert.equal(T.vue(0).g.phase, 'jeu'); assert.deepEqual(T.vue(0).g.pts, [0, 0]); assert.ok(T.vue(0).g.finA > T.t); toutDessiner(T, 2);
+  const D = table('echecs', 2), q = D.vue(0).g.qui[0]; for (const a of ['conseil', 'annuler']) D.joue(q, { a, n: 0 }); assert.equal(D.vue(0).g.conseil, null);
+});
+test('bruitages : le bon son au bon endroit', () => {
+  const T = table('nez', 2), son = (f, i, haut) => { const av = i < 0 ? T.vues.tele : T.vue(i); f(); return sonsDe(av, i < 0 ? T.vues.tele : T.vue(i), haut, false); };
+  T.joue(0, { a: 'nombre', texte: '5', m: 1 });
+  assert.equal(son(() => T.joue(0, { a: 'passer' }), -1, true), 'revelation');
+  assert.equal(son(() => T.h.diffuser(), -1, true), null, 'un renvoi ne sonne pas');
+  T.dit(0, { t: 'bruits', v: false }); assert.equal(son(() => T.joue(0, { a: 'suite' }), -1, true), null);
+  T.dit(0, { t: 'bruits', v: true }); T.dit(0, { t: 'salon' });
+  assert.equal(son(() => T.dit(0, { t: 'lancer' }), 1, false), null); T.dit(0, { t: 'salon' });
+  assert.equal(son(() => T.dit(0, { t: 'lancer' }), 0, true), 'depart');
 });

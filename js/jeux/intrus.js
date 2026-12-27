@@ -2,9 +2,8 @@ import { PAIRES } from '../contenu.js';
 import { alea, melanger, esc, norm, pluriel } from '../outils.js';
 
 const TOURS = 2;
-function nouvelleManche(e, n) {
-  if (!e.pioche.length) e.pioche = melanger(PAIRES.keys());
-  const paire = melanger(PAIRES[e.pioche.pop()]);
+function nouvelleManche(e, { n, tirer }) {
+  const paire = melanger(tirer('intrus', PAIRES)[0]);
   Object.assign(e, { phase: 'mot', mots: paire, intrus: alea(n), ordre: melanger(Array(n).keys()), indices: [], pret: {}, votes: {}, m: e.m + 1 });
 }
 function depouiller(e, n) {
@@ -24,15 +23,16 @@ export default {
   resume: 'Tout le monde a le même mot, sauf une personne. Un indice chacun, puis on vote.',
   regles: ['Chacun découvre son mot en secret. Une personne a un mot un peu différent, et elle ne le sait pas.', 'À tour de rôle, donne un indice : assez clair pour rassurer, assez vague pour ne pas aider l\'intrus.', 'Votez. Démasquer l\'intrus rapporte 2 points, passer inaperçu en rapporte 3.'],
   reglages: { manches: { nom: 'Manches', defaut: 3, choix: [[2, '2'], [3, '3'], [5, '5']] } },
-  debut({ n }) { const e = { m: 0, pioche: [], pts: Array(n).fill(0) }; nouvelleManche(e, n); return e; },
-  action(e, p, a, { n, reglages }, hote) {
+  debut(ctx) { const e = { m: 0, pts: Array(ctx.n).fill(0) }; nouvelleManche(e, ctx); return e; },
+  action(e, p, a, ctx, hote) {
+    const { n, reglages } = ctx;
     if (a.a === 'passer' && hote) {
       if (e.phase === 'mot') e.phase = 'indices';
       else if (e.phase === 'indices') { e.indices.push({ p: e.ordre[e.indices.length % n], t: null }); suite(e, n); }
       else if (e.phase === 'vote') depouiller(e, n);
       else return false;
     } else if (a.a === 'suite' && hote && e.phase === 'verdict') {
-      if (e.m >= reglages.manches) e.fin = { titre: 'Les masques tombent' }; else nouvelleManche(e, n);
+      if (e.m >= reglages.manches) e.fin = { titre: 'Les masques tombent' }; else nouvelleManche(e, ctx);
     } else if (p < 0) return false;
     else if (a.a === 'pret' && e.phase === 'mot') { e.pret[p] = 1; if (Object.keys(e.pret).length === n) e.phase = 'indices'; }
     else if (a.a === 'indice' && e.phase === 'indices' && e.ordre[e.indices.length % n] === p) {

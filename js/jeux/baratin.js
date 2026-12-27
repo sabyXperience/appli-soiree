@@ -1,9 +1,8 @@
 import { BARATINS } from '../contenu2.js';
 import { alea, melanger, esc, norm, maj, pluriel, proche, presence } from '../outils.js';
 
-function poser(e, { n, now, reglages }) {
-  if (!e.pioche.length) e.pioche = melanger(BARATINS.keys());
-  const [q, r] = BARATINS[e.pioche.pop()];
+function poser(e, { n, now, reglages, tirer }) {
+  const [[q, r]] = tirer('baratin', BARATINS);
   Object.assign(e, { m: e.m + 1, phase: 'ecrire', q, r, textes: {}, refus: {}, choix: [], votes: {}, gain: Array(n).fill(0), finA: now + reglages.temps * 1000, total: reglages.temps });
 }
 function ouvrirVote(e, now) {
@@ -26,7 +25,7 @@ export default {
   resume: 'Une question insolite : invente un mensonge crédible, puis trouve la vraie réponse.',
   regles: ['Une phrase vraie, mais incroyable, apparaît sans sa fin. Invente une fin qui a l\'air vraie.', 'Toutes les réponses s\'affichent, avec la vraie cachée au milieu. Vote pour celle que tu crois vraie.', 'Trouver la vraie rapporte 2 points. Chaque personne qui croit ton mensonge t\'en rapporte 1.'],
   reglages: { questions: { nom: 'Questions', defaut: 5, choix: [[3, '3'], [5, '5'], [8, '8']] }, temps: { nom: 'Écriture', defaut: 60, choix: [[45, '45 s'], [60, '60 s'], [90, '90 s']] } },
-  debut(ctx) { const e = { m: 0, pioche: [], pts: Array(ctx.n).fill(0) }; poser(e, ctx); return e; },
+  debut(ctx) { const e = { m: 0, pts: Array(ctx.n).fill(0) }; poser(e, ctx); return e; },
   action(e, p, a, ctx, hote) {
     const { n, now, reglages } = ctx;
     if (hote && a.a === 'passer' && e.phase !== 'verdict') e.phase === 'ecrire' ? ouvrirVote(e, now) : reveler(e);

@@ -2,9 +2,8 @@ import { DESSINABLES } from '../contenu2.js';
 import { melanger, esc, norm, pluriel, proche } from '../outils.js';
 import { toile, valide, ENCRES, MAX_DESSIN } from '../trait.js';
 
-function poser(e, { n, now }) {
-  if (e.pioche.length < 3) e.pioche = melanger(DESSINABLES.keys());
-  Object.assign(e, { qui: e.ordre[e.m % n], m: e.m + 1, phase: 'choix', mots: e.pioche.splice(-3).map(i => DESSINABLES[i]), mot: null, traits: [], essais: [], trouve: [], finA: now + 20000, total: 20 });
+function poser(e, { n, now, tirer }) {
+  Object.assign(e, { qui: e.ordre[e.m % n], m: e.m + 1, phase: 'choix', mots: tirer('gribouille', DESSINABLES, 3), mot: null, traits: [], essais: [], trouve: [], finA: now + 20000, total: 20 });
 }
 function dessiner(e, mot, { now, reglages }) { Object.assign(e, { mot, phase: 'dessin', finA: now + reglages.temps * 1000, total: reglages.temps }); }
 function finir(e) {
@@ -20,7 +19,7 @@ export default {
   resume: 'Dessine avec le doigt, les autres devinent en direct.',
   regles: ['À tour de rôle, choisis un mot et dessine-le avec le doigt. Ni lettres, ni chiffres !', 'Les autres tapent leurs réponses, autant qu\'ils veulent. Une petite faute de frappe est pardonnée.', 'Trouver en premier rapporte 3 points, ensuite 2. Le dessinateur en gagne jusqu\'à 3.'],
   reglages: { tours: { nom: 'Tours', defaut: 1, choix: [[1, '1'], [2, '2'], [3, '3']] }, temps: { nom: 'Temps', defaut: 80, choix: [[60, '60 s'], [80, '80 s'], [120, '2 min']] } },
-  debut(ctx) { const e = { m: 0, pioche: [], ordre: melanger(Array(ctx.n).keys()), pts: Array(ctx.n).fill(0) }; poser(e, ctx); return e; },
+  debut(ctx) { const e = { m: 0, ordre: melanger(Array(ctx.n).keys()), pts: Array(ctx.n).fill(0) }; poser(e, ctx); return e; },
   action(e, p, a, ctx, hote) {
     const { n, reglages } = ctx;
     if (hote && a.a === 'passer' && e.phase !== 'verdict') finir(e);

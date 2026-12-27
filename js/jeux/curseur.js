@@ -2,9 +2,8 @@ import { CURSEURS } from '../contenu2.js';
 import { alea, melanger, esc, norm, pluriel, presence } from '../outils.js';
 
 const bareme = d => (d <= 4 ? 4 : d <= 9 ? 3 : d <= 16 ? 2 : d <= 24 ? 1 : 0);
-function poser(e, { n, now }) {
-  if (!e.pioche.length) e.pioche = melanger(CURSEURS.keys());
-  Object.assign(e, { m: e.m + 1, phase: 'indice', guide: e.ordre[e.m % n], bouts: CURSEURS[e.pioche.pop()], cible: 4 + alea(93), indice: null, poses: {}, gain: Array(n).fill(0), finA: now + 75000, total: 75 });
+function poser(e, { n, now, tirer }) {
+  Object.assign(e, { m: e.m + 1, phase: 'indice', guide: e.ordre[e.m % n], bouts: tirer('curseur', CURSEURS)[0], cible: 4 + alea(93), indice: null, poses: {}, gain: Array(n).fill(0), finA: now + 75000, total: 75 });
 }
 function reveler(e) {
   e.phase = 'verdict'; delete e.finA;
@@ -20,7 +19,7 @@ export default {
   resume: 'Entre glacial et brûlant, un seul joueur voit la cible. Son indice te suffira-t-il ?',
   regles: ['Une ligne relie deux idées opposées. Le guide voit où se trouve la cible, et personne d\'autre.', 'Le guide donne un indice qui correspond à cet endroit. Les autres placent leur curseur.', 'Plus tu es près, plus tu marques, jusqu\'à 4 points. Le guide gagne la moyenne des autres.'],
   reglages: { manches: { nom: 'Manches', defaut: 6, choix: [[4, '4'], [6, '6'], [12, '12']] } },
-  debut(ctx) { const e = { m: 0, pioche: [], ordre: melanger(Array(ctx.n).keys()), pts: Array(ctx.n).fill(0) }; poser(e, ctx); return e; },
+  debut(ctx) { const e = { m: 0, ordre: melanger(Array(ctx.n).keys()), pts: Array(ctx.n).fill(0) }; poser(e, ctx); return e; },
   action(e, p, a, ctx, hote) {
     const { n, now, reglages } = ctx;
     if (hote && a.a === 'passer' && e.phase !== 'verdict') reveler(e);

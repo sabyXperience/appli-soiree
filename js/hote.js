@@ -1,7 +1,9 @@
 // Le téléphone de l'hôte fait tourner la partie : il reçoit les actions, calcule,
 // et envoie à chaque joueur SA vue (personne ne reçoit les secrets des autres).
 import { COULEURS } from './couleurs.js';
-import { JEUX } from './jeux/index.js';
+import { tirer } from './memoire.js';
+import { AMBIANCES } from './musique.js';
+import { JEUX, minimum } from './jeux/index.js';
 
 export const MAX = 12;
 const ABSENT = 40000;
@@ -15,15 +17,16 @@ export function creerHote(salon, maintenant, publier) {
   const S = salon;
   S.reglages = { ...defauts(S.jeu), ...S.reglages }; // un salon ouvert avant une mise à jour
   S.ecrans ||= []; // télés : elles reçoivent la vue d'un spectateur, sans aucun secret
+  S.vus ||= {}; // questions déjà passées, jeu par jeu
   const vues = {}; // dernier passage de chaque joueur
   for (const id of S.ecrans) vues[id] = maintenant();
   const J = () => JEUX[S.jeu];
-  const ctx = () => ({ n: S.places.length, now: maintenant(), reglages: S.reglages, noms: S.places.map(i => S.joueurs[i].nom) });
+  const ctx = () => ({ n: S.places.length, now: maintenant(), reglages: S.reglages, noms: S.places.map(i => S.joueurs[i].nom), tirer: (nom, liste, k) => tirer(S.vus, nom, liste, k) });
   const actif = j => maintenant() - (vues[j.id] ?? 0) < ABSENT;
 
   function vue(i) {
     const v = {
-      code: S.code, phase: S.phase, jeu: S.jeu, reglages: S.reglages, moi: i, hote: i === 0, tele: S.ecrans.some(id => maintenant() - (vues[id] ?? 0) < ABSENT),
+      code: S.code, phase: S.phase, jeu: S.jeu, reglages: S.reglages, moi: i, hote: i === 0, musique: S.musique || 'aucune', bruits: S.bruits !== false, tele: S.ecrans.some(id => maintenant() - (vues[id] ?? 0) < ABSENT),
       joueurs: S.joueurs.map(p => ({ nom: p.nom, c: p.couleur, score: p.score, la: actif(p) })),
     };
     if (S.phase !== 'salon') {
@@ -76,31 +79,35 @@ export function creerHote(salon, maintenant, publier) {
       verifierFin();
       return diffuser();
     }
+    if (m.t === 'creature') { if (S.phase !== 'jeu' && libre(m.c, j)) { j.couleur = COULEURS[m.c]; diffuser(); } return; }
     if (!hote) return;
     if (m.t === 'choisir' && S.phase !== 'jeu' && JEUX[m.jeu]) { S.jeu = m.jeu; S.reglages = defauts(m.jeu); S.phase = 'salon'; }
+    else if (m.t === 'bruits') S.bruits = !!m.v;
+    else if (m.t === 'musique' && AMBIANCES.some(a => a[0] === m.v)) S.musique = m.v;
     else if (m.t === 'regler' && S.phase === 'salon' && J().reglages?.[m.k]?.choix.some(c => c[0] === m.v)) S.reglages[m.k] = m.v;
     else if (m.t === 'exclure' && S.phase === 'salon' && m.i > 0 && S.joueurs[m.i]) { const x = S.joueurs[m.i]; retirer(x); publier({ [x.id]: { exclu: true, t: maintenant() } }); }
     else if (m.t === 'salon') { S.phase = 'salon'; S.etat = null; purger(); }
     else if (m.t === 'lancer' && S.phase !== 'jeu') {
       purger();
       const places = S.joueurs.map((_, i) => i).slice(0, J().max);
-      if (places.length < J().min) { S.phase = 'salon'; return diffuser(); }
+      if (places.length < minimum(S.jeu, S.reglages)) { S.phase = 'salon'; return diffuser(); }
       S.places = places; S.n++; S.fin = null; S.phase = 'jeu';
       S.etat = J().debut(ctx());
     } else return;
     diffuser();
   }
+  const libre = (c, j) => !!COULEURS[c] && !S.joueurs.some(x => x !== j && x.couleur === COULEURS[c]);
   function entrer(id, m, j) {
     const nom = String(m.nom || '').trim().slice(0, 14) || 'Joueur';
     if (!j) {
       if (S.joueurs.length >= MAX) return publier({ [id]: { plein: true, t: maintenant() } });
       const pris = S.joueurs.map(x => x.couleur);
-      j = { id, nom: '', score: 0, couleur: COULEURS.find(c => !pris.includes(c)) };
+      j = { id, nom: '', score: 0, couleur: libre(m.c) ? COULEURS[m.c] : COULEURS.find(c => !pris.includes(c)) };
       S.joueurs.push(j);
     }
-    let libre = nom;
-    for (let k = 2; S.joueurs.some(x => x !== j && x.nom.toLowerCase() === libre.toLowerCase()); k++) libre = `${nom} ${k}`;
-    j.nom = libre; j.la = true;
+    let unique = nom;
+    for (let k = 2; S.joueurs.some(x => x !== j && x.nom.toLowerCase() === unique.toLowerCase()); k++) unique = `${nom} ${k}`;
+    j.nom = unique; j.la = true;
     diffuser();
   }
   function retirer(j) {

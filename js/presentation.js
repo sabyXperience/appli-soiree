@@ -16,6 +16,7 @@ export const BUTS = {
   idee: 'Écrire le même mot que les autres, sans se parler.',
   reflexe: 'Taper la bonne réponse sur ton téléphone avant tout le monde.',
   lettre: 'Trouver un mot par catégorie, tous avec la même première lettre.',
+  echecs: 'Mettre le roi adverse échec et mat, à deux, en équipes ou contre l\'ordi.',
 };
 export const NB_JEUX = Object.keys(JEUX).length;
 export function presentation(i) {

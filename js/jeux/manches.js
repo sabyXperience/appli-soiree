@@ -30,8 +30,8 @@ export default {
     cartes: { nom: 'Cartes', defaut: 20, choix: [[12, '12'], [20, '20'], [30, '30']] },
     temps: { nom: 'Temps par tour', defaut: 40, choix: [[30, '30 s'], [40, '40 s'], [60, '60 s']] },
   },
-  debut({ n, reglages }) {
-    const cartes = melanger(MOTS).slice(0, reglages.cartes);
+  debut({ n, reglages, tirer }) {
+    const cartes = tirer('manches', MOTS, reglages.cartes);
     return { phase: 'equipes', eq: equipes(n), cartes, tas: melanger(cartes), etape: 0, tour: 0, rang: [0, 0], score: [[0, 0, 0], [0, 0, 0]], trouves: [], dernier: null, neuf: true, pts: Array(n).fill(0) };
   },
   action(e, p, a, { n, now, reglages }, hote) {

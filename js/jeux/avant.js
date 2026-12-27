@@ -1,9 +1,9 @@
 import { DATES } from '../contenu.js';
-import { melanger, esc, pluriel } from '../outils.js';
+import { esc, pluriel } from '../outils.js';
 
 export const juste = (ligne, a, k) => (k === 0 || ligne[k - 1].a <= a) && (k === ligne.length || ligne[k].a >= a);
 const annee = a => (a < 0 ? `${-a} av. J.-C.` : String(a));
-function poser(e, { now, reglages }) { e.i++; e.carte = e.pioche.pop(); e.choix = {}; e.phase = 'placer'; e.finA = now + reglages.temps * 1000; }
+function poser(e, { now, reglages, tirer }) { e.i++; [e.carte] = tirer('avant', DATES); e.choix = {}; e.phase = 'placer'; e.finA = now + reglages.temps * 1000; }
 function reveler(e, now) {
   e.phase = 'verdict'; e.finA = now + 12000;
   const bons = Object.entries(e.choix).filter(([, c]) => juste(e.ligne, e.carte.a, c.k)).sort((a, b) => a[1].t - b[1].t);
@@ -27,8 +27,7 @@ export default {
     temps: { nom: 'Temps', defaut: 30, choix: [[20, '20 s'], [30, '30 s'], [45, '45 s']] },
   },
   debut(ctx) {
-    const pioche = melanger(DATES);
-    const e = { pioche, ligne: [pioche.pop()], i: 0, pts: Array(ctx.n).fill(0) };
+    const e = { ligne: ctx.tirer('avant', DATES), i: 0, pts: Array(ctx.n).fill(0) };
     poser(e, ctx); return e;
   },
   action(e, p, a, ctx, hote) {

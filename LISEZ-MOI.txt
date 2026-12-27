@@ -1,4 +1,4 @@
-Échappatoire, la soirée : 12 jeux, chacun sur son téléphone, avec un code.
+Échappatoire, la soirée : 13 jeux, chacun sur son téléphone, avec un code.
 
 Essayer sur ce Mac (depuis ce dossier) :
     node outils/serveur.mjs
@@ -15,6 +15,10 @@ Vérifier que tout marche encore :            node --test outils/parties.test.mj
 js/qr.js       le QR code du mode télé
 js/hote.js     le salon et les scores (tourne sur le téléphone de l'hôte)
 js/jeux/       un fichier par jeu
+js/ordi.js     l'adversaire des échecs
+js/memoire.js  les questions déjà passées, pour ne pas les revoir
+js/sons.js     les bruitages
+js/musique.js  les musiques d'ambiance, fabriquées par l'appli
 js/config.js   les adresses de la base en ligne et du site
 
 En ligne :  https://sabyxperience.github.io/appli-soiree/

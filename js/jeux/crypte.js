@@ -102,8 +102,8 @@ export function salleDalles(n, niv = 1) {
     if (r && r.length >= PIEGES[niv][1]) return { type: 'dalles', pieges, depart, but, pion: depart, connus: [] };
   }
 }
-export function salleNom(n, niv = 1) {
-  const [mot, def] = NOMS_CRYPTE[alea(NOMS_CRYPTE.length)];
+export function salleNom(n, niv = 1, tirer) {
+  const [[mot, def]] = tirer('crypte', NOMS_CRYPTE);
   const L = mot.length, rang = k => (k === 1 ? '1re' : k + 'e');
   const indices = melanger([...mot].map((l, i) => ({ l, t: Math.random() < .5 ? `${rang(i + 1)} lettre` : i === L - 1 ? 'dernière lettre' : `${rang(L - i)} lettre en partant de la fin` })));
   if (niv === 2) for (const i of indices.slice(0, 2)) i.l = '?'; // deux lettres effacées : il faut deviner
@@ -112,15 +112,16 @@ export function salleNom(n, niv = 1) {
 const FABRIQUE = [salleSceaux, salleChiffres, salleDalles, salleNom];
 const TITRES = ['La porte aux sceaux', 'Les quatre poids', 'Les dalles qui tombent', 'Le nom oublié'];
 const annonce = (e, t, ton) => { e.msg = { k: (e.msg?.k || 0) + 1, t, ton }; };
-function ouvrir(e, n) { e.salle++; e.indice = false; if (e.salle < 4) e.s = FABRIQUE[e.salle](n, e.niv); }
+function ouvrir(e, { n, tirer }) { e.salle++; e.indice = false; if (e.salle < 4) e.s = FABRIQUE[e.salle](n, e.niv, tirer); }
 
 export default {
   nom: 'La Crypte', min: 2, max: 8, joueurs: '2 à 8 joueurs', genre: 'Mini escape game',
   resume: 'Quatre salles, un chrono. Chaque téléphone a un indice différent : parlez-vous !',
   regles: ['Vous jouez tous ensemble contre le temps. Quatre salles à ouvrir.', 'Chaque téléphone montre des indices que les autres n\'ont pas. Lis les tiens à voix haute, ne montre pas ton écran.', 'Chaque erreur et chaque coup de pouce font perdre du temps, plus ou moins selon la difficulté. Les énigmes changent à chaque partie.'],
   reglages: { niveau: { nom: 'Difficulté', defaut: 1, choix: NIVEAUX.map((t, i) => [i, t]) }, minutes: { nom: 'Temps', defaut: 12, choix: [[8, '8 min'], [12, '12 min'], [18, '18 min']] } },
-  debut({ n, now, reglages }) { const e = { niv: reglages.niveau ?? 1, salle: -1, msg: null, erreurs: 0, aides: 0, debut: now, finA: now + reglages.minutes * 60000, pts: Array(n).fill(0) }; ouvrir(e, n); return e; },
-  action(e, p, a, { n, now, noms, reglages }, hote) {
+  debut(ctx) { const { n, now, reglages } = ctx; const e = { niv: reglages.niveau ?? 1, salle: -1, msg: null, erreurs: 0, aides: 0, debut: now, finA: now + reglages.minutes * 60000, pts: Array(n).fill(0) }; ouvrir(e, ctx); return e; },
+  action(e, p, a, ctx, hote) {
+    const { n, now, noms, reglages } = ctx;
     const s = e.s, niv = e.niv ?? 1;
     const erreur = (t, sec = COUT.erreur[niv]) => { e.erreurs++; e.finA -= sec * 1000; annonce(e, `${t} −${sec} s`, 'non'); };
     const gagner = () => {
@@ -128,7 +129,7 @@ export default {
         const r = Math.max(0, Math.round((e.finA - now) / 1000));
         e.pts.fill(POINTS[niv]);
         e.fin = { titre: 'Vous êtes dehors !', texte: `Il restait ${Math.floor(r / 60)} min ${String(r % 60).padStart(2, '0')} s. Erreurs : ${e.erreurs}. Coups de pouce : ${e.aides}.`, equipe: true };
-      } else { annonce(e, `Salle ${e.salle + 1} ouverte !`, 'oui'); ouvrir(e, n); }
+      } else { annonce(e, `Salle ${e.salle + 1} ouverte !`, 'oui'); ouvrir(e, ctx); }
     };
     if (a.salle !== e.salle) return false; // action partie avant l'ouverture de la salle
     if (a.a === 'aide' && hote) { if (e.indice) return false; e.indice = true; e.aides++; e.finA -= COUT.aide[niv] * 1000; annonce(e, `Coup de pouce demandé. −${COUT.aide[niv]} s`, 'non'); return; }

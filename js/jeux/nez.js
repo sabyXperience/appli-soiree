@@ -2,9 +2,8 @@ import { NOMBRES } from '../contenu3.js';
 import { melanger, esc, pluriel, presence } from '../outils.js';
 
 const nb = n => n.toLocaleString('fr-FR');
-function poser(e, { n, now, reglages }) {
-  if (!e.pioche.length) e.pioche = melanger(NOMBRES.keys());
-  Object.assign(e, { m: e.m + 1, phase: 'estimer', i: e.pioche.pop(), rep: {}, gain: Array(n).fill(0), finA: now + reglages.temps * 1000, total: reglages.temps });
+function poser(e, { tirer, n, now, reglages }) {
+  Object.assign(e, { m: e.m + 1, phase: 'estimer', i: NOMBRES.indexOf(tirer('nez', NOMBRES)[0]), rep: {}, gain: Array(n).fill(0), finA: now + reglages.temps * 1000, total: reglages.temps });
 }
 function reveler(e) {
   e.phase = 'verdict'; delete e.finA;
@@ -18,7 +17,7 @@ export default {
   resume: 'Une question, un nombre à deviner : le plus proche gagne.',
   regles: ['Une question apparaît, et la réponse est toujours un nombre. Personne n\'est censé la connaître !', 'Tape ton estimation avant la fin du chrono. Tu peux la changer.', 'Le plus proche gagne 3 points, puis 2, puis 1. Le nombre exact rapporte 2 points de plus.'],
   reglages: { questions: { nom: 'Questions', defaut: 6, choix: [[4, '4'], [6, '6'], [10, '10']] }, temps: { nom: 'Temps', defaut: 40, choix: [[25, '25 s'], [40, '40 s'], [60, '60 s']] } },
-  debut(ctx) { const e = { m: 0, pioche: [], pts: Array(ctx.n).fill(0) }; poser(e, ctx); return e; },
+  debut(ctx) { const e = { m: 0, pts: Array(ctx.n).fill(0) }; poser(e, ctx); return e; },
   action(e, p, a, ctx, hote) {
     if (hote && a.a === 'passer' && e.phase === 'estimer') reveler(e);
     else if (hote && a.a === 'suite' && e.phase === 'verdict') { if (e.m >= ctx.reglages.questions) e.fin = { titre: 'Quel flair !' }; else poser(e, ctx); }

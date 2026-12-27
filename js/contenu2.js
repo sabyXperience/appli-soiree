@@ -47,9 +47,54 @@ La langue d'une baleine bleue pèse à peu près autant qu'un…|Éléphant
 L'idée du four à micro-ondes est venue d'un ingénieur dont la poche contenait…|Une barre chocolatée
 Le papier bulle a d'abord été inventé pour servir de…|Papier peint
 Le Velcro a été inventé en observant, sur les poils d'un chien, des…|Fleurs de bardane
+Le sport officiel du Maryland, aux États-Unis, est…|La joute à cheval
+De 1912 à 1948, on pouvait gagner une médaille olympique de…|Peinture
+Chaque hiver, en Suède, on reconstruit un hôtel entièrement en…|Glace
+Le premier objet vendu sur eBay était un pointeur laser…|Cassé
+Pour les botanistes, la banane est…|Une baie
+À la naissance, le duvet des flamants roses est…|Gris
+Dans son cou, une girafe a autant de vertèbres qu'…|Un être humain
+Chez les hippocampes, celui qui porte les petits est…|Le père
+La toute première webcam surveillait une…|Cafetière
+Le mot « robot » vient d'un mot tchèque qui veut dire…|Corvée
+Le mot « muscle » vient d'un mot latin qui veut dire…|Petite souris
+En malais, « orang-outan » veut dire…|Homme de la forêt
+Le drapeau du Népal est le seul drapeau national qui n'est pas…|Rectangulaire
+Sur le drapeau du Mozambique, on voit un livre, une houe et…|Un fusil
+En Islande, des travaux de route ont été retardés pour ne pas déranger des…|Elfes
+Environ une fois par semaine, le paresseux descend de son arbre pour…|Faire ses besoins
+Les papillons sentent le goût avec leurs…|Pattes
+Quand il fait très chaud, la tour Eiffel…|Grandit
+À ses débuts, en 1865, Nokia fabriquait de la…|Pâte à papier
+Avant les voitures, Peugeot fabriquait des…|Moulins à café
+À ses débuts, en 1938, Samsung vendait du poisson séché et des…|Nouilles
+Le nom du Frisbee vient d'une marque de…|Tartes
+Une partie des cendres de l'inventeur du tube Pringles repose dans…|Une boîte de Pringles
+En 1919, un quartier de Boston a été ravagé par une vague de…|Mélasse
+En 1814, une rue de Londres a été inondée par des tonnes de…|Bière
+En 1518, à Strasbourg, des centaines de personnes n'arrivaient plus à s'arrêter de…|Danser
+En 1962, au Tanganyika, des écoles ont fermé à cause d'une épidémie de…|Fou rire
+Selon Hérodote, à la mort de leur chat, les Égyptiens se rasaient…|Les sourcils
+Au XVIIIe siècle, pour impressionner ses invités, on pouvait louer un…|Ananas
+Selon la légende, la Tour de Londres s'effondrera si elle perd ses…|Corbeaux
+À Lopburi, en Thaïlande, on offre chaque année un grand banquet à des…|Singes
+À Buñol, en Espagne, on se bat chaque été à coups de…|Tomates
+Au pays de Galles, une course oppose chaque année des coureurs à des…|Chevaux
+La Finlande a inventé le championnat du monde de lancer de…|Téléphone portable
+À Noël, en Catalogne, les enfants tapent avec un bâton sur une…|Bûche
+En Italie, à l'Épiphanie, les enfants reçoivent les cadeaux d'une…|Sorcière
+En Islande, avant Noël, les enfants pas sages trouvent dans leur chaussure une…|Pomme de terre
+Le nom scientifique du gorille des plaines de l'Ouest est Gorilla gorilla…|Gorilla
+Pour séduire sa belle, le manchot Adélie lui offre un…|Caillou
+Hors du Japon, le wasabi en tube est le plus souvent du…|Raifort
+Le mot « denim » vient du nom d'une ville française…|Nîmes
+Avant les citrouilles d'Halloween, les Irlandais creusaient des…|Navets
+En 1783, une montgolfière a emporté un mouton, un coq et un…|Canard
+En 1963, la France a envoyé dans l'espace une…|Chatte
+En 1971, sur la Lune, l'astronaute Alan Shepard a joué au…|Golf
 `);
 
-export const DESSINABLES = `Parapluie|Escargot|Château|Pizza|Vélo|Fantôme|Sirène|Volcan|Lunettes|Cactus|Fusée|Bonhomme de neige|Pieuvre|Guitare|Baignoire|Dragon|Tente|Ananas|Robot|Phare|Girafe|Avion|Crocodile|Lampe|Araignée|Pirate|Arc-en-ciel|Chaussette|Montagne|Train|Tortue|Moulin|Couronne|Requin|Brosse à dents|Échelle|Hibou|Bougie|Pingouin|Ciseaux|Balançoire|Sorcière|Glace|Dinosaure|Ballon|Marteau|Cerf-volant|Papillon|Pyramide|Canard|Clé|Tasse|Igloo|Éléphant|Banane|Trésor|Toboggan|Champignon|Moustache|Serpent|Horloge|Hamburger|Bateau|Lapin|Télévision|Pont|Vampire|Poubelle|Trompette|Carotte|Hélicoptère|Lit|Vache|Fourchette|Palmier|Ampoule|Cheminée|Chauve-souris|Cadeau|Camion|Gâteau|Aspirateur|Tracteur|Épée|Livre|Nuage|Fraise|Souris|Extraterrestre|Squelette|Ski|Baleine|Téléphone|Pomme|Tour Eiffel|Licorne|Feu d'artifice|Mouton|Appareil photo|Maison`.split('|');
+export const DESSINABLES = `Parapluie|Escargot|Château|Pizza|Vélo|Fantôme|Sirène|Volcan|Lunettes|Cactus|Fusée|Bonhomme de neige|Pieuvre|Guitare|Baignoire|Dragon|Tente|Ananas|Robot|Phare|Girafe|Avion|Crocodile|Lampe|Araignée|Pirate|Arc-en-ciel|Chaussette|Montagne|Train|Tortue|Moulin|Couronne|Requin|Brosse à dents|Échelle|Hibou|Bougie|Pingouin|Ciseaux|Balançoire|Sorcière|Glace|Dinosaure|Ballon|Marteau|Cerf-volant|Papillon|Pyramide|Canard|Clé|Tasse|Igloo|Éléphant|Banane|Trésor|Toboggan|Champignon|Moustache|Serpent|Horloge|Hamburger|Bateau|Lapin|Télévision|Pont|Vampire|Poubelle|Trompette|Carotte|Hélicoptère|Lit|Vache|Fourchette|Palmier|Ampoule|Cheminée|Chauve-souris|Cadeau|Camion|Gâteau|Aspirateur|Tracteur|Épée|Livre|Nuage|Fraise|Souris|Extraterrestre|Squelette|Ski|Baleine|Téléphone|Pomme|Tour Eiffel|Licorne|Feu d'artifice|Mouton|Appareil photo|Maison|Parachute|Hérisson|Coccinelle|Sapin|Étoile de mer|Perroquet|Trottinette|Sous-marin|Ancre|Boussole|Sablier|Cerise|Pastèque|Aubergine|Poire|Raisin|Croissant|Baguette|Œuf|Fromage|Sucette|Pop-corn|Frites|Théière|Casserole|Couteau|Bouteille|Parasol|Bouée|Seau|Pelle|Râteau|Arrosoir|Tondeuse|Scie|Tournevis|Perceuse|Pinceau|Crayon|Règle|Cartable|Globe|Loupe|Microscope|Tambour|Piano|Violon|Accordéon|Micro|Casque|Ordinateur|Manette|Réveil|Bague|Collier|Chapeau|Botte|Gant|Écharpe|Cravate|Robe|Bikini|Couche|Biberon|Poussette|Berceau|Fauteuil|Escalier|Fenêtre|Porte|Toilettes|Douche|Savon|Peigne|Miroir|Rouge à lèvres|Menottes|Bombe|Catapulte|Canon|Bouclier|Casque de chevalier|Momie|Zombie|Ange|Diable|Clown|Roi|Ninja|Cow-boy|Plongeur|Pêcheur|Cygne|Flamant rose|Autruche|Kangourou|Koala|Panda|Zèbre|Rhinocéros|Chameau|Écureuil|Crabe|Méduse|Dauphin|Homard|Abeille|Mouche|Ver de terre|Toile d'araignée|Os|Cœur|Œil|Oreille|Pied|Dent|Éclair|Tornade|Île déserte|Feu de camp|Pont-levis|Gratte-ciel|Église|Métro|Ambulance|Montgolfière|Feu rouge`.split('|');
 
 // Des questions gentilles : on vote pour quelqu'un du groupe.
 export const NOUS = lignes(`
@@ -101,6 +146,48 @@ Qui apprivoiserait un dragon ?
 Qui demanderait son chemin à une statue ?
 Qui finirait le puzzle de mille pièces ?
 Qui oublierait son propre anniversaire ?
+Qui commande toujours la même chose au restaurant ?
+Qui danserait avant même que la musique commence ?
+Qui survivrait le moins longtemps sans téléphone ?
+Qui finirait par vivre avec un perroquet ?
+Qui répond « j'arrive » en étant encore sous la douche ?
+Qui gagnerait un jeu télé de culture générale ?
+Qui mettrait du sucre à la place du sel ?
+Qui se ferait gronder dans une bibliothèque ?
+Qui aurait un discours prêt pour les Oscars ?
+Qui passerait la nuit dans un château hanté ?
+Qui parle le plus aux animaux ?
+Qui a le rire le plus contagieux ?
+Qui ferait le tour du monde à vélo ?
+Qui se tromperait de jour pour un rendez-vous ?
+Qui garde tout, au cas où ?
+Qui pourrait vendre du sable dans le désert ?
+Qui réparerait n'importe quoi avec du ruban adhésif ?
+Qui chante faux avec le plus de conviction ?
+Qui ferait le meilleur prof ?
+Qui lirait la fin du livre en premier ?
+Qui serait incapable de tenir un régime une journée ?
+Qui trouverait un trésor sans faire exprès ?
+Qui prendrait la parole à un mariage sans prévenir ?
+Qui sursaute le plus facilement ?
+Qui se lèverait à cinq heures pour voir le soleil ?
+Qui aurait besoin d'un assistant personnel ?
+Qui gagnerait au poker rien qu'avec son visage ?
+Qui serait le premier à goûter un plat inconnu ?
+Qui envoie les messages les plus longs ?
+Qui tomberait dans une piscine tout habillé ?
+Qui ferait la meilleure voix de dessin animé ?
+Qui connaît tous les potins ?
+Qui emporterait trop de bagages pour un week-end ?
+Qui saurait calmer un bébé qui pleure ?
+Qui gagnerait une bataille de boules de neige ?
+Qui parle en dormant ?
+Qui pourrait écrire un roman ?
+Qui regarde la météo dix fois par jour ?
+Qui demanderait un autographe à la mauvaise personne ?
+Qui serait à l'aise sur une scène ?
+Qui oublie toujours pourquoi il est entré dans une pièce ?
+Qui ferait le meilleur pirate ?
 `).map(l => l[0]);
 
 // Les deux bouts du curseur.
@@ -141,4 +228,39 @@ Simple|Compliqué
 Pas romantique|Très romantique
 Mou|Dur
 Gentil|Méchant
+Sucré|Salé
+Petit bruit|Gros vacarme
+Se fait seul|Se fait en groupe
+Pour l'été|Pour l'hiver
+Mauvaise excuse|Excuse parfaite
+Discret|Très voyant
+Naturel|Artificiel
+Vite fait|Interminable
+Sous-estimé|Surestimé
+Sain|Mauvais pour la santé
+Propre|Dégoûtant
+Rend triste|Rend heureux
+Prénom rare|Prénom très courant
+Facile à dessiner|Impossible à dessiner
+Reposant|Épuisant
+Ne sert qu'une fois|Dure toute la vie
+Ville calme|Ville agitée
+Cadeau pour un ennemi|Cadeau pour un ami
+Pas grave|Catastrophique
+Chanson pour dormir|Chanson pour danser
+Se dit à un enfant|Ne se dit pas à un enfant
+Facile à cacher|Impossible à cacher
+Animal idiot|Animal très malin
+Sec|Trempé
+Mauvais premier rendez-vous|Premier rendez-vous parfait
+Terre à terre|Magique
+Bizarre|Tout à fait normal
+Petit plaisir|Grand luxe
+Se fait assis|Se fait debout
+Facile à voler|Impossible à voler
+Rassurant|Inquiétant
+Droit|Tordu
+Personne ne connaît|Tout le monde connaît
+Collant|Glissant
+Mauvais nom de chien|Nom de chien parfait
 `);

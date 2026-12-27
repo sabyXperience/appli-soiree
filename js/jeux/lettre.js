@@ -1,12 +1,10 @@
 import { CATEGORIES, LETTRES } from '../contenu3.js';
-import { melanger, esc, norm, maj, pluriel, proche, presence } from '../outils.js';
+import { esc, norm, maj, pluriel, proche, presence } from '../outils.js';
 
 const NB = 5;
 const sansArticle = t => t.trim().replace(/^(?:l['’]|d['’]|(?:le|la|les|un|une|des|du)\s+)/i, '');
-function poser(e, { n, now, reglages }) {
-  if (!e.lettres.length) e.lettres = melanger(LETTRES);
-  if (e.cats.length < NB) e.cats = melanger(CATEGORIES);
-  Object.assign(e, { m: e.m + 1, phase: 'ecrire', lettre: e.lettres.pop(), liste: e.cats.splice(-NB), textes: Array.from({ length: n }, () => Array(NB).fill('')), prets: [], c: 0, refus: {}, bilan: Array(n).fill(0), finA: now + reglages.temps * 1000, total: reglages.temps });
+function poser(e, { n, now, reglages, tirer }) {
+  Object.assign(e, { m: e.m + 1, phase: 'ecrire', lettre: tirer('lettres', LETTRES)[0], liste: tirer('categories', CATEGORIES, NB), textes: Array.from({ length: n }, () => Array(NB).fill('')), prets: [], c: 0, refus: {}, bilan: Array(n).fill(0), finA: now + reglages.temps * 1000, total: reglages.temps });
 }
 const lire = (e, p, l) => { if (Array.isArray(l)) e.textes[p] = Array.from({ length: NB }, (_, i) => String(l[i] ?? '').trim().slice(0, 26)); };
 // Refusé par plus de la moitié des autres : la réponse ne compte plus.
@@ -23,7 +21,7 @@ export default {
   resume: 'Une lettre, cinq catégories : remplis tout avant les autres.',
   regles: ['Une lettre et cinq catégories s\'affichent. Trouve un mot qui commence par cette lettre pour chacune.', 'Dès que quelqu\'un a tout rempli et tape « Terminé », les autres n\'ont plus que 15 secondes.', 'On corrige ensemble : touche une réponse pour la refuser. Un mot unique vaut 2 points, un mot en double 1.'],
   reglages: { manches: { nom: 'Lettres', defaut: 2, choix: [[1, '1'], [2, '2'], [4, '4']] }, temps: { nom: 'Temps', defaut: 90, choix: [[60, '60 s'], [90, '90 s'], [120, '2 min']] } },
-  debut(ctx) { const e = { m: 0, lettres: [], cats: [], pts: Array(ctx.n).fill(0) }; poser(e, ctx); return e; },
+  debut(ctx) { const e = { m: 0, pts: Array(ctx.n).fill(0) }; poser(e, ctx); return e; },
   action(e, p, a, ctx, hote) {
     const { n, now, reglages } = ctx;
     if (hote && a.a === 'passer' && e.phase === 'ecrire') corriger(e);

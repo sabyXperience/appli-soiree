@@ -1,9 +1,8 @@
 import { THEMES } from '../contenu3.js';
 import { melanger, esc, norm, maj, pluriel, proche, presence } from '../outils.js';
 
-function poser(e, { n, now }) {
-  if (!e.pioche.length) e.pioche = melanger(THEMES.keys());
-  Object.assign(e, { m: e.m + 1, phase: 'ecrire', q: THEMES[e.pioche.pop()], textes: {}, groupes: [], gain: Array(n).fill(0), finA: now + 35000 });
+function poser(e, { tirer, n, now }) {
+  Object.assign(e, { m: e.m + 1, phase: 'ecrire', q: tirer('idee', THEMES)[0], textes: {}, groupes: [], gain: Array(n).fill(0), finA: now + 35000 });
 }
 function comparer(e) {
   e.phase = 'verdict'; delete e.finA;
@@ -17,7 +16,7 @@ export default {
   resume: 'Un thème, un mot : écris la même chose que les autres.',
   regles: ['Un thème apparaît. Écris le premier mot qui te vient, sans parler.', 'Le but n\'est pas d\'être original, mais de penser comme les autres !', 'Tu gagnes 1 point par personne qui a écrit la même chose que toi, jusqu\'à 4.'],
   reglages: { themes: { nom: 'Thèmes', defaut: 8, choix: [[5, '5'], [8, '8'], [12, '12']] } },
-  debut(ctx) { const e = { m: 0, pioche: [], pts: Array(ctx.n).fill(0) }; poser(e, ctx); return e; },
+  debut(ctx) { const e = { m: 0, pts: Array(ctx.n).fill(0) }; poser(e, ctx); return e; },
   action(e, p, a, ctx, hote) {
     if (hote && a.a === 'passer' && e.phase === 'ecrire') comparer(e);
     else if (hote && a.a === 'suite' && e.phase === 'verdict') { if (e.m >= ctx.reglages.themes) e.fin = { titre: 'Les grands esprits se rencontrent' }; else poser(e, ctx); }
