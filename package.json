@@ -4,7 +4,7 @@
   "type": "module",
   "scripts": {
     "start": "node outils/serveur.mjs",
-    "test": "node --test outils/"
+    "test": "node --test outils/parties.test.mjs"
   },
   "dependencies": {
     "@capacitor/android": "9.2.1",
