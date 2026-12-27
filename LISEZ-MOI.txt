@@ -13,4 +13,9 @@ Vérifier que tout marche encore :            node --test outils/parties.test.mj
 
 js/hote.js     le salon et les scores (tourne sur le téléphone de l'hôte)
 js/jeux/       un fichier par jeu
-js/config.js   l'adresse de la base en ligne, vide pour l'instant
+js/config.js   les adresses de la base en ligne et du site
+
+En ligne :  https://sabyxperience.github.io/appli-soiree/
+APK :       https://github.com/sabyXperience/appli-soiree/releases/latest/download/echappatoire.apk
+Chaque envoi sur la branche main refait le site et l'APK.
+firebase-regles.json : à recoller dans la console Firebase si on le modifie.
