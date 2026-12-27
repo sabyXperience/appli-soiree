@@ -32,6 +32,7 @@ function deduire(mondes, candidats, n) {
   for (const c of file) if (choisis.length < n && !choisis.includes(c)) choisis.push(c);
   return choisis.length >= n ? melanger(choisis).map(c => c.t) : null;
 }
+const dalles = g => `<div class="dalles">${Array.from({ length: COTE * COTE }, (_, i) => `<i class="${i === g.but ? 'but' : ''} ${g.pieges.includes(i) || g.connus.includes(i) ? 'piege' : ''} ${i === g.pion ? 'pion' : ''}"></i>`).join('')}</div>`;
 const ORD = ['premier', 'deuxième', 'troisième', 'dernier'];
 export function salleSceaux(n) {
   const mondes = [];
@@ -143,6 +144,16 @@ export default {
   },
   cle: g => `s${g.salle}`,
   monTour: () => false,
+  tele(g, x) {
+    const salle = {
+      sceaux: () => '<p>Quatre sceaux, dans le bon ordre. Lisez vos indices à voix haute.</p><div class="fentes"><span>?</span><span>?</span><span>?</span><span>?</span></div>',
+      chiffres: () => `<p>Trouvez le poids de chaque sceau, de 1 à 9.</p><div class="fentes">${g.porte.map(i => `<span>${signe(i)}<small>${maj(nomS(i).replace(/^(la |le |l')/, ''))}</small></span>`).join('')}</div>`,
+      dalles: () => dalles(g),
+      nom: () => `<p>Un nom de ${g.L} lettres. Chacun en lit une partie.</p><div class="t-lettres">${'<span></span>'.repeat(g.L)}</div>`,
+    }[g.type]();
+    const msg = g.msg ? `<p class="annonce ${g.msg.ton}" data-cle="m${g.msg.k}">${esc(g.msg.t)}</p>` : '';
+    return { haut: `Salle ${g.salle + 1} sur 4`, c: `<div class="${g.type === 'dalles' ? 't-deux' : 't-un'}"><div>${x.chrono(g.finA, g.total)}<h1>${TITRES[g.salle]}</h1>${msg}${g.aide ? `<p class="aide">${esc(g.type === 'dalles' ? 'Toutes les dalles piégées sont visibles.' : g.aide)}</p>` : ''}</div><div>${salle}</div></div>` };
+  },
   ecran(g, x) {
     const { p, L } = x;
     const papier = h => `<div class="papier"><small>Visible sur ton écran seulement</small>${h}</div>`;
@@ -161,7 +172,7 @@ export default {
     } else if (g.type === 'dalles') {
       const F = { haut: 'M12 19V5M6 11l6-6 6 6', bas: 'M12 5v14M6 13l6 6 6-6', gauche: 'M19 12H5M11 6l-6 6 6 6', droite: 'M5 12h14M13 6l6 6-6 6' };
       c = `<p>Menez le pion à la sortie. Tu vois certaines dalles piégées, les autres voient le reste.${g.dirs.length ? ` Tu commandes : ${g.dirs.join(' et ')}.` : ''}</p>
-      <div class="dalles">${Array.from({ length: COTE * COTE }, (_, i) => `<i class="${i === g.but ? 'but' : ''} ${g.pieges.includes(i) || g.connus.includes(i) ? 'piege' : ''} ${i === g.pion ? 'pion' : ''}"></i>`).join('')}</div>`;
+      ${dalles(g)}`;
       pied = `<div class="deux">${g.dirs.map(d => `<button class="btn" aria-label="${d}" ${env({ a: 'pas', d, de: g.pion })}><svg viewBox="0 0 24 24"><path d="${F[d]}"/></svg>${maj(d)}</button>`).join('')}</div>`;
     } else {
       c = `<p>Un nom de ${g.L} lettres est gravé dans la pierre, mais chacun n'en lit qu'une partie.</p>${papier(`<div class="lettres">${g.indices.map(i => `<span><b>${i.l}</b><small>${i.t}</small></span>`).join('')}</div>`)}`;

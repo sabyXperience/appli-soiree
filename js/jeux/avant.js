@@ -49,6 +49,14 @@ export default {
   },
   cle: g => `${g.phase}-${g.i}`,
   monTour: g => g.phase === 'placer',
+  tele(g, x) {
+    const { J, nom } = x, place = g.phase === 'placer';
+    const frise = `<ol class="t-frise">${g.ligne.map((d, k) => `<li class="${!place && k === g.pose ? 'neuve' : ''}"><b>${annee(d.a)}</b><span>${esc(d.t)}</span></li>`).join('')}</ol>`;
+    const bons = place ? [] : J.map((_, i) => i).filter(i => g.gain[i]).sort((a, b) => g.gain[b] - g.gain[a]);
+    return { haut: `${g.i} sur ${g.sur}${place ? ` · Réponses : ${g.faits} sur ${g.n}` : ''}`, c: place
+      ? `${x.chrono(g.finA, g.total)}<div class="evenement">${esc(g.carte)}</div>${frise}`
+      : `<h1>${annee(g.a)}</h1><p>${bons.length ? `Bien placé par ${bons.map(i => `${nom(i)} (+${g.gain[i]})`).join(', ')}` : 'Personne ne l\'a bien placé'}</p>${frise}` };
+  },
   ecran(g, x) {
     const { p, J, nom, pastille } = x;
     const date = (d, cl = '') => `<li class="date ${cl}"><b>${annee(d.a)}</b><span>${esc(d.t)}</span></li>`;

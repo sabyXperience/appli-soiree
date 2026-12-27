@@ -19,6 +19,7 @@ function table(jeu, n) {
   // L'hôte ferme puis rouvre l'appli : tout doit survivre à une sauvegarde.
   T.recharger = () => { salon = JSON.parse(JSON.stringify(T.h.salon)); T.h = creerHote(salon, () => T.t, publier); };
   for (let i = 0; i < n; i++) T.dit(i, { t: 'entrer', nom: 'J' + i });
+  T.h.recevoir('tele', { t: 'ecran' });
   T.dit(0, { t: 'lancer' });
   return T;
 }
@@ -27,7 +28,22 @@ const dessiner = v => { // l'écran se construit sans « undefined »
   const r = JEUX[v.jeu].ecran(v.g, { p: v.p, J, hote: v.hote, L: {}, envoi: a => JSON.stringify(a), attente: t => t, bouton: t => t, nom: i => J[i].nom, pastille: i => J[i].nom, suite: t => t, chrono: () => '', formulaire: () => '' });
   assert.ok(!/undefined|NaN|\[object/.test(r.c + r.pied + r.haut), r.c);
 };
-const toutDessiner = (T, n) => { for (let i = 0; i < n; i++) if (T.vue(i).phase === 'jeu') dessiner(T.vue(i)); };
+// La télé est vue par tous : elle ne doit contenir aucun secret de la partie en cours.
+function verifierTele(T) {
+  const v = T.vues.tele, e = T.h.salon.etat;
+  assert.equal(v.p, -1); assert.equal(v.hote, false); assert.equal(v.joueurs.length, T.h.salon.joueurs.length);
+  const J = v.places.map(i => v.joueurs[i]), g = v.g;
+  const r = JEUX[v.jeu].tele(g, { p: -1, J, nom: i => J[i].nom, pastille: i => J[i].nom, chrono: () => '' });
+  assert.ok(!/undefined|NaN|\[object/.test(r.c + r.haut), r.c);
+  const texte = JSON.stringify(g);
+  if (v.jeu === 'intrus' && g.phase !== 'verdict') { assert.ok(!g.mot && !g.mots && g.intrus === undefined); assert.ok(!e.mots.some(m => texte.includes(m)), texte); }
+  if (v.jeu === 'manches' && g.phase === 'jeu') assert.equal(g.mot, undefined);
+  if (v.jeu === 'avant' && g.phase === 'placer') assert.equal(g.a, undefined);
+  if (v.jeu === 'crypte') { assert.deepEqual(g.indices, []); assert.ok(!('code' in g) && !('mot' in g)); if (g.type === 'dalles' && !g.aide) assert.deepEqual(g.pieges, []); }
+}
+const toutDessiner = (T, n) => {
+  if (T.vue(0).phase === 'jeu') verifierTele(T);
+ for (let i = 0; i < n; i++) if (T.vue(i).phase === 'jeu') dessiner(T.vue(i)); };
 
 test('contenu propre', () => {
   assert.ok(PAIRES.every(p => p.length === 2 && p[0] !== p[1]));
@@ -155,4 +171,14 @@ test('salon : arrivée tardive, départ, exclusion, reprise', () => {
   T.dit(0, { t: 'salon' }); T.dit(0, { t: 'exclure', i: 1 });
   assert.ok(T.vue(1).exclu);
   T.dit(0, { t: 'lancer' }); assert.equal(T.vue(0).phase, 'salon', 'pas assez de joueurs');
+});
+
+test('télé : départ, limite et rôle', () => {
+  const T = table('intrus', 3);
+  T.h.recevoir('tele', { t: 'jeu', a: 'passer' }); T.h.recevoir('tele', { t: 'salon' });
+  assert.equal(T.vue(0).g.phase, 'mot'); assert.equal(T.vue(0).phase, 'jeu', 'la télé ne commande rien');
+  assert.ok(T.vue(0).tele);
+  T.h.recevoir('tele', { t: 'partir' }); assert.equal(T.vue(0).tele, false);
+  for (let i = 0; i < 5; i++) T.h.recevoir('t' + i, { t: 'ecran' });
+  assert.equal(T.h.salon.ecrans.length, 3);
 });

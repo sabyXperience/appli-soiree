@@ -7,33 +7,37 @@ export const MAX = 12;
 const ABSENT = 40000;
 
 export function creerSalon(code, jeu) {
-  return { code, jeu, reglages: defauts(jeu), phase: 'salon', joueurs: [], places: [], etat: null, fin: null, n: 0 };
+  return { code, jeu, reglages: defauts(jeu), phase: 'salon', joueurs: [], ecrans: [], places: [], etat: null, fin: null, n: 0 };
 }
 const defauts = jeu => Object.fromEntries(Object.entries(JEUX[jeu].reglages || {}).map(([k, r]) => [k, r.defaut]));
 
 export function creerHote(salon, maintenant, publier) {
   const S = salon;
+  S.ecrans ||= []; // télés : elles reçoivent la vue d'un spectateur, sans aucun secret
   const vues = {}; // dernier passage de chaque joueur
   const J = () => JEUX[S.jeu];
   const ctx = () => ({ n: S.places.length, now: maintenant(), reglages: S.reglages, noms: S.places.map(i => S.joueurs[i].nom) });
   const actif = j => maintenant() - (vues[j.id] ?? 0) < ABSENT;
 
-  function vue(j) {
-    const i = S.joueurs.indexOf(j);
+  function vue(i) {
     const v = {
-      code: S.code, phase: S.phase, jeu: S.jeu, reglages: S.reglages, moi: i, hote: i === 0,
+      code: S.code, phase: S.phase, jeu: S.jeu, reglages: S.reglages, moi: i, hote: i === 0, tele: S.ecrans.length > 0,
       joueurs: S.joueurs.map(p => ({ nom: p.nom, c: p.couleur, score: p.score, la: actif(p) })),
     };
     if (S.phase !== 'salon') {
       v.places = S.places;
-      v.p = S.places.indexOf(i);
+      v.p = i < 0 ? -1 : S.places.indexOf(i);
       v.manche = S.n;
     }
     if (S.phase === 'jeu') v.g = J().vue(S.etat, v.p, ctx());
     if (S.phase === 'fin') v.fin = S.fin;
     return v;
   }
-  const diffuser = () => publier(Object.fromEntries(S.joueurs.map(j => [j.id, { ...vue(j), t: maintenant() }])));
+  const diffuser = () => {
+    const t = maintenant(), envois = Object.fromEntries(S.joueurs.map((j, i) => [j.id, { ...vue(i), t }]));
+    for (const id of S.ecrans) envois[id] = { ...vue(-1), t };
+    publier(envois);
+  };
 
   function verifierFin() {
     if (S.phase !== 'jeu' || !S.etat.fin) return;
@@ -49,6 +53,11 @@ export function creerHote(salon, maintenant, publier) {
     vues[id] = maintenant();
     const j = S.joueurs.find(x => x.id === id);
     if (m.t === 'entrer') return entrer(id, m, j);
+    if (m.t === 'ecran' && !j) { S.ecrans = [...S.ecrans.filter(x => x !== id), id].slice(-3); return diffuser(); }
+    if (S.ecrans.includes(id)) {
+      if (m.t === 'partir') { S.ecrans = S.ecrans.filter(x => x !== id); diffuser(); }
+      return;
+    }
     if (!j) return publier({ [id]: { exclu: true, t: maintenant() } });
     const hote = S.joueurs[0] === j;
     if (m.t === 'coucou') { if (!j.la) { j.la = true; diffuser(); } return; }

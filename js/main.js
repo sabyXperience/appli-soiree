@@ -4,6 +4,7 @@ import { creerHote, creerSalon } from './hote.js';
 import { JEUX } from './jeux/index.js';
 import { DESSINS } from './dessins.js';
 import { peindre } from './dom.js';
+import { dessinQR } from './qr.js';
 import { alea, esc, pluriel } from './outils.js';
 
 const net = creerNet(BASE);
@@ -19,23 +20,30 @@ const mem = {
 const nouvelId = () => [...crypto.getRandomValues(new Uint8Array(12))].map(x => x.toString(36).padStart(2, '0')).join('');
 
 const E = { ecran: 'accueil', nom: mem.lire('nom') || '', erreur: '', occupe: false, vue: null, L: {}, cle: '', feuille: null, code: '' };
-let session = null; // { code, id, hote, moteur, stop }
+let session = null; // { code, id, hote, tele, moteur, stop }
+const surTele = url.has('tele') || /Chromecast|Google TV|Android TV|SMART-TV|SmartTV|BRAVIA|AFT[A-Z]/i.test(navigator.userAgent);
+// Dans l'APK, l'adresse de la page est interne au téléphone : on donne celle du site.
+const natif = () => !!window.Capacitor?.isNativePlatform?.();
+const lienPartie = code => { const page = natif() ? SITE : location.origin + location.pathname; return page ? `${page}?code=${code}` : ''; };
 
 /* ---------- Connexion ---------- */
 const LETTRES = 'ABCDEFGHJKLMNPQRSTUVWXYZ';
+async function codeLibre() {
+  for (let k = 0; k < 10; k++) {
+    const code = Array.from({ length: 4 }, () => LETTRES[alea(LETTRES.length)]).join('');
+    const m = await net.lire(`salons/${code}/meta`);
+    if (m && net.maintenant() - m.t < 12 * 3600e3) continue;
+    await net.effacer(`salons/${code}`);
+    return code;
+  }
+  throw new Error('Aucun code libre');
+}
 async function creer(jeu) {
   if (!verifierNom()) return;
   await occuper(async () => {
     const id = nouvelId();
     await net.caler(id);
-    let code;
-    for (let k = 0; ; k++) {
-      code = Array.from({ length: 4 }, () => LETTRES[alea(LETTRES.length)]).join('');
-      const m = await net.lire(`salons/${code}/meta`);
-      if (!m || net.maintenant() - m.t > 12 * 3600e3) break;
-      if (k > 8) throw new Error('Aucun code libre');
-    }
-    await net.effacer(`salons/${code}`);
+    const code = await codeLibre();
     await net.ecrire(`salons/${code}/meta`, { t: net.maintenant() });
     demarrerHote(creerSalon(code, jeu), id);
     session.moteur.recevoir(id, { t: 'entrer', nom: E.nom });
@@ -71,7 +79,9 @@ async function rejoindre(code, id = nouvelId()) {
   if (code.length !== 4) { E.erreur = 'Le code fait 4 lettres.'; return rendre(); }
   await occuper(async () => {
     await net.caler(id);
-    if (!await net.lire(`salons/${code}/meta`)) { mem.ecrire('session', null); E.erreur = `Aucune partie avec le code ${code}. Vérifie-le avec l'hôte.`; return; }
+    const meta = await net.lire(`salons/${code}/meta`);
+    if (!meta) { mem.ecrire('session', null); E.erreur = `Aucune partie avec le code ${code}. Vérifie-le avec l'hôte.`; return; }
+    if (meta.attente && await devenirHote(code, id, meta)) return;
     const envoyer = m => net.ajouter(`salons/${code}/entree`, { ...m, id });
     const stopFlux = net.ecouter(`salons/${code}/sortie/${id}`, (p, v) => { if (v) recevoirVue(JSON.parse(v)); });
     const battement = setInterval(() => { envoyer({ t: 'coucou' }).catch(() => {}); rendre(); }, 12000);
@@ -79,6 +89,42 @@ async function rejoindre(code, id = nouvelId()) {
     E.vue = null; E.ecran = 'attente';
     mem.ecrire('session', { code, id });
     await envoyer({ t: 'entrer', nom: E.nom });
+    veiller();
+  });
+}
+// Salon ouvert par une télé : le premier téléphone arrivé devient l'hôte.
+async function devenirHote(code, id, meta) {
+  await net.ecrire(`salons/${code}/meta`, { t: net.maintenant(), hote: id });
+  await new Promise(r => setTimeout(r, 600)); // deux téléphones en même temps : le dernier inscrit l'emporte
+  if ((await net.lire(`salons/${code}/meta`))?.hote !== id) return false;
+  const salon = creerSalon(code, 'intrus');
+  salon.ecrans.push(meta.tele);
+  demarrerHote(salon, id);
+  session.moteur.recevoir(id, { t: 'entrer', nom: E.nom });
+  return true;
+}
+// Cet écran devient la télé : il ouvre un salon, ou rejoint celui dont on a tapé le code.
+async function ouvrirTele(saisi = '', id = nouvelId()) {
+  let code = saisi.toUpperCase().replace(/[^A-Z]/g, '');
+  if (saisi && code.length !== 4) { E.erreur = 'Le code fait 4 lettres.'; return rendre(); }
+  await occuper(async () => {
+    await net.caler(id);
+    let meta = null;
+    if (code) {
+      meta = await net.lire(`salons/${code}/meta`);
+      if (!meta) { mem.ecrire('session', null); E.erreur = `Aucune partie avec le code ${code}.`; return; }
+    } else {
+      code = await codeLibre();
+      meta = { t: net.maintenant(), attente: true, tele: id };
+      await net.ecrire(`salons/${code}/meta`, meta);
+    }
+    const envoyer = m => net.ajouter(`salons/${code}/entree`, { ...m, id });
+    const stopFlux = net.ecouter(`salons/${code}/sortie/${id}`, (p, v) => { if (v) recevoirVue(JSON.parse(v)); });
+    const battement = setInterval(rendre, 5000);
+    session = { code, id, tele: true, attente: !!meta.attente, envoyer, stop() { stopFlux(); clearInterval(battement); } };
+    E.vue = null; E.ecran = 'attente';
+    mem.ecrire('session', { code, id, tele: true });
+    if (!meta.attente) await envoyer({ t: 'ecran' });
     veiller();
   });
 }
@@ -96,19 +142,21 @@ async function quitter() {
     s.stop();
     if (s.hote) {
       mem.ecrire('hote', null);
-      const autres = s.moteur.salon.joueurs.filter(j => j.id !== s.id);
-      await net.ecrirePlusieurs(`salons/${s.code}/sortie`, Object.fromEntries(autres.map(j => [j.id, { ferme: true, t: net.maintenant() }]))).catch(() => {});
+      const autres = [...s.moteur.salon.joueurs.map(j => j.id).filter(id => id !== s.id), ...s.moteur.salon.ecrans];
+      await net.ecrirePlusieurs(`salons/${s.code}/sortie`, Object.fromEntries(autres.map(id => [id, { ferme: true, t: net.maintenant() }]))).catch(() => {});
       net.effacer(`salons/${s.code}/meta`).catch(() => {});
       setTimeout(() => net.effacer(`salons/${s.code}`).catch(() => {}), 4000);
-    } else s.envoyer({ t: 'partir' }).catch(() => {});
+    } else if (s.tele && s.attente) net.effacer(`salons/${s.code}`).catch(() => {});
+    else s.envoyer({ t: 'partir' }).catch(() => {});
   }
   rendre();
 }
 function recevoirVue(v) {
   if (!session) return;
   const raison = v.exclu ? 'Tu ne fais plus partie de ce salon.' : v.plein ? 'Ce salon est complet.' : v.ferme ? "L'hôte a fermé le salon." : null;
+  if (v.ferme && session.tele) { session.stop(); session = null; E.vue = null; ouvrirTele(); return; } // la télé attend la partie suivante
   if (raison) { session.stop(); session = null; mem.ecrire('session', null); Object.assign(E, { ecran: 'accueil', vue: null, feuille: null, erreur: raison }); return rendre(); }
-  E.vue = v; E.ecran = 'salon';
+  E.vue = v; E.ecran = 'salon'; session.attente = false;
   const J = JEUX[v.jeu];
   const cle = v.phase === 'jeu' ? `${v.manche}-${J.cle(v.g)}` : v.phase;
   if (cle !== E.cle) {
@@ -123,7 +171,7 @@ async function veiller() { try { verrou = await navigator.wakeLock?.request('scr
 document.addEventListener('visibilitychange', () => {
   if (document.visibilityState !== 'visible' || !session) return;
   veiller();
-  if (!session.hote) session.envoyer({ t: 'coucou' }).catch(() => {});
+  if (!session.hote && !session.tele) session.envoyer({ t: 'coucou' }).catch(() => {});
 });
 
 const verifierNom = () => {
@@ -162,14 +210,17 @@ function outilsJeu(v) {
 }
 
 function accueil() {
+  const blocTele = `<button class="mode-tele" data-a="tele" ${E.occupe ? 'disabled' : ''}><svg viewBox="0 0 48 40" aria-hidden="true"><path d="M5 5h38v24H5zM16 36h16" fill="none" stroke="currentColor" stroke-width="4" stroke-linejoin="round" stroke-linecap="round"/></svg><span><b>Mode télé</b><em>Cet écran affiche le code, les chronos et les scores. On joue sur les téléphones.</em></span></button>`;
   return `<main class="accueil">
     <header class="marque"><h1>Échappatoire</h1><p>la soirée</p></header>
+    ${surTele ? blocTele : ''}
     <section class="rejoindre">
       <label for="nom">Ton prénom</label>
       <input id="nom" data-champ="nom" value="${esc(E.nom)}" maxlength="14" autocomplete="off" placeholder="Prénom ou surnom">
       <form data-form="rejoindre"><label for="code">Rejoindre une partie</label><div class="ligne"><input id="code" name="code" value="${esc(E.code)}" maxlength="4" autocomplete="off" autocapitalize="characters" spellcheck="false" placeholder="CODE"><button class="btn" ${E.occupe ? 'disabled' : ''}>Rejoindre</button></div></form>
       ${E.erreur ? `<p class="erreur" role="alert">${esc(E.erreur)}</p>` : ''}
     </section>
+    ${surTele ? '' : blocTele}
     <h2 class="titre">Ou lance une partie</h2>
     <div class="cartes">${Object.entries(JEUX).map(([k, j]) => `<button class="carte j-${k}" data-a="creer" data-v="${k}" ${E.occupe ? 'disabled' : ''}>${DESSINS[k]}<span><b>${esc(j.nom)}</b><em>${esc(j.resume)}</em><small>${esc(j.joueurs)}</small></span></button>`).join('')}</div>
   </main>`;
@@ -179,7 +230,7 @@ const barre = (gauche, v) => `<header class="barre"><span>${gauche}</span><butto
 function salon(v) {
   const J = JEUX[v.jeu], manque = J.min - v.joueurs.length;
   return `${barre('Salon', v)}<main class="salon">
-    <section class="code"><small>Code de la partie</small><b>${esc(v.code)}</b><button class="btn second" data-a="partager">${E.L.copie ? 'Invitation copiée' : 'Inviter'}</button></section>
+    <section class="code"><small>Code de la partie</small><b>${esc(v.code)}</b><button class="btn second" data-a="partager">${E.L.copie ? 'Invitation copiée' : 'Inviter'}</button>${v.tele ? '<small class="avec-tele">Télé connectée</small>' : ''}</section>
     <ul class="joueurs">${v.joueurs.map((j, i) => `<li>${jeton(j, 'xl')}<span>${esc(j.nom)}</span><small>${i === 0 ? 'hôte' : i === v.moi ? 'toi' : ''}${j.score ? ` ${j.score} pt` : ''}</small>${v.hote && i ? `<button class="croix" data-a="env" data-v="${attr({ t: 'exclure', i })}" aria-label="Retirer ${esc(j.nom)}">×</button>` : ''}</li>`).join('')}</ul>
     ${v.hote ? `<div class="onglets">${Object.entries(JEUX).map(([k, j]) => `<button class="j-${k} ${k === v.jeu ? 'pris' : ''}" data-a="env" data-v="${attr({ t: 'choisir', jeu: k })}" aria-pressed="${k === v.jeu}">${DESSINS[k]}<span>${esc(j.nom)}</span></button>`).join('')}</div>` : ''}
     <section class="regles j-${v.jeu}"><h2>${esc(J.nom)}</h2><ol>${J.regles.map(r => `<li>${esc(r)}</li>`).join('')}</ol>
@@ -205,10 +256,41 @@ function feuille(v) {
     ${v.hote && v.phase === 'jeu' ? `<button class="btn second" data-a="env" data-v="${attr({ t: 'salon' })}">Arrêter ce jeu</button>` : ''}
     <button class="btn danger" data-a="quitter">${v.hote ? 'Fermer le salon pour tous' : 'Quitter le salon'}</button><button class="btn second" data-a="fermer">Revenir</button></section></div>`;
 }
+function salonTele(v) {
+  const code = v?.code || session.code, lien = lienPartie(code), J = v && JEUX[v.jeu];
+  return `<div class="t-salon"><section>${dessinQR(lien)}<p>${lien ? `Scanne, ou ouvre <b>${esc(lien.replace(/^https?:\/\//, '').replace(/\/?\?.*/, ''))}</b>` : "Ouvre l'appli sur ton téléphone"}</p></section>
+    <section class="t-cote"><div class="t-ajuste"><p>Code de la partie</p><strong>${esc(code)}</strong>
+    ${v ? `<h1 class="j-${v.jeu}">${esc(J.nom)}</h1><p>${v.joueurs.length < J.min ? `Encore ${pluriel(J.min - v.joueurs.length, 'joueur')} pour commencer` : `${esc(v.joueurs[0].nom)} peut lancer la partie`}</p><div class="t-jetons">${v.joueurs.map(j => `<span>${jeton(j, 'xl')}${esc(j.nom)}</span>`).join('')}</div>` : '<h1>En attente du premier téléphone</h1><p>Le premier arrivé choisit le jeu.</p>'}</div></section></div>`;
+}
+function tele(v) {
+  const barreT = (g, code) => `<header class="t-barre"><b>Échappatoire</b><span>${g}</span>${code ? `<span>Code <strong>${esc(code)}</strong></span>` : ''}<button class="mini" data-a="quitter">Quitter</button></header>`;
+  if (!v || v.phase === 'salon') return `<div class="tele">${barreT('Mode télé')}${salonTele(v)}</div>`;
+  const enCours = v.phase === 'jeu', r = enCours ? JEUX[v.jeu].tele(v.g, outilsJeu(v)) : null;
+  const total = i => v.joueurs[i].score + (enCours ? v.g.pts?.[v.places.indexOf(i)] ?? 0 : 0);
+  const rang = v.joueurs.map((_, i) => i).sort((a, b) => total(b) - total(a));
+  const scores = `<ol class="t-scores">${rang.map(i => `<li class="${total(i) && total(i) === total(rang[0]) ? 'premier' : ''}">${jeton(v.joueurs[i])}<span>${esc(v.joueurs[i].nom)}</span><b>${total(i)}</b></li>`).join('')}</ol>`;
+  const c = enCours ? r.c : `<h1 class="t-fin">${esc(v.fin.titre)}</h1>${v.fin.texte ? `<p>${esc(v.fin.texte)}</p>` : ''}<p>${esc(v.joueurs[0].nom)} choisit la suite.</p>`;
+  return `<div class="tele">${barreT(`${esc(JEUX[v.jeu].nom)}${enCours ? ' · ' + esc(r.haut) : ''}`, v.code)}<div class="t-corps"><main data-cle="${esc(E.cle)}"><div class="t-ajuste">${c}</div></main><aside><div class="t-ajuste"><h2>Scores</h2>${scores}</div></aside></div></div>`;
+}
+// Sur la télé on ne peut pas défiler : un contenu trop haut est réduit juste ce qu'il faut.
+function ajusterTele() {
+  for (const b of document.querySelectorAll('.t-ajuste')) {
+    let z = 1;
+    b.style.zoom = z;
+    for (let k = 0; k < 6; k++) {
+      const h = b.getBoundingClientRect().height, place = b.parentElement.clientHeight;
+      if (h <= place + 1) break;
+      z = Math.max(.4, z * Math.min(.96, Math.sqrt(place / h)));
+      b.style.zoom = z;
+    }
+  }
+}
+addEventListener('resize', () => { if (session?.tele) ajusterTele(); });
 function rendre() {
   const v = E.vue;
   let h;
   if (E.ecran === 'accueil') h = accueil();
+  else if (session?.tele) h = (v && net.maintenant() - v.t > 35000 ? "<p class=\"coupure\" role=\"alert\">Le téléphone de l'hôte ne répond plus. La partie reprendra quand il rouvrira l'appli.</p>" : '') + tele(v);
   else if (!v) h = `<main class="vide"><h2>Connexion au salon ${esc(session?.code || '')}</h2><p class="doux">Si rien ne se passe, vérifie que l'appli de l'hôte est ouverte.</p><button class="btn second" data-a="quitter">Annuler</button></main>`;
   else {
     const perdu = !session?.hote && net.maintenant() - v.t > 35000;
@@ -216,8 +298,10 @@ function rendre() {
       + (v.phase === 'salon' ? salon(v) : v.phase === 'jeu' ? partie(v) : fin(v)) + feuille(v);
   }
   const etat = E.ecran === 'accueil' || !v ? E.ecran : v.phase;
+  document.documentElement.classList.toggle('mode-t', !!session?.tele && E.ecran !== 'accueil');
   app.className = v ? `j-${v.jeu}` : '';
   peindre(app, `<div class="page" data-cle="${etat}">${h}</div>`);
+  if (session?.tele) ajusterTele();
 }
 setInterval(() => {
   for (const c of document.querySelectorAll('.chrono')) {
@@ -244,6 +328,7 @@ app.addEventListener('click', async e => {
   if (b.classList.contains('voile') && e.target !== b) return;
   const { a, v } = b.dataset;
   if (a === 'creer') creer(v);
+  else if (a === 'tele') ouvrirTele(document.getElementById('code').value);
   else if (a === 'env') { E.feuille = null; envoyer(JSON.parse(v)); }
   else if (a === 'jeu') envoyer({ ...JSON.parse(v), t: 'jeu' });
   else if (a === 'voir') { E.L.voir = !E.L.voir; E.L.vu = true; rendre(); }
@@ -253,11 +338,8 @@ app.addEventListener('click', async e => {
   else if (a === 'fermer') { E.feuille = null; rendre(); }
   else if (a === 'quitter') quitter();
   else if (a === 'partager') {
-    // Dans l'APK, l'adresse de la page est interne au téléphone : on envoie celle du site.
-    const natif = window.Capacitor?.isNativePlatform?.();
-    const page = natif ? SITE : location.origin + location.pathname;
-    const lien = page ? `${page}?code=${E.vue.code}` : '';
-    const partage = natif ? window.Capacitor.Plugins?.Share : null;
+    const lien = lienPartie(E.vue.code);
+    const partage = natif() ? window.Capacitor.Plugins?.Share : null;
     const texte = `Rejoins la partie avec le code ${E.vue.code}`;
     try { if (partage) await partage.share({ title: 'Échappatoire, la soirée', text: texte, url: lien || undefined }); else if (navigator.share) await navigator.share({ title: 'Échappatoire, la soirée', text: texte, url: lien || undefined }); else { await navigator.clipboard.writeText(`${texte} ${lien}`); E.L.copie = true; rendre(); } } catch { /* partage annulé */ }
   }
@@ -268,6 +350,7 @@ addEventListener('keydown', e => { if (e.key === 'Escape' && E.feuille) { E.feui
 async function demarrer() {
   E.code = (url.get('code') || '').toUpperCase().slice(0, 4);
   rendre();
+  if (surTele) document.querySelector('.mode-tele')?.focus();
   const s = mem.lire('session'), h = mem.lire('hote');
   if (!s) return;
   if (s.hote && h && h.salon.code === s.code && Date.now() - h.t < 6 * 3600e3) {
@@ -276,7 +359,8 @@ async function demarrer() {
       if (!await net.lire(`salons/${s.code}/meta`)) { mem.ecrire('session', null); mem.ecrire('hote', null); return; }
       demarrerHote(h.salon, h.id); session.moteur.diffuser();
     });
-  } else if (!s.hote && E.nom) { await rejoindre(s.code, s.id); }
+  } else if (s.tele) await ouvrirTele(s.code, s.id);
+  else if (!s.hote && E.nom) { await rejoindre(s.code, s.id); }
   else mem.ecrire('session', null);
 }
 demarrer();

@@ -53,6 +53,17 @@ export default {
   },
   cle: g => `${g.phase}-${g.m}-${g.phase === 'indices' ? g.indices.length : ''}`,
   monTour: (g, p) => g.phase === 'vote' || (g.phase === 'indices' && g.tour === p),
+  tele(g, x) {
+    const { J, nom, pastille } = x;
+    const liste = `<ul class="t-liste">${J.map((_, i) => { const l = g.indices.filter(d => d.p === i); return `<li class="${g.tour === i ? 'actif' : ''}">${pastille(i)}<span>${nom(i)}</span><b>${l.map(d => (d.t === null ? '—' : esc(d.t))).join(' · ')}</b></li>`; }).join('')}</ul>`;
+    const faits = l => `<div class="t-jetons">${J.map((_, i) => `<span class="${l.includes(i) ? '' : 'attend'}">${pastille(i, 'xl')}</span>`).join('')}</div>`;
+    let c;
+    if (g.phase === 'mot') c = `<h1>Regardez votre mot, en secret</h1><p>Une personne a un mot différent. Elle ne le sait pas.</p>${faits(g.prets)}`;
+    else if (g.phase === 'indices') c = `<h1>${nom(g.tour)} cherche un indice</h1><p>Passage ${g.passage} sur ${TOURS}</p>${liste}`;
+    else if (g.phase === 'vote') c = `<h1>Qui est l'intrus ?</h1><p>${pluriel(g.votants.length, 'vote')} sur ${J.length}</p>${liste}`;
+    else c = `<h1>${g.pris ? 'Intrus démasqué' : "L'intrus s'en sort"}</h1><div class="revele">${pastille(g.intrus, 'xl')}<b>${nom(g.intrus)}</b><span>avait « ${esc(g.mots[1])} », les autres « ${esc(g.mots[0])} »</span></div><ul class="t-liste">${J.map((_, i) => `<li>${pastille(i)}<span>${nom(i)}</span><b>${g.votes[i] === undefined ? '—' : nom(g.votes[i])}</b></li>`).join('')}</ul>`;
+    return { haut: `Manche ${g.m} sur ${g.sur}`, c };
+  },
   ecran(g, x) {
     const { p, J, nom, pastille } = x;
     const carteMot = g.mot === null ? '' : `<button class="secret ${x.L.voir ? 'ouvert' : ''}" data-a="voir"><small>${x.L.voir ? 'Ton mot' : 'Ton mot est caché'}</small><b>${x.L.voir ? esc(g.mot) : 'Touche pour voir'}</b></button>`;

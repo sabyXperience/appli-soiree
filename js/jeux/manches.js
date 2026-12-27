@@ -51,11 +51,20 @@ export default {
   vue(e, p, { reglages }) {
     const mien = e.eq[0].includes(p) ? 0 : e.eq[1].includes(p) ? 1 : -1, qui = parle(e);
     const v = { phase: e.phase, eq: e.eq, etape: e.etape, tour: e.tour, qui, score: e.score, reste: e.tas.length, dernier: e.dernier, neuf: e.neuf, mien, total: reglages.temps, k: e.rang.join('-') };
-    if (e.phase === 'jeu') { v.finA = e.finA; v.n = e.trouves.length; if (p === qui || (mien !== e.tour)) v.mot = e.tas[0]; }
+    if (e.phase === 'jeu') { v.finA = e.finA; v.n = e.trouves.length; if (p === qui || mien === 1 - e.tour) v.mot = e.tas[0]; }
     return v;
   },
   cle: g => `${g.phase}-${g.etape}-${g.k}`,
   monTour: (g, p) => g.phase === 'pret' && g.qui === p,
+  tele(g, x) {
+    const { nom, pastille } = x, NOMS = ['Or', 'Violette'];
+    const duel = `<div class="duel">${[0, 1].map(t => `<div class="eq${t} ${g.phase !== 'equipes' && g.tour === t ? 'actif' : ''}"><span>${NOMS[t]}</span><b>${g.score[t].reduce((a, b) => a + b, 0)}</b></div>`).join('')}</div>`;
+    let c;
+    if (g.phase === 'equipes') c = `<h1>Les équipes</h1><div class="colonnes">${[0, 1].map(t => `<div class="eq${t}"><h3>${NOMS[t]}</h3>${g.eq[t].map(i => `<p>${pastille(i)}${nom(i)}</p>`).join('')}</div>`).join('')}</div>`;
+    else if (g.phase === 'pret') c = `${duel}<div class="etape ${g.neuf ? 'neuf' : ''}"><h1>${ETAPES[g.etape][0]}</h1><p>${ETAPES[g.etape][1]}</p></div><p class="appel">${pastille(g.qui, 'xl')}<b>${nom(g.qui)} fait deviner l'équipe ${NOMS[g.tour]}</b></p>${g.dernier ? `<p>Dernier tour : ${g.dernier.trouves.length ? g.dernier.trouves.map(esc).join(', ') : 'aucune carte'}</p>` : ''}`;
+    else c = `${duel}<div class="t-chrono">${x.chrono(g.finA, g.total)}</div><p class="appel">${pastille(g.qui, 'xl')}<b>${nom(g.qui)} fait deviner</b></p><p>${pluriel(g.n, 'trouvée')} ce tour · ${pluriel(g.reste, 'carte')} à trouver</p>`;
+    return { haut: `Manche ${g.etape + 1} sur 3 · ${ETAPES[g.etape][0]}`, c };
+  },
   ecran(g, x) {
     const { p, nom, pastille } = x;
     const NOMS = ['Or', 'Violette'];
