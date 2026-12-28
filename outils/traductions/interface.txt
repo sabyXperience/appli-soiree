@@ -373,7 +373,7 @@ Les temps|The times|Los tiempos|I tempi|Die Zeiten|Os tempos
 Trop lent !|Too slow!|¡Demasiado lento!|Troppo lento!|Zu langsam!|Lento demais!
 Épreuve suivante|Next challenge|Siguiente prueba|Prova successiva|Nächste Aufgabe|Próxima prova
 L'Intrus|The Impostor|El Intruso|L'Intruso|Der Eindringling|O Intruso
-3 à 12 joueurs|3 to 12 players|3 a 12 jugadores|Da 3 a 12 giocatori|3 bis 12 Spieler|3 a 12 jogadores
+3 à 12 joueurs|3 to 12 players|3 a 12 jugadores|3-12 giocatori|3 bis 12 Spieler|3 a 12 jogadores
 Bluff|Bluff|Farol|Bluff|Bluff|Bluff
 Tout le monde a le même mot, sauf une personne. Un indice chacun, puis on vote.|Everyone has the same word, except one person. One clue each, then you vote.|Todos tienen la misma palabra, menos una persona. Una pista cada uno y se vota.|Tutti hanno la stessa parola, tranne una persona. Un indizio a testa, poi si vota.|Alle haben dasselbe Wort, außer einer Person. Jeder gibt einen Hinweis, dann wird abgestimmt.|Todos têm a mesma palavra, menos uma pessoa. Uma pista cada um, depois vota-se.
 Chacun découvre son mot en secret. Une personne a un mot un peu différent, et elle ne le sait pas.|Everyone secretly sees their word. One person has a slightly different word, and doesn't know it.|Cada uno descubre su palabra en secreto. Una persona tiene una palabra un poco distinta y no lo sabe.|Ognuno scopre la propria parola in segreto. Una persona ha una parola un po' diversa, e non lo sa.|Jeder sieht heimlich sein Wort. Eine Person hat ein etwas anderes Wort und weiß es nicht.|Cada um descobre a sua palavra em segredo. Uma pessoa tem uma palavra um pouco diferente, e não sabe.
@@ -381,7 +381,7 @@ Chacun découvre son mot en secret. Une personne a un mot un peu différent, et 
 Votez. Démasquer l'intrus rapporte 2 points, passer inaperçu en rapporte 3.|Vote. Unmasking the impostor is worth 2 points, going unnoticed is worth 3.|Votad. Descubrir al intruso da 2 puntos, pasar desapercibido da 3.|Votate. Smascherare l'intruso vale 2 punti, passare inosservati ne vale 3.|Stimmt ab. Den Eindringling enttarnen bringt 2 Punkte, unentdeckt bleiben 3.|Votem. Desmascarar o intruso vale 2 pontos, passar despercebido vale 3.
 Manches|Rounds|Rondas|Manche|Runden|Rondas
 Trois Manches|Three Rounds|Tres Rondas|Tre Manche|Drei Runden|Três Rondas
-4 à 12 joueurs|4 to 12 players|4 a 12 jugadores|Da 4 a 12 giocatori|4 bis 12 Spieler|4 a 12 jogadores
+4 à 12 joueurs|4 to 12 players|4 a 12 jugadores|4-12 giocatori|4 bis 12 Spieler|4 a 12 jogadores
 Mots et mime|Words and mime|Palabras y mímica|Parole e mimo|Wörter und Pantomime|Palavras e mímica
 Les mêmes cartes, trois fois : on décrit, puis un seul mot, puis on mime.|The same cards, three times: describe, then one word only, then mime.|Las mismas cartas, tres veces: describir, una sola palabra y mímica.|Le stesse carte, tre volte: si descrive, poi una sola parola, poi si mima.|Dieselben Karten, dreimal: beschreiben, ein einziges Wort, Pantomime.|As mesmas cartas, três vezes: descrever, uma só palavra e mímica.
 Deux équipes jouent avec les mêmes cartes pendant les trois manches.|Two teams play with the same cards for all three rounds.|Dos equipos juegan con las mismas cartas durante las tres rondas.|Due squadre giocano con le stesse carte per tutte e tre le manche.|Zwei Teams spielen alle drei Runden mit denselben Karten.|Duas equipas jogam com as mesmas cartas nas três rondas.
@@ -390,7 +390,7 @@ Seuls la personne qui fait deviner et ses adversaires voient le mot. Tes coéqui
 Cartes|Cards|Cartas|Carte|Karten|Cartas
 Temps par tour|Time per turn|Tiempo por turno|Tempo per turno|Zeit pro Zug|Tempo por vez
 Avant / Après|Before / After|Antes / Después|Prima / Dopo|Davor / Danach|Antes / Depois
-1 à 12 joueurs|1 to 12 players|1 a 12 jugadores|Da 1 a 12 giocatori|1 bis 12 Spieler|1 a 12 jogadores
+1 à 12 joueurs|1 to 12 players|1 a 12 jugadores|1-12 giocatori|1 bis 12 Spieler|1 a 12 jogadores
 Quiz|Quiz|Quiz|Quiz|Quiz|Quiz
 Une frise, un événement : place-le au bon moment de l'histoire.|A timeline, an event: place it at the right moment in history.|Una línea del tiempo, un suceso: colócalo en su momento de la historia.|Una linea del tempo, un evento: mettilo al momento giusto della storia.|Eine Zeitleiste, ein Ereignis: Ordne es richtig in die Geschichte ein.|Uma linha do tempo, um acontecimento: coloca-o no momento certo da história.
 Un événement apparaît sans sa date, pour tout le monde en même temps.|An event appears without its date, for everyone at once.|Aparece un suceso sin su fecha, para todos a la vez.|Appare un evento senza la data, per tutti nello stesso momento.|Ein Ereignis erscheint ohne Datum, für alle gleichzeitig.|Aparece um acontecimento sem a data, para todos ao mesmo tempo.
@@ -399,7 +399,7 @@ Bien placé : 2 points. La première bonne réponse en vaut 3. La frise s'allong
 Événements|Events|Sucesos|Eventi|Ereignisse|Acontecimentos
 Temps|Time|Tiempo|Tempo|Zeit|Tempo
 La Crypte|The Crypt|La Cripta|La Cripta|Die Krypta|A Cripta
-2 à 8 joueurs|2 to 8 players|2 a 8 jugadores|Da 2 a 8 giocatori|2 bis 8 Spieler|2 a 8 jogadores
+2 à 8 joueurs|2 to 8 players|2 a 8 jugadores|2-8 giocatori|2 bis 8 Spieler|2 a 8 jogadores
 Mini escape game|Mini escape game|Mini escape room|Mini escape room|Mini-Escape-Room|Mini escape room
 Quatre salles, un chrono. Chaque téléphone a un indice différent : parlez-vous !|Four rooms, one clock. Each phone has a different clue: talk to each other!|Cuatro salas, un reloj. Cada móvil tiene una pista distinta: ¡hablad!|Quattro stanze, un cronometro. Ogni telefono ha un indizio diverso: parlatevi!|Vier Räume, eine Uhr. Jedes Handy hat einen anderen Hinweis: Redet miteinander!|Quatro salas, um relógio. Cada telemóvel tem uma pista diferente: falem uns com os outros!
 Vous jouez tous ensemble contre le temps. Quatre salles à ouvrir.|You all play together against the clock. Four rooms to open.|Jugáis todos juntos contra el reloj. Cuatro salas por abrir.|Giocate tutti insieme contro il tempo. Quattro stanze da aprire.|Ihr spielt alle zusammen gegen die Zeit. Vier Räume sind zu öffnen.|Jogam todos juntos contra o tempo. Quatro salas para abrir.
@@ -434,7 +434,7 @@ Une question apparaît. Vote en secret pour la personne du groupe qui y correspo
 Tu peux voter pour toi. Quand tout le monde a voté, les votes sont révélés.|You can vote for yourself. Once everyone has voted, the votes are revealed.|Puedes votarte a ti. Cuando todos han votado, se revelan los votos.|Puoi votare per te. Quando tutti hanno votato, i voti vengono svelati.|Du kannst für dich stimmen. Wenn alle abgestimmt haben, werden die Stimmen aufgedeckt.|Podes votar em ti. Quando todos tiverem votado, os votos são revelados.
 Voter comme la majorité rapporte 2 points, ou 1 point en cas d'égalité.|Voting like the majority is worth 2 points, or 1 point in a tie.|Votar como la mayoría da 2 puntos, o 1 si hay empate.|Votare come la maggioranza vale 2 punti, o 1 in caso di parità.|Wie die Mehrheit zu stimmen bringt 2 Punkte, bei Gleichstand 1.|Votar como a maioria vale 2 pontos, ou 1 em caso de empate.
 Le Curseur|The Slider|El Cursor|Il Cursore|Der Schieber|O Cursor
-2 à 12 joueurs|2 to 12 players|2 a 12 jugadores|Da 2 a 12 giocatori|2 bis 12 Spieler|2 a 12 jogadores
+2 à 12 joueurs|2 to 12 players|2 a 12 jugadores|2-12 giocatori|2 bis 12 Spieler|2 a 12 jogadores
 Même longueur d'onde|Same wavelength|En la misma onda|Stessa lunghezza d'onda|Gleiche Wellenlänge|Mesma onda
 Entre glacial et brûlant, un seul joueur voit la cible. Son indice te suffira-t-il ?|Between freezing and scorching, only one player sees the target. Will their clue be enough?|Entre helado y ardiente, solo un jugador ve la diana. ¿Te bastará su pista?|Tra gelido e bollente, un solo giocatore vede il bersaglio. Ti basterà il suo indizio?|Zwischen eiskalt und glühend heiß sieht nur eine Person das Ziel. Reicht dir ihr Hinweis?|Entre gelado e a escaldar, só um jogador vê o alvo. A pista dele chega-te?
 Une ligne relie deux idées opposées. Le guide voit où se trouve la cible, et personne d'autre.|A line links two opposite ideas. The guide sees where the target is, and nobody else does.|Una línea une dos ideas opuestas. El guía ve dónde está la diana, y nadie más.|Una linea unisce due idee opposte. La guida vede dov'è il bersaglio, e nessun altro.|Eine Linie verbindet zwei Gegensätze. Nur der Guide sieht, wo das Ziel liegt.|Uma linha liga duas ideias opostas. O guia vê onde está o alvo, e mais ninguém.
@@ -611,7 +611,7 @@ Vice-président|Vice-president|Vicepresidente|Vicepresidente|Vizepräsident|Vice
 Neutre|Neutral|Neutral|Neutro|Neutral|Neutro
 Avant-dernier|Second to last|Penúltimo|Penultimo|Vorletzter|Penúltimo
 Dernier|Last|Último|Ultimo|Letzter|Último
-3 à 8 joueurs|3 to 8 players|3 a 8 jugadores|Da 3 a 8 giocatori|3 bis 8 Spieler|3 a 8 jogadores
+3 à 8 joueurs|3 to 8 players|3 a 8 jugadores|3-8 giocatori|3 bis 8 Spieler|3 a 8 jogadores
 Débarrasse-toi de tes cartes le premier pour devenir président.|Get rid of your cards first to become president.|Deshazte de tus cartas el primero para ser presidente.|Liberati delle carte per primo e diventa presidente.|Werde als Erster deine Karten los und werde Präsident.|Livra-te das cartas em primeiro para seres presidente.
 Pose une carte, ou plusieurs de même valeur. Les suivants posent autant de cartes, de valeur égale ou plus forte, ou passent jusqu'à la fin du tas.|Play one card, or several of the same rank. The next players play as many cards, of equal or higher rank, or pass until the pile is closed.|Juega una carta, o varias del mismo valor. Los siguientes juegan las mismas cartas, de valor igual o mayor, o pasan hasta que se cierre el montón.|Gioca una carta, o più carte dello stesso valore. I successivi giocano altrettante carte, di valore uguale o più alto, o passano fino alla chiusura del mazzetto.|Spiel eine Karte oder mehrere vom gleichen Wert. Die Nächsten legen gleich viele Karten von gleichem oder höherem Wert, oder passen, bis der Stapel geschlossen ist.|Joga uma carta, ou várias do mesmo valor. Os seguintes jogam o mesmo número de cartas, de valor igual ou superior, ou passam até o monte fechar.
 Du plus faible au plus fort : 3, 4, 5… jusqu'au roi, puis l'as et le 2. Un 2 ferme le tas, quatre cartes identiques à la suite aussi. Qui ferme le tas rejoue.|From lowest to highest: 3, 4, 5… up to the king, then the ace and the 2. A 2 closes the pile, and so do four of a kind in a row. Whoever closes the pile plays again.|De menor a mayor: 3, 4, 5… hasta el rey, luego el as y el 2. Un 2 cierra el montón, y cuatro cartas iguales seguidas también. Quien lo cierra vuelve a jugar.|Dal più basso al più alto: 3, 4, 5… fino al re, poi l'asso e il 2. Un 2 chiude il mazzetto, e anche quattro carte uguali di fila. Chi lo chiude rigioca.|Von niedrig nach hoch: 3, 4, 5… bis zum König, dann Ass und 2. Eine 2 schließt den Stapel, vier gleiche hintereinander auch. Wer ihn schließt, spielt noch einmal.|Do mais fraco ao mais forte: 3, 4, 5… até ao rei, depois o ás e o 2. Um 2 fecha o monte, e quatro cartas iguais seguidas também. Quem o fecha volta a jogar.
@@ -702,9 +702,11 @@ Ce jeu|This game|Este juego|Questo gioco|Dieses Spiel|Este jogo
 Soirée|Party|Fiesta|Serata|Party|Festa
 {0} remporte la soirée !|{0} wins the party!|¡{0} gana la fiesta!|{0} vince la serata!|{0} gewinnt den Abend!|{0} vence a festa!
 Égalité en tête !|It's a tie at the top!|¡Empate en cabeza!|Parità in testa!|Gleichstand an der Spitze!|Empate na frente!
-1 à 8 joueurs|1 to 8 players|1 a 8 jugadores|Da 1 a 8 giocatori|1 bis 8 Spieler|1 a 8 jogadores
+1 à 8 joueurs|1 to 8 players|1 a 8 jugadores|1-8 giocatori|1 bis 8 Spieler|1 a 8 jogadores
 L'ordi complète|Computer fills up|El ordenador completa|Il computer completa|Computer füllt auf|O computador completa
 À 3|To 3|Hasta 3|Fino a 3|Auf 3|Até 3
 À 4|To 4|Hasta 4|Fino a 4|Auf 4|Até 4
 À 5|To 5|Hasta 5|Fino a 5|Auf 5|Até 5
 L'ordi peut compléter la table quand vous êtes peu nombreux. Il ne voit pas vos cartes.|The computer can fill empty seats when there are only a few of you. It can't see your cards.|El ordenador puede completar la mesa cuando sois pocos. No ve vuestras cartas.|Il computer può completare il tavolo quando siete in pochi. Non vede le vostre carte.|Der Computer kann freie Plätze füllen, wenn ihr nur wenige seid. Er sieht eure Karten nicht.|O computador pode completar a mesa quando são poucos. Não vê as vossas cartas.
+Regarde la télé !|Look at the TV!|¡Mira la tele!|Guarda la TV!|Schau auf den Fernseher!|Olha para a TV!
+Changer de créature|Change creature|Cambiar de criatura|Cambia creatura|Kreatur wechseln|Mudar de criatura

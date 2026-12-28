@@ -140,3 +140,161 @@ Sticky|Pegajoso|Appiccicoso|Klebrig|Pegajoso
 Slippery|Resbaladizo|Scivoloso|Rutschig|Escorregadio
 Bad name for a dog|Mal nombre de perro|Pessimo nome per un cane|Schlechter Hundename|Mau nome para cão
 Perfect name for a dog|Nombre de perro perfecto|Nome perfetto per un cane|Perfekter Hundename|Nome perfeito para cão
+Polite|Educado|Educato|Höflich|Educado
+Rude|Grosero|Maleducato|Unhöflich|Grosseiro
+Easy to keep secret|Fácil de mantener en secreto|Facile da tenere segreto|Leicht geheim zu halten|Fácil de manter em segredo
+Impossible to keep secret|Imposible de mantener en secreto|Impossibile da tenere segreto|Unmöglich geheim zu halten|Impossível de manter em segredo
+Bad film title|Mal título de película|Brutto titolo di film|Schlechter Filmtitel|Mau título de filme
+Great film title|Título de película genial|Titolo di film geniale|Toller Filmtitel|Título de filme genial
+Eaten cold|Se come frío|Si mangia freddo|Isst man kalt|Come-se frio
+Eaten hot|Se come caliente|Si mangia caldo|Isst man heiß|Come-se quente
+Empty|Vacío|Vuoto|Leer|Vazio
+Packed full|Lleno a reventar|Pieno zeppo|Randvoll|A abarrotar
+Lives long|Vive mucho|Vive a lungo|Lebt lange|Vive muito
+Lives very briefly|Vive muy poco|Vive pochissimo|Lebt sehr kurz|Vive muito pouco
+Little lie|Mentirijilla|Bugia piccola|Kleine Lüge|Mentirinha
+Huge lie|Mentira enorme|Bugia enorme|Riesige Lüge|Mentira enorme
+Learned in an hour|Se aprende en una hora|Si impara in un'ora|Lernt man in einer Stunde|Aprende-se numa hora
+Learned in ten years|Se aprende en diez años|Si impara in dieci anni|Lernt man in zehn Jahren|Aprende-se em dez anos
+Couch sport|Deporte de sofá|Sport da divano|Sofasport|Desporto de sofá
+Extreme sport|Deporte extremo|Sport estremo|Extremsport|Desporto radical
+Fits in a pocket|Cabe en un bolsillo|Entra in tasca|Passt in die Hosentasche|Cabe num bolso
+Won't fit in a house|No cabe en una casa|Non entra in una casa|Passt in kein Haus|Não cabe numa casa
+Useless on a desert island|Inútil en una isla desierta|Inutile su un'isola deserta|Nutzlos auf einer einsamen Insel|Inútil numa ilha deserta
+Vital on a desert island|Vital en una isla desierta|Vitale su un'isola deserta|Lebenswichtig auf einer einsamen Insel|Vital numa ilha deserta
+Bad password|Mala contraseña|Pessima password|Schlechtes Passwort|Má palavra-passe
+Very good password|Muy buena contraseña|Ottima password|Sehr gutes Passwort|Ótima palavra-passe
+Failed hero|Héroe fracasado|Eroe mancato|Gescheiterter Held|Herói falhado
+Legendary hero|Héroe legendario|Eroe leggendario|Legendärer Held|Herói lendário
+Ridiculous villain|Villano ridículo|Cattivo ridicolo|Lächerlicher Bösewicht|Vilão ridículo
+Terrifying villain|Villano aterrador|Cattivo spaventoso|Furchterregender Bösewicht|Vilão assustador
+Worn every day|Se lleva todos los días|Si indossa ogni giorno|Trägt man jeden Tag|Usa-se todos os dias
+Worn once in a lifetime|Se lleva una vez en la vida|Si indossa una volta nella vita|Trägt man einmal im Leben|Usa-se uma vez na vida
+Bad taste|Mal gusto|Cattivo gusto|Schlechter Geschmack|Mau gosto
+Good taste|Buen gusto|Buon gusto|Guter Geschmack|Bom gosto
+Easy to pronounce|Fácil de pronunciar|Facile da pronunciare|Leicht auszusprechen|Fácil de pronunciar
+Unpronounceable|Impronunciable|Impronunciabile|Unaussprechlich|Impronunciável
+Pet|Animal de compañía|Animale domestico|Haustier|Animal de estimação
+Very wild animal|Animal muy salvaje|Animale molto selvatico|Sehr wildes Tier|Animal muito selvagem
+Gets repaired|Se repara|Si ripara|Wird repariert|Repara-se
+Gets thrown away|Se tira|Si butta|Wird weggeworfen|Deita-se fora
+Nice surprise|Buena sorpresa|Bella sorpresa|Schöne Überraschung|Boa surpresa
+Nasty surprise|Mala sorpresa|Brutta sorpresa|Böse Überraschung|Má surpresa
+Detail|Detalle|Dettaglio|Nebensache|Pormenor
+Essential|Esencial|Essenziale|Hauptsache|Essencial
+Teamwork|Trabajo en equipo|Lavoro di squadra|Teamarbeit|Trabalho de equipa
+Solitary work|Trabajo solitario|Lavoro solitario|Einzelarbeit|Trabalho solitário
+Can be done with eyes closed|Se hace con los ojos cerrados|Si fa a occhi chiusi|Geht mit geschlossenen Augen|Faz-se de olhos fechados
+Needs total concentration|Exige concentración total|Richiede massima concentrazione|Braucht volle Konzentration|Exige concentração total
+Makes you sleep|Da sueño|Fa dormire|Macht müde|Dá sono
+Keeps you awake|Quita el sueño|Tiene svegli|Hält wach|Tira o sono
+Easy plant|Planta fácil|Pianta facile|Pflegeleichte Pflanze|Planta fácil
+Fussy plant|Planta caprichosa|Pianta capricciosa|Launische Pflanze|Planta caprichosa
+Good advice|Buen consejo|Buon consiglio|Guter Rat|Bom conselho
+Terrible advice|Pésimo consejo|Pessimo consiglio|Ganz schlechter Rat|Péssimo conselho
+Seen every day|Se ve todos los días|Si vede ogni giorno|Sieht man jeden Tag|Vê-se todos os dias
+Seen once in a lifetime|Se ve una vez en la vida|Si vede una volta nella vita|Sieht man einmal im Leben|Vê-se uma vez na vida
+Something you lend|Cosa que se presta|Cosa che si presta|Verleiht man|Coisa que se empresta
+Something you never lend|Cosa que nunca se presta|Cosa che non si presta mai|Verleiht man nie|Coisa que nunca se empresta
+Smells of the country|Huele a campo|Sa di campagna|Riecht nach Land|Cheira a campo
+Smells of the city|Huele a ciudad|Sa di città|Riecht nach Stadt|Cheira a cidade
+Easy question|Pregunta fácil|Domanda facile|Leichte Frage|Pergunta fácil
+Trick question|Pregunta trampa|Domanda a trabocchetto|Fangfrage|Pergunta com rasteira
+Slight annoyance|Pequeño enfado|Piccola arrabbiatura|Kleiner Ärger|Pequena zanga
+Pure rage|Furia total|Furia nera|Rasende Wut|Fúria total
+You say it at work|Se dice en el trabajo|Si dice al lavoro|Sagt man bei der Arbeit|Diz-se no trabalho
+You never say it at work|No se dice jamás en el trabajo|Non si dice mai al lavoro|Sagt man nie bei der Arbeit|Nunca se diz no trabalho
+Grows fast|Crece rápido|Cresce in fretta|Wächst schnell|Cresce depressa
+Grows very slowly|Crece muy despacio|Cresce molto piano|Wächst sehr langsam|Cresce muito devagar
+Poor|Pobre|Povero|Arm|Pobre
+Rich|Rico|Ricco|Reich|Rico
+Shy|Tímido|Timido|Schüchtern|Tímido
+Outgoing|Extrovertido|Estroverso|Extrovertiert|Extrovertido
+Brave|Valiente|Coraggioso|Mutig|Corajoso
+Fearful|Miedoso|Pauroso|Ängstlich|Medroso
+=
+Opaque|Opaco|Opaco|Undurchsichtig|Opaco
+Smooth|Liso|Liscio|Glatt|Liso
+Rough|Rugoso|Ruvido|Rau|Rugoso
+Modern|Moderno|Moderno|Modern|Moderno
+Prehistoric|Prehistórico|Preistorico|Prähistorisch|Pré-histórico
+Everyday life|Cotidiano|Quotidiano|Alltäglich|Do dia a dia
+Science fiction|De ciencia ficción|Da fantascienza|Science-Fiction|De ficção científica
+Easy to find|Fácil de encontrar|Facile da trovare|Leicht zu finden|Fácil de encontrar
+Impossible to find|Imposible de encontrar|Introvabile|Unauffindbar|Impossível de encontrar
+Bad neighbour|Mal vecino|Pessimo vicino|Schlechter Nachbar|Mau vizinho
+Ideal neighbour|Vecino ideal|Vicino ideale|Idealer Nachbar|Vizinho ideal
+For beginners|Para principiantes|Per principianti|Für Anfänger|Para principiantes
+For experts|Para expertos|Per esperti|Für Profis|Para peritos
+Waste of time|Pérdida de tiempo|Perdita di tempo|Zeitverschwendung|Perda de tempo
+Time well spent|Tiempo bien aprovechado|Tempo ben speso|Gut genutzte Zeit|Tempo bem gasto
+Slow animal|Animal lento|Animale lento|Langsames Tier|Animal lento
+Fast animal|Animal rápido|Animale veloce|Schnelles Tier|Animal rápido
+You share it|Se comparte|Si condivide|Teilt man|Partilha-se
+You don't share it|No se comparte|Non si condivide|Teilt man nicht|Não se partilha
+Useless invention|Invento inútil|Invenzione inutile|Nutzlose Erfindung|Invenção inútil
+Brilliant invention|Invento genial|Invenzione geniale|Geniale Erfindung|Invenção genial
+Weird hobby|Afición rara|Passatempo strano|Seltsames Hobby|Passatempo estranho
+Ordinary hobby|Afición corriente|Passatempo comune|Gewöhnliches Hobby|Passatempo vulgar
+Bland flavour|Sabor soso|Sapore insipido|Fader Geschmack|Sabor insosso
+Very strong flavour|Sabor muy fuerte|Sapore molto forte|Sehr starker Geschmack|Sabor muito forte
+Always moving|Se mueve siempre|Si muove sempre|Ständig in Bewegung|Mexe-se sempre
+Never moves|Nunca se mueve|Non si muove mai|Bewegt sich nie|Nunca se mexe
+Easy resolution|Buen propósito fácil|Buon proposito facile|Leichter Vorsatz|Boa resolução fácil
+Impossible resolution|Buen propósito imposible|Buon proposito impossibile|Unhaltbarer Vorsatz|Boa resolução impossível
+Sad ending|Final triste|Finale triste|Trauriges Ende|Final triste
+Happy ending|Final feliz|Lieto fine|Glückliches Ende|Final feliz
+Cold country|País frío|Paese freddo|Kaltes Land|País frio
+Hot country|País cálido|Paese caldo|Heißes Land|País quente
+Beachwear|Ropa de playa|Abbigliamento da spiaggia|Strandkleidung|Roupa de praia
+Evening wear|Ropa de gala|Abito da sera|Abendgarderobe|Roupa de gala
+Sensible|Sensato|Saggio|Vernünftig|Sensato
+Crazy|Loco|Folle|Verrückt|Louco
+Soft to the touch|Suave al tacto|Morbido al tatto|Fühlt sich weich an|Macio ao toque
+Prickly to the touch|Pincha al tocarlo|Pungente al tatto|Fühlt sich stachelig an|Pica ao toque
+Forgotten song|Canción olvidada|Canzone dimenticata|Vergessenes Lied|Canção esquecida
+Worldwide hit|Éxito mundial|Successo mondiale|Welthit|Êxito mundial
+Bad mark|Mala nota|Brutto voto|Schlechte Note|Má nota
+Perfect mark|Nota perfecta|Voto perfetto|Bestnote|Nota perfeita
+=
+Starred restaurant|Restaurante con estrella|Ristorante stellato|Sternerestaurant|Restaurante com estrela
+Deflated|Desinflado|Sgonfio|Schlapp|Vazio como um balão furado
+Pumped up|Hinchado a tope|Gonfio al massimo|Prall gefüllt|Cheio até rebentar
+Often breaks|Se rompe a menudo|Si rompe spesso|Geht oft kaputt|Parte-se muito
+Never breaks down|Nunca se avería|Non si guasta mai|Geht nie kaputt|Nunca avaria
+Few calories|Pocas calorías|Poche calorie|Wenig Kalorien|Poucas calorias
+Loads of calories|Muchísimas calorías|Tantissime calorie|Unmengen Kalorien|Imensas calorias
+Friendship|Amistad|Amicizia|Freundschaft|Amizade
+Mad love|Amor loco|Amore folle|Große Liebe|Amor louco
+Bad fridge smell|Mal olor de nevera|Cattivo odore di frigo|Kühlschrankmief|Mau cheiro de frigorífico
+Bakery smell|Olor a panadería|Profumo di panetteria|Bäckereiduft|Cheiro a padaria
+Easy guest|Invitado fácil|Ospite facile|Angenehmer Gast|Convidado fácil
+Annoying guest|Invitado pesado|Ospite pesante|Anstrengender Gast|Convidado chato
+Imaginary danger|Peligro imaginario|Pericolo immaginario|Eingebildete Gefahr|Perigo imaginário
+Real danger|Peligro real|Pericolo reale|Echte Gefahr|Perigo real
+Not much use at school|Poco útil en la escuela|Poco utile a scuola|In der Schule kaum nützlich|Pouco útil na escola
+Very useful at school|Muy útil en la escuela|Molto utile a scuola|In der Schule sehr nützlich|Muito útil na escola
+Boring museum|Museo aburrido|Museo noioso|Langweiliges Museum|Museu aborrecido
+Amazing museum|Museo increíble|Museo incredibile|Unglaubliches Museum|Museu incrível
+Soft material|Material blando|Materiale morbido|Weiches Material|Material mole
+Hard material|Material duro|Materiale duro|Hartes Material|Material duro
+Calm game|Juego tranquilo|Gioco tranquillo|Ruhiges Spiel|Jogo calmo
+Maddening game|Juego que enloquece|Gioco che fa impazzire|Spiel zum Verrücktwerden|Jogo de enlouquecer
+No batteries needed|Sin pilas|Senza pile|Ohne Batterien|Sem pilhas
+Power-hungry|Gasta muchísima electricidad|Consuma tantissima elettricità|Echter Stromfresser|Gasta imensa eletricidade
+Lucky break|Golpe de suerte|Colpo di fortuna|Glückstreffer|Golpe de sorte
+Great talent|Gran talento|Grande talento|Großes Talent|Grande talento
+Sad clown|Payaso triste|Pagliaccio triste|Trauriger Clown|Palhaço triste
+Hilarious clown|Payaso divertidísimo|Pagliaccio esilarante|Urkomischer Clown|Palhaço hilariante
+Happens often|Pasa a menudo|Succede spesso|Passiert oft|Acontece muito
+Never happens|No pasa nunca|Non succede mai|Passiert nie|Nunca acontece
+Easy to forgive|Fácil de perdonar|Facile da perdonare|Leicht zu verzeihen|Fácil de perdoar
+Unforgivable|Imperdonable|Imperdonabile|Unverzeihlich|Imperdoável
+Easy to gift-wrap|Fácil de envolver|Facile da incartare|Leicht einzupacken|Fácil de embrulhar
+Impossible to gift-wrap|Imposible de envolver|Impossibile da incartare|Unmöglich einzupacken|Impossível de embrulhar
+Hand wash|Se lava a mano|Si lava a mano|Handwäsche|Lava-se à mão
+Machine wash|Se lava a máquina|Si lava in lavatrice|Maschinenwäsche|Lava-se à máquina
+Pointless meeting|Reunión inútil|Riunione inutile|Sinnloses Treffen|Reunião inútil
+Crucial meeting|Reunión decisiva|Riunione decisiva|Entscheidendes Treffen|Reunião decisiva
+Little scratch|Rasguño|Graffietto|Kratzer|Arranhão
+Serious injury|Herida grave|Brutta ferita|Schwere Verletzung|Ferida grave

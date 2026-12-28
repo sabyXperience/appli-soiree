@@ -1,6 +1,6 @@
 import { tr, toutes } from '../langue.js';
 import { BARATINS } from '../contenu2.js';
-import { alea, melanger, esc, norm, maj, pluriel, proche, presence } from '../outils.js';
+import { alea, melanger, esc, norm, maj, pluriel, proche, presence, apres } from '../outils.js';
 
 function poser(e, { n, now, reglages, tirer }) {
   const [[q, r]] = tirer('baratin', BARATINS);
@@ -50,6 +50,7 @@ export default {
     else Object.assign(v, { gain: e.gain, choix: e.choix.map((c, k) => ({ ...c, v: Object.keys(e.votes).filter(q => e.votes[q] === k).map(Number) })) });
     return v;
   },
+  etapes: g => (g.phase === 'verdict' ? lignes(g).length : 0), // lignes dévoilées une à une
   cle: g => `${g.phase}-${g.m}`,
   monTour: g => g.phase !== 'verdict',
   tele(g, x) {
@@ -77,4 +78,6 @@ export default {
     return { haut: tr`Question ${g.m} sur ${g.sur}`, c, pied, passer: g.phase !== 'verdict' };
   },
 };
-const revele = (g, nom, pastille) => `<ul class="reveles">${[...g.choix].filter(z => z.vrai || z.q.length || z.v.length).sort((a, b) => !!b.vrai - !!a.vrai || b.v.length - a.v.length).map(z => `<li class="${z.vrai ? 'juste' : ''}"><div><b>${esc(tr(z.t))}</b><small>${z.vrai ? tr`La vraie réponse` : z.q.length ? tr`Mensonge de ${z.q.map(nom).join(tr` et `)}` : tr`Réponse ajoutée par le jeu`}</small></div><span>${z.v.map(i => pastille(i)).join('')}</span></li>`).join('')}</ul>`;
+// Les mensonges d'abord, du moins cru au plus cru, puis la vérité.
+const lignes = g => g.choix.filter(z => z.vrai || z.q.length || z.v.length).sort((a, b) => !!a.vrai - !!b.vrai || a.v.length - b.v.length);
+const revele = (g, nom, pastille) => `<ul class="reveles rideau">${lignes(g).map((z, k, l) => `<li class="${z.vrai ? 'juste' : ''}" ${apres(k, l.length)}><div><b>${esc(tr(z.t))}</b><small>${z.vrai ? tr`La vraie réponse` : z.q.length ? tr`Mensonge de ${z.q.map(nom).join(tr` et `)}` : tr`Réponse ajoutée par le jeu`}</small></div><span>${z.v.map(i => pastille(i)).join('')}</span></li>`).join('')}</ul>`;

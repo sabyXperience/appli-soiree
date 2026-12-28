@@ -1,6 +1,6 @@
 import { tr } from '../langue.js';
 import { CURSEURS } from '../contenu2.js';
-import { alea, melanger, esc, norm, pluriel, presence } from '../outils.js';
+import { alea, melanger, esc, norm, pluriel, presence, apres } from '../outils.js';
 
 const bareme = d => (d <= 4 ? 4 : d <= 9 ? 3 : d <= 16 ? 2 : d <= 24 ? 1 : 0);
 function poser(e, { n, now, tirer }) {
@@ -14,7 +14,7 @@ function reveler(e) {
 }
 const echelle = (g, dedans = '') => `<div class="echelle"><div class="rail">${dedans}</div><p><b>${esc(tr(g.bouts[0]))}</b><b>${esc(tr(g.bouts[1]))}</b></p></div>`;
 const zone = c => [[24, .16], [16, .3], [9, .55], [4, 1]].map(([d, o]) => { const a = Math.max(0, c - d), b = Math.min(100, c + d); return `<i class="zone" style="left:${a}%;width:${b - a}%;opacity:${o};border-radius:${a ? 0 : '1.3rem'} ${b < 100 ? 0 : '1.3rem'} ${b < 100 ? 0 : '1.3rem'} ${a ? 0 : '1.3rem'}"></i>`; }).join('');
-const resultat = (g, pastille) => echelle(g, zone(g.cible) + Object.entries(g.poses).map(([p, v], k) => `<span class="pose ${k % 2 ? 'bas' : ''}" style="left:${v}%">${pastille(+p)}</span>`).join(''));
+const resultat = (g, pastille) => echelle(g, `<span class="cible rideau"><i ${apres(1, 2)}>${zone(g.cible)}</i></span>` + Object.entries(g.poses).map(([p, v], k) => `<span class="pose ${k % 2 ? 'bas' : ''}" style="left:${v}%">${pastille(+p)}</span>`).join(''));
 export default {
   nom: 'Le Curseur', min: 2, max: 12, joueurs: '2 à 12 joueurs', genre: 'Même longueur d\'onde',
   resume: 'Entre glacial et brûlant, un seul joueur voit la cible. Son indice te suffira-t-il ?',
@@ -43,6 +43,7 @@ export default {
     else { v.faits = Object.keys(e.poses).map(Number); v.moi = e.poses[p] ?? null; if (p === e.guide) v.cible = e.cible; }
     return v;
   },
+  etapes: g => (g.phase === 'verdict' ? 3 : 0), // lignes dévoilées une à une
   cle: g => `${g.phase}-${g.m}`,
   monTour: (g, p) => (g.phase === 'indice' ? g.guide === p : g.phase === 'viser' && g.guide !== p),
   tele(g, x) {
@@ -50,7 +51,7 @@ export default {
     let c;
     if (g.phase === 'indice') c = `${x.chrono(g.finA, g.total)}<h1>${tr`${nom(g.guide)} cherche un indice`}</h1><p>${tr`Il doit correspondre à un endroit précis de la ligne.`}</p>${echelle(g)}`;
     else if (g.phase === 'viser') c = `${x.chrono(g.finA, g.total)}<p>${tr`L'indice de ${nom(g.guide)}`}</p>${bulle}${echelle(g)}${presence(x, [...g.faits, g.guide])}`;
-    else c = `${g.indice ? bulle : `<h1>${tr`Pas d'indice cette fois`}</h1>`}${resultat(g, pastille)}<ul class="t-liste">${J.map((_, i) => i).filter(i => i === g.guide || g.poses[i] !== undefined).sort((a, b) => g.gain[b] - g.gain[a]).map(i => `<li class="${g.gain[i] >= 3 ? 'juste' : ''}">${pastille(i)}<span>${nom(i)}${i === g.guide ? tr` (guide)` : ''}</span><b>+${g.gain[i]}</b></li>`).join('')}</ul>`;
+    else c = `${g.indice ? bulle : `<h1>${tr`Pas d'indice cette fois`}</h1>`}${resultat(g, pastille)}<ul class="t-liste rideau">${J.map((_, i) => i).filter(i => i === g.guide || g.poses[i] !== undefined).sort((a, b) => g.gain[b] - g.gain[a]).map(i => `<li class="${g.gain[i] >= 3 ? 'juste' : ''}" ${apres(2, 2)}>${pastille(i)}<span>${nom(i)}${i === g.guide ? tr` (guide)` : ''}</span><b>+${g.gain[i]}</b></li>`).join('')}</ul>`;
     return { haut: tr`Manche ${g.m} sur ${g.sur}`, c };
   },
   ecran(g, x) {

@@ -10,3 +10,8 @@ const DRAPEAUX = {
   pt: ['0 0 3 2', '<rect width="3" height="2" fill="#DA291C"/><rect width="1.200" height="2" fill="#046A38"/><circle cx="1.200" cy="1" r=".42" fill="#FFE900"/><path d="M1 .78h.4v.27a.2.2 0 0 1-.4 0z" fill="#FFF" stroke="#DA291C" stroke-width=".1"/>'],
 };
 export const tuilesLangue = () => `<div class="langues" role="group" aria-label="Langue / Language">${Object.entries(LANGUES).map(([l, nom]) => `<button class="${l === langueActuelle() ? 'pris' : ''}" data-a="langue" data-v="${l}" lang="${l}" title="${nom}" aria-label="${nom}" aria-pressed="${l === langueActuelle()}"><svg viewBox="${DRAPEAUX[l][0]}" preserveAspectRatio="xMidYMid slice" aria-hidden="true">${DRAPEAUX[l][1]}</svg></button>`).join('')}</div>`;
+
+// Sur téléphone, un seul drapeau : il ouvre le choix des six langues.
+const rond = l => `<svg viewBox="${DRAPEAUX[l][0]}" preserveAspectRatio="xMidYMid slice" aria-hidden="true">${DRAPEAUX[l][1]}</svg>`;
+export const boutonLangue = () => { const l = langueActuelle(); return `<button class="langue-seule" data-a="feuille" data-v="langue" aria-label="Langue / Language : ${LANGUES[l]}">${rond(l)}</button>`; };
+export const feuilleLangue = fermer => `<div class="voile" data-a="fermer"><section class="feuille" role="dialog" aria-label="Langue / Language"><div class="liste-langues">${Object.entries(LANGUES).map(([l, nom]) => `<button class="${l === langueActuelle() ? 'pris' : ''}" data-a="langue" data-v="${l}" lang="${l}" aria-pressed="${l === langueActuelle()}">${rond(l)}<b>${nom}</b></button>`).join('')}</div><button class="btn second" data-a="fermer">${fermer}</button></section></div>`;

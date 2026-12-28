@@ -1,6 +1,6 @@
 import { tr } from '../langue.js';
 import { NOUS } from '../contenu2.js';
-import { melanger, esc, pluriel, presence } from '../outils.js';
+import { melanger, esc, pluriel, presence, apres } from '../outils.js';
 
 function poser(e, { tirer, now }) {
   Object.assign(e, { m: e.m + 1, phase: 'vote', q: tirer('nous', NOUS)[0], votes: {}, finA: now + 40000 });
@@ -16,7 +16,7 @@ function depouiller(e, n) {
 const gainDe = (g, p) => (g.votes[p] !== undefined && g.elus.includes(g.votes[p]) ? (g.elus.length === 1 ? 2 : 1) : 0);
 function urne(g, { J, nom, pastille }) {
   const pour = J.map((_, i) => Object.keys(g.votes).filter(q => g.votes[q] === i).map(Number));
-  return `<ul class="reveles">${J.map((_, i) => i).filter(i => pour[i].length).sort((a, b) => pour[b].length - pour[a].length).map(i => `<li class="${g.elus.includes(i) ? 'juste' : ''}"><div>${pastille(i)}<b>${nom(i)}</b><small>${pluriel(pour[i].length, 'vote')}</small></div><span>${pour[i].map(q => pastille(q)).join('')}</span></li>`).join('')}</ul>`;
+  return `<ul class="reveles rideau">${J.map((_, i) => i).filter(i => pour[i].length).sort((a, b) => pour[a].length - pour[b].length).map((i, k, l) => `<li class="${g.elus.includes(i) ? 'juste' : ''}" ${apres(k, l.length)}><div>${pastille(i)}<b>${nom(i)}</b><small>${pluriel(pour[i].length, 'vote')}</small></div><span>${pour[i].map(q => pastille(q)).join('')}</span></li>`).join('')}</ul>`;
 }
 const titre = (g, nom) => (!g.elus.length ? tr`Personne n'a voté` : g.elus.length === 1 ? tr`C'est ${nom(g.elus[0])} !` : tr`Égalité : ${g.elus.map(nom).join(', ')}`);
 export default {
@@ -38,11 +38,12 @@ export default {
     if (e.phase === 'vote') Object.assign(v, { faits: Object.keys(e.votes).map(Number), vote: e.votes[p] ?? null }); else Object.assign(v, { votes: e.votes, elus: e.elus });
     return v;
   },
+  etapes: g => (g.phase === 'vote' ? 0 : new Set(Object.values(g.votes)).size), // lignes dévoilées une à une
   cle: g => `${g.phase}-${g.m}`,
   monTour: g => g.phase === 'vote',
   tele(g, x) {
     const q = `<div class="evenement">${esc(tr(g.q))}</div>`;
-    return { haut: tr`Question ${g.m} sur ${g.sur}`, c: g.phase === 'vote' ? `${x.chrono(g.finA, g.total)}${q}<p>${tr`Votez en secret sur votre téléphone.`}</p>${presence(x, g.faits)}` : `${q}<h1>${titre(g, x.nom)}</h1>${urne(g, x)}` };
+    return { haut: tr`Question ${g.m} sur ${g.sur}`, c: g.phase === 'vote' ? `${x.chrono(g.finA, g.total)}${q}<p>${tr`Votez en secret sur votre téléphone.`}</p>${presence(x, g.faits)}` : `${q}<h1>${x.suspense ? '…' : titre(g, x.nom)}</h1>${urne(g, x)}` };
   },
   ecran(g, x) {
     const { p, J, nom, pastille } = x;

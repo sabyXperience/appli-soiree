@@ -92,6 +92,66 @@ Avant les citrouilles d'Halloween, les Irlandais creusaient des…|Navets
 En 1783, une montgolfière a emporté un mouton, un coq et un…|Canard
 En 1963, la France a envoyé dans l'espace une…|Chatte
 En 1971, sur la Lune, l'astronaute Alan Shepard a joué au…|Golf
+En 1969, le premier message envoyé entre deux ordinateurs du futur Internet s'est arrêté après…|Deux lettres
+Les requins existaient déjà avant les…|Arbres
+Cléopâtre a vécu plus près de notre époque que de la construction de…|La grande pyramide
+L'université d'Oxford est plus ancienne que l'empire…|Aztèque
+Chez la crevette, le cœur se trouve dans…|La tête
+D'est en ouest, l'Australie est plus large que…|La Lune
+Les chats ne sentent pas le goût…|Du sucre
+Les flamants roses mangent la tête…|À l'envers
+Le colibri est célèbre parce qu'il peut voler…|En marche arrière
+L'un des cafés les plus chers du monde est fait avec des grains ramassés dans les crottes d'une…|Civette
+À Hauterives, dans la Drôme, un facteur a mis 33 ans à bâtir un palais avec des…|Cailloux
+En 1947, dans un ordinateur en panne de Harvard, des ingénieurs ont trouvé un…|Papillon de nuit
+En 2017, au Japon, une compagnie de trains s'est excusée parce qu'un train était parti…|Vingt secondes trop tôt
+Le Québec garde une réserve stratégique de…|Sirop d'érable
+En Italie, une banque accepte comme garantie des meules de…|Parmesan
+En 2007, de minuscules animaux appelés tardigrades ont survécu à un séjour…|Dans l'espace
+Sous sa fourrure, la peau de l'ours polaire est…|Noire
+Le sang de la limule, un animal marin très ancien, est…|Bleu
+Un crocodile est incapable de…|Tirer la langue
+L'œil de l'autruche est plus gros que…|Son cerveau
+Le martinet noir peut passer dix mois de suite sans…|Se poser
+Aux toilettes publiques, les Romains utilisaient un bâton avec, au bout, une…|Éponge
+Les prix Ig Nobel récompensent des recherches scientifiques qui font d'abord…|Rire
+Dans le Dorset, en Angleterre, un championnat consiste à manger le plus possible d'…|Orties
+À Llanwrtyd Wells, au pays de Galles, le championnat du monde de nage au tuba a lieu dans…|Un marais
+À Oulu, en Finlande, on peut devenir champion du monde de guitare…|Invisible
+À Amsterdam, un bateau amarré sur un canal sert de refuge à des…|Chats
+À Deshnok, en Inde, un temple abrite et nourrit des milliers de…|Rats
+Pour solidifier le mortier de la Grande Muraille de Chine, on y a ajouté…|Du riz gluant
+En 1911, après le vol de la Joconde, la police a interrogé un peintre célèbre…|Picasso
+On raconte que, pour chaque tasse de café, Beethoven comptait soixante…|Grains
+Le conteur Andersen laissait près de son lit un mot disant qu'il avait seulement l'air…|Mort
+En 1926, pendant onze jours, la romancière Agatha Christie a…|Disparu
+Le Livre Guinness des records est né d'une dispute pendant une partie de…|Chasse
+Avant de devenir un jouet, le Rubik's Cube a été créé par un professeur d'…|Architecture
+L'ancêtre du Monopoly a été inventé pour critiquer les…|Propriétaires
+Le Post-it existe grâce à une colle qui…|Collait mal
+En 1905, la glace à l'eau sur bâton a été inventée par accident par un…|Enfant de onze ans
+La machine à barbe à papa a été inventée avec l'aide d'un…|Dentiste
+Au XIXe siècle, en Angleterre, l'ancêtre du tapis de course servait à faire travailler des…|Prisonniers
+Bien avant la mode, les chaussures à talons étaient portées en Perse par des…|Cavaliers
+Le Canada et le Danemark se sont longtemps disputé une petite île en y laissant chacun son tour…|Une bouteille d'alcool
+On raconte qu'en 1866, l'armée du Liechtenstein est partie à 80 soldats et revenue avec…|Un soldat de plus
+Au marathon olympique de 1904, le premier arrivé a été disqualifié : il avait fait une partie du trajet en…|Voiture
+Shizo Kanakuri a commencé le marathon des Jeux de 1912 et l'a terminé…|54 ans plus tard
+Grâce à ses territoires lointains, le pays qui a le plus de fuseaux horaires est…|La France
+Le drapeau de la Jamaïque est l'un des rares sans bleu, sans blanc et sans…|Rouge
+Si on trouvait une baignoire assez grande, la planète Saturne…|Flotterait
+D'après des scientifiques, sur Neptune, il pourrait pleuvoir des…|Diamants
+Sur Mars, au coucher du soleil, le ciel autour du Soleil devient…|Bleuté
+Un petit nuage blanc bien joufflu pèse environ autant que cent…|Éléphants
+Si les pommes flottent, c'est parce qu'elles contiennent environ un quart d'…|Air
+Avant d'être orange, les premières carottes cultivées étaient jaunes ou…|Violettes
+Pour le maréchal soviétique Joukov, on a fabriqué en secret du Coca-Cola…|Transparent
+En 1989, l'Union soviétique a payé une partie de son Pepsi avec de vieux…|Sous-marins
+Selon la légende, le café a été découvert par un berger grâce à ses…|Chèvres
+Dans le sud du Maroc, on peut voir des chèvres…|Perchées dans un arbre
+L'hymne national de l'Espagne n'a pas de…|Paroles officielles
+En 1787, l'horloger Levi Hutchins a fabriqué un réveil qui sonnait seulement à…|Quatre heures du matin
+Pour décrocher le téléphone, Alexander Graham Bell voulait qu'on dise…|Ohé
 `);
 
 export const DESSINABLES = `Parapluie|Escargot|Château|Pizza|Vélo|Fantôme|Sirène|Volcan|Lunettes|Cactus|Fusée|Bonhomme de neige|Pieuvre|Guitare|Baignoire|Dragon|Tente|Ananas|Robot|Phare|Girafe|Avion|Crocodile|Lampe|Araignée|Pirate|Arc-en-ciel|Chaussette|Montagne|Train|Tortue|Moulin|Couronne|Requin|Brosse à dents|Échelle|Hibou|Bougie|Pingouin|Ciseaux|Balançoire|Sorcière|Glace|Dinosaure|Ballon|Marteau|Cerf-volant|Papillon|Pyramide|Canard|Clé|Tasse|Igloo|Éléphant|Banane|Trésor|Toboggan|Champignon|Moustache|Serpent|Horloge|Hamburger|Bateau|Lapin|Télévision|Pont|Vampire|Poubelle|Trompette|Carotte|Hélicoptère|Lit|Vache|Fourchette|Palmier|Ampoule|Cheminée|Chauve-souris|Cadeau|Camion|Gâteau|Aspirateur|Tracteur|Épée|Livre|Nuage|Fraise|Souris|Extraterrestre|Squelette|Ski|Baleine|Téléphone|Pomme|Tour Eiffel|Licorne|Feu d'artifice|Mouton|Appareil photo|Maison|Parachute|Hérisson|Coccinelle|Sapin|Étoile de mer|Perroquet|Trottinette|Sous-marin|Ancre|Boussole|Sablier|Cerise|Pastèque|Aubergine|Poire|Raisin|Croissant|Baguette|Œuf|Fromage|Sucette|Pop-corn|Frites|Théière|Casserole|Couteau|Bouteille|Parasol|Bouée|Seau|Pelle|Râteau|Arrosoir|Tondeuse|Scie|Tournevis|Perceuse|Pinceau|Crayon|Règle|Cartable|Globe|Loupe|Microscope|Tambour|Piano|Violon|Accordéon|Micro|Casque|Ordinateur|Manette|Réveil|Bague|Collier|Chapeau|Botte|Gant|Écharpe|Cravate|Robe|Bikini|Couche|Biberon|Poussette|Berceau|Fauteuil|Escalier|Fenêtre|Porte|Toilettes|Douche|Savon|Peigne|Miroir|Rouge à lèvres|Menottes|Bombe|Catapulte|Canon|Bouclier|Casque de chevalier|Momie|Zombie|Ange|Diable|Clown|Roi|Ninja|Cow-boy|Plongeur|Pêcheur|Cygne|Flamant rose|Autruche|Kangourou|Koala|Panda|Zèbre|Rhinocéros|Chameau|Écureuil|Crabe|Méduse|Dauphin|Homard|Abeille|Mouche|Ver de terre|Toile d'araignée|Os|Cœur|Œil|Oreille|Pied|Dent|Éclair|Tornade|Île déserte|Feu de camp|Pont-levis|Gratte-ciel|Église|Métro|Ambulance|Montgolfière|Feu rouge`.split('|');
@@ -263,4 +323,83 @@ Droit|Tordu
 Personne ne connaît|Tout le monde connaît
 Collant|Glissant
 Mauvais nom de chien|Nom de chien parfait
+Poli|Grossier
+Facile à garder secret|Impossible à garder secret
+Mauvais titre de film|Titre de film génial
+Se mange froid|Se mange chaud
+Vide|Plein à craquer
+Vit longtemps|Vit très peu de temps
+Petit mensonge|Énorme mensonge
+S'apprend en une heure|S'apprend en dix ans
+Sport de canapé|Sport extrême
+Va dans une poche|Ne rentre pas dans une maison
+Inutile sur une île déserte|Vital sur une île déserte
+Mauvais mot de passe|Très bon mot de passe
+Héros raté|Héros légendaire
+Méchant ridicule|Méchant terrifiant
+Se porte tous les jours|Se porte une fois dans sa vie
+Mauvais goût|Bon goût
+Facile à prononcer|Imprononçable
+Animal de compagnie|Animal très sauvage
+Se répare|Se jette
+Bonne surprise|Mauvaise surprise
+Détail|Essentiel
+Travail d'équipe|Travail solitaire
+Se fait les yeux fermés|Demande une concentration totale
+Fait dormir|Empêche de dormir
+Plante facile|Plante capricieuse
+Bon conseil|Très mauvais conseil
+Vu tous les jours|Vu une fois dans sa vie
+Chose qu'on prête|Chose qu'on ne prête jamais
+Sent la campagne|Sent la ville
+Question facile|Question piège
+Petite colère|Colère noire
+Se dit au travail|Ne se dit surtout pas au travail
+Pousse vite|Pousse très lentement
+Pauvre|Riche
+Timide|Extraverti
+Courageux|Peureux
+Transparent|Opaque
+Lisse|Rugueux
+Moderne|Préhistorique
+Du quotidien|De science-fiction
+Facile à trouver|Introuvable
+Mauvais voisin|Voisin idéal
+Pour les débutants|Pour les experts
+Perte de temps|Temps bien utilisé
+Animal lent|Animal rapide
+Ça se partage|Ça ne se partage pas
+Invention inutile|Invention géniale
+Loisir bizarre|Loisir ordinaire
+Goût fade|Goût très fort
+Bouge tout le temps|Ne bouge jamais
+Bonne résolution facile|Bonne résolution intenable
+Fin triste|Fin heureuse
+Pays froid|Pays chaud
+Tenue de plage|Tenue de soirée
+Sage|Fou
+Doux au toucher|Piquant au toucher
+Chanson oubliée|Tube planétaire
+Mauvaise note|Note parfaite
+Pique-nique|Restaurant étoilé
+Dégonflé|Gonflé à bloc
+Se casse souvent|Ne tombe jamais en panne
+Peu de calories|Énormément de calories
+Amitié|Amour fou
+Mauvaise odeur de frigo|Odeur de boulangerie
+Invité facile|Invité pénible
+Danger imaginaire|Danger réel
+Peu utile à l'école|Très utile à l'école
+Musée ennuyeux|Musée incroyable
+Matière molle|Matière dure
+Jeu calme|Jeu qui rend fou
+Sans piles|Très gourmand en électricité
+Coup de chance|Grand talent
+Clown triste|Clown hilarant
+Arrive souvent|N'arrive jamais
+Facile à pardonner|Impardonnable
+Facile à emballer|Impossible à emballer
+Ça se lave à la main|Ça se lave en machine
+Réunion inutile|Réunion capitale
+Petit bobo|Grosse blessure
 `);

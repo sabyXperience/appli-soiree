@@ -1,6 +1,6 @@
 import { tr, langueActuelle } from '../langue.js';
 import { NOMBRES } from '../contenu3.js';
-import { melanger, esc, pluriel, presence } from '../outils.js';
+import { melanger, esc, pluriel, presence, apres } from '../outils.js';
 
 const nb = n => n.toLocaleString(langueActuelle() === 'fr' ? 'fr-FR' : langueActuelle());
 function poser(e, { tirer, n, now, reglages }) {
@@ -11,8 +11,8 @@ function reveler(e) {
   const r = NOMBRES[e.i].r, ecart = p => Math.abs(e.rep[p] - r), l = Object.keys(e.rep);
   for (const p of l) { const devant = l.filter(q => ecart(q) < ecart(p)).length; e.gain[p] = Math.max(0, 3 - devant) + (ecart(p) === 0 ? 2 : 0); e.pts[p] += e.gain[p]; }
 }
-const classe = (g, x) => `<ul class="t-liste">${Object.keys(g.rep).map(Number).sort((a, b) => Math.abs(g.rep[a] - g.r) - Math.abs(g.rep[b] - g.r)).map((i, k) => `<li class="${k ? '' : 'juste'}">${x.pastille(i)}<span>${x.nom(i)}</span><b>${nb(g.rep[i])}${g.gain[i] ? ` · +${g.gain[i]}` : ''}</b></li>`).join('')}</ul>`;
-const reponse = g => `<div class="nombre"><b>${nb(g.r)}</b><span>${esc(tr(g.u))}</span></div>`;
+const classe = (g, x) => `<ul class="t-liste rideau">${Object.keys(g.rep).map(Number).sort((a, b) => Math.abs(g.rep[a] - g.r) - Math.abs(g.rep[b] - g.r)).map((i, k, l) => `<li class="${k ? '' : 'juste'}" ${apres(l.length - k, l.length + 1)}>${x.pastille(i)}<span>${x.nom(i)}</span><b>${nb(g.rep[i])}${g.gain[i] ? ` · +${g.gain[i]}` : ''}</b></li>`).join('')}</ul>`;
+const reponse = g => `<div class="nombre rideau"><b ${apres(0, 1)}>${nb(g.r)}</b><span>${esc(tr(g.u))}</span></div>`;
 export default {
   nom: 'À vue de nez', min: 2, max: 12, joueurs: '2 à 12 joueurs', genre: 'Estimation',
   resume: 'Une question, un nombre à deviner : le plus proche gagne.',
@@ -33,6 +33,7 @@ export default {
     const { q, r, u } = NOMBRES[e.i], v = { phase: e.phase, m: e.m, sur: reglages.questions, q, u, pts: e.pts, finA: e.finA, total: e.total };
     return e.phase === 'estimer' ? { ...v, faits: Object.keys(e.rep).map(Number), moi: e.rep[p] ?? null } : { ...v, r, rep: e.rep, gain: e.gain };
   },
+  etapes: g => (g.phase === 'estimer' ? 0 : Object.keys(g.rep).length + 1), // lignes dévoilées une à une
   cle: g => `${g.phase}-${g.m}`,
   monTour: g => g.phase === 'estimer',
   tele(g, x) {

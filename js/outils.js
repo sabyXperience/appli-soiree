@@ -18,4 +18,7 @@ export function proche(a, b) {
   return s(a, 1) === s(b, 1) || s(a, 1) === s(b, 0) || s(a, 0) === s(b, 1) || (a[i] === b[i + 1] && a[i + 1] === b[i] && s(a, 2) === s(b, 2));
 }
 // Les pastilles de tous les joueurs ; ceux qui n'ont pas encore répondu restent pâles.
-export const presence = (x, liste) => `<div class="t-jetons">${x.J.map((_, i) => `<span class="${liste.includes(i) ? '' : 'attend'}">${x.pastille(i, 'xl')}</span>`).join('')}</div>`;
+export const presence = (x, liste) => `<div class="t-jetons">${x.J.map((_, i) => `<span class="${liste.includes(i) ? '' : 'attend'}">${x.pastille(i, 'xl', liste.includes(i) ? 'content' : 'pense')}</span>`).join('')}</div>`;
+// Révélations : les lignes apparaissent l'une après l'autre. k = le rang d'apparition, n = le nombre de lignes.
+export const pas = n => Math.min(1200, Math.round(5500 / Math.max(1, n)));
+export const apres = (k, n) => `style="animation-delay:${k * pas(n) + 400}ms"`;

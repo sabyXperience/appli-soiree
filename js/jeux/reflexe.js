@@ -1,5 +1,5 @@
 import { tr } from '../langue.js';
-import { alea, melanger, pluriel, presence } from '../outils.js';
+import { alea, melanger, pluriel, presence, apres } from '../outils.js';
 import { COULEURS } from '../couleurs.js';
 import { visage } from '../visages.js';
 
@@ -21,7 +21,7 @@ function classer(e, n) {
   for (const p of l) { const devant = l.filter(q => e.temps[q] < e.temps[p]).length; if (devant < n - 1) { e.gain[p] = Math.max(0, 3 - devant); e.pts[p] += e.gain[p]; } }
 }
 const sec = t => `${(t / 1000).toFixed(2).replace('.', ',')} s`;
-const tableau = (g, x) => `<ul class="t-liste">${x.J.map((_, i) => i).sort((a, b) => (g.temps[a] || 1e9) - (g.temps[b] || 1e9)).map(i => `<li class="${g.gain[i] === 3 ? 'juste' : ''}">${x.pastille(i)}<span>${x.nom(i)}</span><b>${g.temps[i] === undefined ? tr`Trop tard` : g.temps[i] ? sec(g.temps[i]) : tr`Raté`}${g.gain[i] ? ` · +${g.gain[i]}` : ''}</b></li>`).join('')}</ul>`;
+const tableau = (g, x) => `<ul class="t-liste rideau">${x.J.map((_, i) => i).sort((a, b) => (g.temps[a] || 1e9) - (g.temps[b] || 1e9)).map((i, k, l) => `<li class="${g.gain[i] === 3 ? 'juste' : ''}" ${apres(l.length - 1 - k, l.length)}>${x.pastille(i)}<span>${x.nom(i)}</span><b>${g.temps[i] === undefined ? tr`Trop tard` : g.temps[i] ? sec(g.temps[i]) : tr`Raté`}${g.gain[i] ? ` · +${g.gain[i]}` : ''}</b></li>`).join('')}</ul>`;
 const mini = i => `<i class="jeton" style="--c:${COULEURS[i]}">${visage(COULEURS[i])}</i>`;
 const touche = (g, k, dedans, cl = '') => `<button class="tuile ${cl}" data-a="reflexe" data-v="${k}">${dedans}</button>`;
 const plateau = g => ({
@@ -52,6 +52,7 @@ export default {
     if (e.phase === 'verdict') return { ...v, temps: e.temps, gain: e.gain };
     return { ...v, depart: e.depart, faits: Object.keys(e.temps).map(Number), moi: e.temps[p] ?? null, ...(p >= 0 && { d: e.d }) };
   },
+  etapes: g => (g.phase === 'jouer' ? 0 : Object.keys(g.temps).length || 1), // lignes dévoilées une à une
   cle: g => `${g.phase}-${g.m}`,
   monTour: () => false,
   tele(g, x) {

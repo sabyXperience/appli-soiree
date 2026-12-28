@@ -1,6 +1,6 @@
 import { tr, toutes } from '../langue.js';
 import { PAIRES } from '../contenu.js';
-import { alea, melanger, esc, norm, pluriel } from '../outils.js';
+import { alea, melanger, esc, norm, pluriel, apres } from '../outils.js';
 
 const TOURS = 2;
 function nouvelleManche(e, { n, tirer }) {
@@ -19,6 +19,8 @@ function depouiller(e, n) {
 }
 const suite = (e, n) => { if (e.indices.length >= n * TOURS) e.phase = 'vote'; };
 
+// Tant que les votes s'affichent, l'intrus reste masqué.
+const devoile = (g, { nom, pastille, suspense }) => (suspense ? '<div class="revele secret-garde"><b>?</b></div>' : `<div class="revele">${pastille(g.intrus, 'xl')}<b>${nom(g.intrus)}</b><span>${tr`avait « ${esc(tr(g.mots[1]))} », les autres « ${esc(tr(g.mots[0]))} »`}</span></div>`);
 export default {
   nom: "L'Intrus", min: 3, max: 12, joueurs: '3 à 12 joueurs', genre: 'Bluff',
   resume: 'Tout le monde a le même mot, sauf une personne. Un indice chacun, puis on vote.',
@@ -52,17 +54,18 @@ export default {
     if (e.phase === 'verdict') Object.assign(v, { intrus: e.intrus, mots: e.mots, pris: e.pris, total: e.total, votes: e.votes });
     return v;
   },
+  etapes: g => (g.phase === 'verdict' ? g.total.length : 0), // lignes dévoilées une à une
   cle: g => `${g.phase}-${g.m}-${g.phase === 'indices' ? g.indices.length : ''}`,
   monTour: (g, p) => g.phase === 'vote' || (g.phase === 'indices' && g.tour === p),
   tele(g, x) {
     const { J, nom, pastille } = x;
     const liste = `<ul class="t-liste">${J.map((_, i) => { const l = g.indices.filter(d => d.p === i); return `<li class="${g.tour === i ? 'actif' : ''}">${pastille(i)}<span>${nom(i)}</span><b>${l.map(d => (d.t === null ? '—' : esc(d.t))).join(' · ')}</b></li>`; }).join('')}</ul>`;
-    const faits = l => `<div class="t-jetons">${J.map((_, i) => `<span class="${l.includes(i) ? '' : 'attend'}">${pastille(i, 'xl')}</span>`).join('')}</div>`;
+    const faits = l => `<div class="t-jetons">${J.map((_, i) => `<span class="${l.includes(i) ? '' : 'attend'}">${pastille(i, 'xl', l.includes(i) ? 'content' : 'pense')}</span>`).join('')}</div>`;
     let c;
     if (g.phase === 'mot') c = `<h1>${tr`Regardez votre mot, en secret`}</h1><p>${tr`Une personne a un mot différent. Elle ne le sait pas.`}</p>${faits(g.prets)}`;
     else if (g.phase === 'indices') c = `<h1>${tr`${nom(g.tour)} cherche un indice`}</h1><p>${tr`Passage ${g.passage} sur ${TOURS}`}</p>${liste}`;
     else if (g.phase === 'vote') c = `<h1>${tr`Qui est l'intrus ?`}</h1><p>${tr`${pluriel(g.votants.length, 'vote')} sur ${J.length}`}</p>${liste}${faits(g.votants)}`;
-    else c = `<h1>${g.pris ? tr`Intrus démasqué` : tr`L'intrus s'en sort`}</h1><div class="revele">${pastille(g.intrus, 'xl')}<b>${nom(g.intrus)}</b><span>${tr`avait « ${esc(tr(g.mots[1]))} », les autres « ${esc(tr(g.mots[0]))} »`}</span></div><ul class="t-liste">${J.map((_, i) => `<li class="${g.votes[i] === g.intrus ? 'juste' : ''}">${pastille(i)}<span>${nom(i)}</span><b>${g.votes[i] === undefined ? tr`n'a pas voté` : tr`a voté ${nom(g.votes[i])}`}${g.votes[i] === g.intrus ? ' +2' : ''}</b></li>`).join('')}</ul>`;
+    else c = `<h1>${x.suspense ? tr`Qui est l'intrus ?` : g.pris ? tr`Intrus démasqué` : tr`L'intrus s'en sort`}</h1>${devoile(g, x)}<ul class="t-liste rideau">${J.map((_, i) => `<li class="${!x.suspense && g.votes[i] === g.intrus ? 'juste' : ''}" ${apres(i, J.length)}>${pastille(i)}<span>${nom(i)}</span><b>${g.votes[i] === undefined ? tr`n'a pas voté` : tr`a voté ${nom(g.votes[i])}`}${!x.suspense && g.votes[i] === g.intrus ? ' +2' : ''}</b></li>`).join('')}</ul>`;
     return { haut: tr`Manche ${g.m} sur ${g.sur}`, c };
   },
   ecran(g, x) {
@@ -80,8 +83,8 @@ export default {
       c = `<h2>${tr`Qui est l'intrus ?`}</h2><p class="doux">${tr`${pluriel(g.votants.length, 'vote')} sur ${J.length}`}</p>${liste}`;
       pied = p < 0 ? '' : `<div class="grille">${J.map((_, i) => (i === p ? '' : `<button class="choix ${g.vote === i ? 'pris' : ''}" ${x.envoi({ a: 'vote', v: i })}>${pastille(i)}${nom(i)}</button>`)).join('')}</div>`;
     } else {
-      c = x.tele ? `<h2>${p === g.intrus ? tr`C'était toi, l'intrus !` : g.votes[p] === g.intrus ? tr`Bien vu, tu as trouvé` : g.pris ? tr`Intrus démasqué` : tr`L'intrus s'en sort`}</h2>` : `<h2>${g.pris ? tr`Intrus démasqué` : tr`L'intrus s'en sort`}</h2><div class="revele">${pastille(g.intrus, 'xl')}<b>${nom(g.intrus)}</b><span>${tr`avait « ${esc(tr(g.mots[1]))} », les autres « ${esc(tr(g.mots[0]))} »`}</span></div>
-      <ul class="lignes">${J.map((_, i) => `<li>${pastille(i)}<span>${nom(i)}</span><small>${g.votes[i] === undefined ? tr`n'a pas voté` : tr`a voté ${nom(g.votes[i])}`}</small><b>${tr`${g.pts[i]} pt`}</b></li>`).join('')}</ul>`;
+      c = x.tele ? `<h2>${p === g.intrus ? tr`C'était toi, l'intrus !` : g.votes[p] === g.intrus ? tr`Bien vu, tu as trouvé` : g.pris ? tr`Intrus démasqué` : tr`L'intrus s'en sort`}</h2>` : `<h2>${x.suspense ? tr`Qui est l'intrus ?` : g.pris ? tr`Intrus démasqué` : tr`L'intrus s'en sort`}</h2>${devoile(g, x)}
+      <ul class="lignes rideau">${J.map((_, i) => `<li ${apres(i, J.length)}>${pastille(i)}<span>${nom(i)}</span><small>${g.votes[i] === undefined ? tr`n'a pas voté` : tr`a voté ${nom(g.votes[i])}`}</small><b>${x.suspense ? '' : tr`${g.pts[i]} pt`}</b></li>`).join('')}</ul>`;
       pied = x.suite(g.m >= g.sur ? tr`Voir le classement` : tr`Manche suivante`);
     }
     return { haut: tr`Manche ${g.m} sur ${g.sur}`, c, pied, passer: g.phase !== 'verdict' };

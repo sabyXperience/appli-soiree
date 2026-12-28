@@ -1,6 +1,6 @@
 import { tr } from '../langue.js';
 import { THEMES } from '../contenu3.js';
-import { melanger, esc, norm, maj, pluriel, proche, presence } from '../outils.js';
+import { melanger, esc, norm, maj, pluriel, proche, presence, apres } from '../outils.js';
 
 function poser(e, { tirer, n, now }) {
   Object.assign(e, { m: e.m + 1, phase: 'ecrire', q: tirer('idee', THEMES)[0], textes: {}, groupes: [], gain: Array(n).fill(0), finA: now + 35000 });
@@ -11,7 +11,7 @@ function comparer(e) {
   e.groupes.sort((a, b) => b.q.length - a.q.length);
   for (const g of e.groupes) for (const p of g.q) { e.gain[p] = Math.min(4, g.q.length - 1); e.pts[p] += e.gain[p]; }
 }
-const groupes = (g, x) => `<ul class="reveles">${g.groupes.map(z => `<li class="${z.q.length > 1 ? 'juste' : ''}"><div><b>${esc(z.t)}</b><small>${z.q.length > 1 ? tr`+${Math.min(4, z.q.length - 1)} chacun` : tr`réponse unique`}</small></div><span>${z.q.map(i => x.pastille(i)).join('')}</span></li>`).join('')}</ul>`;
+const groupes = (g, x) => `<ul class="reveles rideau">${g.groupes.map((z, k, l) => `<li class="${z.q.length > 1 ? 'juste' : ''}" ${apres(l.length - 1 - k, l.length)}><div><b>${esc(z.t)}</b><small>${z.q.length > 1 ? tr`+${Math.min(4, z.q.length - 1)} chacun` : tr`réponse unique`}</small></div><span>${z.q.map(i => x.pastille(i)).join('')}</span></li>`).join('')}</ul>`;
 export default {
   nom: 'Même idée', min: 3, max: 12, joueurs: '3 à 12 joueurs', genre: 'Télépathie',
   resume: 'Un thème, un mot : écris la même chose que les autres.',
@@ -32,6 +32,7 @@ export default {
     const v = { phase: e.phase, m: e.m, sur: reglages.themes, q: e.q, pts: e.pts, finA: e.finA, total: 35 };
     return e.phase === 'ecrire' ? { ...v, faits: Object.keys(e.textes).map(Number), moi: e.textes[p] ?? null } : { ...v, groupes: e.groupes, gain: e.gain };
   },
+  etapes: g => (g.phase === 'ecrire' ? 0 : g.groupes.length), // lignes dévoilées une à une
   cle: g => `${g.phase}-${g.m}`,
   monTour: g => g.phase === 'ecrire',
   tele(g, x) {
