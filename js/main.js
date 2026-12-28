@@ -52,7 +52,9 @@ async function codeLibre() {
   throw new Error(tr`Aucun code libre`);
 }
 async function creer(jeu) {
+  E.voulu = jeu; // si le prénom manque, le valider relancera ce jeu
   if (!verifierNom()) return;
+  E.voulu = '';
   await occuper(async () => {
     const id = nouvelId();
     await net.caler(id);
@@ -320,6 +322,17 @@ const verifierNom = () => {
   rendre(); document.getElementById('nom')?.focus();
   return false;
 };
+// Entrée dans le prénom : on reprend ce qui attendait ce prénom, sinon on passe à l'étape suivante.
+function validerNom() {
+  if (!verifierNom()) return;
+  const champ = document.getElementById('code'), code = champ?.value || E.code;
+  if (E.voulu) return creer(E.voulu);
+  if (code.length === 4) { E.code = code; return rejoindre(code); }
+  if (E.erreur) { E.erreur = ''; rendre(); }
+  if (E.invite) return document.getElementById('code')?.focus();
+  document.activeElement?.blur(); // referme le clavier
+  if (surTele) document.querySelector('.cartes .carte')?.focus();
+}
 async function occuper(f) {
   if (E.occupe) return;
   E.occupe = true; E.erreur = ''; rendre();
@@ -392,8 +405,8 @@ function accueil() {
     ${surTele ? tuilesLangue() : ''}
     ${majDispo()}${surTele ? blocTele : ''}
     <section class="rejoindre">${bande([1, 6, 4, 0, 3])}
-      <label for="nom">${tr`Ton prénom`}</label>
-      <input id="nom" data-champ="nom" value="${esc(E.nom)}" maxlength="14" autocomplete="off" placeholder="${tr`Prénom ou surnom`}">
+      <form class="prenom" data-form="prenom"><label for="nom">${tr`Ton prénom`}</label>
+      <input id="nom" data-champ="nom" enterkeyhint="go" value="${esc(E.nom)}" maxlength="14" autocomplete="off" placeholder="${tr`Prénom ou surnom`}"></form>
       <form data-form="rejoindre"><label for="code">${E.invite ? tr`Code de la partie` : tr`Rejoindre une partie`}</label><div class="ligne"><input id="code" name="code" value="${esc(E.code)}" maxlength="4" autocomplete="off" autocapitalize="characters" spellcheck="false" placeholder="${tr`CODE`}"><button class="btn" ${E.occupe ? 'disabled' : ''}>${tr`Rejoindre`}</button></div></form>
       ${E.erreur ? `<p class="erreur" role="alert">${esc(E.erreur)}</p>` : ''}
     </section>
@@ -593,6 +606,7 @@ app.addEventListener('submit', e => {
   e.preventDefault();
   const f = e.target, champs = Object.fromEntries(new FormData(f));
   if (f.dataset.form === 'rejoindre') { E.code = champs.code; return rejoindre(champs.code); }
+  if (f.dataset.form === 'prenom') return validerNom();
   if (f.dataset.form === 'noms') return garderNoms(champs);
   if (f.dataset.form === 'bac') {
     clearTimeout(brouillon);
