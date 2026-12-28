@@ -428,7 +428,7 @@ input{border:2px solid var(--bord);font-weight:600}
 .fiches.cible{justify-items:center}.fiches.cible .jeton{width:6rem;height:6rem}
 .reglage{flex-wrap:wrap}.reglage>div{flex-wrap:wrap;justify-content:flex-end;max-width:100%}.reglage button{white-space:nowrap}
 /* Tri par nombre de joueurs, mode soirée */
-.j-soiree{--ton:#ffc93c}
+.j-soiree{--ton:#ffc93c}.j-quiz{--ton:#7fc4ff}.j-ombres{--ton:#a99bff}.j-fil{--ton:#ffb86b}.j-des{--ton:#ff9d8a}
 .combien{display:flex;align-items:center;gap:.5rem;font-weight:700;margin-left:auto}.combien span{min-width:6.5rem;text-align:center;line-height:1.15}.combien .mini{min-width:2.75rem;padding-inline:.6rem;font-size:1.25rem;line-height:1}.combien .mini:disabled{opacity:.4}
 .carte.pale,.onglets .pale{filter:saturate(.45) brightness(.62)}.onglets small{font-weight:700;font-size:.74rem}
 @media (max-width:759px){.a-titre{flex-wrap:wrap}.combien{order:3;width:100%;justify-content:space-between;background:var(--s1);border-radius:1.1rem;padding:.5rem .6rem .7rem}}
@@ -477,3 +477,25 @@ html{font-synthesis:none}h1,h2,h3{letter-spacing:0}.btn,.mini,.carte b,.onglets 
 .t-regles{font-size:1.02rem;gap:.35rem}.t-salon .accroche{font-size:1.15rem}
 .btn,.mini,.onglets span{font-weight:600}
 @media (min-width:760px) and (max-height:620px){.cartes .carte b{font-size:.92rem;overflow-wrap:anywhere}}
+
+/* Quiz Éclair */
+.q-choix{display:grid;gap:.7rem}.q-choix>*{--q:#ff7f66;display:flex;align-items:center;gap:.8rem;padding:.75rem 1rem;border-radius:1.1rem;background:var(--q);color:var(--encre);text-align:left;font-weight:700}
+.q-choix .q-1{--q:#ffc93c}.q-choix .q-2{--q:#3fd6c4}.q-choix .q-3{--q:#8fb8ff}.q-choix .choix{--f:var(--q);font-size:1.12rem;min-height:3.9rem}.q-choix>*>i{flex:none;display:grid;place-items:center;width:2rem;height:2rem;border-radius:.65rem;background:var(--encre);color:var(--q);font:600 1.15rem/1 var(--titre)}.q-choix b{overflow-wrap:anywhere;min-width:0;flex:1}.q-choix span{display:flex;flex-wrap:wrap;gap:.2rem}
+.q-choix .pale{opacity:.42}.q-choix .pris{outline:.25rem solid #fff;outline-offset:-.25rem}.q-choix .choix.pris{background:var(--q);opacity:1}.q-choix .juste{outline:.28rem solid #fff;outline-offset:-.28rem}
+.tele .q-choix{grid-template-columns:1fr 1fr;width:100%}.tele .q-choix>*{font-size:1.35rem}
+/* Les Ombres */
+.o-nuit{display:flex;flex-wrap:wrap;align-items:center;gap:.3rem 1.4rem}.o-nuit i{width:4.6rem;height:4.6rem;border-radius:50%;box-shadow:inset -1.25rem -.35rem 0 .1rem #ffe08a;transform:rotate(-20deg)}.o-nuit p{width:100%}
+.revele.o-ombre{background:#43307e;color:#fff}.tele .t-jetons small{font-size:.8rem;color:var(--t2)}.choix span small{opacity:.8;margin-left:.3rem}
+/* Dessin baladeur */
+.f-album{display:grid;gap:.8rem;list-style:none;padding:0}.f-album li,.f-album button{display:grid;gap:.5rem;min-width:0;align-content:center;text-align:left}.f-album li>button{width:100%;padding:.7rem;border-radius:1.2rem;background:var(--s1);color:inherit}.f-album button.pris{outline:.25rem solid var(--ton)}.f-album small{display:flex;align-items:center;gap:.5rem;font-size:.95rem;font-weight:600}.f-album em{margin-left:auto;font-style:normal;color:var(--ton);font-weight:800}
+.f-texte{display:block;background:#fff6de;color:var(--encre);border-radius:1rem;padding:1rem;font:600 1.25rem/1.25 var(--titre);overflow-wrap:anywhere}.f-album .toile{max-height:none}
+.tele .f-album{grid-template-columns:repeat(3,minmax(0,1fr));gap:.7rem 1rem;width:100%}.tele .f-album .toile{max-height:12.5rem}.tele .f-texte{font-size:1.1rem;padding:.8rem}
+/* Dés menteurs */
+.de{width:2.6rem;height:2.6rem;flex:none}.de rect{fill:#fff6de;stroke:#1d1038;stroke-width:2.5}.de circle{fill:#1d1038}.de.compte rect{fill:var(--ton)}
+.d-mise{display:flex;flex-wrap:wrap;align-items:center;gap:.4rem .8rem;background:var(--s1);border-radius:1.2rem;padding:.7rem 1rem;font-weight:600}.d-mise b{font:600 2rem/1 var(--titre)}.d-mise .de{width:3rem;height:3rem}.tele .d-mise b{font-size:2.8rem}.tele .d-mise .de{width:4rem;height:4rem}
+.d-main{display:flex;justify-content:center;gap:.6rem;flex-wrap:wrap}.d-main .de{width:3.7rem;height:3.7rem}
+.d-annonce{display:grid;gap:.8rem;background:var(--s1);border-radius:1.3rem;padding:.9rem}.d-nombre{display:flex;align-items:center;justify-content:center;gap:1.3rem}.d-nombre b{font:600 2.6rem/1 var(--titre);min-width:2ch;text-align:center}.d-nombre .mini{min-width:3.2rem;font-size:1.5rem}.d-faces{display:flex;justify-content:space-between;gap:.3rem}.d-faces button{padding:.25rem;border-radius:.9rem;background:none}.d-faces button:disabled,.d-nombre button:disabled{opacity:.3}.d-faces .pris{background:var(--ton)}.d-faces .de{width:2.9rem;height:2.9rem;display:block}
+.d-tous{display:grid;gap:.45rem;list-style:none;padding:0;width:100%}.d-tous li{display:flex;flex-wrap:wrap;align-items:center;gap:.3rem .7rem;background:var(--s1);border-radius:1rem;padding:.4rem .8rem;font-weight:600}.d-tous p{display:flex;gap:.3rem;margin-left:auto}.d-tous .de{width:2.1rem;height:2.1rem}.tele .d-tous{grid-template-columns:1fr 1fr}
+@media (min-width:760px) and (max-height:620px){.cartes{gap:.4rem .5rem}.cartes .carte{padding-block:.35rem}.cartes .carte svg{width:3.3rem;margin-bottom:.1rem}}
+.carte b{hyphenate-limit-chars:10 4 4}
+@media (min-width:760px){.p-choix{display:grid;grid-template-columns:repeat(11,2.75rem);gap:.4rem .6rem}}

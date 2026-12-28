@@ -710,3 +710,143 @@ L'ordi complète|Computer fills up|El ordenador completa|Il computer completa|Co
 L'ordi peut compléter la table quand vous êtes peu nombreux. Il ne voit pas vos cartes.|The computer can fill empty seats when there are only a few of you. It can't see your cards.|El ordenador puede completar la mesa cuando sois pocos. No ve vuestras cartas.|Il computer può completare il tavolo quando siete in pochi. Non vede le vostre carte.|Der Computer kann freie Plätze füllen, wenn ihr nur wenige seid. Er sieht eure Karten nicht.|O computador pode completar a mesa quando são poucos. Não vê as vossas cartas.
 Regarde la télé !|Look at the TV!|¡Mira la tele!|Guarda la TV!|Schau auf den Fernseher!|Olha para a TV!
 Changer de créature|Change creature|Cambiar de criatura|Cambia creatura|Kreatur wechseln|Mudar de criatura
+# Quiz Éclair
+Quiz Éclair|Lightning Quiz|Quiz Relámpago|Quiz Lampo|Blitzquiz|Quiz Relâmpago
+Culture|Trivia|Cultura|Cultura|Wissen|Cultura
+Une question s'affiche avec quatre réponses. Une seule est bonne.|A question appears with four answers. Only one is right.|Aparece una pregunta con cuatro respuestas. Solo una es correcta.|Appare una domanda con quattro risposte. Solo una è giusta.|Eine Frage erscheint mit vier Antworten. Nur eine ist richtig.|Aparece uma pergunta com quatro respostas. Só uma está certa.
+Tu as 20 secondes, et ton premier choix est définitif.|You have 20 seconds, and your first choice is final.|Tienes 20 segundos, y tu primera elección es definitiva.|Hai 20 secondi, e la tua prima scelta è definitiva.|Du hast 20 Sekunden, und deine erste Wahl gilt.|Tens 20 segundos, e a tua primeira escolha é definitiva.
+Une bonne réponse rapporte 2 points, et 3 à la personne la plus rapide.|A right answer scores 2 points, or 3 for the fastest person.|Una respuesta correcta da 2 puntos, y 3 a la persona más rápida.|Una risposta giusta vale 2 punti, 3 per la persona più veloce.|Eine richtige Antwort bringt 2 Punkte, die schnellste Person bekommt 3.|Uma resposta certa dá 2 pontos, e 3 à pessoa mais rápida.
+Trouver la bonne réponse parmi quatre, plus vite que les autres.|Pick the right answer out of four, faster than the others.|Encontrar la respuesta correcta entre cuatro, más rápido que los demás.|Trovare la risposta giusta tra quattro, più in fretta degli altri.|Die richtige von vier Antworten finden, schneller als die anderen.|Encontrar a resposta certa entre quatro, mais depressa do que os outros.
+Quatre réponses, une seule est bonne|Four answers, only one is right|Cuatro respuestas, solo una correcta|Quattro risposte, una sola giusta|Vier Antworten, nur eine stimmt|Quatro respostas, só uma está certa
+{0} a été plus rapide que tout le monde|{0} was faster than everyone|{0} ha sido más rápido que nadie|{0} ha battuto tutti sul tempo|{0} war schneller als alle anderen|{0} foi mais rápido do que todos
+Réponse envoyée|Answer sent|Respuesta enviada|Risposta inviata|Antwort gesendet|Resposta enviada
+Les cerveaux fument|Brains are smoking|Las cabezas echan humo|I cervelli fumano|Die Köpfe rauchen|As cabeças deitam fumo
+# Les Ombres
+Les Ombres|The Shadows|Las Sombras|Le Ombre|Die Schatten|As Sombras
+5 à 12 joueurs|5 to 12 players|5 a 12 jugadores|5-12 giocatori|5 bis 12 Spieler|5 a 12 jogadores
+Rôles secrets|Secret roles|Roles secretos|Ruoli segreti|Geheime Rollen|Papéis secretos
+Chacun reçoit un rôle secret. La nuit, les Ombres choisissent qui disparaît, l'Œil enquête et le Bouclier protège.|Everyone gets a secret role. At night, the Shadows choose who disappears, the Eye investigates and the Shield protects.|Cada uno recibe un rol secreto. De noche, las Sombras eligen quién desaparece, el Ojo investiga y el Escudo protege.|Ognuno riceve un ruolo segreto. Di notte le Ombre scelgono chi sparisce, l'Occhio indaga e lo Scudo protegge.|Alle bekommen eine geheime Rolle. Nachts wählen die Schatten, wer verschwindet, das Auge ermittelt und der Schild beschützt.|Cada um recebe um papel secreto. À noite, as Sombras escolhem quem desaparece, o Olho investiga e o Escudo protege.
+La nuit, tout le monde touche son écran : impossible de savoir qui fait quoi. Garde ton téléphone pour toi !|At night, everyone taps their screen, so nobody can tell who does what. Keep your phone to yourself!|De noche todos tocan su pantalla: imposible saber quién hace qué. ¡No enseñes tu móvil!|Di notte tutti toccano lo schermo: impossibile sapere chi fa cosa. Non mostrare il telefono!|Nachts tippen alle auf ihr Handy: Niemand weiß, wer was tut. Zeig dein Handy niemandem!|À noite, todos tocam no ecrã: é impossível saber quem faz o quê. Não mostres o teu telemóvel!
+Le jour, discutez puis votez pour écarter quelqu'un. Les Ombres gagnent dès qu'elles sont aussi nombreuses que les autres.|By day, talk it over, then vote someone out. The Shadows win as soon as they equal the others in number.|De día, hablad y votad para apartar a alguien. Las Sombras ganan en cuanto son tantas como los demás.|Di giorno discutete, poi votate per escludere qualcuno. Le Ombre vincono appena sono tante quante gli altri.|Tagsüber redet ihr und stimmt ab, wer gehen muss. Die Schatten gewinnen, sobald sie so viele sind wie die anderen.|De dia, conversem e votem para afastar alguém. As Sombras ganham assim que forem tantas como os outros.
+Le camp gagnant marque 3 points, et 1 de plus pour chaque personne encore en jeu.|The winning side scores 3 points each, plus 1 for those still in the game.|El bando ganador se lleva 3 puntos, y 1 más quien siga en juego.|La squadra vincente prende 3 punti, più 1 per chi è ancora in gioco.|Das Siegerteam bekommt 3 Punkte, wer noch im Spiel ist, 1 mehr.|O lado vencedor ganha 3 pontos, e mais 1 quem ainda estiver em jogo.
+Démasquer les Ombres avant qu'elles ne prennent le village… ou gagner avec elles.|Unmask the Shadows before they take the village… or win alongside them.|Desenmascarar a las Sombras antes de que tomen el pueblo… o ganar con ellas.|Smascherare le Ombre prima che prendano il villaggio… o vincere con loro.|Die Schatten entlarven, bevor sie das Dorf übernehmen … oder mit ihnen gewinnen.|Desmascarar as Sombras antes que tomem a aldeia… ou ganhar com elas.
+Un village, des rôles secrets, un vote|A village, secret roles, a vote|Un pueblo, roles secretos, un voto|Un villaggio, ruoli segreti, un voto|Ein Dorf, geheime Rollen, eine Abstimmung|Uma aldeia, papéis secretos, um voto
+Débat|Debate|Debate|Dibattito|Debatte|Debate
+1 min|1 min|1 min|1 min|1 Min.|1 min
+3 min|3 min|3 min|3 min|3 Min.|3 min
+Son rôle : {0}|Their role: {0}|Su rol: {0}|Il suo ruolo: {0}|Die Rolle: {0}|O seu papel: {0}
+{0} a disparu cette nuit|{0} disappeared last night|{0} ha desaparecido esta noche|{0} è sparito stanotte|{0} ist heute Nacht verschwunden|{0} desapareceu esta noite
+Tout le monde est là ce matin|Everyone is here this morning|Esta mañana están todos|Stamattina ci sono tutti|Heute Morgen sind alle da|Esta manhã estão todos cá
+Le Bouclier a protégé la bonne personne.|The Shield protected the right person.|El Escudo protegió a la persona adecuada.|Lo Scudo ha protetto la persona giusta.|Der Schild hat die richtige Person beschützt.|O Escudo protegeu a pessoa certa.
+La nuit a été calme.|It was a quiet night.|La noche ha sido tranquila.|La notte è stata tranquilla.|Die Nacht war ruhig.|A noite foi calma.
+Le vote écarte {0}|The vote removes {0}|El voto aparta a {0}|Il voto esclude {0}|Die Abstimmung trifft {0}|O voto afasta {0}
+Personne n'est écarté|Nobody is voted out|Nadie queda apartado|Nessuno viene escluso|Niemand muss gehen|Ninguém é afastado
+vote blanc|abstained|voto en blanco|scheda bianca|enthalten|voto em branco
+Les Ombres ont gagné !|The Shadows win!|¡Ganan las Sombras!|Le Ombre hanno vinto!|Die Schatten gewinnen!|As Sombras ganharam!
+Le Village a gagné !|The Village wins!|¡Gana el Pueblo!|Il Villaggio ha vinto!|Das Dorf gewinnt!|A Aldeia ganhou!
+Nuit {0}|Night {0}|Noche {0}|Notte {0}|Nacht {0}|Noite {0}
+Jour {0}|Day {0}|Día {0}|Giorno {0}|Tag {0}|Dia {0}
+Les rôles|The roles|Los roles|I ruoli|Die Rollen|Os papéis
+Découvre ton rôle en secret|Find out your role in secret|Descubre tu rol en secreto|Scopri il tuo ruolo in segreto|Sieh dir heimlich deine Rolle an|Descobre o teu papel em segredo
+{0} Ombres se cachent parmi vous.|{0} Shadows are hiding among you.|{0} Sombras se esconden entre vosotros.|{0} Ombre si nascondono tra voi.|{0} Schatten verstecken sich unter euch.|{0} Sombras escondem-se entre vocês.
+Une Ombre se cache parmi vous.|One Shadow is hiding among you.|Una Sombra se esconde entre vosotros.|Un'Ombra si nasconde tra voi.|Ein Schatten versteckt sich unter euch.|Uma Sombra esconde-se entre vocês.
+La nuit tombe|Night falls|Cae la noche|Scende la notte|Die Nacht bricht an|Cai a noite
+Tout le monde touche son écran, en silence.|Everyone taps their screen, in silence.|Todos tocan su pantalla, en silencio.|Tutti toccano lo schermo, in silenzio.|Alle tippen still auf ihr Handy.|Todos tocam no ecrã, em silêncio.
+Discutez, puis votez sur votre téléphone.|Talk it over, then vote on your phones.|Hablad y luego votad en el móvil.|Discutete, poi votate sul telefono.|Redet miteinander, dann stimmt am Handy ab.|Conversem e depois votem no telemóvel.
+Fin de partie|Game over|Fin de la partida|Fine partita|Spielende|Fim do jogo
+Avec toi dans l'ombre : {0}|In the shadows with you: {0}|Contigo en la sombra: {0}|Nell'ombra con te: {0}|Mit dir im Schatten: {0}|Contigo na sombra: {0}
+Le vote t'écarte|You are voted out|El voto te aparta|Il voto ti esclude|Du wurdest abgewählt|O voto afasta-te
+Le vote est terminé|The vote is over|La votación ha terminado|La votazione è finita|Die Abstimmung ist vorbei|A votação terminou
+Continuer|Continue|Continuar|Continua|Weiter|Continuar
+Ton rôle secret|Your secret role|Tu rol secreto|Il tuo ruolo segreto|Deine geheime Rolle|O teu papel secreto
+Tu es|You are|Eres|Tu sei|Du bist|Tu és
+Vérifie que personne ne regarde|Make sure nobody is looking|Comprueba que nadie mira|Controlla che nessuno guardi|Pass auf, dass niemand zusieht|Vê se ninguém está a olhar
+En attente des autres|Waiting for the others|Esperando a los demás|In attesa degli altri|Warten auf die anderen|À espera dos outros
+C'est retenu|Got it|Entendido|Ho capito|Gemerkt|Já sei
+Tu es hors jeu|You are out|Estás fuera de juego|Sei fuori gioco|Du bist raus|Estás fora de jogo
+Regarde la suite, mais ne dis rien !|Keep watching, but don't say a word!|Mira lo que pasa, ¡pero no digas nada!|Guarda come va, ma non dire niente!|Schau weiter zu, aber verrate nichts!|Vê o resto, mas não digas nada!
+Qui doit disparaître ?|Who should disappear?|¿Quién debe desaparecer?|Chi deve sparire?|Wer soll verschwinden?|Quem deve desaparecer?
+Sur qui enquêtes-tu ?|Who are you investigating?|¿A quién investigas?|Su chi indaghi?|Wen überprüfst du?|Quem investigas?
+Qui protèges-tu ?|Who are you protecting?|¿A quién proteges?|Chi proteggi?|Wen beschützt du?|Quem proteges?
+Qui soupçonnes-tu ?|Who do you suspect?|¿De quién sospechas?|Di chi sospetti?|Wen verdächtigst du?|De quem suspeitas?
+Ombre|Shadow|Sombra|Ombra|Schatten|Sombra
+innocent|innocent|inocente|innocente|unschuldig|inocente
+{0} propose {1}|{0} suggests {1}|{0} propone a {1}|{0} propone {1}|{0} schlägt {1} vor|{0} propõe {1}
+Ta réponse reste secrète et ne change rien : elle te rend discret.|Your answer stays secret and changes nothing: it just gives you cover.|Tu respuesta es secreta y no cambia nada: solo sirve para disimular.|La tua risposta resta segreta e non cambia nulla: serve a non farsi notare.|Deine Antwort bleibt geheim und ändert nichts: Sie dient der Tarnung.|A tua resposta fica secreta e não muda nada: serve para disfarçar.
+Pas deux fois de suite la même personne.|Not the same person twice in a row.|No la misma persona dos veces seguidas.|Non la stessa persona due volte di fila.|Nicht zweimal nacheinander dieselbe Person.|Não a mesma pessoa duas vezes seguidas.
+{0} est une Ombre !|{0} is a Shadow!|¡{0} es una Sombra!|{0} è un'Ombra!|{0} ist ein Schatten!|{0} é uma Sombra!
+{0} n'est pas une Ombre.|{0} is not a Shadow.|{0} no es una Sombra.|{0} non è un'Ombra.|{0} ist kein Schatten.|{0} não é uma Sombra.
+Ton choix : {0}|Your choice: {0}|Tu elección: {0}|La tua scelta: {0}|Deine Wahl: {0}|A tua escolha: {0}
+La nuit continue…|The night goes on…|La noche continúa…|La notte continua…|Die Nacht geht weiter …|A noite continua…
+Qui veux-tu écarter ?|Who do you want to vote out?|¿A quién quieres apartar?|Chi vuoi escludere?|Wer soll gehen?|Quem queres afastar?
+Personne|Nobody|Nadie|Nessuno|Niemand|Ninguém
+Discutez, puis votez|Talk it over, then vote|Hablad y luego votad|Discutete, poi votate|Redet, dann stimmt ab|Conversem e depois votem
+Tu peux encore changer d'avis|You can still change your mind|Aún puedes cambiar de opinión|Puoi ancora cambiare idea|Du kannst dich noch umentscheiden|Ainda podes mudar de ideias
+Le jour s'est levé|Day has broken|Ha salido el sol|È sorto il giorno|Der Tag ist angebrochen|O dia nasceu
+La nuit est tombée|Night has fallen|Ha caído la noche|È scesa la notte|Die Nacht ist hereingebrochen|A noite caiu
+Chaque nuit, fais disparaître quelqu'un. Le jour, fais comme si de rien n'était.|Each night, make someone disappear. By day, act as if nothing happened.|Cada noche, haz desaparecer a alguien. De día, disimula.|Ogni notte fai sparire qualcuno. Di giorno, fai finta di niente.|Lass jede Nacht jemanden verschwinden. Tagsüber tust du, als wäre nichts.|Todas as noites, faz desaparecer alguém. De dia, finge que não é nada.
+Chaque nuit, découvre si une personne est une Ombre.|Each night, find out whether someone is a Shadow.|Cada noche, descubre si una persona es una Sombra.|Ogni notte scopri se una persona è un'Ombra.|Finde jede Nacht heraus, ob jemand ein Schatten ist.|Todas as noites, descobre se uma pessoa é uma Sombra.
+Chaque nuit, protège quelqu'un : toi ou une autre personne.|Each night, protect someone: yourself or another person.|Cada noche, protege a alguien: a ti o a otra persona.|Ogni notte proteggi qualcuno: te o un'altra persona.|Beschütze jede Nacht jemanden: dich oder eine andere Person.|Todas as noites, protege alguém: tu ou outra pessoa.
+Village|Village|Pueblo|Villaggio|Dorf|Aldeia
+Observe, discute, et vote pour démasquer les Ombres.|Watch, talk, and vote to unmask the Shadows.|Observa, habla y vota para desenmascarar a las Sombras.|Osserva, discuti e vota per smascherare le Ombre.|Beobachte, diskutiere und stimme ab, um die Schatten zu entlarven.|Observa, conversa e vota para desmascarar as Sombras.
+# Dessin baladeur
+Dessin baladeur|Doodle Chain|Dibujo Viajero|Disegno Viaggiatore|Wanderbild|Desenho Viajante
+Écris une phrase ou une petite scène. Elle part chez quelqu'un d'autre, qui doit la dessiner.|Write a sentence or a little scene. It goes to someone else, who has to draw it.|Escribe una frase o una pequeña escena. Pasa a otra persona, que tiene que dibujarla.|Scrivi una frase o una piccola scena. Passa a qualcun altro, che deve disegnarla.|Schreib einen Satz oder eine kleine Szene. Jemand anderes muss sie zeichnen.|Escreve uma frase ou uma pequena cena. Passa para outra pessoa, que tem de a desenhar.
+La personne suivante ne voit que le dessin, et écrit ce qu'elle y voit. Et ainsi de suite !|The next person sees only the drawing, and writes what they see. And so on!|La siguiente persona solo ve el dibujo y escribe lo que ve. ¡Y así sucesivamente!|La persona dopo vede solo il disegno e scrive che cosa ci vede. E così via!|Die nächste Person sieht nur das Bild und schreibt, was sie darin sieht. Und so weiter!|A pessoa seguinte só vê o desenho e escreve o que vê. E assim por diante!
+À la fin, on déroule chaque carnet. Vote pour ta page préférée : chaque vote rapporte 1 point.|At the end, each notebook is revealed. Vote for your favourite page: every vote scores 1 point.|Al final se muestra cada cuaderno. Vota tu página favorita: cada voto da 1 punto.|Alla fine si sfoglia ogni taccuino. Vota la tua pagina preferita: ogni voto vale 1 punto.|Am Ende wird jedes Heft gezeigt. Stimme für deine Lieblingsseite: Jede Stimme bringt 1 Punkt.|No fim, mostra-se cada caderno. Vota na tua página preferida: cada voto dá 1 ponto.
+Faire voyager une phrase de dessin en dessin, et rire du résultat.|Send a sentence from drawing to drawing, and laugh at the result.|Hacer viajar una frase de dibujo en dibujo y reírse del resultado.|Far viaggiare una frase di disegno in disegno e ridere del risultato.|Einen Satz von Bild zu Bild schicken und über das Ergebnis lachen.|Fazer viajar uma frase de desenho em desenho e rir do resultado.
+Une phrase, un dessin, une phrase…|A sentence, a drawing, a sentence…|Una frase, un dibujo, una frase…|Una frase, un disegno, una frase…|Ein Satz, ein Bild, ein Satz …|Uma frase, um desenho, uma frase…
+Pages|Pages|Páginas|Pagine|Seiten|Páginas
+{0} y voit|{0} sees|{0} ve|{0} ci vede|{0} sieht|{0} vê
+{0} écrit|{0} writes|{0} escribe|{0} scrive|{0} schreibt|{0} escreve
+Le carnet de {0}|{0}'s notebook|El cuaderno de {0}|Il taccuino di {0}|Das Heft von {0}|O caderno de {0}
+Carnet {0} sur {1}|Notebook {0} of {1}|Cuaderno {0} de {1}|Taccuino {0} di {1}|Heft {0} von {1}|Caderno {0} de {1}
+Votez pour votre page préférée.|Vote for your favourite page.|Votad vuestra página favorita.|Votate la vostra pagina preferita.|Stimmt für eure Lieblingsseite.|Votem na vossa página preferida.
+Page {0} sur {1}|Page {0} of {1}|Página {0} de {1}|Pagina {0} di {1}|Seite {0} von {1}|Página {0} de {1}
+Dessine ce que tu lis|Draw what you read|Dibuja lo que lees|Disegna quello che leggi|Zeichne, was du liest|Desenha o que lês
+Écris ce que tu vois|Write what you see|Escribe lo que ves|Scrivi quello che vedi|Schreib, was du siehst|Escreve o que vês
+Écris une phrase à dessiner|Write a sentence to draw|Escribe una frase para dibujar|Scrivi una frase da disegnare|Schreib einen Satz zum Zeichnen|Escreve uma frase para desenhar
+Touche ta page préférée.|Tap your favourite page.|Toca tu página favorita.|Tocca la tua pagina preferita.|Tippe auf deine Lieblingsseite.|Toca na tua página preferida.
+Carnet suivant|Next notebook|Siguiente cuaderno|Prossimo taccuino|Nächstes Heft|Próximo caderno
+Dessine :|Draw:|Dibuja:|Disegna:|Zeichne:|Desenha:
+J'ai fini|I'm done|He terminado|Ho finito|Ich bin fertig|Já acabei
+Ni lettres, ni chiffres !|No letters, no numbers!|¡Ni letras ni números!|Né lettere né numeri!|Keine Buchstaben, keine Zahlen!|Nem letras, nem números!
+Ta phrase :|Your sentence:|Tu frase:|La tua frase:|Dein Satz:|A tua frase:
+Que vois-tu ?|What do you see?|¿Qué ves?|Che cosa vedi?|Was siehst du?|O que vês?
+Par exemple : un chat qui fait du ski.|For example: a cat on skis.|Por ejemplo: un gato que esquía.|Per esempio: un gatto che scia.|Zum Beispiel: eine Katze beim Skifahren.|Por exemplo: um gato a fazer esqui.
+Changer ma phrase|Change my sentence|Cambiar mi frase|Cambia la mia frase|Satz ändern|Mudar a minha frase
+Ta phrase|Your sentence|Tu frase|La tua frase|Dein Satz|A tua frase
+Donne-moi une idée|Give me an idea|Dame una idea|Dammi un'idea|Gib mir eine Idee|Dá-me uma ideia
+Quel voyage !|What a journey!|¡Menudo viaje!|Che viaggio!|Was für eine Reise!|Que viagem!
+# Dés menteurs
+Dés menteurs|Liar's Dice|Dados mentirosos|Dadi bugiardi|Lügenwürfel|Dados mentirosos
+Dés et bluff|Dice and bluff|Dados y farol|Dadi e bluff|Würfel und Bluff|Dados e bluff
+Chacun lance ses dés en secret. À ton tour, annonce combien de dés montrent la même face, en comptant ceux de tout le monde.|Everyone rolls their dice in secret. On your turn, claim how many dice show the same face, counting everybody's.|Cada uno lanza sus dados en secreto. En tu turno, anuncia cuántos dados muestran la misma cara, contando los de todos.|Ognuno lancia i dadi in segreto. Al tuo turno dichiara quanti dadi mostrano la stessa faccia, contando quelli di tutti.|Alle würfeln verdeckt. Wenn du dran bist, sagst du an, wie viele Würfel dieselbe Zahl zeigen, bei allen zusammen.|Cada um lança os seus dados em segredo. Na tua vez, anuncia quantos dados mostram a mesma face, contando os de todos.
+La personne suivante annonce plus, ou dit « Menteur ! ». Les 1 comptent pour toutes les faces.|The next person raises the claim, or calls "Liar!". Ones count as every face.|La siguiente persona sube el anuncio o dice «¡Mentira!». Los 1 valen por cualquier cara.|La persona dopo rilancia, oppure dice «Bugia!». Gli 1 valgono per tutte le facce.|Die nächste Person erhöht oder ruft „Gelogen!“. Einsen zählen für jede Zahl.|A pessoa seguinte sobe o anúncio ou diz «Mentira!». Os 1 valem por todas as faces.
+Si l'annonce était fausse, son auteur perd un dé. Sinon, c'est la personne qui a douté.|If the claim was false, whoever made it loses a die. Otherwise, the doubter does.|Si el anuncio era falso, quien lo hizo pierde un dado. Si no, lo pierde quien dudó.|Se la dichiarazione era falsa, chi l'ha fatta perde un dado. Altrimenti lo perde chi ha dubitato.|War die Ansage falsch, verliert die Person, die sie gemacht hat, einen Würfel. Sonst verliert, wer gezweifelt hat.|Se o anúncio era falso, quem o fez perde um dado. Se não, perde quem duvidou.
+Le dernier qui a encore des dés gagne 3 points, puis 2 et 1 pour les suivants.|The last one with dice scores 3 points, then 2 and 1 for the next.|Quien se queda el último con dados gana 3 puntos, luego 2 y 1 los siguientes.|L'ultimo che ha ancora dadi prende 3 punti, poi 2 e 1 per i successivi.|Wer als Letztes noch Würfel hat, bekommt 3 Punkte, danach gibt es 2 und 1.|O último que ainda tem dados ganha 3 pontos, depois 2 e 1 para os seguintes.
+Garder tes dés plus longtemps que les autres, en bluffant sans te faire prendre.|Keep your dice longer than anyone else, by bluffing without getting caught.|Conservar tus dados más tiempo que los demás, con faroles y sin que te pillen.|Tenere i tuoi dadi più a lungo degli altri, bluffando senza farti scoprire.|Deine Würfel länger behalten als die anderen, indem du bluffst, ohne erwischt zu werden.|Guardar os teus dados mais tempo do que os outros, a fazer bluff sem seres apanhado.
+Bluffer avec des dés cachés|Bluffing with hidden dice|Farolear con dados ocultos|Bluffare con i dadi nascosti|Bluffen mit verdeckten Würfeln|Fazer bluff com dados escondidos
+Dés par joueur|Dice per player|Dados por jugador|Dadi a testa|Würfel pro Person|Dados por jogador
+Libre|No limit|Libre|Libero|Ohne Limit|Livre
+annoncé par {0}|claimed by {0}|anunciado por {0}|dichiarato da {0}|angesagt von {0}|anunciado por {0}
+Aucune annonce pour l'instant|No claim yet|Ningún anuncio por ahora|Ancora nessuna dichiarazione|Noch keine Ansage|Ainda sem anúncio
+sorti du jeu|out|fuera de juego|fuori gioco|ausgeschieden|fora de jogo
+L'annonce était vraie : {0} perd un dé.|The claim was true: {0} loses a die.|El anuncio era cierto: {0} pierde un dado.|La dichiarazione era vera: {0} perde un dado.|Die Ansage stimmte: {0} verliert einen Würfel.|O anúncio era verdadeiro: {0} perde um dado.
+C'était un mensonge : {0} perd un dé.|It was a lie: {0} loses a die.|Era mentira: {0} pierde un dado.|Era una bugia: {0} perde un dado.|Das war gelogen: {0} verliert einen Würfel.|Era mentira: {0} perde um dado.
+Il y en avait {0}|There were {0}|Había {0}|Ce n'erano {0}|Es waren {0}|Havia {0}
+Manche {0}|Round {0}|Ronda {0}|Manche {0}|Runde {0}|Ronda {0}
+{0} crie au mensonge !|{0} calls the bluff!|¡{0} dice que es mentira!|{0} grida alla bugia!|{0} ruft: Gelogen!|{0} diz que é mentira!
+{0} sur la table, les 1 comptent partout.|{0} on the table, ones count as anything.|{0} en la mesa, los 1 valen por todo.|{0} sul tavolo, gli 1 valgono sempre.|{0} auf dem Tisch, Einsen zählen immer.|{0} na mesa, os 1 valem sempre.
+Tu perds un dé.|You lose a die.|Pierdes un dado.|Perdi un dado.|Du verlierst einen Würfel.|Perdes um dado.
+À toi !|Your turn!|¡Te toca!|Tocca a te!|Du bist dran!|É a tua vez!
+Moins|Less|Menos|Meno|Weniger|Menos
+Plus|More|Más|Più|Mehr|Mais
+Annoncer {0} × {1}|Claim {0} × {1}|Anunciar {0} × {1}|Dichiara {0} × {1}|{0} × {1} ansagen|Anunciar {0} × {1}
+Menteur !|Liar!|¡Mentira!|Bugia!|Gelogen!|Mentira!
+Regarde la suite|Keep watching|Mira lo que pasa|Guarda come va|Schau weiter zu|Vê o resto
+Tes dés, pour toi seul|Your dice, for your eyes only|Tus dados, solo para ti|I tuoi dadi, solo per te|Deine Würfel, nur für dich|Os teus dados, só para ti
+Les dés ont parlé|The dice have spoken|Los dados han hablado|I dadi hanno parlato|Die Würfel sind gefallen|Os dados falaram
+{0} dé|{0} die|{0} dado|{0} dado|{0} Würfel|{0} dado
+{0} dés|{0} dice|{0} dados|{0} dadi|{0} Würfel|{0} dados
+Le carnet d'{0}|{0}'s notebook|El cuaderno de {0}|Il taccuino di {0}|Das Heft von {0}|O caderno de {0}

@@ -15,7 +15,11 @@ import blague from './blague.js';
 import mine from './mine.js';
 import qui from './qui.js';
 import president from './president.js';
-export const JEUX = { intrus, manches, avant, crypte, baratin, gribouille, nous, curseur, nez, idee, reflexe, lettre, blague, mine, qui, president, echecs };
+import quiz from './quiz.js';
+import ombres from './ombres.js';
+import fil from './fil.js';
+import des from './des.js';
+export const JEUX = { intrus, quiz, ombres, manches, avant, crypte, baratin, gribouille, fil, nous, curseur, nez, idee, reflexe, lettre, blague, mine, qui, president, des, echecs };
 // Le nombre de joueurs qu'il faut peut dépendre des réglages (échecs contre l'ordi).
 // Ce jeu convient-il à n joueurs, sans laisser personne de côté ? « seul » : l'ordi peut compléter.
 export const assez = (jeu, n) => n >= (JEUX[jeu].seul ? 1 : JEUX[jeu].min) && n <= JEUX[jeu].max;

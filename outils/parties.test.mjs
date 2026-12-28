@@ -4,6 +4,10 @@ import { bonNom } from '../js/jeux/qui.js';
 import { role, possibles, force, choixOrdi } from '../js/jeux/president.js';
 import { TYPES, COURT, bareme, candidats, neuve } from '../js/soiree.js';
 import { nomJeu, LONG } from '../js/noms.js';
+import { QUIZ } from '../js/quiz.js';
+import { nbOmbres } from '../js/jeux/ombres.js';
+import { MAX as MAX_FIL } from '../js/jeux/fil.js';
+import { compte, monte, petite } from '../js/jeux/des.js';
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import { creerHote, creerSalon } from '../js/hote.js';
@@ -69,6 +73,10 @@ function verifierTele(T) {
   else if (v.jeu === 'qui' && g.phase !== 'verdict') { assert.ok(!('indice' in g)); e.noms.forEach((c, i) => assert.equal(texte.includes(JSON.stringify(c)), e.sortis.includes(i), 'aucun nom caché sur la télé')); }
   if (v.jeu === 'president') assert.ok(!('main' in g) && !('ok' in g) && !('don' in g) && !texte.includes('retour'));
   if (v.jeu === 'mine' && g.phase !== 'verdict') { assert.ok(!('carte' in g) && !('refus' in g)); if (g.phase === 'indice') assert.ok(!('indice' in g)); }
+  if (v.jeu === 'quiz' && g.phase === 'jouer') assert.ok(!('bon' in g) && !('rep' in g) && g.moi === null);
+  if (v.jeu === 'ombres') { assert.ok(!['role', 'allies', 'choix', 'avis', 'garde'].some(k => k in g) && !('vus' in g)); if (g.phase !== 'bilan') assert.deepEqual(Object.keys(g.connus).map(Number).sort(), [...e.morts].sort()); if (g.phase === 'jour') assert.ok(!('votes' in g) && g.vote === null); }
+  if (v.jeu === 'fil' && !g.album) assert.ok(!('recu' in g) && !('rendu' in g) && !('traits' in g));
+  if (v.jeu === 'des' && g.phase === 'mise') assert.ok(!('des' in g) && !('mes' in g) && !('sel' in g));
   if (v.jeu === 'intrus' && g.phase !== 'verdict') { assert.ok(!g.mot && !g.mots && g.intrus === undefined); assert.ok(!e.mots.some(m => texte.includes(m)), texte); }
   if (v.jeu === 'manches' && g.phase === 'jeu') assert.equal(g.mot, undefined);
   if (v.jeu === 'avant' && g.phase === 'placer') assert.equal(g.a, undefined);
@@ -718,6 +726,115 @@ test('Président avec l\'ordi, 1 à 5 joueurs', () => {
   }
   assert.ok(seul);
   const T = table('president', 2, { ordi: 0 }); assert.equal(T.vue(0).phase, 'salon', 'sans l\'ordi, il faut être trois');
+});
+test('Quiz Éclair, 2 à 12 joueurs', () => {
+  assert.equal(new Set(QUIZ.map(q => q[0])).size, QUIZ.length); assert.ok(QUIZ.every(q => q.length === 5 && new Set(q).size === 5));
+  for (let n = 2; n <= 12; n++) {
+    const places = new Set(), T = boucle('quiz', n, (T, v, e) => {
+      if (v.phase === 'verdict') return T.joue(0, { a: 'suite' });
+      const m = v.m, bon = e.bon, faux = (bon + 1) % 4; places.add(bon); assert.equal(e.choix[bon], QUIZ.find(q => q[0] === v.q)[1]);
+      if (m === 2) { T.passe(21000); assert.deepEqual(T.vue(0).g.gain, Array(n).fill(0)); return; }
+      T.joue(0, { a: 'rep', k: faux, m }); T.joue(0, { a: 'rep', k: bon, m }); assert.equal(T.vue(0).g.moi ?? T.vue(0).g.rep[0], faux, 'premier choix définitif');
+      T.joue(1, { a: 'rep', k: 7, m }); T.joue(1, { a: 'rep', k: bon, m: m - 1 }); assert.equal(T.vue(1).g.moi, null); toutDessiner(T, n);
+      for (let i = 1; i < n; i++) { assert.ok(!('bon' in T.vue(i).g)); T.joue(i, { a: 'rep', k: bon, m }); }
+      const g = T.vue(0).g; assert.equal(g.phase, 'verdict'); assert.equal(g.gain[0], 0); assert.equal(g.gain[1], 3); assert.ok(g.gain.slice(2).every(x => x === 2));
+    });
+    assert.equal(T.vue(0).phase, 'fin');
+  }
+});
+test('Les Ombres, 5 à 12 joueurs', () => {
+  const gagne = {}; let sauves = 0, blancs = 0;
+  for (let n = 5; n <= 12; n++) for (let fois = 0; fois < 12; fois++) {
+    const T = table('ombres', n), hasard = l => l[Math.floor(Math.random() * l.length)];
+    for (let k = 0; T.vue(0).phase === 'jeu'; k++) {
+      assert.ok(k < 100); toutDessiner(T, n); if (k % 4 === 1) T.recharger();
+      const e = T.h.salon.etat, g = T.vue(0).g, m = g.m, ombres = e.roles.flatMap((r, i) => (r === 'ombre' ? [i] : [])), la = e.roles.map((_, i) => i).filter(i => !e.morts.includes(i)), mort = e.morts[0];
+      assert.equal(ombres.length, nbOmbres(n)); assert.ok(ombres.length * 2 < n);
+      for (let i = 0; i < n; i++) { const v = T.vue(i).g; assert.equal(v.role, e.roles[i]); assert.equal('allies' in v, v.role === 'ombre'); if (v.role !== 'ombre') assert.ok(!('avis' in v)); if (v.role !== 'oeil') assert.deepEqual(v.vus, {}); }
+      if (g.phase === 'role') { for (let i = 0; i < n; i++) T.joue(i, { a: 'pret' }); assert.equal(T.vue(0).g.phase, 'nuit'); continue; }
+      if (g.phase === 'nuit') {
+        if (mort !== undefined) { T.joue(mort, { a: 'nuit', v: la[0], m }); T.joue(la[0], { a: 'nuit', v: mort, m }); assert.deepEqual(T.vue(0).g.faits, [], 'les absents ne jouent plus'); }
+        if (k % 9 === 8) { T.passe(46000); assert.notEqual(T.vue(0).g.phase, 'nuit'); continue; }
+        const cible = hasard(la.filter(i => !ombres.includes(i))), oeil = e.roles.indexOf('oeil'), garde = e.roles.indexOf('bouclier'), avant = e.garde;
+        if (la.includes(oeil)) { T.joue(oeil, { a: 'nuit', v: oeil, m }); assert.equal(T.vue(oeil).g.choix, null); T.joue(oeil, { a: 'nuit', v: ombres[0] === undefined || !la.includes(ombres[0]) ? la.find(i => i !== oeil) : ombres[0], m }); if (T.vue(oeil).g.phase === 'nuit') { const w = T.vue(oeil).g; assert.equal(w.vus[w.choix], ombres.includes(w.choix)); dessiner(T.vue(oeil)); T.joue(oeil, { a: 'nuit', v: la.find(i => i !== oeil && i !== w.choix), m }); assert.equal(T.vue(oeil).g.choix, w.choix, 'une seule enquête par nuit'); } }
+        if (la.includes(garde)) { if (avant !== null) { T.joue(garde, { a: 'nuit', v: avant, m }); assert.equal(T.vue(garde).g.choix, null, 'pas deux fois la même personne'); } T.joue(garde, { a: 'nuit', v: cible !== avant ? cible : la.find(i => i !== avant), m }); }
+        for (const i of la.filter(i => e.roles[i] === 'village')) T.joue(i, { a: 'nuit', v: la.find(j => j !== i), m });
+        toutDessiner(T, n);
+        const o = ombres.filter(i => la.includes(i)); if (o[1] !== undefined) { T.joue(o[0], { a: 'nuit', v: o[1], m }); assert.equal(T.vue(o[0]).g.choix, null, 'pas entre Ombres'); }
+        for (const i of o) { T.joue(i, { a: 'nuit', v: cible, m }); }
+        const w = T.vue(0).g; assert.notEqual(w.phase, 'nuit'); const sauve = la.includes(garde) && cible !== avant; if (sauve) sauves++;
+        assert.equal(e.morts.includes(cible), !sauve); continue;
+      }
+      if (g.phase === 'jour') {
+        if (k % 7 === 5) { T.passe(121000); assert.equal(T.vue(0).g.exclu, null); continue; }
+        if (fois % 4 === 3 && k < 4) { la.forEach(i => T.joue(i, { a: 'vote', v: -1, m })); assert.equal(T.vue(0).g.exclu, null); blancs++; continue; }
+        const vise = fois % 2 ? hasard(la) : ombres.find(i => la.includes(i));
+        T.joue(vise, { a: 'vote', v: vise, m }); assert.equal(T.vue(vise).g.vote, null);
+        for (const i of la) T.joue(i, { a: 'vote', v: i === vise ? -1 : vise, m });
+        assert.equal(T.vue(0).g.exclu, vise); assert.ok(e.morts.includes(vise)); continue;
+      }
+      if (g.phase === 'bilan') { gagne[g.gagne] = (gagne[g.gagne] || 0) + 1; e.roles.forEach((r, i) => assert.equal(e.pts[i], (r === 'ombre') === (g.gagne === 'ombre') ? (e.morts.includes(i) ? 3 : 4) : 0)); assert.equal(g.gagne === 'village', ombres.every(i => e.morts.includes(i))); }
+      T.joue(1, { a: 'suite' }); assert.equal(T.vue(0).g.phase, g.phase, 'seul l\'hôte continue'); T.joue(0, { a: 'suite' });
+    }
+  }
+  assert.ok(gagne.ombre && gagne.village && sauves && blancs, JSON.stringify([gagne, sauves, blancs]));
+});
+test('Dessin baladeur, 3 à 12 joueurs', () => {
+  const d = '1' + point(5, 5) + point(50, 60);
+  for (let n = 3; n <= 12; n++) for (const pages of [3, 5]) {
+    const vus = Array.from({ length: n }, () => new Set()), T = boucle('fil', n, (T, v, e) => {
+      const m = v.m; if (v.phase === 'verdict') return T.joue(0, { a: 'suite' });
+      if (v.phase === 'album') {
+        const N = v.album.length; assert.equal(N, n < 5 ? 3 : pages); assert.equal(new Set(v.album.map(z => z.p)).size, N, 'une page par personne'); assert.ok(JSON.stringify(T.vue(0)).length < 28000, 'l\'envoi reste assez petit');
+        v.album.forEach((z, k) => { assert.equal('d' in z, k % 2 === 1); vus[z.p].add(v.c); });
+        if (v.c === 2) return T.joue(0, { a: 'passer' });
+        const a = v.album[0].p, b = v.album[1].p; T.joue(a, { a: 'aime', k: 0, m }); assert.equal(T.vue(a).g.vote, null, 'pas pour soi');
+        for (let i = 0; i < n; i++) T.joue(i, { a: 'aime', k: i === b ? 0 : 1, m });
+        const g = T.vue(0).g; assert.equal(g.phase, 'verdict'); assert.equal(g.gain[b], n - 1); assert.equal(g.gain[a], 1); return;
+      }
+      if (v.phase === 'ecrire') {
+        assert.equal(v.recu === null, v.k === 1); if (v.recu) assert.ok('d' in v.recu && !('t' in v.recu));
+        if (v.k === 3 && n % 2) { T.passe(61000); return; }
+        T.joue(0, { a: 'ecrire', texte: ' ?! ', m }); assert.equal(T.vue(0).g.rendu, null);
+        for (let i = 0; i < n; i++) T.joue(i, i === 1 && v.k === 1 ? { a: 'idee', m } : { a: 'ecrire', texte: `Zzz <b>${'abcdefghijkl'[i]}</b>`, m });
+      } else {
+        assert.ok(v.recu.t && !('d' in v.recu)); assert.equal(v.max, MAX_FIL);
+        T.joue(0, { a: 'fini', m }); assert.equal(T.vue(0).g.rendu, null, 'une page blanche ne se rend pas');
+        for (let i = 0; i < n; i++) {
+          T.joue(i, { a: 'trait', k: 0, d: '1"/><b>', m }); T.joue(i, { a: 'trait', k: 0, d, m: m - 1 }); assert.equal(e.traits[i].length, 0);
+          T.joue(i, { a: 'trait', k: 0, d, m }); T.joue(i, { a: 'trait', k: 0, d: point(70, 80), m }); T.joue(i, { a: 'trait', k: 1, d, m }); T.joue(i, { a: 'retirer', m }); assert.deepEqual(e.traits[i], [d + point(70, 80)]);
+          if (!i) for (let k = 0; k < 20; k++) T.joue(0, { a: 'trait', k: 0, d: point(1, 1).repeat(170), m }); assert.ok(e.traits[i].join('').length <= MAX_FIL);
+        }
+        if (v.k === 4) return T.passe(91000);
+        for (let i = 0; i < n; i++) T.joue(i, { a: 'fini', m });
+      }
+      assert.ok(T.vue(0).g.m > m, 'le carnet tourne');
+    }, { pages });
+    assert.equal(T.vue(0).phase, 'fin'); assert.ok(vus.every(s => s.size === (n < 5 ? 3 : pages)), 'chacun travaille sur des carnets différents');
+  }
+});
+test('Dés menteurs, 2 à 8 joueurs', () => {
+  assert.equal(compte([[1, 3], [3, 5]], 3), 3); assert.ok(monte(null, 1, 2, 4)); assert.ok(!monte(null, 1, 1, 4)); assert.ok(monte({ n: 2, f: 5 }, 2, 6, 4)); assert.ok(!monte({ n: 2, f: 5 }, 2, 5, 4)); assert.ok(monte({ n: 2, f: 5 }, 3, 2, 4)); assert.ok(!monte({ n: 2, f: 5 }, 5, 2, 4)); assert.equal(petite({ n: 4, f: 6 }, 4), null);
+  let vraies = 0, fausses = 0;
+  for (let n = 2; n <= 8; n++) for (const des of [2, 3, 5]) {
+    const T = table('des', n, { des });
+    for (let k = 0; T.vue(0).phase === 'jeu'; k++) {
+      assert.ok(k < 2000); if (k % 3 === 0) toutDessiner(T, n); if (k % 11 === 2) T.recharger();
+      const e = T.h.salon.etat, g = T.vue(0).g, p = g.tour, m = g.t;
+      if (g.phase === 'verdict') { assert.equal(e.nb.reduce((a, b) => a + b, 0), g.des.flat().length - 1); g.res.vrai >= g.mise.n ? vraies++ : fausses++; assert.equal(g.res.perd, g.res.vrai >= g.mise.n ? g.res.doute : g.mise.p); T.joue(0, { a: 'suite' }); continue; }
+      assert.ok(e.nb[p], 'la personne dont c\'est le tour a des dés');
+      for (let i = 0; i < n; i++) { const v = T.vue(i).g; assert.deepEqual(v.mes, e.des[i]); assert.equal(v.mes.length, e.nb[i]); assert.ok(!('des' in v)); assert.equal('sel' in v, i === p); }
+      T.joue((p + 1) % n, { a: 'mise', n: 1, f: 6, m }); T.joue(p, { a: 'mise', n: g.max + 1, f: 2, m }); T.joue(p, { a: 'mise', n: 1, f: 1, m }); assert.equal(T.vue(0).g.t, m, 'annonces refusées');
+      if (!g.mise) { T.joue(p, { a: 'doute', m }); assert.equal(T.vue(0).g.phase, 'mise', 'rien à mettre en doute'); }
+      const s = petite(g.mise, g.max); assert.deepEqual(T.vue(p).g.sel, s);
+      if (k % 13 === 7) { T.passe(46000); assert.ok(T.vue(0).g.t !== m || T.vue(0).g.phase === 'verdict'); continue; }
+      if (g.mise && (!s || Math.random() < .3)) { T.joue(p, { a: 'doute', m }); assert.equal(T.vue(0).g.phase, 'verdict'); continue; }
+      const f = Math.min(6, s.f + 1); T.joue(p, { a: 'viser', n: s.n, f, m }); assert.deepEqual(T.vue(p).g.sel, { n: s.n, f }); dessiner(T.vue(p));
+      T.joue(p, { a: 'mise', n: s.n, f, m }); T.joue(p, { a: 'mise', n: s.n + 1, f, m }); assert.deepEqual(T.vue(0).g.mise, { p, n: s.n, f });
+    }
+    const pts = T.vue(0).fin.pts; assert.deepEqual([...pts].sort((a, b) => b - a).slice(0, 3), n === 2 ? [3, 0] : n === 3 ? [3, 2, 0] : [3, 2, 1]);
+  }
+  assert.ok(vraies && fausses);
 });
 test('tri : chaque jeu dit à combien il se joue', () => {
   for (const [k, j] of Object.entries(JEUX)) for (let n = 1; n <= 12; n++) {

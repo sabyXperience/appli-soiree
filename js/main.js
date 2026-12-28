@@ -275,6 +275,7 @@ function recevoirVue(v) {
   let attente = 0;
   if (cle !== E.cle) {
     E.cle = cle; E.L = {};
+    if (E.feuille === 'creature' && v.phase === 'jeu') E.feuille = null; // on ne change plus de créature en pleine partie
     attente = devoiler(av, v, hautParleur(v) && v.bruits !== false);
     if (v.phase === 'jeu' && v.p >= 0 && J.monTour(v.g, v.p)) navigator.vibrate?.(120);
     scrollTo(0, 0);
@@ -291,7 +292,9 @@ const sobre = matchMedia('(prefers-reduced-motion:reduce)');
 function devoiler(av, v, haut) {
   E.suspens = 0; E.delta = null;
   if (av?.phase !== 'jeu' || av.jeu !== v.jeu || av.manche !== v.manche) return 0;
-  if (v.phase === 'jeu' && v.g.phase === 'verdict' && v.g.pts && av.g.pts) E.delta = v.g.pts.map((x, i) => x - (av.g.pts[i] || 0));
+  const propre = v.phase === 'jeu' && JEUX[v.jeu].ambiance; // certains jeux ne marquent pas de points à chaque manche
+  if (propre) E.delta = propre(v.g);
+  else if (v.phase === 'jeu' && v.g.phase === 'verdict' && v.g.pts && av.g.pts) E.delta = v.g.pts.map((x, i) => x - (av.g.pts[i] || 0));
   const n = sobre.matches ? 0 : v.phase === 'fin' ? (v.fin.perdu || v.joueurs.length < 2 ? 0 : Math.min(3, v.joueurs.length)) : JEUX[v.jeu].etapes?.(v.g) || 0;
   if (!n) return 0;
   const duree = (n - 1) * pas(n) + 850;
@@ -301,7 +304,7 @@ function devoiler(av, v, haut) {
   return duree;
 }
 const suspense = () => Date.now() < E.suspens;
-const humeur = i => (E.vue?.phase === 'jeu' && E.delta && !suspense() ? (E.delta[i] > 0 ? 'content' : 'triste') : '');
+const humeur = i => (E.vue?.phase === 'jeu' && E.delta && E.delta[i] != null && !suspense() ? (E.delta[i] > 0 ? 'content' : 'triste') : '');
 let verrou = null;
 async function veiller() { try { verrou = await navigator.wakeLock?.request('screen'); } catch { /* refusé ou indisponible */ } }
 document.addEventListener('visibilitychange', () => {
@@ -448,7 +451,7 @@ function partie(v) {
   const J = JEUX[v.jeu], x = outilsJeu(v), r = J.ecran(v.g, x), cache = x.suspense;
   if (cache) { r.pied = ''; if (x.tele) r.c = `<h2>${tr`Regarde la télé !`}</h2>`; }
   // Avec la télé, l'écran du téléphone est souvent presque vide : ta créature prend la place.
-  const calme = x.tele && v.p >= 0 && !/class="(tuile|r-|bac|pret|e-plateau|toile|pile|reponses|grille|clavier|dalles|papier|colonnes|frise|mot|echelle|secret|mines|colonnes|fiches|ouinon|main)/.test(r.c + r.pied);
+  const calme = x.tele && v.p >= 0 && !/class="(tuile|r-|bac|pret|e-plateau|toile|pile|reponses|grille|clavier|dalles|papier|colonnes|frise|mot|echelle|secret|mines|colonnes|fiches|ouinon|main|q-choix|f-album|d-main)/.test(r.c + r.pied);
   return `${barre(esc(r.haut), v)}<main class="partie ${calme ? 'calme' : ''} ${cache && !x.tele ? 'suspens' : ''}" data-cle="${esc(E.cle)}">${v.p < 0 ? `<p class="aide">${tr`La partie a déjà commencé. Tu joueras à la prochaine.`}</p>` : ''}${r.c}${calme ? `<div class="moi">${jeton(v.joueurs[v.moi], 'geant', cache ? 'pense' : humeur(v.p))}<b>${esc(v.joueurs[v.moi].nom)}</b></div>` : ''}</main>
   <footer class="pied">${r.pied}${v.hote && r.passer ? `<button class="lien" data-a="jeu" data-v="${attr({ a: 'passer' })}">${tr`Quelqu'un bloque ? Passer`}</button>` : ''}${v.tele ? `<button class="lien" data-a="ici">${E.ici ? tr`Jouer avec la télé` : tr`Tout afficher sur mon téléphone`}</button>` : ''}</footer>`;
 }
@@ -614,7 +617,7 @@ app.addEventListener('click', async e => {
   else if (a === 'autre') { oublierLien(); E.code = ''; rendre(); }
   else if (a === 'tele') ouvrirTele(document.getElementById('code').value);
   else if (a === 'env') { E.feuille = null; envoyer(JSON.parse(v)); }
-  else if (a === 'jeu') envoyer({ ...JSON.parse(v), t: 'jeu' });
+  else if (a === 'jeu') { const m = { ...JSON.parse(v), t: 'jeu' }; if (m.a === 'fini') { finTrait(); suivre(m); } else envoyer(m); } // un dessin fini part après son dernier trait
   else if (a === 'voir') { E.L.voir = !E.L.voir; E.L.vu = true; rendre(); }
   else if (a === 'sceau') { const s = E.L.sceaux ||= []; if (s.length < 4) s.push(+v); rendre(); }
   else if (a === 'echec') {
@@ -664,7 +667,7 @@ function finTrait() { if (!trait) return; clearInterval(trait.horloge); while (t
 function ajouterPoint(e) {
   const r = trait.svg.getBoundingClientRect(), x = (e.clientX - r.left) / r.width * LARGE, y = (e.clientY - r.top) / r.height * HAUT;
   if (trait.x !== undefined && Math.hypot(x - trait.x, y - trait.y) < 5) return;
-  if (trait.liste.join('').length > MAX_DESSIN - 8) return;
+  if (trait.liste.join('').length > trait.max - 8) return;
   Object.assign(trait, { x, y }); trait.liste[trait.k] += point(x, y);
 }
 // Réflexe : on compte dès que le doigt touche l'écran, sans attendre qu'il se relève.
@@ -680,9 +683,10 @@ app.addEventListener('pointerdown', e => {
   if (!svg || trait || !E.vue?.g?.traits) return;
   e.preventDefault();
   const liste = traitsLocaux();
-  if (liste.join('').length > MAX_DESSIN - 8) return;
+  const max = E.vue.g.max || MAX_DESSIN;
+  if (liste.join('').length > max - 8) return;
   liste.push(String(E.L.encre || 0));
-  trait = { svg, liste, k: liste.length - 1, envoye: 0, id: e.pointerId, m: E.vue.g.m };
+  trait = { svg, liste, k: liste.length - 1, envoye: 0, id: e.pointerId, m: E.vue.g.m, max };
   try { svg.setPointerCapture(e.pointerId); } catch { /* pointeur déjà relâché */ }
   ajouterPoint(e); rendre();
   trait.horloge = setInterval(pousser, 450);
