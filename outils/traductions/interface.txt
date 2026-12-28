@@ -659,3 +659,52 @@ Un nom|A name|Un nombre|Un nome|Ein Name|Um nome
 Une célébrité au hasard|A random celebrity|Un famoso al azar|Una celebrità a caso|Ein zufälliger Promi|Uma celebridade ao acaso
 Nombre de lettres : {0}|Number of letters: {0}|Número de letras: {0}|Numero di lettere: {0}|Anzahl der Buchstaben: {0}|Número de letras: {0}
 {0} a trouvé|{0} got it|{0} ha acertado|{0} ha indovinato|{0} hat es erraten|{0} acertou
+Nombre de joueurs|Number of players|Número de jugadores|Numero di giocatori|Anzahl der Spieler|Número de jogadores
+Un joueur de moins|One player fewer|Un jugador menos|Un giocatore in meno|Ein Spieler weniger|Menos um jogador
+Un joueur de plus|One more player|Un jugador más|Un giocatore in più|Ein Spieler mehr|Mais um jogador
+Combien êtes-vous ?|How many are you?|¿Cuántos sois?|In quanti siete?|Wie viele seid ihr?|Quantos são?
+dès {0}|from {0}|desde {0}|da {0}|ab {0}|desde {0}
+{0} max|max {0}|máx. {0}|max {0}|max. {0}|máx. {0}
+Mode soirée|Party mode|Modo fiesta|Modalità serata|Partymodus|Modo festa
+Plusieurs jeux à la suite|Several games in a row|Varios juegos seguidos|Più giochi di fila|Mehrere Spiele nacheinander|Vários jogos seguidos
+Les jeux s'enchaînent tout seuls, avec un classement à la fin.|Games follow one another automatically, with a ranking at the end.|Los juegos se encadenan solos, con una clasificación al final.|I giochi si susseguono da soli, con una classifica alla fine.|Die Spiele folgen automatisch aufeinander, mit einer Rangliste am Ende.|Os jogos seguem-se sozinhos, com uma classificação no fim.
+À chaque jeu : 5 points au premier, puis 3, 2 et 1. Les points repartent de zéro au début.|In each game: 5 points for first place, then 3, 2 and 1. Points are reset to zero at the start.|En cada juego: 5 puntos para el primero, luego 3, 2 y 1. Los puntos vuelven a cero al empezar.|A ogni gioco: 5 punti al primo, poi 3, 2 e 1. I punti ripartono da zero all'inizio.|Pro Spiel: 5 Punkte für den ersten Platz, dann 3, 2 und 1. Zu Beginn starten alle bei null.|Em cada jogo: 5 pontos para o primeiro, depois 3, 2 e 1. Os pontos voltam a zero no início.
+Nombre de jeux|Number of games|Número de juegos|Numero di giochi|Anzahl der Spiele|Número de jogos
+Tous|All|Todos|Tutti|Alle|Todos
+Parties|Games|Partidas|Partite|Partien|Partidas
+Courtes|Short|Cortas|Brevi|Kurz|Curtas
+Normales|Normal|Normales|Normali|Normal|Normais
+Quels jeux ?|Which games?|¿Qué juegos?|Quali giochi?|Welche Spiele?|Que jogos?
+Touche un type ou un jeu pour l'écarter.|Tap a type or a game to leave it out.|Toca un tipo o un juego para descartarlo.|Tocca un tipo o un gioco per escluderlo.|Tippe auf eine Art oder ein Spiel, um es wegzulassen.|Toca num tipo ou num jogo para o excluir.
+Bluff et votes|Bluffing and voting|Faroles y votos|Bluff e voti|Bluff und Abstimmung|Bluff e votos
+Mots et devinettes|Words and guessing|Palabras y adivinanzas|Parole e indovinelli|Wörter und Raten|Palavras e adivinhas
+Mime, dessin et rire|Miming, drawing and laughs|Mímica, dibujo y risas|Mimo, disegno e risate|Pantomime, Zeichnen und Lachen|Mímica, desenho e riso
+Quiz et rapidité|Quiz and speed|Preguntas y rapidez|Quiz e velocità|Quiz und Tempo|Quiz e rapidez
+Cartes et énigmes|Cards and puzzles|Cartas y enigmas|Carte ed enigmi|Karten und Rätsel|Cartas e enigmas
+Choisis au moins un jeu|Choose at least one game|Elige al menos un juego|Scegli almeno un gioco|Wähle mindestens ein Spiel|Escolhe pelo menos um jogo
+Lancer la soirée ({0})|Start the party ({0})|Empezar la fiesta ({0})|Inizia la serata ({0})|Party starten ({0})|Começar a festa ({0})
+{0} peut lancer la soirée ({1})|{0} can start the party ({1})|{0} puede empezar la fiesta ({1})|{0} può iniziare la serata ({1})|{0} kann die Party starten ({1})|{0} pode começar a festa ({1})
+{0} jeux|{0} games|{0} juegos|{0} giochi|{0} Spiele|{0} jogos
+{0} jeu|{0} game|{0} juego|{0} gioco|{0} Spiel|{0} jogo
+Jeu {0} sur {1}|Game {0} of {1}|Juego {0} de {1}|Gioco {0} di {1}|Spiel {0} von {1}|Jogo {0} de {1}
+Pause|Pause|Pausa|Pausa|Pause|Pausa
+La soirée est en pause|The party is paused|La fiesta está en pausa|La serata è in pausa|Die Party macht Pause|A festa está em pausa
+Un autre jeu|Another game|Otro juego|Un altro gioco|Ein anderes Spiel|Outro jogo
+Le jeu va commencer|The game is about to start|El juego va a empezar|Il gioco sta per iniziare|Das Spiel beginnt gleich|O jogo vai começar
+Classement final|Final ranking|Clasificación final|Classifica finale|Endstand|Classificação final
+Refaire une soirée|Start another party|Otra fiesta|Un'altra serata|Noch eine Party|Outra festa
+La suite arrive|Next one coming up|Ya viene lo siguiente|Si continua tra poco|Gleich geht es weiter|Já vem a seguir
+Passer au jeu suivant|Skip to the next game|Pasar al siguiente juego|Passa al gioco successivo|Zum nächsten Spiel|Passar ao próximo jogo
+Arrêter la soirée|Stop the party|Parar la fiesta|Interrompi la serata|Party beenden|Parar a festa
+Le classement final arrive|The final ranking is coming|Ya viene la clasificación final|Sta per arrivare la classifica finale|Gleich kommt der Endstand|A classificação final vem já a seguir
+Le jeu suivant arrive|The next game is coming|Ya viene el siguiente juego|Sta per arrivare il prossimo gioco|Gleich kommt das nächste Spiel|O próximo jogo vem já a seguir
+Ce jeu|This game|Este juego|Questo gioco|Dieses Spiel|Este jogo
+Soirée|Party|Fiesta|Serata|Party|Festa
+{0} remporte la soirée !|{0} wins the party!|¡{0} gana la fiesta!|{0} vince la serata!|{0} gewinnt den Abend!|{0} vence a festa!
+Égalité en tête !|It's a tie at the top!|¡Empate en cabeza!|Parità in testa!|Gleichstand an der Spitze!|Empate na frente!
+1 à 8 joueurs|1 to 8 players|1 a 8 jugadores|Da 1 a 8 giocatori|1 bis 8 Spieler|1 a 8 jogadores
+L'ordi complète|Computer fills up|El ordenador completa|Il computer completa|Computer füllt auf|O computador completa
+À 3|To 3|Hasta 3|Fino a 3|Auf 3|Até 3
+À 4|To 4|Hasta 4|Fino a 4|Auf 4|Até 4
+À 5|To 5|Hasta 5|Fino a 5|Auf 5|Até 5
+L'ordi peut compléter la table quand vous êtes peu nombreux. Il ne voit pas vos cartes.|The computer can fill empty seats when there are only a few of you. It can't see your cards.|El ordenador puede completar la mesa cuando sois pocos. No ve vuestras cartas.|Il computer può completare il tavolo quando siete in pochi. Non vede le vostre carte.|Der Computer kann freie Plätze füllen, wenn ihr nur wenige seid. Er sieht eure Karten nicht.|O computador pode completar a mesa quando são poucos. Não vê as vossas cartas.

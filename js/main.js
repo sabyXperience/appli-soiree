@@ -1,13 +1,14 @@
 import { tr, dire, LANGUES, choisirLangue, chargerTout, langueActuelle } from './langue.js';
-import { presentation, NB_JEUX, ACCROCHES } from './presentation.js';
+import { presentation, NB_JEUX, ACCROCHES, BUTS } from './presentation.js';
 import { BASE, SITE, APK } from './config.js';
 import { creerNet } from './net.js';
-import { creerHote, creerSalon } from './hote.js';
+import { creerHote, creerSalon, MAX } from './hote.js';
 import { sauvegarde, delaiRelais, reprendre } from './relais.js';
 import { VERSION } from './version.js';
-import { JEUX, minimum } from './jeux/index.js';
+import { JEUX, minimum, assez } from './jeux/index.js';
 import { promeut } from './echecs.js';
-import { DESSINS } from './dessins.js';
+import { TYPES, NOMBRES, candidats } from './soiree.js';
+import { DESSINS, DESSIN_SOIREE } from './dessins.js';
 import { visage } from './visages.js';
 import { COULEURS, CREATURES } from './couleurs.js';
 import { bruit, sonsDe } from './sons.js';
@@ -31,7 +32,7 @@ const mem = {
 };
 const nouvelId = () => [...crypto.getRandomValues(new Uint8Array(12))].map(x => x.toString(36).padStart(2, '0')).join('');
 
-const E = { ecran: 'accueil', nom: mem.lire('nom') || '', erreur: '', occupe: false, vue: null, L: {}, cle: '', feuille: null, code: '', intro: null, avis: '', nouvelle: 0 };
+const E = { ecran: 'accueil', nom: mem.lire('nom') || '', erreur: '', occupe: false, vue: null, L: {}, cle: '', feuille: null, code: '', intro: null, avis: '', nouvelle: 0, combien: 0 };
 let session = null; // { code, id, hote, tele, moteur, stop }
 const surTele = url.has('tele') || /Chromecast|Google TV|Android TV|SMART-TV|SmartTV|BRAVIA|AFT[A-Z]/i.test(navigator.userAgent);
 // Dans l'APK, l'adresse de la page est interne au téléphone : on donne celle du site.
@@ -57,9 +58,10 @@ async function creer(jeu) {
     await net.caler(id);
     const code = await codeLibre();
     await net.ecrire(`salons/${code}/meta`, { t: net.maintenant(), hote: id });
-    demarrerHote(creerSalon(code, jeu), id);
+    demarrerHote(creerSalon(code, jeu === 'soiree' ? 'intrus' : jeu), id);
     session.moteur.recevoir(id, { t: 'entrer', nom: E.nom, c: mem.lire('creature') ?? -1 });
     envoyer({ t: 'noms', noms: mesNoms() });
+    envoyer({ ...mem.lire('soiree'), t: 'soiree', on: jeu === 'soiree' });
   });
 }
 // Une fois en partie, le code du lien a servi : on l'oublie, pour qu'un rechargement reprenne bien cette partie.
@@ -202,6 +204,7 @@ async function devenirHote(code, id, meta) {
   demarrerHote(salon, id);
   session.moteur.recevoir(id, { t: 'entrer', nom: E.nom, c: mem.lire('creature') ?? -1 });
   envoyer({ t: 'noms', noms: mesNoms() });
+  envoyer({ ...mem.lire('soiree'), t: 'soiree', on: false });
   return true;
 }
 // Cet écran devient la télé : il ouvre un salon, ou rejoint celui dont on a tapé le code.
@@ -264,8 +267,9 @@ function recevoirVue(v) {
   const son = sonsDe(E.vue, v, hautParleur(v), !v.tele);
   if (son) bruit(son);
   E.vue = v; E.ecran = 'salon'; session.attente = false;
+  if (v.hote && v.soiree) mem.ecrire('soiree', { sans: v.soiree.sans, nb: v.soiree.nb, court: v.soiree.court }); // gardé pour la prochaine fois
   const J = JEUX[v.jeu];
-  const cle = v.phase === 'jeu' ? `${v.manche}-${J.cle(v.g)}` : v.phase;
+  const cle = v.phase === 'jeu' ? `${v.manche}-${J.cle(v.g)}` : `${v.phase}${v.soiree?.en ? `-${v.soiree.k}-${v.jeu}-${v.soiree.fini}` : ''}`;
   if (cle !== E.cle) {
     E.cle = cle; E.L = {};
     if (v.phase === 'jeu' && v.p >= 0 && J.monTour(v.g, v.p)) navigator.vibrate?.(120);
@@ -327,7 +331,7 @@ function outilsJeu(v) {
     nom: i => esc(J[i].nom),
     pastille: (i, cl) => jeton(J[i], cl),
     suite: t => (v.hote ? bouton(t, { a: 'suite' }) : attente(tr`L'hôte lance la suite`)),
-    chrono: (fin, total) => `<div class="chrono" data-fin="${fin}" data-total="${total}"><b>${temps(restant(fin))}</b><span><i style="width:${Math.min(100, restant(fin) / total / 10)}%"></i></span></div>`,
+    chrono: compteur,
     formulaire: (a, texte, bt, max, plus = {}, mode = 'text') => `<form data-form="jeu" data-v="${attr({ a, ...plus })}" data-cle="${esc(E.cle)}"><input name="t" maxlength="${max}" inputmode="${mode}" placeholder="${esc(texte)}" aria-label="${esc(texte)}" autocomplete="off" required><button class="btn">${esc(bt)}</button></form>`,
   };
 }
@@ -354,6 +358,7 @@ function garderNoms(noms) {
 }
 function accueil() {
   const blocTele = `<button class="mode-tele" data-a="tele" ${E.occupe ? 'disabled' : ''}><svg viewBox="0 0 48 40" aria-hidden="true"><path d="M5 5h38v24H5zM16 36h16" fill="none" stroke="currentColor" stroke-width="4" stroke-linejoin="round" stroke-linecap="round"/></svg><span><b>${tr`Mode télé`}</b><em>${tr`Le jeu s'affiche ici, on répond sur les téléphones.`}</em></span></button>`;
+  const n = E.combien;
   return `<main class="accueil ${E.invite ? 'seul' : ''}">
     <div class="a-gauche">
     <header class="marque"><img src="icone.png" alt="" width="76" height="76"><div><h1>${tr`Échappatoire`}</h1><p>${tr`Les jeux de la soirée`}</p></div></header>
@@ -367,23 +372,53 @@ function accueil() {
     </section>
     ${E.invite ? `<button class="btn second" data-a="autre">${tr`Lancer une autre partie`}</button>` : surTele ? '' : blocTele}
     </div>${E.invite ? '' : `<div class="a-droite">
-    <div class="a-titre"><h2 class="titre">${tr`Lance une partie`}</h2><div class="a-boutons"><button class="mini" data-a="intro" data-v="0">${tr`Voir les buts`}</button>${surTele ? '' : `<button class="mini" data-a="feuille" data-v="noms">${tr`Renommer`}</button>`}</div></div>
-    <div class="cartes">${Object.entries(JEUX).map(([k, j]) => `<button class="carte j-${k}" data-a="creer" data-v="${k}" ${E.occupe ? 'disabled' : ''}>${DESSINS[k]}<b>${nomJeu(k, mesNoms())}</b><em>${esc(tr(ACCROCHES[k]))}</em><small>${esc(tr(j.joueurs))}</small></button>`).join('')}</div></div>`}
+    <div class="a-titre"><h2 class="titre">${tr`Lance une partie`}</h2><div class="combien" role="group" aria-label="${tr`Nombre de joueurs`}"><button class="mini" data-a="combien" data-v="-1" aria-label="${tr`Un joueur de moins`}" ${n ? '' : 'disabled'}>−</button><span aria-live="polite">${n ? pluriel(n, 'joueur') : tr`Combien êtes-vous ?`}</span><button class="mini" data-a="combien" data-v="1" aria-label="${tr`Un joueur de plus`}" ${n < MAX ? '' : 'disabled'}>+</button></div><div class="a-boutons"><button class="mini" data-a="intro" data-v="0">${tr`Voir les buts`}</button>${surTele ? '' : `<button class="mini" data-a="feuille" data-v="noms">${tr`Renommer`}</button>`}</div></div>
+    <div class="cartes"><button class="carte j-soiree" data-a="creer" data-v="soiree" ${E.occupe ? 'disabled' : ''}>${DESSIN_SOIREE}<b>${tr`Mode soirée`}</b><em>${tr`Plusieurs jeux à la suite`}</em><small>${tr('2 à 12 joueurs')}</small></button>${ranger(n).map(([k, j]) => `<button class="carte j-${k} ${n && !assez(k, n) ? 'pale' : ''}" data-a="creer" data-v="${k}" ${E.occupe ? 'disabled' : ''}>${DESSINS[k]}<b>${nomJeu(k, mesNoms())}</b><em>${esc(tr(ACCROCHES[k]))}</em><small>${esc(tr(j.joueurs))}</small></button>`).join('')}</div></div>`}
   </main>`;
 }
+// Les jeux qui conviennent à n joueurs d'abord, puis les autres. n = 0 : tous, dans l'ordre habituel.
+const ranger = n => { const l = Object.entries(JEUX); return n ? [...l.filter(([k]) => assez(k, n)), ...l.filter(([k]) => !assez(k, n))] : l; };
+const pourquoi = (k, n) => (assez(k, n) ? '' : n < JEUX[k].min ? tr`dès ${JEUX[k].min}` : tr`${JEUX[k].max} max`);
 const barre = (gauche, v) => `<header class="barre"><span>${gauche}</span><button class="mini" data-a="feuille" data-v="menu">${tr`Salon ${esc(v.code)}`}</button></header>`;
 
 const choisi = (r, x) => (r.choix.find(c => c[0] === x) || r.choix.find(c => c[0] === r.defaut))[1];
 function salon(v) {
-  const J = JEUX[v.jeu], manque = minimum(v.jeu, v.reglages) - v.joueurs.length;
+  const J = JEUX[v.jeu], n = v.joueurs.length, s = v.soiree, manque = (s ? 2 : minimum(v.jeu, v.reglages)) - n;
   return `${barre(tr`Salon`, v)}<main class="salon">
     <section class="code"><small>${tr`Code de la partie`}</small>${lettres(v.code)}<button class="btn" data-a="feuille" data-v="inviter">${tr`Inviter`}</button>${v.tele ? `<small class="avec-tele">${tr`Télé connectée`}</small>` : ''}</section>
     <ul class="joueurs">${v.joueurs.map((j, i) => `<li>${jeton(j, 'xl')}<span>${esc(j.nom)}</span><small>${i === 0 ? tr`hôte` : i === v.moi ? tr`toi` : ''}${j.score ? ` ${j.score} pt` : ''}</small>${v.hote && i ? `<button class="croix" data-a="env" data-v="${attr({ t: 'exclure', i })}" aria-label="${tr`Retirer ${esc(j.nom)}`}">×</button>` : ''}</li>`).join('')}</ul>
     ${v.moi >= 0 ? choixCreature(v) : ''}
-    ${v.hote ? `<div class="onglets">${Object.entries(JEUX).map(([k, j]) => `<button class="j-${k} ${k === v.jeu ? 'pris' : ''}" data-a="env" data-v="${attr({ t: 'choisir', jeu: k })}" aria-pressed="${k === v.jeu}">${DESSINS[k]}<span>${nomJeu(k, v.noms)}</span></button>`).join('')}</div><button class="mini renommer" data-a="feuille" data-v="noms">${tr`Renommer les jeux`}</button>` : ''}
-    <section class="regles j-${v.jeu}"><h2>${nomJeu(v.jeu, v.noms)}</h2><p class="accroche">${esc(tr(ACCROCHES[v.jeu]))}</p>${v.tele && !E.ici ? '' : `<ol>${J.regles.map(r => `<li>${esc(tr(r))}</li>`).join('')}</ol>`}
-    ${Object.entries(J.reglages).map(([k, r]) => `<div class="reglage"><span>${esc(tr(r.nom))}</span>${v.hote ? `<div>${r.choix.map(([x, t]) => `<button class="${v.reglages[k] === x ? 'pris' : ''}" aria-pressed="${v.reglages[k] === x}" data-a="env" data-v="${attr({ t: 'regler', k, v: x })}">${esc(tr(t))}</button>`).join('')}</div>` : `<b>${esc(tr(choisi(r, v.reglages[k])))}</b>`}</div>`).join('')}</section>${v.hote ? choixMusique(v) : ''}
-  </main><footer class="pied">${v.hote ? `<button class="btn" data-a="env" data-v="${attr({ t: 'lancer' })}" ${manque > 0 ? 'disabled' : ''}>${manque > 0 ? tr`Encore ${pluriel(manque, 'joueur')}${J.minimum ? tr`, ou l'ordi` : ''}` : tr`Lancer la partie`}</button>` : `<p class="attente">${tr`L'hôte choisit le jeu et lance la partie`}</p>`}</footer>`;
+    ${v.hote ? `<div class="onglets"><button class="j-soiree ${s ? 'pris' : ''}" data-a="env" data-v="${attr({ t: 'soiree', on: true })}" aria-pressed="${!!s}">${DESSIN_SOIREE}<span>${tr`Mode soirée`}</span></button>${ranger(n).map(([k]) => { const pris = !s && k === v.jeu, non = pourquoi(k, n); return `<button class="j-${k} ${pris ? 'pris' : ''} ${non && !pris ? 'pale' : ''}" data-a="env" data-v="${attr({ t: 'choisir', jeu: k })}" aria-pressed="${pris}">${DESSINS[k]}<span>${nomJeu(k, v.noms)}</span>${non ? `<small>${non}</small>` : ''}</button>`; }).join('')}</div><button class="mini renommer" data-a="feuille" data-v="noms">${tr`Renommer les jeux`}</button>` : ''}
+    ${s ? choixSoiree(v) : `<section class="regles j-${v.jeu}"><h2>${nomJeu(v.jeu, v.noms)}</h2><p class="accroche">${esc(tr(ACCROCHES[v.jeu]))}</p>${v.tele && !E.ici ? '' : `<ol>${J.regles.map(r => `<li>${esc(tr(r))}</li>`).join('')}</ol>`}
+    ${Object.entries(J.reglages).map(([k, r]) => `<div class="reglage"><span>${esc(tr(r.nom))}</span>${v.hote ? `<div>${r.choix.map(([x, t]) => `<button class="${v.reglages[k] === x ? 'pris' : ''}" aria-pressed="${v.reglages[k] === x}" data-a="env" data-v="${attr({ t: 'regler', k, v: x })}">${esc(tr(t))}</button>`).join('')}</div>` : `<b>${esc(tr(choisi(r, v.reglages[k])))}</b>`}</div>`).join('')}</section>`}${v.hote ? choixMusique(v) : ''}
+  </main><footer class="pied">${v.hote ? `<button class="btn" data-a="env" data-v="${attr({ t: 'lancer' })}" ${manque > 0 || (s && !s.total) ? 'disabled' : ''}>${s && manque <= 0 ? s.total ? tr`Lancer la soirée (${jeux(s.total)})` : tr`Choisis au moins un jeu` : manque > 0 ? tr`Encore ${pluriel(manque, 'joueur')}${!s && J.minimum ? tr`, ou l'ordi` : ''}` : tr`Lancer la partie`}</button>` : `<p class="attente">${tr`L'hôte choisit le jeu et lance la partie`}</p>`}</footer>`;
+}
+// Les types de jeux de la soirée : on écarte un type entier, ou un seul jeu.
+function choixSoiree(v) {
+  const s = v.soiree, n = v.joueurs.length, dit = (m, t, pris, cl = '') => `<button class="${pris ? 'pris' : ''} ${cl}" aria-pressed="${pris}" data-a="env" data-v="${attr({ t: 'soiree', ...m })}">${t}</button>`;
+  const nombre = x => (x ? String(x) : tr`Tous`), rythme = x => (x ? tr`Courtes` : tr`Normales`);
+  const types = TYPES.map(([nom, l]) => {
+    const dedans = l.filter(k => !s.sans.includes(k));
+    if (!v.hote) return dedans.length ? `<div class="type"><h3>${esc(tr(nom))}</h3><p>${dedans.map(k => nomJeu(k, v.noms)).join(', ')}</p></div>` : '';
+    const tout = dedans.length ? [...s.sans, ...l] : s.sans.filter(k => !l.includes(k));
+    return `<div class="type"><button class="bascule ${dedans.length ? 'pris' : ''}" role="switch" aria-checked="${dedans.length > 0}" data-a="env" data-v="${attr({ t: 'soiree', sans: tout })}"><b>${esc(tr(nom))}</b><i></i></button>
+      <div class="puces">${l.map(k => { const pris = !s.sans.includes(k), non = pourquoi(k, Math.max(2, n)); return dit({ sans: pris ? [...s.sans, k] : s.sans.filter(x => x !== k) }, `${nomJeu(k, v.noms)}${non ? ` <small>${non}</small>` : ''}`, pris, `j-${k} ${non ? 'pale' : ''}`); }).join('')}</div></div>`;
+  }).join('');
+  return `<section class="regles soiree j-soiree"><h2>${tr`Mode soirée`}</h2><p class="accroche">${tr`Les jeux s'enchaînent tout seuls, avec un classement à la fin.`}</p>
+    <p>${tr`À chaque jeu : 5 points au premier, puis 3, 2 et 1. Les points repartent de zéro au début.`}</p>
+    <div class="reglage"><span>${tr`Nombre de jeux`}</span>${v.hote ? `<div>${NOMBRES.map(x => dit({ nb: x }, nombre(x), s.nb === x)).join('')}</div>` : `<b>${nombre(s.nb)}</b>`}</div>
+    <div class="reglage"><span>${tr`Parties`}</span>${v.hote ? `<div>${[true, false].map(x => dit({ court: x }, rythme(x), s.court === x)).join('')}</div>` : `<b>${rythme(s.court)}</b>`}</div>
+    ${v.hote ? `<h3>${tr`Quels jeux ?`}</h3><p class="doux">${tr`Touche un type ou un jeu pour l'écarter.`}</p>` : ''}${types}</section>`;
+}
+const jeux = n => (n > 1 ? tr`${n} jeux` : tr`${n} jeu`);
+const compteur = (finA, total) => `<div class="chrono" data-fin="${finA}" data-total="${total}"><b>${temps(restant(finA))}</b><span><i style="width:${Math.min(100, restant(finA) / total / 10)}%"></i></span></div>`;
+const boutonPause = s => `<button class="btn second" data-a="env" data-v="${attr({ t: 'pause' })}">${s.finA ? tr`Pause` : tr`Reprendre`}</button>`;
+// Entre deux jeux : le but et les règles du suivant, qui part tout seul.
+function annonce(v) {
+  const s = v.soiree, J = JEUX[v.jeu];
+  return `${barre(tr`Jeu ${s.k} sur ${s.total}`, v)}<main class="annonce-jeu">${s.finA ? compteur(s.finA, 25) : `<p class="attente">${tr`La soirée est en pause`}</p>`}
+    <div class="p-dessin">${DESSINS[v.jeu]}</div><h1>${nomJeu(v.jeu, v.noms)}</h1><p class="accroche">${esc(tr(BUTS[v.jeu]))}</p>${v.tele && !E.ici ? '' : `<section class="regles"><ol>${J.regles.map(r => `<li>${esc(tr(r))}</li>`).join('')}</ol></section>`}</main>
+    <footer class="pied">${v.hote ? `<button class="btn" data-a="env" data-v="${attr({ t: 'suivant' })}">${tr`C'est parti`}</button><div class="a-deux">${boutonPause(s)}<button class="btn second" data-a="env" data-v="${attr({ t: 'sauter' })}">${tr`Un autre jeu`}</button></div>` : `<p class="attente">${s.finA ? tr`Le jeu va commencer` : tr`L'hôte lance la suite`}</p>`}</footer>`;
 }
 function partie(v) {
   const J = JEUX[v.jeu], x = outilsJeu(v), r = J.ecran(v.g, x);
@@ -394,10 +429,12 @@ function partie(v) {
 }
 function fin(v) {
   const rang = v.joueurs.map((_, i) => i).sort((a, b) => v.joueurs[b].score - v.joueurs[a].score);
-  const gain = i => v.fin.pts[v.places.indexOf(i)];
-  return `${barre(nomJeu(v.jeu, v.noms), v)}${v.fin.perdu ? '' : confettis()}<main class="fin"><h1 class="${v.fin.perdu ? 'perdu' : ''}">${esc(dire(v.fin.titre))}</h1>${v.fin.texte ? `<p>${esc(dire(v.fin.texte))}</p>` : ''}
+  const gain = i => v.fin.pts[v.places.indexOf(i)], s = v.soiree?.en ? v.soiree : null;
+  const suite = s && !s.fini ? `<div class="a-deux"><button class="btn" data-a="env" data-v="${attr({ t: 'suivant' })}">${s.dernier ? tr`Classement final` : tr`Jeu suivant`}</button>${boutonPause(s)}</div>`
+    : `<button class="btn" data-a="env" data-v="${attr({ t: 'lancer' })}">${s ? tr`Refaire une soirée` : tr`Rejouer`}</button><button class="btn second" data-a="env" data-v="${attr({ t: 'salon' })}">${tr`Changer de jeu`}</button>`;
+  return `${barre(s?.fini ? tr`Mode soirée` : nomJeu(v.jeu, v.noms) + (s ? ` · ${tr`Jeu ${s.k} sur ${s.total}`}` : ''), v)}${v.fin.perdu ? '' : confettis()}<main class="fin"><h1 class="${v.fin.perdu ? 'perdu' : ''}">${esc(dire(v.fin.titre))}</h1>${v.fin.texte ? `<p>${esc(dire(v.fin.texte))}</p>` : ''}
     ${podium(v, rang, i => v.joueurs[i].score)}<h2 class="titre">${tr`Classement de la soirée`}</h2><ol class="podium">${rang.map(i => { const j = v.joueurs[i]; return `<li class="${j.score && j.score === v.joueurs[rang[0]].score ? 'premier' : ''}">${jeton(j, 'xl')}<span>${esc(j.nom)}</span><small>${gain(i) ? '+' + gain(i) : ''}</small><b>${j.score}</b></li>`; }).join('')}</ol></main>
-  <footer class="pied">${v.hote ? `<button class="btn" data-a="env" data-v="${attr({ t: 'lancer' })}">${tr`Rejouer`}</button><button class="btn second" data-a="env" data-v="${attr({ t: 'salon' })}">${tr`Changer de jeu`}</button>` : `<p class="attente">${tr`L'hôte choisit la suite`}</p>`}</footer>`;
+  <footer class="pied">${s?.finA ? compteur(s.finA, 15) : ''}${v.hote ? suite : `<p class="attente">${s && !s.fini ? s.finA ? tr`La suite arrive` : tr`La soirée est en pause` : tr`L'hôte choisit la suite`}</p>`}</footer>`;
 }
 // La musique sort de la télé si elle est là, sinon du téléphone de l'hôte.
 const choixMusique = v => `<section class="musique"><h3>${tr`Musique`}</h3><div>${AMBIANCES.map(([k, t]) => `<button class="${v.musique === k ? 'pris' : ''}" aria-pressed="${v.musique === k}" data-a="musique" data-v="${k}">${esc(tr(t))}</button>`).join('')}</div><small>${v.tele ? tr`Elle sort de la télé.` : tr`Elle sort de ton téléphone.`}</small><h3>${tr`Bruitages`}</h3><div>${[[1, tr`Avec`], [0, tr`Sans`]].map(([k, t]) => `<button class="${v.bruits === !!k ? 'pris' : ''}" aria-pressed="${v.bruits === !!k}" data-a="env" data-v="${attr({ t: 'bruits', v: !!k })}">${t}</button>`).join('')}</div></section>`;
@@ -417,28 +454,43 @@ function feuille(v) {
     return `<div class="voile" data-a="fermer"><section class="feuille inviter" role="dialog" aria-label="${tr`Inviter`}"><h2>${tr`Invite tes amis`}</h2>${dessinQR(lien)}<p>${tr`Ils scannent avec l'appareil photo, ou tapent le code.`}</p>${lettres(v.code)}
     <button class="btn" data-a="partager">${E.L.copie ? tr`Invitation copiée` : tr`Envoyer le lien`}</button><button class="btn second" data-a="fermer">${tr`Revenir`}</button></section></div>`;
   }
-  const J = JEUX[v.jeu];
-  return `<div class="voile" data-a="fermer"><section class="feuille" role="dialog" aria-label="${tr`Menu du salon`}"><h2>${nomJeu(v.jeu, v.noms)}</h2><ol>${J.regles.map(r => `<li>${esc(tr(r))}</li>`).join('')}</ol>
+  const J = JEUX[v.jeu], s = v.soiree, enSoiree = s?.en && !s.fini, sansJeu = s && (v.phase === 'salon' || s.fini);
+  return `<div class="voile" data-a="fermer"><section class="feuille" role="dialog" aria-label="${tr`Menu du salon`}"><h2>${sansJeu ? tr`Mode soirée` : nomJeu(v.jeu, v.noms)}</h2>${sansJeu ? '' : `<ol>${J.regles.map(r => `<li>${esc(tr(r))}</li>`).join('')}</ol>`}
     ${tuilesLangue()}${v.hote ? choixMusique(v) : ''}
     <button class="btn" data-a="feuille" data-v="inviter">${tr`Inviter quelqu'un`}</button>
-    ${v.hote && v.phase === 'jeu' ? `<button class="btn second" data-a="env" data-v="${attr({ t: 'salon' })}">${tr`Arrêter ce jeu`}</button>` : ''}
+    ${v.hote && enSoiree ? `${v.phase === 'fin' ? '' : `<button class="btn second" data-a="env" data-v="${attr({ t: 'sauter' })}">${tr`Passer au jeu suivant`}</button>`}<button class="btn second" data-a="env" data-v="${attr({ t: 'salon' })}">${tr`Arrêter la soirée`}</button>` : v.hote && v.phase === 'jeu' ? `<button class="btn second" data-a="env" data-v="${attr({ t: 'salon' })}">${tr`Arrêter ce jeu`}</button>` : ''}
     <button class="btn danger" data-a="quitter">${v.hote ? tr`Fermer le salon pour tous` : tr`Quitter le salon`}</button><button class="btn second" data-a="fermer">${tr`Revenir`}</button></section></div>`;
 }
 function salonTele(v) {
   const code = v?.code || session.code, lien = lienPartie(code), J = v && JEUX[v.jeu];
   return `<div class="t-salon"><section>${dessinQR(lien)}<p>${lien ? `${tr`Scanne, ou ouvre`} <b>${esc(lien.replace(/^https?:\/\//, '').replace(/\/?\?.*/, ''))}</b>` : tr`Ouvre l'appli sur ton téléphone`}</p></section>
     <section class="t-cote"><div class="t-ajuste"><p>${tr`Code de la partie`}</p>${lettres(code)}
-    ${v ? `<h1 class="j-${v.jeu}">${nomJeu(v.jeu, v.noms)}</h1><p class="accroche">${esc(tr(ACCROCHES[v.jeu]))}</p><p>${v.joueurs.length < minimum(v.jeu, v.reglages) ? tr`Encore ${pluriel(minimum(v.jeu, v.reglages) - v.joueurs.length, 'joueur')} pour commencer` : tr`${esc(v.joueurs[0].nom)} peut lancer la partie`}</p><div class="t-jetons">${v.joueurs.map(j => `<span>${jeton(j, 'xl')}${esc(j.nom)}</span>`).join('')}</div><p class="t-options">${Object.entries(J.reglages).map(([k, r]) => `${esc(tr(r.nom))} : <b>${esc(tr(choisi(r, v.reglages[k])))}</b>`).join(' · ')}</p><ol class="t-regles">${J.regles.map(r => `<li>${esc(tr(r))}</li>`).join('')}</ol>` : `<h1>${tr`À vous de jouer !`}</h1><p>${tr`Le premier téléphone arrivé choisit le jeu.`}</p>${bande([0, 1, 2, 3, 4, 5, 6, 8])}`}</div></section></div>`;
+    ${v?.soiree ? teleSoiree(v) : v ? `<h1 class="j-${v.jeu}">${nomJeu(v.jeu, v.noms)}</h1><p class="accroche">${esc(tr(ACCROCHES[v.jeu]))}</p><p>${v.joueurs.length < minimum(v.jeu, v.reglages) ? tr`Encore ${pluriel(minimum(v.jeu, v.reglages) - v.joueurs.length, 'joueur')} pour commencer` : tr`${esc(v.joueurs[0].nom)} peut lancer la partie`}</p><div class="t-jetons">${v.joueurs.map(j => `<span>${jeton(j, 'xl')}${esc(j.nom)}</span>`).join('')}</div><p class="t-options">${Object.entries(J.reglages).map(([k, r]) => `${esc(tr(r.nom))} : <b>${esc(tr(choisi(r, v.reglages[k])))}</b>`).join(' · ')}</p><ol class="t-regles">${J.regles.map(r => `<li>${esc(tr(r))}</li>`).join('')}</ol>` : `<h1>${tr`À vous de jouer !`}</h1><p>${tr`Le premier téléphone arrivé choisit le jeu.`}</p>${bande([0, 1, 2, 3, 4, 5, 6, 8])}`}</div></section></div>`;
+}
+function teleSoiree(v) {
+  const s = v.soiree, n = v.joueurs.length;
+  return `<h1 class="j-soiree">${tr`Mode soirée`}</h1><p class="accroche">${tr`Les jeux s'enchaînent tout seuls, avec un classement à la fin.`}</p><p>${n < 2 ? tr`Encore ${pluriel(2 - n, 'joueur')} pour commencer` : s.total ? tr`${esc(v.joueurs[0].nom)} peut lancer la soirée (${jeux(s.total)})` : tr`Choisis au moins un jeu`}</p>
+    <div class="t-jetons">${v.joueurs.map(j => `<span>${jeton(j, 'xl')}${esc(j.nom)}</span>`).join('')}</div><ul class="t-jeux">${candidats({ ...s, faits: [], passes: [] }, Math.max(2, n)).map(k => `<li class="j-${k}">${DESSINS[k]}<span>${nomJeu(k, v.noms)}</span></li>`).join('')}</ul>`;
+}
+function teleAnnonce(v) {
+  const s = v.soiree;
+  return `<div class="t-corps"><main data-cle="${esc(E.cle)}"><div class="t-ajuste">${s.finA ? compteur(s.finA, 25) : `<p>${tr`La soirée est en pause`}</p>`}<div class="t-annonce"><div class="p-dessin">${DESSINS[v.jeu]}</div><div><h1>${nomJeu(v.jeu, v.noms)}</h1><p class="accroche">${esc(tr(BUTS[v.jeu]))}</p></div></div><ol class="t-regles">${JEUX[v.jeu].regles.map(r => `<li>${esc(tr(r))}</li>`).join('')}</ol></div></main>${coteTele(v, i => v.joueurs[i].score, tr`Soirée`)}</div>`;
+}
+function coteTele(v, total, titre = tr`Scores`) {
+  const rang = v.joueurs.map((_, i) => i).sort((a, b) => total(b) - total(a));
+  return `<aside><div class="t-tableau"><div class="t-ajuste"><h2>${titre}</h2><ol class="t-scores">${rang.map(i => `<li class="${total(i) && total(i) === total(rang[0]) ? 'premier' : ''}">${jeton(v.joueurs[i])}<span>${esc(v.joueurs[i].nom)}</span><b>${total(i)}</b></li>`).join('')}</ol></div></div><div class="t-inviter">${dessinQR(lienPartie(v.code))}<p>${tr`Scanne ou tape`}<strong>${esc(v.code)}</strong></p></div></aside>`;
 }
 function tele(v) {
   const barreT = g => `<header class="t-barre"><b>${tr`Échappatoire`}</b><span>${g}</span><button class="mini" data-a="quitter">${tr`Quitter`}</button></header>`;
   if (!v || v.phase === 'salon') return `<div class="tele">${barreT(tr`Mode télé`)}${salonTele(v)}</div>`;
+  const s = v.soiree?.en ? v.soiree : null;
+  if (v.phase === 'annonce') return `<div class="tele">${barreT(`${tr`Mode soirée`} · ${tr`Jeu ${s.k} sur ${s.total}`}`)}${teleAnnonce(v)}</div>`;
   const enCours = v.phase === 'jeu', r = enCours ? JEUX[v.jeu].tele(v.g, outilsJeu(v)) : null;
-  const total = i => v.joueurs[i].score + (enCours ? v.g.pts?.[v.places.indexOf(i)] ?? 0 : 0);
+  // En soirée, les points du jeu en cours ne s'ajoutent pas à ceux de la soirée : seul le rang compte.
+  const total = i => (s && enCours ? 0 : v.joueurs[i].score) + (enCours ? v.g.pts?.[v.places.indexOf(i)] ?? 0 : 0);
   const rang = v.joueurs.map((_, i) => i).sort((a, b) => total(b) - total(a));
-  const scores = `<ol class="t-scores">${rang.map(i => `<li class="${total(i) && total(i) === total(rang[0]) ? 'premier' : ''}">${jeton(v.joueurs[i])}<span>${esc(v.joueurs[i].nom)}</span><b>${total(i)}</b></li>`).join('')}</ol>`;
-  const c = enCours ? r.c : `<h1 class="t-fin">${esc(dire(v.fin.titre))}</h1>${v.fin.texte ? `<p>${esc(dire(v.fin.texte))}</p>` : ''}${podium(v, rang, total)}<p>${tr`${esc(v.joueurs[0].nom)} choisit la suite.`}</p>`;
-  return `<div class="tele">${enCours || v.fin.perdu ? '' : confettis()}${barreT(`${nomJeu(v.jeu, v.noms)}${enCours ? ' · ' + esc(r.haut) : ''}`)}<div class="t-corps ${v.joueurs.length > 7 ? 'nombreux' : ''}"><main data-cle="${esc(E.cle)}"><div class="t-ajuste">${c}</div></main><aside><div class="t-tableau"><div class="t-ajuste"><h2>${tr`Scores`}</h2>${scores}</div></div><div class="t-inviter">${dessinQR(lienPartie(v.code))}<p>${tr`Scanne ou tape`}<strong>${esc(v.code)}</strong></p></div></aside></div></div>`;
+  const c = enCours ? r.c : `<h1 class="t-fin">${esc(dire(v.fin.titre))}</h1>${v.fin.texte ? `<p>${esc(dire(v.fin.texte))}</p>` : ''}${podium(v, rang, total)}${s?.finA ? `<p>${s.dernier ? tr`Le classement final arrive` : tr`Le jeu suivant arrive`}</p>${compteur(s.finA, 15)}` : `<p>${s && !s.fini ? tr`La soirée est en pause` : tr`${esc(v.joueurs[0].nom)} choisit la suite.`}</p>`}`;
+  return `<div class="tele">${enCours || v.fin.perdu ? '' : confettis()}${barreT(`${s ? `${s.fini ? tr`Mode soirée` : tr`Jeu ${s.k} sur ${s.total}`}${s.fini ? '' : ' · '}` : ''}${s?.fini ? '' : nomJeu(v.jeu, v.noms)}${enCours ? ' · ' + esc(r.haut) : ''}`)}<div class="t-corps ${v.joueurs.length > 7 ? 'nombreux' : ''}"><main data-cle="${esc(E.cle)}"><div class="t-ajuste">${c}</div></main>${coteTele(v, total, s && enCours ? tr`Ce jeu` : s ? tr`Soirée` : tr`Scores`)}</div></div>`;
 }
 // Sur la télé on ne peut pas défiler : un contenu trop haut est réduit juste ce qu'il faut.
 function ajusterTele() {
@@ -463,11 +515,11 @@ function rendre() {
   else {
     const perdu = !session?.hote && net.maintenant() - v.t > 35000;
     h = (E.avis ? `<p class="avis" role="status">${esc(E.avis)}</p>` : '') + (perdu || E.L.coupure ? `<p class="coupure" role="alert">${perdu ? tr`L'hôte ne répond plus. Un autre joueur va prendre le relais.` : tr`Action non envoyée. Réessaie.`}</p>` : '')
-      + (v.phase === 'salon' ? salon(v) : v.phase === 'jeu' ? partie(v) : fin(v)) + feuille(v);
+      + (v.phase === 'salon' ? salon(v) : v.phase === 'jeu' ? partie(v) : v.phase === 'annonce' ? annonce(v) : fin(v)) + feuille(v);
   }
   const etat = E.ecran === 'accueil' && E.intro !== null ? 'intro' : E.ecran === 'accueil' || !v ? E.ecran : v.phase;
   document.documentElement.classList.toggle('mode-t', !!session?.tele && E.ecran !== 'accueil');
-  app.className = v ? `j-${v.jeu}` : '';
+  app.className = v ? `j-${v.soiree && (v.phase === 'salon' || v.soiree.fini) ? 'soiree' : v.jeu}` : '';
   peindre(app, `<div class="page" data-cle="${etat}">${h}</div>`);
   sonner();
   if (session?.tele) ajusterTele();
@@ -528,6 +580,7 @@ app.addEventListener('click', async e => {
   if (a === 'intro') { clearInterval(defile); E.intro = +v; rendre(); }
   else if (a === 'passer-intro') { clearInterval(defile); E.intro = null; rendre(); scrollTo(0, 0); viserTele(); }
   else if (a === 'creer') creer(v);
+  else if (a === 'combien') { E.combien = Math.min(MAX, Math.max(0, E.combien + +v)); rendre(); }
   else if (a === 'ici') { E.ici = !E.ici; rendre(); }
   else if (a === 'autre') { oublierLien(); E.code = ''; rendre(); }
   else if (a === 'tele') ouvrirTele(document.getElementById('code').value);

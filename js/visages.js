@@ -28,3 +28,5 @@ export function visage(c) {
   const [haut, face] = TETES[COULEURS.includes(c) ? COULEURS.indexOf(c) : [...String(c)].reduce((a, l) => a + l.charCodeAt(0), 0) % 12];
   return `<svg viewBox="0 0 40 40" aria-hidden="true">${haut}<circle cx="20" cy="24" r="15" ${C}/><path d="M7.500 32a15 15 0 0 0 25 0q-12 6-25 0z" fill="${N}" opacity=".16"/>${face}</svg>`;
 }
+// L'ordi, quand il joue.
+export const ROBOT = '<svg viewBox="0 0 40 40" aria-hidden="true"><path d="M20 9V4" stroke="#cfd8ea" stroke-width="2.600"/><circle cx="20" cy="4" r="2.600" fill="#ff7d70"/><rect x="2" y="18" width="36" height="9" rx="3" fill="#93a2c4"/><rect x="5" y="9" width="30" height="27" rx="8" fill="#cfd8ea"/><rect x="9" y="14" width="22" height="11" rx="5.500" fill="#1d1038"/><circle cx="15" cy="19.500" r="2.600" fill="#5fe0a0"/><circle cx="25" cy="19.500" r="2.600" fill="#5fe0a0"/><path d="M14 30h12" stroke="#1d1038" stroke-width="2.400" stroke-linecap="round"/></svg>';

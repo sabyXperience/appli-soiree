@@ -427,3 +427,18 @@ input{border:2px solid var(--bord);font-weight:600}
 .carte b{text-wrap:balance;hyphens:auto}
 .fiches.cible{justify-items:center}.fiches.cible .jeton{width:6rem;height:6rem}
 .reglage{flex-wrap:wrap}.reglage>div{flex-wrap:wrap;justify-content:flex-end;max-width:100%}.reglage button{white-space:nowrap}
+/* Tri par nombre de joueurs, mode soirée */
+.j-soiree{--ton:#ffc93c}
+.combien{display:flex;align-items:center;gap:.5rem;font-weight:700;margin-left:auto}.combien span{min-width:6.5rem;text-align:center;line-height:1.15}.combien .mini{min-width:2.75rem;padding-inline:.6rem;font-size:1.25rem;line-height:1}.combien .mini:disabled{opacity:.4}
+.carte.pale,.onglets .pale{filter:saturate(.45) brightness(.62)}.onglets small{font-weight:700;font-size:.74rem}
+@media (max-width:759px){.a-titre{flex-wrap:wrap}.combien{order:3;width:100%;justify-content:space-between;background:var(--s1);border-radius:1.1rem;padding:.5rem .6rem .7rem}}
+.soiree h3{font-size:1.15rem}.type{display:grid;gap:.55rem;padding-top:.8rem;border-top:.12rem solid var(--s2)}
+.bascule{display:flex;justify-content:space-between;align-items:center;gap:.8rem;width:100%;min-height:2.75rem;text-align:left;font-size:1.08rem}
+.bascule i{flex:none;width:3.4rem;height:2rem;border-radius:2rem;background:var(--s2);position:relative;transition:background .15s}.bascule i::after{content:'';position:absolute;inset:.25rem auto .25rem .25rem;width:1.5rem;border-radius:50%;background:#fff;transition:transform .15s}.bascule.pris i{background:var(--ok)}.bascule.pris i::after{transform:translateX(1.4rem)}
+.puces{display:flex;flex-wrap:wrap;gap:.55rem .5rem}.puces button{min-height:2.75rem;padding:.3rem .85rem;border-radius:.9rem;font-weight:700;background:var(--s2);color:var(--t2);text-decoration:line-through;box-shadow:0 .24rem 0 #0c032288}.puces .pris{background:var(--ton);color:var(--encre);text-decoration:none}.puces .pale{opacity:.6}.puces small{font-weight:600;display:inline-block}
+.annonce-jeu{align-items:center;text-align:center}.annonce-jeu .chrono{width:100%}.annonce-jeu h1{font-size:2.3rem;color:var(--ton)}.annonce-jeu .p-dessin{padding:.9rem 2.4rem}.annonce-jeu .p-dessin svg{width:9rem}.annonce-jeu .regles{text-align:left}
+.a-deux{display:grid;grid-template-columns:1fr 1fr;gap:.6rem}
+.t-annonce{display:grid;grid-template-columns:auto 1fr;gap:1.4rem;align-items:center}.t-annonce .p-dessin{padding:.9rem 1.2rem}.t-annonce .p-dessin svg{width:8.5rem}.t-annonce h1{color:var(--ton)}
+.t-jeux{display:flex;flex-wrap:wrap;gap:.35rem .5rem}.t-jeux li{display:flex;align-items:center;gap:.35rem;background:var(--ton);color:var(--encre);border-radius:.8rem;padding:.2rem .6rem .2rem .4rem;font-weight:700;font-size:.85rem}.t-jeux svg{width:1.8rem;color:var(--creme)}
+@media (min-width:760px) and (max-height:620px){.combien .mini{min-height:2.2rem;min-width:2.4rem}.a-titre .titre{margin-top:0}}
+.carte.j-soiree,.onglets .j-soiree,.onglets .j-soiree:not(.pris){--f:#fff6e0}.carte.j-soiree svg,.onglets .j-soiree svg{color:#ffb800}

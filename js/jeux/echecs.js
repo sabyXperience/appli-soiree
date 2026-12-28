@@ -2,6 +2,7 @@ import { tr, dif, dire, coupLocal } from '../langue.js';
 import { alea, melanger, esc } from '../outils.js';
 import { choisir } from '../ordi.js';
 import { DEPART, camp, nomCase, roi, enEchec, legaux, jouer, promeut, cle, insuffisant, notation } from '../echecs.js';
+import { ROBOT as SVG_ROBOT } from '../visages.js';
 
 const CAMPS = ['Blancs', 'Noirs'];
 const NOMS = { k: 'roi', q: 'dame', r: 'tour', b: 'fou', n: 'cavalier', p: 'pion' };
@@ -18,7 +19,7 @@ export const piece = c => `<svg class="e-p${camp(c)}" viewBox="0 0 45 45" aria-h
 
 // L'ordi n'a pas de place : son camp est vide, et « qui joue » vaut alors -1.
 const parle = (e, s = e.pos.t) => (e.eq[s].length ? e.eq[s][e.rang[s] % e.eq[s].length] : -1);
-const ROBOT = '<i class="jeton robot"><svg viewBox="0 0 40 40" aria-hidden="true"><path d="M20 9V4" stroke="#cfd8ea" stroke-width="2.600"/><circle cx="20" cy="4" r="2.600" fill="#ff7d70"/><rect x="2" y="18" width="36" height="9" rx="3" fill="#93a2c4"/><rect x="5" y="9" width="30" height="27" rx="8" fill="#cfd8ea"/><rect x="9" y="14" width="22" height="11" rx="5.500" fill="#1d1038"/><circle cx="15" cy="19.500" r="2.600" fill="#5fe0a0"/><circle cx="25" cy="19.500" r="2.600" fill="#5fe0a0"/><path d="M14 30h12" stroke="#1d1038" stroke-width="2.400" stroke-linecap="round"/></svg></i>';
+const ROBOT = `<i class="jeton robot">${SVG_ROBOT}</i>`;
 
 function finir(e, gagne, titre, raison) {
   Object.assign(e, { phase: 'verdict', gagne, titre, raison }); e.offre = null;
@@ -78,7 +79,7 @@ function bandeau(g, x, s, tous = false) {
 export default {
   nom: 'Échecs', min: 2, max: 12, joueurs: '1 à 12 joueurs', genre: 'Stratégie',
   resume: 'Le vrai jeu d\'échecs, à deux, en équipes ou contre l\'ordi.',
-  minimum: r => (r.ordi === 'non' ? 2 : 1),
+  seul: true, minimum: r => (r.ordi === 'non' ? 2 : 1),
   regles: ['À deux, c\'est une partie classique. À plus, deux équipes s\'affrontent et chacun joue un coup à son tour. Contre l\'ordi, vous jouez tous ensemble, ou seul, et vous pouvez annuler un coup ou demander un conseil.', 'Touche une pièce : les cases où elle peut aller s\'allument. Le roque, la prise en passant et la promotion sont possibles.', 'Mets le roi adverse échec et mat pour gagner 3 points. Une partie nulle rapporte 1 point à tout le monde.'],
   reglages: { ordi: { nom: 'Contre l\'ordi', defaut: 'non', choix: [['non', 'Non'], ['facile', 'Facile'], ['moyen', 'Moyen'], ['fort', 'Fort']] }, temps: { nom: 'Temps par camp', defaut: 10, choix: [[0, 'Sans'], [5, '5 min'], [10, '10 min'], [20, '20 min']] } },
   debut({ n, now, reglages }) {

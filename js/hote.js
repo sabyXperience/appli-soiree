@@ -4,8 +4,10 @@ import { COULEURS } from './couleurs.js';
 import { LANGUES } from './langue.js';
 import { tirer } from './memoire.js';
 import { AMBIANCES } from './musique.js';
-import { JEUX, minimum } from './jeux/index.js';
+import { JEUX, minimum, assez } from './jeux/index.js';
 import { trier } from './noms.js';
+import { neuve, regler, piocher, total, bareme, COURT, PAUSE_FIN, PAUSE_ANNONCE } from './soiree.js';
+import { dif } from './langue.js';
 
 export const MAX = 12;
 const ABSENT = 40000;
@@ -19,6 +21,7 @@ export function creerHote(salon, maintenant, publier) {
   const S = salon;
   S.reglages = { ...defauts(S.jeu), ...S.reglages }; // un salon ouvert avant une mise à jour
   S.ecrans ||= []; // télés : elles reçoivent la vue d'un spectateur, sans aucun secret
+  S.soiree = { ...neuve(), ...S.soiree };
   S.vus ||= {}; // questions déjà passées, jeu par jeu
   const vues = {}; // dernier passage de chaque joueur
   for (const id of S.ecrans) vues[id] = maintenant();
@@ -32,7 +35,11 @@ export function creerHote(salon, maintenant, publier) {
       joueurs: S.joueurs.map(p => ({ nom: p.nom, c: p.couleur, score: p.score, la: actif(p) })),
     };
     if (i > 0) v.cle = S.cle; // pour prendre le relais si l'hôte disparaît (jamais pour la télé)
-    if (S.phase !== 'salon') {
+    if (S.soiree.on) {
+      const { sans, nb, court, en, faits, fini } = S.soiree, joue = S.phase === 'jeu' || S.phase === 'annonce';
+      v.soiree = { sans, nb, court, en, fini: !!fini, k: faits.length + (en && joue ? 1 : 0), total: total(S.soiree, S.joueurs.length), finA: S.finA ?? null, dernier: en && S.phase === 'fin' && !fini && !piocher(S.soiree, S.joueurs.length) };
+    }
+    if (S.phase === 'jeu' || S.phase === 'fin') {
       v.places = S.places;
       v.p = i < 0 ? -1 : S.places.indexOf(i);
       v.manche = S.n;
@@ -49,11 +56,41 @@ export function creerHote(salon, maintenant, publier) {
 
   function verifierFin() {
     if (S.phase !== 'jeu' || !S.etat.fin) return;
-    const pts = S.etat.pts || S.places.map(() => 0);
+    let pts = S.etat.pts || S.places.map(() => 0);
+    if (S.soiree.en) { pts = bareme(S.places.map((_, p) => pts[p]), S.etat.fin.perdu); S.soiree.faits.push(S.jeu); S.finA = maintenant() + PAUSE_FIN; }
     S.places.forEach((i, p) => { S.joueurs[i].score += pts[p]; });
     S.fin = { ...S.etat.fin, pts };
     S.phase = 'fin';
     S.etat = null;
+  }
+
+  // Lance la partie choisie. Rend false s'il manque des joueurs.
+  function commencer() {
+    purger();
+    const places = S.joueurs.map((_, i) => i).slice(0, J().max);
+    if (places.length < minimum(S.jeu, S.reglages)) return false;
+    S.places = places; S.n++; S.fin = null; S.finA = null; S.phase = 'jeu';
+    S.etat = J().debut(ctx());
+    return true;
+  }
+  // Mode soirée : on présente le jeu suivant, ou on termine s'il n'y en a plus.
+  function annoncer() {
+    const s = S.soiree, k = piocher(s, S.joueurs.length);
+    S.etat = null; S.finA = null;
+    if (!k) return s.faits.length ? conclure() : arreter();
+    S.jeu = k; S.phase = 'annonce'; S.finA = maintenant() + PAUSE_ANNONCE;
+    S.reglages = { ...defauts(k), ...(s.court ? COURT[k] : {}), ...(k === 'echecs' && S.joueurs.length < 2 ? { ordi: 'facile' } : {}) };
+  }
+  function conclure() {
+    const haut = Math.max(...S.joueurs.map(j => j.score)), l = S.joueurs.filter(j => j.score === haut);
+    S.soiree.fini = true; S.phase = 'fin'; S.places = S.joueurs.map((_, i) => i);
+    S.fin = { titre: l.length === 1 ? dif`${{ brut: l[0].nom }} remporte la soirée !` : 'Égalité en tête !', pts: S.joueurs.map(() => 0) };
+  }
+  function arreter() { S.phase = 'salon'; S.etat = null; S.finA = null; Object.assign(S.soiree, { en: false, fini: false }); }
+  function avancer() {
+    if (S.phase === 'fin') { purger(); annoncer(); }
+    // Quelqu'un est parti entre-temps et ce jeu ne convient plus : on en prend un autre.
+    else if (S.phase === 'annonce') { purger(); if (!assez(S.jeu, S.joueurs.length) || !commencer()) annoncer(); }
   }
 
   function recevoir(id, m) {
@@ -84,20 +121,32 @@ export function creerHote(salon, maintenant, publier) {
     }
     if (m.t === 'creature') { if (S.phase !== 'jeu' && libre(m.c, j)) { j.couleur = COULEURS[m.c]; diffuser(); } return; }
     if (!hote) return;
-    if (m.t === 'choisir' && S.phase !== 'jeu' && JEUX[m.jeu]) { S.jeu = m.jeu; S.reglages = defauts(m.jeu); S.phase = 'salon'; }
+    const enSoiree = S.soiree.en && !S.soiree.fini;
+    if (m.t === 'choisir' && S.phase !== 'jeu' && !enSoiree && JEUX[m.jeu]) { arreter(); S.soiree.on = false; S.jeu = m.jeu; S.reglages = defauts(m.jeu); S.phase = 'salon'; }
+    else if (m.t === 'soiree' && !enSoiree && S.phase !== 'jeu') { if (S.phase !== 'salon') arreter(); regler(S.soiree, m); }
+    else if (m.t === 'suivant' && enSoiree && S.phase !== 'jeu') avancer();
+    else if (m.t === 'sauter' && enSoiree && S.phase !== 'fin') { S.soiree.passes.push(S.jeu); purger(); annoncer(); }
+    else if (m.t === 'pause' && enSoiree && S.phase !== 'jeu') S.finA = S.finA ? null : maintenant() + (S.phase === 'fin' ? PAUSE_FIN : PAUSE_ANNONCE);
     else if (m.t === 'langue' && LANGUES[m.v]) S.langue = m.v;
     else if (m.t === 'noms') S.noms = trier(m.noms);
     else if (m.t === 'bruits') S.bruits = !!m.v;
     else if (m.t === 'musique' && AMBIANCES.some(a => a[0] === m.v)) S.musique = m.v;
     else if (m.t === 'regler' && S.phase === 'salon' && J().reglages?.[m.k]?.choix.some(c => c[0] === m.v)) S.reglages[m.k] = m.v;
     else if (m.t === 'exclure' && S.phase === 'salon' && m.i > 0 && S.joueurs[m.i]) { const x = S.joueurs[m.i]; retirer(x); publier({ [x.id]: { exclu: true, t: maintenant() } }); }
-    else if (m.t === 'salon') { S.phase = 'salon'; S.etat = null; purger(); }
+    else if (m.t === 'salon') { arreter(); purger(); }
     else if (m.t === 'lancer' && S.phase !== 'jeu') {
-      purger();
-      const places = S.joueurs.map((_, i) => i).slice(0, J().max);
-      if (places.length < minimum(S.jeu, S.reglages)) { S.phase = 'salon'; return diffuser(); }
-      S.places = places; S.n++; S.fin = null; S.phase = 'jeu';
-      S.etat = J().debut(ctx());
+      if (enSoiree) return;
+      if (S.soiree.on) {
+        purger(); arreter();
+        if (!total({ ...S.soiree, faits: [], passes: [] }, S.joueurs.length)) return diffuser();
+        // Les points de la soirée ne se mélangent pas avec ceux des parties d'avant.
+        for (const j of S.joueurs) j.score = 0;
+        Object.assign(S.soiree, { en: true, faits: [], passes: [], gardes: {}, bareme: true });
+        annoncer();
+      } else {
+        if (S.soiree.bareme) { S.soiree.bareme = false; for (const j of S.joueurs) j.score = 0; }
+        if (!commencer()) S.phase = 'salon';
+      }
     } else return;
     diffuser();
   }
@@ -113,10 +162,14 @@ export function creerHote(salon, maintenant, publier) {
     let unique = nom;
     for (let k = 2; S.joueurs.some(x => x !== j && x.nom.toLowerCase() === unique.toLowerCase()); k++) unique = `${nom} ${k}`;
     j.nom = unique; j.la = true;
+    // De retour pendant la soirée, on retrouve ses points.
+    const g = S.soiree.gardes, c = unique.toLowerCase();
+    if (S.soiree.en && !j.score && Object.hasOwn(g, c)) { j.score = g[c]; delete g[c]; }
     diffuser();
   }
   function retirer(j) {
     const i = S.joueurs.indexOf(j);
+    if (S.soiree.en && j.score) S.soiree.gardes[j.nom.toLowerCase()] = j.score;
     S.joueurs.splice(i, 1);
     // Écran de fin : les places doivent suivre les joueurs restants.
     if (S.fin) S.fin.pts = S.fin.pts.filter((_, p) => S.places[p] !== i);
@@ -129,6 +182,7 @@ export function creerHote(salon, maintenant, publier) {
     vues[S.joueurs[0]?.id] = maintenant();
     let change = false;
     if (S.phase === 'jeu' && J().tic?.(S.etat, ctx())) { verifierFin(); change = true; }
+    if (S.soiree.en && S.finA && S.phase !== 'jeu' && maintenant() >= S.finA) { avancer(); change = true; }
     for (const j of S.joueurs) { const la = actif(j); if (la !== !!j.la) { j.la = la; change = true; } }
     if (change || maintenant() - dernier > 15000) { dernier = maintenant(); diffuser(); }
   }

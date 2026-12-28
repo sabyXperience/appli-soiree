@@ -1,12 +1,13 @@
 // Joue des centaines de parties complètes sans écran. Lancer : npm test
 import { CELEBRITES } from '../js/celebrites.js';
 import { bonNom } from '../js/jeux/qui.js';
-import { role, possibles, force } from '../js/jeux/president.js';
+import { role, possibles, force, choixOrdi } from '../js/jeux/president.js';
+import { TYPES, COURT, bareme, candidats, neuve } from '../js/soiree.js';
 import { nomJeu, LONG } from '../js/noms.js';
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import { creerHote, creerSalon } from '../js/hote.js';
-import { JEUX } from '../js/jeux/index.js';
+import { JEUX, assez } from '../js/jeux/index.js';
 import { chemin, voisin, salleSceaux, salleChiffres, salleDalles, SCEAUX } from '../js/jeux/crypte.js';
 import { juste } from '../js/jeux/avant.js';
 import { PAIRES, MOTS, DATES, NOMS_CRYPTE } from '../js/contenu.js';
@@ -692,6 +693,94 @@ test('Président, 3 à 8 joueurs', () => {
   }
   assert.ok(deux && carres);
 });
+test('Président avec l\'ordi, 1 à 5 joueurs', () => {
+  assert.equal(choixOrdi([0, 1], { f: 5, nb: 1 }, [4]), null); assert.deepEqual(choixOrdi([0, 1, 20], null, [9]), { f: 0, nb: 2 });
+  assert.deepEqual(choixOrdi([48], { f: 3, nb: 1 }, [9]), { f: 12, nb: 1 });
+  let seul = 0, manches = 0, points = 0;
+  for (let n = 1; n <= 5; n++) for (const ordi of [3, 4, 5]) for (let fois = 0; fois < 4; fois++) {
+    const T = table('president', n, { manches: 3, ordi }), N = Math.max(n, ordi); let bots = 0;
+    assert.equal(T.vue(0).phase, 'jeu');
+    for (let k = 0; T.vue(0).phase === 'jeu'; k++) {
+      assert.ok(k < 3000); if (k % 3 === 0) toutDessiner(T, n); if (k % 17 === 2) T.recharger();
+      const e = T.h.salon.etat, g = T.vue(0).g, p = g.tour, m = g.t; assert.equal(g.restes.length, N); assert.equal(new Set(e.mains.flat()).size, e.mains.flat().length);
+      if (g.phase === 'verdict') { assert.equal(new Set(g.finis).size, N); manches++; points += e.pts[0]; T.joue(0, { a: 'suite' }); continue; }
+      if (g.phase === 'echange') { assert.equal(e.mains.flat().length, 52); T.joue(0, { a: 'suite' }); continue; }
+      assert.ok(e.mains.some((l, i) => i < n && l.length), 'la manche s\'abrège quand il ne reste que l\'ordi');
+      if (p >= n) { // au tour de l'ordi : personne ne joue à sa place, et il répond vite
+        bots++; assert.equal(g.finA, undefined); T.joue(0, { a: 'poser', f: possibles(e.mains[p], e.pli)[0], nb: 1, m }); assert.equal(T.vue(0).g.t, m);
+        T.passe(1400); assert.ok(T.vue(0).phase === 'fin' || T.vue(0).g.t !== m || T.vue(0).g.phase !== 'jeu', 'l\'ordi a joué'); continue;
+      }
+      const ok = possibles(e.mains[p], e.pli); if (!ok.length) { T.joue(p, { a: 'passe', m }); continue; }
+      T.joue(p, { a: 'poser', f: ok[0], nb: e.pli ? e.pli.nb : 1, m }); assert.ok(T.vue(0).phase === 'fin' || T.vue(0).g.t !== m || T.vue(0).g.phase !== 'jeu');
+    }
+    assert.equal(T.vue(0).phase, 'fin'); if (N > n) assert.ok(bots); else assert.equal(bots, 0); if (n === 1) seul++;
+    T.vue(0).joueurs.forEach(j => assert.ok(Number.isFinite(j.score)));
+  }
+  assert.ok(seul);
+  const T = table('president', 2, { ordi: 0 }); assert.equal(T.vue(0).phase, 'salon', 'sans l\'ordi, il faut être trois');
+});
+test('tri : chaque jeu dit à combien il se joue', () => {
+  for (const [k, j] of Object.entries(JEUX)) for (let n = 1; n <= 12; n++) {
+    const [a, b] = j.joueurs.match(/\d+/g).map(Number); assert.equal(assez(k, n), n >= a && n <= b, `${k} à ${n}`);
+  }
+});
+test('soirée : les types, les points et les réglages courts', () => {
+  assert.deepEqual(TYPES.flatMap(t => t[1]).sort(), Object.keys(JEUX).sort());
+  for (const [k, r] of Object.entries(COURT)) for (const [c, v] of Object.entries(r)) assert.ok(JEUX[k].reglages[c].choix.some(x => x[0] === v), `${k} ${c}`);
+  assert.deepEqual(Object.keys(COURT).sort(), Object.keys(JEUX).sort());
+  assert.deepEqual(bareme([10, 40, 10, 0, 3]), [3, 5, 3, 1, 1]); assert.deepEqual(bareme([0, 0]), [1, 1]); assert.deepEqual(bareme([4, 4]), [5, 5]); assert.deepEqual(bareme([4, 4], true), [1, 1]);
+});
+const soiree = (n, m) => { const T = table('intrus', n); T.dit(0, { t: 'salon' }); T.dit(0, { t: 'soiree', on: true, sans: [], nb: 5, ...m }); return T; };
+test('soirée : les jeux s\'enchaînent seuls, sans ceux qu\'on a écartés', () => {
+  for (let n = 2; n <= 12; n++) for (const nb of [3, 5, 8, 0]) {
+    const T = soiree(n, { nb, sans: ['echecs', ...TYPES[1][1]] }), prevu = T.vue(0).soiree.total, vus = [];
+    const possibles_ = candidats(T.h.salon.soiree, n); assert.equal(prevu, nb ? Math.min(nb, possibles_.length) : possibles_.length);
+    T.dit(1, { t: 'lancer' }); T.dit(1, { t: 'soiree', nb: 3 }); assert.equal(T.vue(0).phase, 'salon', 'seul l\'hôte décide');
+    T.dit(0, { t: 'lancer' });
+    for (let k = 0; !T.vue(0).soiree.fini; k++) {
+      assert.ok(k < 60); if (k % 4 === 1) T.recharger();
+      const v = T.vue(0); assert.equal(v.soiree.total, prevu); assert.ok(!('g' in T.vues.tele) || T.vues.tele.phase === 'jeu');
+      if (v.phase === 'annonce') {
+        assert.equal(v.soiree.k, vus.length + 1); assert.ok(assez(v.jeu, n) && !T.h.salon.soiree.sans.includes(v.jeu) && !vus.includes(v.jeu)); vus.push(v.jeu);
+        T.dit(0, { t: 'choisir', jeu: 'nez' }); T.dit(0, { t: 'soiree', on: false }); T.dit(0, { t: 'lancer' }); assert.equal(T.vue(0).phase, 'annonce', 'rien ne casse la soirée en route');
+        if (k % 2) T.dit(0, { t: 'suivant' }); else T.passe(25001);
+        assert.equal(T.vue(0).phase, 'jeu'); toutDessiner(T, n);
+        for (const [c, x] of Object.entries(COURT[v.jeu])) assert.equal(T.vue(0).reglages[c], x);
+      } else if (v.phase === 'jeu') {
+        const av = v.joueurs.map(j => j.score); terminerSur(T, Array.from({ length: n }, (_, i) => i * 7));
+        const w = T.vue(0); assert.equal(w.phase, 'fin'); assert.equal(w.joueurs[n - 1].score, av[n - 1] + 5); assert.equal(w.joueurs[0].score, av[0] + ([5, 3, 2][n - 1] ?? 1)); assert.equal(w.soiree.dernier, vus.length === prevu);
+      } else { if (k % 2) T.dit(0, { t: 'suivant' }); else T.passe(15001); assert.notEqual(T.vue(0).soiree.finA, v.soiree.finA); }
+    }
+    const f = T.vue(0); assert.equal(f.phase, 'fin'); assert.equal(vus.length, prevu); assert.equal(f.joueurs[n - 1].score, 5 * prevu); assert.equal(f.fin.titre.v[0].brut, 'J' + (n - 1));
+    T.passe(60000); assert.ok(T.vue(0).soiree.fini, 'on reste sur le classement final');
+    T.dit(0, { t: 'lancer' }); assert.equal(T.vue(0).phase, 'annonce'); assert.ok(T.vue(0).joueurs.every(j => j.score === 0));
+    T.dit(0, { t: 'salon' }); assert.equal(T.vue(0).phase, 'salon'); assert.equal(T.vue(0).soiree.en, false);
+    T.dit(0, { t: 'choisir', jeu: 'nez' }); assert.equal(T.vue(0).soiree, undefined);
+  }
+});
+function terminerSur(T, pts) { // on pose la fin du jeu, puis le battement suivant la constate
+  const S = T.h.salon, J = JEUX[S.jeu], tic = J.tic; Object.assign(S.etat, { fin: { titre: 'Les cartes ont parlé !' }, pts });
+  J.tic = () => true; T.h.battre(); if (tic) J.tic = tic; else delete J.tic;
+}
+test('soirée : pause, jeu sauté, départs et retours', () => {
+  const T = soiree(5, { nb: 3 }); T.dit(0, { t: 'lancer' });
+  T.dit(0, { t: 'pause' }); assert.equal(T.vue(0).soiree.finA, null); T.passe(39000); T.passe(39000); assert.equal(T.vue(0).phase, 'annonce', 'en pause, rien ne part');
+  T.dit(0, { t: 'pause' }); assert.ok(T.vue(0).soiree.finA > T.t);
+  const a = T.vue(0).jeu; T.dit(0, { t: 'sauter' }); assert.notEqual(T.vue(0).jeu, a); assert.equal(T.vue(0).soiree.k, 1, 'un jeu sauté ne compte pas');
+  T.dit(0, { t: 'suivant' }); const b = T.vue(0).jeu; T.dit(0, { t: 'sauter' }); assert.equal(T.vue(0).phase, 'annonce'); assert.ok(![a, b].includes(T.vue(0).jeu)); assert.equal(T.vue(0).soiree.k, 1);
+  T.dit(0, { t: 'suivant' }); terminerSur(T, [0, 1, 2, 3, 9]); assert.equal(T.vue(4).joueurs[4].score, 5);
+  T.dit(4, { t: 'partir' }); assert.equal(T.vue(0).joueurs.length, 4); T.h.recevoir('autre', { t: 'entrer', nom: 'j4' });
+  assert.equal(T.vue(0).joueurs[4].score, 5, 'de retour, on retrouve ses points');
+  // Il ne reste que deux joueurs : les jeux annoncés s'adaptent.
+  T.dit(0, { t: 'suivant' }); for (const i of [2, 3]) T.dit(i, { t: 'partir' }); T.h.recevoir('autre', { t: 'partir' }); T.dit(0, { t: 'suivant' });
+  assert.ok(assez(T.vue(0).jeu, 2)); assert.equal(T.vue(0).joueurs.length, 2);
+  // Relais en pleine annonce : le compte à rebours reprend.
+  const U = soiree(4, { nb: 3 }); U.h.salon.cle = 'x'; U.dit(0, { t: 'lancer' }); const c = JSON.parse(JSON.stringify(sauvegarde(U.h.salon, U.t))), R2 = reprendre(c, 'id2', U.t + 60000);
+  assert.equal(R2.phase, 'annonce'); assert.equal(R2.finA, c.salon.finA + 60000); assert.equal(R2.soiree.en, true); assert.equal(delaiRelais(U.vue(1)), 45000);
+  // Seul, ou sans aucun jeu choisi, on ne peut pas lancer.
+  const V = soiree(3, { sans: Object.keys(JEUX) }); V.dit(0, { t: 'lancer' }); assert.equal(V.vue(0).phase, 'salon'); assert.equal(V.vue(0).soiree.total, 0);
+  V.dit(0, { t: 'soiree', sans: 'x', nb: 99, court: 1 }); assert.equal(V.vue(0).soiree.nb, 5); assert.deepEqual(neuve().sans, ['echecs']);
+});
 test('renommer : les noms de l\'hôte vont chez tous, et rien d\'autre ne passe', () => {
   const T = table('mine', 4);
   const envoi = (i, noms) => T.h.recevoir(T.h.salon.joueurs[i].id, { t: 'noms', noms });
@@ -743,7 +832,7 @@ test('langues : chacun peut répondre dans la sienne', { skip: LANGUE !== 'fr' }
 test('langues : aucun texte oublié', () => {
   if (LANGUE === 'xx') { 
     // Restent en clair : ce que les joueurs tapent, les coups d'échecs et la définition du mot secret, dans la langue de l'hôte.
-    const tape = /^(xyz.*|Zyx|[Zz]zz|Zzz .*|O [a-hRDTFCx]{1,3}|CAT|Soupe|Dessin|Fraises|Cerise|La .arbre|.mot[a-z]{4}|[RDTFC]? ?[a-hRDTFC]?x?[a-h]{1,2}|[RDTFC][a-hx]{1,3})$/, def = NOMS_CRYPTE.join(' ').replace(/['’]/g, ' ');
+    const tape = /^(xyz.*|Zyx|[Zz]zz|Zzz .*|Bip|Zip|Tok|Pix|O [a-hRDTFCx]{1,3}|CAT|Soupe|Dessin|Fraises|Cerise|La .arbre|.mot[a-z]{4}|[RDTFC]? ?[a-hRDTFC]?x?[a-h]{1,2}|[RDTFC][a-hx]{1,3})$/, def = NOMS_CRYPTE.join(' ').replace(/['’]/g, ' ');
     assert.deepEqual([...oublis].filter(m => !tape.test(m) && !def.includes(m.replace(/['’]/g, ' '))), []);
   }
   else assert.deepEqual([...manques].filter(m => /\p{L}{2}/u.test(m) && !/^(Mensonge \d+|Pareil|Zut)$/.test(m)), []);

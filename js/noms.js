@@ -13,7 +13,7 @@ export function trier(noms) {
   }
   return r;
 }
-export const nomJeu = (k, noms) => esc(noms?.[k] || tr(JEUX[k].nom));
+export const nomJeu = (k, noms) => esc(noms?.[k] || tr(JEUX[k].nom).replace('-je ?', '\u2011je\u00a0?')); // « suis-je ? » ne se coupe pas
 // Un champ vide garde le nom d'origine, affiché en gris dans la langue de l'appareil.
 export const feuilleNoms = (noms, enPartie) => `<div class="voile" data-a="fermer"><section class="feuille noms" data-cle="noms" role="dialog" aria-label="${tr`Renommer les jeux`}"><h2>${tr`Renommer les jeux`}</h2>
   <p class="doux">${enPartie ? tr`Tous les joueurs et la télé verront ces noms. Laisse vide pour garder le nom d'origine.` : tr`Laisse vide pour garder le nom d'origine.`}</p>

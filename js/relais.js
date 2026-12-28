@@ -3,11 +3,11 @@
 const LIMITE = 28000; // la base refuse les textes de 30 000 signes
 export function sauvegarde({ vus, ...salon }, t) {
   const s = { t, salon };
-  return JSON.stringify(s).length < LIMITE ? s : { t, salon: { ...salon, phase: 'salon', etat: null } };
+  return JSON.stringify(s).length < LIMITE ? s : { t, salon: { ...salon, phase: salon.soiree?.en ? 'annonce' : 'salon', etat: null } };
 }
 // Combien de temps attendre avant de se proposer : chacun son tour, pour ne pas être deux à reprendre.
 export function delaiRelais(v) {
-  return (v.phase === 'jeu' ? 45000 : 90000) + v.joueurs.filter((j, i) => i > 0 && i < v.moi && j.la).length * 10000 + (v.joueurs[v.moi]?.la ? 0 : 20000);
+  return (v.phase === 'jeu' || v.soiree?.en ? 45000 : 90000) + v.joueurs.filter((j, i) => i > 0 && i < v.moi && j.la).length * 10000 + (v.joueurs[v.moi]?.la ? 0 : 20000);
 }
 // Les chronos reprennent où ils en étaient : on décale toutes les heures notées dans la partie.
 export function decaler(x, d) {
@@ -22,6 +22,7 @@ export function reprendre({ t, salon }, id, maintenant) {
   S.parti = S.joueurs[0].id;
   S.joueurs.unshift(...S.joueurs.splice(k, 1));
   S.places = S.places.map(i => (i === k ? 0 : i < k ? i + 1 : i));
-  S.etat = decaler(S.etat, Math.max(0, maintenant - t));
+  const d = Math.max(0, maintenant - t);
+  S.etat = decaler(S.etat, d); S.finA = decaler(S.finA, d);
   return S;
 }
