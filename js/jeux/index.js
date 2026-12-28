@@ -12,6 +12,9 @@ import reflexe from './reflexe.js';
 import lettre from './lettre.js';
 import echecs from './echecs.js';
 import blague from './blague.js';
-export const JEUX = { intrus, manches, avant, crypte, baratin, gribouille, nous, curseur, nez, idee, reflexe, lettre, blague, echecs };
+import mine from './mine.js';
+import qui from './qui.js';
+import president from './president.js';
+export const JEUX = { intrus, manches, avant, crypte, baratin, gribouille, nous, curseur, nez, idee, reflexe, lettre, blague, mine, qui, president, echecs };
 // Le nombre de joueurs qu'il faut peut dépendre des réglages (échecs contre l'ordi).
 export const minimum = (jeu, reglages) => JEUX[jeu].minimum?.(reglages) ?? JEUX[jeu].min;

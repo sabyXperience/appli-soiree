@@ -7,3 +7,8 @@ if [ -n "${EN_LIGNE:-}" ] && ! grep -Eq "^export const FIREBASE = 'https://[^']+
 fi
 rm -rf www && mkdir www
 cp -R index.html style.css fond.webp icone.png js www/
+# Le même numéro dans l'appli et sur le site : l'APK sait ainsi quand une version plus récente existe.
+N="${GITHUB_RUN_NUMBER:-0}"
+sed -i.bak "s/VERSION = 0;/VERSION = $N;/" www/js/version.js && rm www/js/version.js.bak
+grep -q "VERSION = $N;" www/js/version.js
+echo "{\"v\":$N}" > www/version.json

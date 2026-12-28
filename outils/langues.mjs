@@ -4,6 +4,7 @@ import fs from 'node:fs';
 import { PAIRES, MOTS, DATES, NOMS_CRYPTE } from '../js/contenu.js';
 import { BARATINS, DESSINABLES, NOUS, CURSEURS } from '../js/contenu2.js';
 import { NOMBRES, THEMES, CATEGORIES } from '../js/contenu3.js';
+import { CELEBRITES } from '../js/celebrites.js';
 import { BLAGUES } from '../js/blagues.js';
 
 const ICI = new URL('./traductions/', import.meta.url), L = ['en', 'es', 'it', 'de', 'pt'], PIECES = { en: 'RQKBN', es: 'TDRAC', it: 'TDRAC', de: 'TDKLS', pt: 'TDRBC' };
@@ -24,7 +25,8 @@ if (paires.length !== PAIRES.length) erreurs.push('paires : mauvais nombre de li
 PAIRES.forEach((p, i) => p.forEach((m, k) => { const l = paires[i].map(x => x[k]); if (!T.has(m)) poser('paires', m, l); }));
 suivre('mots', MOTS); suivre('dates', DATES.map(d => d.t)); suivre('blagues', BLAGUES.flat()); suivre('baratins', BARATINS.flat()); suivre('nous', NOUS); suivre('curseurs', CURSEURS.flat());
 suivre('nombres', NOMBRES.map(n => n.q)); suivre('themes', THEMES); suivre('categories', CATEGORIES);
-const absents = [...PAIRES.flat(), ...DESSINABLES, ...NOMBRES.map(n => n.u)].filter(m => !T.has(m)); if (absents.length) erreurs.push('sans traduction : ' + absents.join('|'));
+for (const [fr, ...l] of lire('celebrites')) poser('celebrites', fr, l);
+const absents = [...PAIRES.flat(), ...DESSINABLES, ...NOMBRES.map(n => n.u), ...CELEBRITES.flatMap(c => [c[0], c[2]])].filter(m => !T.has(m)); if (absents.length) erreurs.push('sans traduction : ' + absents.join('|'));
 // La Crypte : chaque langue a ses propres mots, sans accent, avec leur définition.
 const crypte = lire('crypte'); if (crypte.length !== NOMS_CRYPTE.length) erreurs.push('crypte : mauvais nombre de lignes');
 for (const l of crypte) l.forEach((x, i) => i < 5 && !/^[A-Z]{8,12}=./.test(x) && erreurs.push(`crypte : ${x}`));

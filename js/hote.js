@@ -5,6 +5,7 @@ import { LANGUES } from './langue.js';
 import { tirer } from './memoire.js';
 import { AMBIANCES } from './musique.js';
 import { JEUX, minimum } from './jeux/index.js';
+import { trier } from './noms.js';
 
 export const MAX = 12;
 const ABSENT = 40000;
@@ -27,9 +28,10 @@ export function creerHote(salon, maintenant, publier) {
 
   function vue(i) {
     const v = {
-      code: S.code, phase: S.phase, jeu: S.jeu, reglages: S.reglages, moi: i, hote: i === 0, musique: S.musique || 'aucune', bruits: S.bruits !== false, langue: S.langue || 'fr', tele: S.ecrans.some(id => maintenant() - (vues[id] ?? 0) < ABSENT),
+      code: S.code, phase: S.phase, jeu: S.jeu, reglages: S.reglages, moi: i, hote: i === 0, musique: S.musique || 'aucune', bruits: S.bruits !== false, langue: S.langue || 'fr', noms: S.noms || {}, tele: S.ecrans.some(id => maintenant() - (vues[id] ?? 0) < ABSENT),
       joueurs: S.joueurs.map(p => ({ nom: p.nom, c: p.couleur, score: p.score, la: actif(p) })),
     };
+    if (i > 0) v.cle = S.cle; // pour prendre le relais si l'hôte disparaît (jamais pour la télé)
     if (S.phase !== 'salon') {
       v.places = S.places;
       v.p = i < 0 ? -1 : S.places.indexOf(i);
@@ -84,6 +86,7 @@ export function creerHote(salon, maintenant, publier) {
     if (!hote) return;
     if (m.t === 'choisir' && S.phase !== 'jeu' && JEUX[m.jeu]) { S.jeu = m.jeu; S.reglages = defauts(m.jeu); S.phase = 'salon'; }
     else if (m.t === 'langue' && LANGUES[m.v]) S.langue = m.v;
+    else if (m.t === 'noms') S.noms = trier(m.noms);
     else if (m.t === 'bruits') S.bruits = !!m.v;
     else if (m.t === 'musique' && AMBIANCES.some(a => a[0] === m.v)) S.musique = m.v;
     else if (m.t === 'regler' && S.phase === 'salon' && J().reglages?.[m.k]?.choix.some(c => c[0] === m.v)) S.reglages[m.k] = m.v;
@@ -129,6 +132,7 @@ export function creerHote(salon, maintenant, publier) {
     for (const j of S.joueurs) { const la = actif(j); if (la !== !!j.la) { j.la = la; change = true; } }
     if (change || maintenant() - dernier > 15000) { dernier = maintenant(); diffuser(); }
   }
-  S.joueurs.forEach(j => { vues[j.id] = maintenant(); });
+  S.joueurs.forEach(j => { if (j.id === S.parti) j.la = false; else vues[j.id] = maintenant(); });
+  delete S.parti;
   return { recevoir, battre, diffuser, salon: S };
 }

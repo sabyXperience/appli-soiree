@@ -1,4 +1,8 @@
 // Joue des centaines de parties complètes sans écran. Lancer : npm test
+import { CELEBRITES } from '../js/celebrites.js';
+import { bonNom } from '../js/jeux/qui.js';
+import { role, possibles, force } from '../js/jeux/president.js';
+import { nomJeu, LONG } from '../js/noms.js';
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import { creerHote, creerSalon } from '../js/hote.js';
@@ -11,6 +15,8 @@ import { NOMBRES, THEMES, CATEGORIES } from '../js/contenu3.js';
 import { LANGUES, ajouterLangue, choisirLangue, chargerTout, manques, toutes } from '../js/langue.js';
 import { BLAGUES } from '../js/blagues.js';
 import { tirer, empreinte } from '../js/memoire.js';
+import { sauvegarde, delaiRelais, reprendre } from '../js/relais.js';
+import { ACCROCHES } from '../js/presentation.js';
 import { sonsDe } from '../js/sons.js';
 import { COULEURS, CREATURES } from '../js/couleurs.js';
 import * as R from '../js/echecs.js';
@@ -58,6 +64,10 @@ function verifierTele(T) {
   assert.ok(!/undefined|NaN|\[object|\{\d\}/.test(r.c + r.haut), r.c); enClair(r.c + '|' + r.haut);
   if (v.jeu === 'blague') { assert.ok(!('blague' in g)); if (e.blague && g.phase !== 'verdict') assert.ok(!texteDe(g).includes(e.blague[0])); }
   const texte = JSON.stringify(g);
+  if (v.jeu === 'qui' && g.phase === 'ecrire') assert.ok(!('noms' in g) && !('ecrit' in g) && !/Zzz/.test(texte));
+  else if (v.jeu === 'qui' && g.phase !== 'verdict') { assert.ok(!('indice' in g)); e.noms.forEach((c, i) => assert.equal(texte.includes(JSON.stringify(c)), e.sortis.includes(i), 'aucun nom caché sur la télé')); }
+  if (v.jeu === 'president') assert.ok(!('main' in g) && !('ok' in g) && !('don' in g) && !texte.includes('retour'));
+  if (v.jeu === 'mine' && g.phase !== 'verdict') { assert.ok(!('carte' in g) && !('refus' in g)); if (g.phase === 'indice') assert.ok(!('indice' in g)); }
   if (v.jeu === 'intrus' && g.phase !== 'verdict') { assert.ok(!g.mot && !g.mots && g.intrus === undefined); assert.ok(!e.mots.some(m => texte.includes(m)), texte); }
   if (v.jeu === 'manches' && g.phase === 'jeu') assert.equal(g.mot, undefined);
   if (v.jeu === 'avant' && g.phase === 'placer') assert.equal(g.a, undefined);
@@ -564,6 +574,164 @@ test('Pince-sans-rire, 2 à 12 joueurs', () => {
   }
   assert.ok(BLAGUES.every(b => b.length === 2 && b[0] && b[1]));
 });
+test('Terrain miné, 4 à 12 joueurs', () => {
+  let mines = 0, pleines = 0;
+  for (let n = 4; n <= 12; n++) for (let fois = 0; fois < 3; fois++) {
+    const T = table('mine', n, { grilles: 2, temps: 60 }), guides = [];
+    T.joue(1, { a: 'suite' }); assert.equal(T.vue(0).g.phase, 'equipes'); T.joue(0, { a: 'melanger' }); T.joue(0, { a: 'suite' });
+    for (let k = 0; T.vue(0).phase === 'jeu'; k++) {
+      assert.ok(k < 400); toutDessiner(T, n); if (k % 5 === 1) T.recharger();
+      const e = T.h.salon.etat, v = T.vue(0).g, t = v.t, guide = v.guides[v.tour], eq = v.eq[v.tour].filter(p => p !== guide);
+      if (v.phase === 'verdict') { guides.push(v.guides.join()); assert.equal(e.carte.filter(c => c === 3).length, 1); if (e.msg.t.k.startsWith('Boum')) mines++; else pleines++; T.joue(0, { a: 'suite' }); continue; }
+      for (let i = 0; i < n; i++) assert.equal(!!T.vue(i).g.carte, v.guides.includes(i), 'seuls les guides voient le plan');
+      if (v.phase === 'indice') {
+        T.joue(eq[0], { a: 'indice', texte: 'Zyx', m: t }); assert.equal(e.indice ?? null, null);
+        const libre = e.mots.findIndex((_, i) => !e.ouverts[i]);
+        T.joue(guide, { a: 'indice', texte: e.mots[libre], m: t }); assert.equal(T.vue(guide).g.refus, true); dessiner(T.vue(guide));
+        T.joue(guide, { a: 'indice', texte: 'deux mots', m: t }); assert.equal(T.vue(guide).g.refus, true);
+        if (k % 11 === 5) { T.passe(61000); assert.equal(T.vue(0).g.tour, 1 - v.tour); continue; }
+        T.joue(guide, { a: 'indice', texte: 'Zyx', m: t }); assert.equal(T.vue(guide).g.indice.mot, 'Zyx'); assert.ok(!T.vue(eq[0]).g.indice); dessiner(T.vue(guide));
+        T.joue(guide, { a: 'nombre', nb: 9, m: t }); assert.equal(T.vue(0).g.phase, 'indice');
+        T.joue(guide, { a: 'nombre', nb: 1, m: t }); assert.equal(T.vue(eq[0]).g.indice.nb, 1); continue;
+      }
+      const bons = e.mots.map((_, i) => i).filter(i => !e.ouverts[i] && (Math.random() < .75 ? e.carte[i] === v.tour : true)), i = bons[Math.floor(Math.random() * bons.length)] ?? e.ouverts.indexOf(false);
+      T.joue(guide, { a: 'viser', i, m: t }); assert.deepEqual(T.vue(0).g.choix, {}, 'le guide ne montre rien');
+      T.joue(eq[0], { a: 'creuser', i, m: t }); assert.equal(T.vue(0).g.ouverts[i], null, 'il faut d\'abord viser');
+      for (let q = 0; q < v.faut; q++) { if (q) { T.joue(eq[0], { a: 'creuser', i, m: t }); assert.equal(T.vue(0).g.ouverts[i], null, 'pas encore d\'accord'); } T.joue(eq[q], { a: 'viser', i, m: t }); }
+      dessiner(T.vue(eq[0])); T.joue(eq[0], { a: 'creuser', i, m: t }); T.joue(eq[0], { a: 'creuser', i, m: t });
+      const w = T.vue(0).g; assert.equal(w.ouverts[i], e.carte[i]);
+      if (w.phase === 'creuser' && k % 3 === 0) { T.joue(eq[0], { a: 'stop', m: t }); assert.equal(T.vue(0).g.tour, 1 - v.tour); }
+    }
+    assert.equal(guides.length, 2); assert.notEqual(guides[0], guides[1], 'le guide change à chaque grille');
+    const [a, b] = T.vue(0).fin.texte.v; assert.equal(Number(a) + Number(b), 2);
+  }
+  assert.ok(mines && pleines);
+});
+test('Qui suis-je ?, 2 à 12 joueurs', () => {
+  const c = n => CELEBRITES.find(x => x[0] === n);
+  for (const [t, n, ok] of [['Zidane', 'Zinédine Zidane', 1], ['zinedine zidanne', 'Zinédine Zidane', 1], ['Zinédine', 'Zinédine Zidane', 0], ['de gaulle', 'Charles de Gaulle', 1], ['La Joconde', 'Mona Lisa', 1], ['king', 'King Kong', 0], ['Lionel Messi', 'Cristiano Ronaldo', 0], ['le petit chaperon rouge', 'Le Petit Chaperon rouge', 1], ['rouge', 'Le Petit Chaperon rouge', 0], ['XIV', 'Louis XIV', 0]]) if (c(n)) assert.equal(bonNom(t, c(n)), !!ok, t);
+  if (LANGUE === 'fr') assert.ok(bonNom('Snow White', c('Blanche-Neige')) && bonNom('Christopher Columbus', c('Christophe Colomb')));
+  assert.equal(new Set(CELEBRITES.map(x => x[0])).size, CELEBRITES.length);
+  for (let n = 2; n <= 12; n++) for (const liste of [0, 1, 2]) {
+    const T = table('qui', n, { liste, manches: 2, temps: 60 }); let k = 0;
+    for (; T.vue(0).phase === 'jeu'; k++) {
+      assert.ok(k < 900); toutDessiner(T, n); if (k % 7 === 2) T.recharger();
+      const e = T.h.salon.etat, g = T.vue(0).g, p = g.tour, m = g.t;
+      if (g.phase === 'verdict') { assert.ok(g.noms.every(Boolean)); T.joue(0, { a: 'suite' }); continue; }
+      for (let i = 0; i < n; i++) if (!e.sortis.includes(i)) { const s = JSON.stringify(T.vue(i).g); assert.equal(T.vue(i).g.noms[i], null); assert.ok(!s.includes(JSON.stringify(e.noms[i])), 'on ne voit pas son propre nom'); assert.equal(T.vue(i).g.noms.filter(Boolean).length, n - 1); }
+      T.joue((p + 1) % n, { a: 'nom', texte: e.noms[p][0], m }); assert.equal(T.vue(0).g.t, m, 'chacun son tour');
+      const r = Math.random();
+      if (r < .2) { T.joue(p, { a: 'oui', m }); assert.equal(T.vue(0).g.tour, p); }
+      else if (r < .4) { T.joue(p, { a: 'non', m }); T.joue(p, { a: 'non', m }); }
+      else if (r < .55) { const av = e.indices[p]; T.joue(p, { a: 'indice', m }); assert.equal(e.indices[p], Math.min(2, av + 1)); assert.ok(T.vue(p).g.indice.domaine); dessiner(T.vue(p)); }
+      else if (r < .65) T.passe(61000);
+      else if (r < .7) T.joue(p, { a: 'chat', m });
+      else if (r < .8) { T.joue(p, { a: 'nom', texte: 'xyzxyz', m }); assert.ok(!e.sortis.includes(p)); }
+      else { const pts = T.vue(0).g.pts[p]; T.joue(p, { a: 'nom', texte: e.noms[p][0], m }); assert.ok(T.h.salon.etat.pts[p] > pts); }
+    }
+  }
+});
+test('Qui suis-je ? avec des noms écrits par les joueurs', () => {
+  for (const [t, ok] of [['tonton michel', 1], ['Michel', 1], ['michell', 1], ['Tonton', 1], ['de', 0], ['Paul', 0]]) assert.equal(bonNom(t, ['Tonton Michel de Lyon', 'X', '']), !!ok, t);
+  for (let n = 2; n <= 12; n++) for (const maniere of [0, 1, 2]) {
+    const T = table('qui', n, { liste: 3, manches: 2, temps: 60 }), cibles = [];
+    for (let k = 0; T.vue(0).phase === 'jeu'; k++) {
+      assert.ok(k < 500); toutDessiner(T, n); if (k % 4 === 1) T.recharger();
+      const e = T.h.salon.etat, g = T.vue(0).g, p = g.tour, m = g.t;
+      if (g.phase === 'verdict') { T.joue(0, { a: 'suite' }); continue; }
+      if (g.phase === 'ecrire') {
+        const pour = Array.from({ length: n }, (_, i) => T.vue(i).g.pour); cibles.push(pour.join());
+        assert.equal(new Set(pour).size, n); assert.ok(pour.every((q, i) => q !== i), 'jamais pour soi');
+        T.joue(0, { a: 'ecrire', texte: '  ?! ', m }); assert.equal(T.vue(0).g.ecrit, null);
+        T.joue(0, { a: 'ecrire', texte: 'Zzz brouillon', m }); T.joue(0, { a: 'ecrire', texte: ' Zzz  <i>tante</i> ', m }); assert.equal(T.vue(0).g.ecrit[0], 'Zzz <i>tante</i>'); dessiner(T.vue(0));
+        assert.ok(!JSON.stringify(T.vue(pour[0]).g).includes('Zzz'), 'secret pour la personne visée'); verifierTele(T);
+        if (maniere === 1) T.passe(121000); else if (maniere === 2 && n > 2) T.joue(0, { a: 'passer' });
+        else for (let i = 1; i < n; i++) T.joue(i, i % 3 ? { a: 'ecrire', texte: 'Zzz ' + 'abcdefghijkl'[i], m } : { a: 'hasard', m });
+        const w = T.h.salon.etat; assert.equal(w.phase, 'jeu'); assert.ok(w.noms.every(Boolean)); assert.equal(w.noms[pour[0]][0], 'Zzz <i>tante</i>'); continue;
+      }
+      for (let i = 0; i < n; i++) if (!e.sortis.includes(i)) assert.equal(T.vue(i).g.noms[i], null);
+      const auteur = e.auteurs[p], libre = e.noms[p][1] === 'X';
+      if (k % 3 === 0) { T.joue(p, { a: 'indice', m }); T.joue(p, { a: 'indice', m }); const i = T.vue(p).g.indice; assert.ok(i.init.fr); assert.equal(!!i.lettres, libre); dessiner(T.vue(p)); }
+      T.joue(p, { a: 'valide', m }); if (n > 2) T.joue([...Array(n).keys()].find(i => i !== p && i !== auteur), { a: 'valide', m }); assert.ok(!e.sortis.includes(p), 'seule la personne qui a écrit valide');
+      if (libre && k % 2) { T.joue(auteur, { a: 'valide', m }); T.joue(auteur, { a: 'valide', m }); } else T.joue(p, { a: 'nom', texte: e.noms[p][0], m });
+      assert.ok(T.h.salon.etat.trouves.includes(p));
+    }
+    assert.equal(cibles.length, 2); if (n > 2) assert.notEqual(cibles[0], cibles[1], 'on écrit pour quelqu\'un d\'autre à la manche 2');
+  }
+});
+test('Président, 3 à 8 joueurs', () => {
+  assert.deepEqual([0, 1, 2].map(k => role(k, 3)), [0, 2, 4]); assert.deepEqual([0, 1, 2, 3, 4].map(k => role(k, 5)), [0, 1, 2, 3, 4]);
+  let deux = 0, carres = 0;
+  for (let n = 3; n <= 8; n++) for (let fois = 0; fois < 4; fois++) {
+    const T = table('president', n, { manches: 3, temps: 40 }), rangs = [];
+    for (let k = 0; T.vue(0).phase === 'jeu'; k++) {
+      assert.ok(k < 3000); if (k % 3 === 0) toutDessiner(T, n); if (k % 17 === 2) T.recharger();
+      const e = T.h.salon.etat, g = T.vue(0).g, p = g.tour, m = g.t;
+      if (g.phase === 'verdict') { assert.equal(new Set(g.finis).size, n); rangs.push(g.finis); T.joue(0, { a: 'suite' }); continue; }
+      if (g.phase === 'echange') {
+        const av = rangs.at(-1); assert.equal(e.mains.flat().length, 52); assert.equal(new Set(e.mains.flat()).size, 52);
+        const v = T.vue(av[0]).g; assert.equal(v.don.recoit.length, n > 3 ? 2 : 1); assert.ok(v.don.recoit.every(c => v.main.includes(c))); assert.equal(p, av.at(-1));
+        if (fois % 2) T.passe(16000); else T.joue(0, { a: 'suite' }); assert.equal(T.vue(0).g.phase, 'jeu'); continue;
+      }
+      assert.ok(e.mains[p].length, 'le joueur dont c\'est le tour a des cartes'); assert.ok(!e.passes.includes(p));
+      for (let i = 0; i < n; i++) { const v = T.vue(i).g; assert.deepEqual(v.main, [...e.mains[i]].sort((a, b) => a - b)); assert.ok(!('mains' in v)); assert.equal('ok' in v, i === p); }
+      const ok = possibles(e.mains[p], e.pli), f = ok[Math.floor(Math.random() * Math.min(3, ok.length))];
+      T.joue((p + 1) % n, { a: 'poser', f: 0, nb: 1, m }); assert.equal(T.vue(0).g.t, m, 'chacun son tour');
+      if (e.pli) { const bas = e.mains[p].map(force).find(x => x < e.pli.f); if (bas !== undefined) { T.joue(p, { a: 'poser', f: bas, nb: e.pli.nb, m }); assert.equal(T.vue(0).g.t, m, 'trop faible : refusé'); } }
+      else { T.joue(p, { a: 'passe', m }); assert.equal(T.vue(0).g.t, m, 'on ne passe pas sur un tas vide'); }
+      if (k % 23 === 9) { T.passe(41000); continue; }
+      if (f === undefined || (e.pli && Math.random() < .15)) { T.joue(p, { a: 'passe', m }); continue; }
+      T.joue(p, { a: 'viser', f, m }); assert.equal(T.vue(p).g.sel, f); dessiner(T.vue(p));
+      const max = e.mains[p].filter(c => force(c) === f).length, nb = e.pli ? e.pli.nb : 1 + Math.floor(Math.random() * max), avant = e.mains[p].length;
+      T.joue(p, { a: 'poser', f, nb, m }); T.joue(p, { a: 'poser', f, nb, m });
+      assert.equal(e.mains[p].length, avant - nb);
+      const w = T.vue(0).g; if (w.phase === 'jeu' && f === 12) { deux++; assert.equal(w.pli, null); if (e.mains[p].length) assert.equal(w.tour, p); }
+      if (w.msg?.t.k.startsWith('Les quatre')) { carres++; assert.equal(w.tour, p); }
+    }
+    assert.equal(rangs.length, 3);
+  }
+  assert.ok(deux && carres);
+});
+test('renommer : les noms de l\'hôte vont chez tous, et rien d\'autre ne passe', () => {
+  const T = table('mine', 4);
+  const envoi = (i, noms) => T.h.recevoir(T.h.salon.joueurs[i].id, { t: 'noms', noms });
+  envoi(1, { mine: 'Pirate' }); assert.deepEqual(T.vue(0).noms, {}, 'seul l\'hôte renomme');
+  envoi(0, { mine: '  Les   <b>Taupes</b> ', nez: '', intrus: 12, faux: 'x', echecs: 'E'.repeat(60) });
+  for (let i = 0; i < 4; i++) assert.deepEqual(T.vue(i).noms, { mine: 'Les <b>Taupes</b>', echecs: 'E'.repeat(LONG) });
+  assert.equal(nomJeu('mine', T.vue(1).noms), 'Les &lt;b&gt;Taupes&lt;/b&gt;');
+  T.recharger(); assert.equal(T.vue(2).noms.mine, 'Les <b>Taupes</b>', 'gardé après une coupure');
+  envoi(0, null); assert.deepEqual(T.vue(3).noms, {});
+});
+test('relais : la partie continue chez un autre joueur, dans chaque jeu', () => {
+  for (const jeu of Object.keys(JEUX)) {
+    const n = Math.min(5, JEUX[jeu].max), T = table(jeu, n, jeu === 'echecs' ? { temps: 10 } : {});
+    T.h.salon.cle = 'secret'; T.h.diffuser();
+    assert.equal(T.vues.tele.cle, undefined); assert.equal(T.vue(1).cle, 'secret');
+    assert.ok(delaiRelais(T.vue(1)) < delaiRelais(T.vue(2)), 'chacun son tour');
+    for (let k = 0; k < 6; k++) T.joue(0, { a: k % 2 ? 'suite' : 'passer' });
+    if (T.vue(0).phase !== 'jeu') T.dit(0, { t: 'lancer' });
+    const copie = JSON.parse(JSON.stringify(sauvegarde(T.h.salon, T.t))), avant = Array.from({ length: n }, (_, i) => T.vue(i));
+    assert.ok(!('vus' in copie.salon));
+    T.t += 70000;
+    const nouveau = 2 % n, S = reprendre(copie, 'id' + nouveau, T.t); S.vus = {};
+    T.h = creerHote(S, () => T.t, v => Object.assign(T.vues, JSON.parse(JSON.stringify(v)))); T.h.diffuser();
+    for (let i = 0; i < n; i++) {
+      const a = avant[i], b = T.vue(i);
+      assert.equal(b.hote, i === nouveau); assert.equal(b.p, a.p, jeu); assert.equal(b.phase, a.phase); assert.equal(b.joueurs[b.moi].nom, 'J' + i);
+      if (a.g?.finA) assert.equal(b.g.finA - a.g.finA, 70000, 'le chrono reprend où il en était');
+      assert.deepEqual(b.places.map(k => b.joueurs[k].nom), a.places.map(k => a.joueurs[k].nom));
+      dessiner(b);
+    }
+    assert.equal(T.vue(nouveau).joueurs.find(j => j.nom === 'J0').la, false);
+    T.h.battre(); verifierTele(T);
+    T.dit(0, { t: 'entrer', nom: 'J0' }); assert.equal(T.vue(0).hote, false); assert.equal(T.vue(0).p, avant[0].p);
+    T.dit(nouveau, { t: 'salon' }); assert.equal(T.vue(0).phase, 'salon'); T.dit(0, { t: 'lancer' }); assert.equal(T.vue(0).phase, 'salon');
+    assert.equal(reprendre(copie, 'inconnu', T.t), null); assert.equal(reprendre(copie, 'id0', T.t), null);
+  }
+  const gros = creerSalon('TEST', 'gribouille'); gros.phase = 'jeu'; gros.etat = { traits: ['x'.repeat(40000)] };
+  assert.equal(sauvegarde(gros, 1).salon.phase, 'salon');
+});
+test('phrases : chaque jeu a la sienne', () => assert.deepEqual(Object.keys(ACCROCHES).sort(), Object.keys(JEUX).sort()));
 test('langues : chacun peut répondre dans la sienne', { skip: LANGUE !== 'fr' }, () => {
   assert.deepEqual(Object.keys(LANGUES), ['fr', 'en', 'es', 'it', 'de', 'pt']);
   const T = table('gribouille', 3), q = T.vue(0).g.qui; T.joue(q, { a: 'mot', k: 0 });
@@ -575,7 +743,7 @@ test('langues : chacun peut répondre dans la sienne', { skip: LANGUE !== 'fr' }
 test('langues : aucun texte oublié', () => {
   if (LANGUE === 'xx') { 
     // Restent en clair : ce que les joueurs tapent, les coups d'échecs et la définition du mot secret, dans la langue de l'hôte.
-    const tape = /^(xyz.*|[Zz]zz|O [a-hRDTFCx]{1,3}|CAT|Soupe|Dessin|Fraises|Cerise|La .arbre|.mot[a-z]{4}|[RDTFC]? ?[a-hRDTFC]?x?[a-h]{1,2}|[RDTFC][a-hx]{1,3})$/, def = NOMS_CRYPTE.join(' ').replace(/['’]/g, ' ');
+    const tape = /^(xyz.*|Zyx|[Zz]zz|Zzz .*|O [a-hRDTFCx]{1,3}|CAT|Soupe|Dessin|Fraises|Cerise|La .arbre|.mot[a-z]{4}|[RDTFC]? ?[a-hRDTFC]?x?[a-h]{1,2}|[RDTFC][a-hx]{1,3})$/, def = NOMS_CRYPTE.join(' ').replace(/['’]/g, ' ');
     assert.deepEqual([...oublis].filter(m => !tape.test(m) && !def.includes(m.replace(/['’]/g, ' '))), []);
   }
   else assert.deepEqual([...manques].filter(m => /\p{L}{2}/u.test(m) && !/^(Mensonge \d+|Pareil|Zut)$/.test(m)), []);

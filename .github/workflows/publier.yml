@@ -21,8 +21,9 @@ jobs:
       - uses: actions/upload-pages-artifact@v5
         with: { path: www }
 
+  # Après l'APK : le site annonce la nouvelle version, elle doit déjà être téléchargeable.
   site:
-    needs: tests
+    needs: [tests, apk]
     runs-on: ubuntu-latest
     permissions: { pages: write, id-token: write }
     environment: { name: github-pages, url: "${{ steps.d.outputs.page_url }}" }

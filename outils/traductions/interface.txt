@@ -83,7 +83,6 @@ Le téléphone de l'hôte ne répond plus. La partie reprendra quand il rouvrira
 Connexion au salon {0}|Connecting to room {0}|Conectando con la sala {0}|Connessione alla stanza {0}|Verbindung mit Raum {0}|A ligar à sala {0}
 Si rien ne se passe, vérifie que l'appli de l'hôte est ouverte.|If nothing happens, check that the host's app is open.|Si no pasa nada, comprueba que la app del anfitrión esté abierta.|Se non succede nulla, controlla che l'app di chi ospita sia aperta.|Falls nichts passiert: Ist die App beim Host geöffnet?|Se nada acontecer, vê se a app do anfitrião está aberta.
 Annuler|Cancel|Anular|Annulla|Zurücknehmen|Anular
-L'hôte ne répond plus. La partie reprendra quand il rouvrira l'appli.|The host isn't responding. The game will resume when they reopen the app.|El anfitrión no responde. La partida seguirá cuando vuelva a abrir la app.|Chi ospita non risponde. La partita riprenderà quando riaprirà l'app.|Der Host antwortet nicht. Es geht weiter, sobald die App dort wieder offen ist.|O anfitrião não responde. A partida continua quando voltar a abrir a app.
 Action non envoyée. Réessaie.|Not sent. Try again.|No se ha enviado. Inténtalo de nuevo.|Non inviato. Riprova.|Nicht gesendet. Versuch es noch einmal.|Não foi enviado. Tenta de novo.
 Rejoins la partie avec le code {0}|Join the game with the code {0}|Únete a la partida con el código {0}|Entra nella partita con il codice {0}|Komm ins Spiel mit dem Code {0}|Entra na partida com o código {0}
 Échappatoire, la soirée|Échappatoire, party games|Échappatoire, la fiesta|Échappatoire, la serata|Échappatoire, die Partyspiele|Échappatoire, a festa
@@ -505,3 +504,158 @@ toi|you|tú|tu|du|tu
 facile|easy|fácil|facile|leicht|fácil
 moyen|medium|medio|medio|mittel|médio
 fort|strong|fuerte|forte|stark|forte
+{0} ne répond plus. Tu deviens l'hôte, la partie continue.|{0} isn't responding. You're the host now, the game goes on.|{0} no responde. Ahora eres el anfitrión y la partida sigue.|{0} non risponde più. Ora ospiti tu, la partita continua.|{0} antwortet nicht mehr. Du bist jetzt Host, das Spiel geht weiter.|{0} não responde. Agora és o anfitrião e o jogo continua.
+Un autre joueur a pris le relais. Tu gardes ta place et tes points.|Another player took over. You keep your place and your points.|Otro jugador ha tomado el relevo. Conservas tu sitio y tus puntos.|Un altro giocatore ha preso il tuo posto di host. Mantieni posto e punti.|Ein anderer Spieler hat übernommen. Du behältst deinen Platz und deine Punkte.|Outro jogador assumiu o comando. Ficas com o teu lugar e os teus pontos.
+Le téléphone de l'hôte ne répond plus. Un autre joueur va prendre le relais.|The host's phone isn't responding. Another player is about to take over.|El móvil del anfitrión no responde. Otro jugador va a tomar el relevo.|Il telefono dell'host non risponde più. Un altro giocatore sta per subentrare.|Das Handy des Hosts antwortet nicht mehr. Ein anderer Spieler übernimmt gleich.|O telemóvel do anfitrião não responde. Outro jogador vai assumir o comando.
+L'hôte ne répond plus. Un autre joueur va prendre le relais.|The host isn't responding. Another player is about to take over.|El anfitrión no responde. Otro jugador va a tomar el relevo.|L'host non risponde più. Un altro giocatore sta per subentrare.|Der Host antwortet nicht mehr. Ein anderer Spieler übernimmt gleich.|O anfitrião não responde. Outro jogador vai assumir o comando.
+La version {0} est disponible.|Version {0} is available.|La versión {0} está disponible.|È disponibile la versione {0}.|Version {0} ist verfügbar.|A versão {0} está disponível.
+Télécharger, puis ouvrir le fichier|Download it, then open the file|Descárgala y abre el archivo|Scaricala, poi apri il file|Herunterladen, dann die Datei öffnen|Descarrega e abre o ficheiro
+Un mot différent à démasquer|Unmask the odd word out|Descubre la palabra distinta|Smaschera la parola diversa|Das abweichende Wort entlarven|Desmascarar a palavra diferente
+Décrire, dire un mot, puis mimer|Describe, say one word, then mime|Describir, decir una palabra y hacer mímica|Descrivere, dire una parola, poi mimare|Beschreiben, ein Wort sagen, dann vorspielen|Descrever, dizer uma palavra e fazer mímica
+Remettre l'histoire dans l'ordre|Put history in order|Poner la historia en orden|Rimettere la storia in ordine|Geschichte in die richtige Reihenfolge bringen|Pôr a história por ordem
+Un escape game à plusieurs|An escape game to play together|Un escape game en grupo|Un'escape room di gruppo|Ein Escape Game für die Gruppe|Um escape game em grupo
+Inventer un mensonge crédible|Make up a believable lie|Inventar una mentira creíble|Inventare una bugia credibile|Eine glaubhafte Lüge erfinden|Inventar uma mentira credível
+Dessiner et faire deviner|Draw and let others guess|Dibujar y que adivinen|Disegnare e far indovinare|Zeichnen und raten lassen|Desenhar e fazer adivinhar
+Voter pour quelqu'un du groupe|Vote for someone in the group|Votar a alguien del grupo|Votare qualcuno del gruppo|Für jemanden aus der Runde stimmen|Votar em alguém do grupo
+Situer un mot entre deux extrêmes|Place a word between two extremes|Situar una palabra entre dos extremos|Collocare una parola tra due estremi|Ein Wort zwischen zwei Extremen einordnen|Situar uma palavra entre dois extremos
+Deviner le bon nombre|Guess the right number|Adivinar el número correcto|Indovinare il numero giusto|Die richtige Zahl schätzen|Adivinhar o número certo
+Écrire le même mot que les autres|Write the same word as the others|Escribir la misma palabra que los demás|Scrivere la stessa parola degli altri|Das gleiche Wort wie die anderen schreiben|Escrever a mesma palavra que os outros
+Être le plus rapide|Be the fastest|Ser el más rápido|Essere il più veloce|Am schnellsten sein|Ser o mais rápido
+Un petit bac contre la montre|One word per category, against the clock|Un «tutti frutti» contrarreloj|Nomi, cose, città contro il tempo|Stadt, Land, Fluss gegen die Uhr|Um jogo do stop contra o relógio
+Le premier qui rit a perdu|First to laugh loses|El primero que se ría pierde|Il primo che ride perde|Wer zuerst lacht, verliert|O primeiro a rir perde
+Contre un ami ou contre l'ordi|Against a friend or the computer|Contra un amigo o el ordenador|Contro un amico o il computer|Gegen Freunde oder den Computer|Contra um amigo ou o computador
+Terrain miné|Minefield|Campo minado|Campo minato|Minenfeld|Campo minado
+Mots en équipes|Team word game|Palabras en equipo|Parole a squadre|Wörter im Team|Palavras em equipa
+Un mot et un nombre pour guider ton équipe, sans la mener sur la mine.|One word and one number to guide your team, without leading it onto the mine.|Una palabra y un número para guiar a tu equipo sin llevarlo a la mina.|Una parola e un numero per guidare la squadra, senza portarla sulla mina.|Ein Wort und eine Zahl führen dein Team, aber nicht auf die Mine.|Uma palavra e um número para guiar a tua equipa, sem a levar à mina.
+Deux équipes, une grille de mots. Dans chaque équipe, seul le guide voit où sont ses mots et où est la mine.|Two teams, one grid of words. In each team, only the guide sees where their words are and where the mine is.|Dos equipos, una cuadrícula de palabras. En cada equipo, solo el guía ve dónde están sus palabras y dónde está la mina.|Due squadre, una griglia di parole. In ogni squadra solo la guida vede dove sono le sue parole e dov'è la mina.|Zwei Teams, ein Feld voller Wörter. In jedem Team sieht nur der Guide, wo die eigenen Wörter sind und wo die Mine liegt.|Duas equipas, uma grelha de palavras. Em cada equipa, só o guia vê onde estão as suas palavras e onde está a mina.
+Le guide donne un seul mot et un nombre : « Mer, 2 » veut dire que deux mots de la grille ont un lien avec la mer.|The guide gives a single word and a number: “Sea, 2” means two words in the grid are linked to the sea.|El guía da una sola palabra y un número: «Mar, 2» significa que dos palabras de la cuadrícula tienen relación con el mar.|La guida dà una sola parola e un numero: «Mare, 2» vuol dire che due parole della griglia hanno a che fare con il mare.|Der Guide nennt ein einziges Wort und eine Zahl: „Meer, 2“ heißt, dass zwei Wörter im Feld mit dem Meer zu tun haben.|O guia dá uma só palavra e um número: «Mar, 2» quer dizer que duas palavras da grelha têm ligação com o mar.
+Son équipe creuse. Un mot vide ou adverse arrête le tour, la mine fait perdre. La première équipe qui trouve tous ses mots gagne 3 points par personne.|The team digs. An empty or enemy word ends the turn, the mine loses the grid. The first team to find all its words wins 3 points each.|Su equipo excava. Una palabra vacía o rival termina el turno, la mina hace perder. El primer equipo que encuentra todas sus palabras gana 3 puntos por persona.|La squadra scava. Una parola vuota o avversaria chiude il turno, la mina fa perdere. La prima squadra che trova tutte le sue parole vince 3 punti a testa.|Das Team gräbt. Ein leeres oder gegnerisches Wort beendet den Zug, die Mine kostet den Sieg. Wer zuerst alle eigenen Wörter findet, bekommt 3 Punkte pro Person.|A equipa escava. Uma palavra vazia ou adversária acaba a vez, a mina faz perder. A primeira equipa a encontrar todas as suas palavras ganha 3 pontos por pessoa.
+Grilles|Grids|Cuadrículas|Griglie|Felder|Grelhas
+Trouver tous les mots de ton équipe grâce aux indices du guide, sans toucher la mine.|Find all your team's words using the guide's clues, without hitting the mine.|Encontrar todas las palabras de tu equipo con las pistas del guía, sin tocar la mina.|Trovare tutte le parole della tua squadra con gli indizi della guida, senza toccare la mina.|Mit den Hinweisen des Guides alle Wörter deines Teams finden, ohne die Mine zu treffen.|Encontrar todas as palavras da tua equipa com as pistas do guia, sem tocar na mina.
+Guider son équipe sans toucher la mine|Guide your team around the mine|Guiar al equipo sin tocar la mina|Guidare la squadra lontano dalla mina|Das Team an der Mine vorbeiführen|Guiar a equipa sem tocar na mina
+Boum ! L'équipe {0} a touché la mine.|Boom! Team {0} hit the mine.|¡Bum! El equipo {0} ha tocado la mina.|Bum! La squadra {0} ha toccato la mina.|Bumm! Team {0} hat die Mine getroffen.|Bum! A equipa {0} tocou na mina.
+L'équipe {0} a trouvé tous ses mots !|Team {0} found all its words!|¡El equipo {0} ha encontrado todas sus palabras!|La squadra {0} ha trovato tutte le sue parole!|Team {0} hat alle Wörter gefunden!|A equipa {0} encontrou todas as suas palavras!
+« {0} » : bien joué !|“{0}”: well done!|«{0}»: ¡bien hecho!|«{0}»: ben fatto!|„{0}“: gut gemacht!|«{0}»: boa jogada!
+« {0} » : il n'y a rien ici.|“{0}”: nothing here.|«{0}»: aquí no hay nada.|«{0}»: qui non c'è niente.|„{0}“: Hier ist nichts.|«{0}»: aqui não há nada.
+« {0} » était à l'autre équipe.|“{0}” belonged to the other team.|«{0}» era del otro equipo.|«{0}» era dell'altra squadra.|„{0}“ gehörte dem anderen Team.|«{0}» era da outra equipa.
+Temps écoulé pour l'équipe {0}.|Time's up for team {0}.|Se acabó el tiempo para el equipo {0}.|Tempo scaduto per la squadra {0}.|Die Zeit für Team {0} ist um.|Acabou o tempo da equipa {0}.
+{0} cherche un indice pour l'équipe {1}|{0} is looking for a clue for team {1}|{0} busca una pista para el equipo {1}|{0} cerca un indizio per la squadra {1}|{0} sucht einen Hinweis für Team {1}|{0} procura uma pista para a equipa {1}
+{0} pour l'équipe {1}|{0} for team {1}|{0} para el equipo {1}|{0} per la squadra {1}|{0} für Team {1}|{0} para a equipa {1}
+{0} essai|{0} try|{0} intento|{0} tentativo|{0} Versuch|{0} tentativa
+{0} essais|{0} tries|{0} intentos|{0} tentativi|{0} Versuche|{0} tentativas
+Grille {0} sur {1}|Grid {0} of {1}|Cuadrícula {0} de {1}|Griglia {0} su {1}|Feld {0} von {1}|Grelha {0} de {1}
+Tes mots : {0} · Mine : {1}|Your words: {0} · Mine: {1}|Tus palabras: {0} · Mina: {1}|Le tue parole: {0} · Mina: {1}|Deine Wörter: {0} · Mine: {1}|As tuas palavras: {0} · Mina: {1}
+L'équipe {0} gagne la grille|Team {0} wins the grid|El equipo {0} gana la cuadrícula|La squadra {0} vince la griglia|Team {0} gewinnt das Feld|A equipa {0} ganha a grelha
+Ton équipe gagne la grille !|Your team wins the grid!|¡Tu equipo gana la cuadrícula!|La tua squadra vince la griglia!|Dein Team gewinnt das Feld!|A tua equipa ganha a grelha!
+L'autre équipe gagne la grille|The other team wins the grid|El otro equipo gana la cuadrícula|L'altra squadra vince la griglia|Das andere Team gewinnt das Feld|A outra equipa ganha a grelha
+Grille suivante|Next grid|Siguiente cuadrícula|Griglia successiva|Nächstes Feld|Grelha seguinte
+Combien de mots avec « {0} » ?|How many words with “{0}”?|¿Cuántas palabras con «{0}»?|Quante parole con «{0}»?|Wie viele Wörter mit „{0}“?|Quantas palavras com «{0}»?
+Trouve un indice pour ton équipe|Find a clue for your team|Busca una pista para tu equipo|Trova un indizio per la tua squadra|Finde einen Hinweis für dein Team|Encontra uma pista para a tua equipa
+Changer de mot|Change the word|Cambiar de palabra|Cambia parola|Wort ändern|Mudar de palavra
+Un seul mot, et rien qui ressemble à un mot de la grille.|One word only, and nothing close to a word in the grid.|Una sola palabra, y nada que se parezca a una palabra de la cuadrícula.|Una sola parola, e niente che somigli a una parola della griglia.|Nur ein Wort, und nichts, was einem Wort im Feld ähnelt.|Uma só palavra, e nada parecido com uma palavra da grelha.
+{0} te prépare un indice|{0} is preparing a clue for you|{0} te prepara una pista|{0} ti prepara un indizio|{0} bereitet dir einen Hinweis vor|{0} está a preparar-te uma pista
+Au tour de l'équipe {0}|Team {0}'s turn|Turno del equipo {0}|Tocca alla squadra {0}|Team {0} ist dran|É a vez da equipa {0}
+Touche un mot de la grille|Tap a word in the grid|Toca una palabra de la cuadrícula|Tocca una parola della griglia|Tippe auf ein Wort im Feld|Toca numa palavra da grelha
+Creuser « {0} »|Dig “{0}”|Excavar «{0}»|Scava «{0}»|„{0}“ ausgraben|Escavar «{0}»
+Encore {0} pour creuser ici|{0} more to dig here|Falta {0} para excavar aquí|Manca {0} per scavare qui|Noch {0}, um hier zu graben|Falta {0} para escavar aqui
+{0} accord|{0} vote|{0} voto|{0} voto|{0} Stimme|{0} voto
+{0} accords|{0} votes|{0} votos|{0} voti|{0} Stimmen|{0} votos
+On s'arrête là|Let's stop here|Lo dejamos aquí|Ci fermiamo qui|Wir hören hier auf|Ficamos por aqui
+Pas un geste, pas un regard !|Not a gesture, not a glance!|¡Ni un gesto, ni una mirada!|Nessun gesto, nessuno sguardo!|Keine Geste, kein Blick!|Nem um gesto, nem um olhar!
+L'équipe {0} creuse|Team {0} is digging|El equipo {0} excava|La squadra {0} scava|Team {0} gräbt|A equipa {0} escava
+Renommer|Rename|Renombrar|Rinomina|Umbenennen|Mudar nomes
+Renommer les jeux|Rename the games|Renombrar los juegos|Rinomina i giochi|Spiele umbenennen|Mudar o nome dos jogos
+Laisse vide pour garder le nom d'origine.|Leave blank to keep the original name.|Déjalo vacío para conservar el nombre original.|Lascia vuoto per tenere il nome originale.|Leer lassen, um den Originalnamen zu behalten.|Deixa vazio para manter o nome original.
+Tous les joueurs et la télé verront ces noms. Laisse vide pour garder le nom d'origine.|All players and the TV will see these names. Leave blank to keep the original name.|Todos los jugadores y la tele verán estos nombres. Déjalo vacío para conservar el nombre original.|Tutti i giocatori e la TV vedranno questi nomi. Lascia vuoto per tenere il nome originale.|Alle Spieler und der Fernseher sehen diese Namen. Leer lassen, um den Originalnamen zu behalten.|Todos os jogadores e a TV verão estes nomes. Deixa vazio para manter o nome original.
+Enregistrer|Save|Guardar|Salva|Speichern|Guardar
+Remettre les noms d'origine|Restore the original names|Restaurar los nombres originales|Ripristina i nomi originali|Originalnamen wiederherstellen|Repor os nomes originais
+Qui suis-je ?|Who Am I?|¿Quién soy?|Chi sono?|Wer bin ich?|Quem sou eu?
+Célébrités|Celebrities|Famosos|Celebrità|Promis|Celebridades
+Personnages|Characters|Personajes|Personaggi|Figuren|Personagens
+Les deux|Both|Ambos|Entrambi|Beides|Ambos
+Noms|Names|Nombres|Nomi|Namen|Nomes
+Tout le monde sait qui tu es, sauf toi : pose les bonnes questions.|Everyone knows who you are except you: ask the right questions.|Todos saben quién eres menos tú: haz las preguntas adecuadas.|Tutti sanno chi sei tranne te: fai le domande giuste.|Alle wissen, wer du bist, nur du nicht: Stell die richtigen Fragen.|Todos sabem quem és, menos tu: faz as perguntas certas.
+Chacun reçoit une célébrité, ou un nom écrit par un autre joueur si vous le choisissez. Il s'affiche sur le téléphone de tous les autres, jamais sur le sien ni sur la télé.|Everyone gets a celebrity, or a name written by another player if you choose so. It shows on all the other phones, never on your own or on the TV.|Cada uno recibe un famoso, o un nombre escrito por otro jugador si lo elegís. Aparece en el teléfono de los demás, nunca en el suyo ni en la tele.|Ognuno riceve una celebrità, o un nome scritto da un altro giocatore se lo scegliete. Appare sui telefoni di tutti gli altri, mai sul proprio né sulla TV.|Jeder bekommt einen Promi, oder auf Wunsch einen Namen, den ein Mitspieler schreibt. Er erscheint auf allen anderen Handys, nie auf dem eigenen oder auf dem Fernseher.|Cada um recebe uma celebridade, ou um nome escrito por outro jogador, se escolherem assim. Aparece no telemóvel de todos os outros, nunca no próprio nem na TV.
+À ton tour, pose à voix haute une question à laquelle on répond par oui ou par non. Si c'est oui, tu continues. Si c'est non, tu passes la main.|On your turn, ask a yes-or-no question out loud. If it's yes, you go on. If it's no, the next player takes over.|En tu turno, haz en voz alta una pregunta de sí o no. Si es sí, sigues. Si es no, pasa al siguiente.|Al tuo turno, fai ad alta voce una domanda da sì o no. Se è sì, continui. Se è no, tocca al prossimo.|Wenn du dran bist, stell laut eine Ja-Nein-Frage. Bei Ja machst du weiter. Bei Nein ist der Nächste dran.|Na tua vez, faz em voz alta uma pergunta de sim ou não. Se for sim, continuas. Se for não, passa ao seguinte.
+Quand tu penses savoir, écris le nom. Le premier à se trouver gagne 5 points, puis 4, 3, 2 et 1. Chaque indice coûte 1 point.|When you think you know, type the name. The first to find out wins 5 points, then 4, 3, 2 and 1. Each hint costs 1 point.|Cuando creas saberlo, escribe el nombre. El primero en acertar gana 5 puntos, luego 4, 3, 2 y 1. Cada pista cuesta 1 punto.|Quando pensi di saperlo, scrivi il nome. Il primo che si indovina vince 5 punti, poi 4, 3, 2 e 1. Ogni indizio costa 1 punto.|Wenn du glaubst, es zu wissen, schreib den Namen. Wer es zuerst errät, bekommt 5 Punkte, dann 4, 3, 2 und 1. Jeder Tipp kostet 1 Punkt.|Quando achares que sabes, escreve o nome. O primeiro a descobrir ganha 5 pontos, depois 4, 3, 2 e 1. Cada pista custa 1 ponto.
+Découvrir quelle célébrité tu es, en posant des questions aux autres.|Find out which celebrity you are by asking the others questions.|Descubrir qué famoso eres haciendo preguntas a los demás.|Scoprire quale celebrità sei facendo domande agli altri.|Herausfinden, welcher Promi du bist, indem du die anderen fragst.|Descobrir que celebridade és, fazendo perguntas aos outros.
+Une célébrité à retrouver|Guess which celebrity you are|Adivina qué famoso eres|Indovina che celebrità sei|Welcher Promi bist du?|Adivinha que celebridade és
+Histoire|History|Historia|Storia|Geschichte|História
+Science|Science|Ciencia|Scienza|Wissenschaft|Ciência
+Sport|Sport|Deporte|Sport|Sport|Desporto
+Cinéma|Film|Cine|Cinema|Film|Cinema
+Arts|Arts|Artes|Arti|Kunst|Artes
+Personnage imaginaire|Fictional character|Personaje de ficción|Personaggio immaginario|Erfundene Figur|Personagem imaginária
+Bas les masques !|Masks off!|¡Fuera máscaras!|Giù la maschera!|Masken runter!|Fora as máscaras!
+{0} donne sa langue au chat : c'était {1}.|{0} gives up: it was {1}.|{0} se rinde: era {1}.|{0} si arrende: era {1}.|{0} gibt auf: Es war {1}.|{0} desiste: era {1}.
+{0} a trouvé : {1} !|{0} got it: {1}!|{0} ha acertado: ¡{1}!|{0} ha indovinato: {1}!|{0} hat es erraten: {1}!|{0} acertou: {1}!
+{0} n'est pas « {1} ».|{0} is not “{1}”.|{0} no es «{1}».|{0} non è «{1}».|{0} ist nicht „{1}“.|{0} não é «{1}».
+Temps écoulé pour {0}.|Time's up for {0}.|Se acabó el tiempo para {0}.|Tempo scaduto per {0}.|Die Zeit für {0} ist um.|Acabou o tempo de {0}.
+Toi|You|Tú|Tu|Du|Tu
+{0} pose une question|{0} asks a question|{0} hace una pregunta|{0} fa una domanda|{0} stellt eine Frage|{0} faz uma pergunta
+Répondez par oui ou par non.|Answer yes or no.|Responded sí o no.|Rispondete sì o no.|Antwortet mit Ja oder Nein.|Respondam sim ou não.
+{0} pose une question. Réponds par oui ou par non.|{0} asks a question. Answer yes or no.|{0} hace una pregunta. Responde sí o no.|{0} fa una domanda. Rispondi sì o no.|{0} stellt eine Frage. Antworte mit Ja oder Nein.|{0} faz uma pergunta. Responde sim ou não.
+Qui es-tu ?|Who are you?|¿Quién eres?|Chi sei?|Wer bist du?|Quem és tu?
+Pose une question à voix haute. Qu'est-ce qu'on t'a répondu ?|Ask a question out loud. What was the answer?|Haz una pregunta en voz alta. ¿Qué te han respondido?|Fai una domanda ad alta voce. Cosa ti hanno risposto?|Stell laut eine Frage. Wie war die Antwort?|Faz uma pergunta em voz alta. O que te responderam?
+Oui|Yes|Sí|Sì|Ja|Sim
+Domaine : {0}|Field: {0}|Ámbito: {0}|Campo: {0}|Bereich: {0}|Área: {0}
+Initiales : {0}|Initials: {0}|Iniciales: {0}|Iniziali: {0}|Initialen: {0}|Iniciais: {0}
+Un indice (−1 point)|A hint (−1 point)|Una pista (−1 punto)|Un indizio (−1 punto)|Ein Tipp (−1 Punkt)|Uma pista (−1 ponto)
+J'abandonne|I give up|Me rindo|Mi arrendo|Ich gebe auf|Desisto
+Je suis…|I am…|Soy…|Sono…|Ich bin…|Eu sou…
+C'est moi !|That's me!|¡Soy yo!|Sono io!|Das bin ich!|Sou eu!
+Tu sais qui tu es. Garde les secrets des autres !|You know who you are. Keep the others' secrets!|Ya sabes quién eres. ¡Guarda el secreto de los demás!|Sai chi sei. Mantieni i segreti degli altri!|Du weißt, wer du bist. Verrate die anderen nicht!|Já sabes quem és. Guarda os segredos dos outros!
+Ne dis pas son nom !|Don't say the name!|¡No digas su nombre!|Non dire il suo nome!|Verrate den Namen nicht!|Não digas o nome!
+Président|President|Presidente|Presidente|Präsident|Presidente
+Vice-président|Vice-president|Vicepresidente|Vicepresidente|Vizepräsident|Vice-presidente
+Neutre|Neutral|Neutral|Neutro|Neutral|Neutro
+Avant-dernier|Second to last|Penúltimo|Penultimo|Vorletzter|Penúltimo
+Dernier|Last|Último|Ultimo|Letzter|Último
+3 à 8 joueurs|3 to 8 players|3 a 8 jugadores|Da 3 a 8 giocatori|3 bis 8 Spieler|3 a 8 jogadores
+Débarrasse-toi de tes cartes le premier pour devenir président.|Get rid of your cards first to become president.|Deshazte de tus cartas el primero para ser presidente.|Liberati delle carte per primo e diventa presidente.|Werde als Erster deine Karten los und werde Präsident.|Livra-te das cartas em primeiro para seres presidente.
+Pose une carte, ou plusieurs de même valeur. Les suivants posent autant de cartes, de valeur égale ou plus forte, ou passent jusqu'à la fin du tas.|Play one card, or several of the same rank. The next players play as many cards, of equal or higher rank, or pass until the pile is closed.|Juega una carta, o varias del mismo valor. Los siguientes juegan las mismas cartas, de valor igual o mayor, o pasan hasta que se cierre el montón.|Gioca una carta, o più carte dello stesso valore. I successivi giocano altrettante carte, di valore uguale o più alto, o passano fino alla chiusura del mazzetto.|Spiel eine Karte oder mehrere vom gleichen Wert. Die Nächsten legen gleich viele Karten von gleichem oder höherem Wert, oder passen, bis der Stapel geschlossen ist.|Joga uma carta, ou várias do mesmo valor. Os seguintes jogam o mesmo número de cartas, de valor igual ou superior, ou passam até o monte fechar.
+Du plus faible au plus fort : 3, 4, 5… jusqu'au roi, puis l'as et le 2. Un 2 ferme le tas, quatre cartes identiques à la suite aussi. Qui ferme le tas rejoue.|From lowest to highest: 3, 4, 5… up to the king, then the ace and the 2. A 2 closes the pile, and so do four of a kind in a row. Whoever closes the pile plays again.|De menor a mayor: 3, 4, 5… hasta el rey, luego el as y el 2. Un 2 cierra el montón, y cuatro cartas iguales seguidas también. Quien lo cierra vuelve a jugar.|Dal più basso al più alto: 3, 4, 5… fino al re, poi l'asso e il 2. Un 2 chiude il mazzetto, e anche quattro carte uguali di fila. Chi lo chiude rigioca.|Von niedrig nach hoch: 3, 4, 5… bis zum König, dann Ass und 2. Eine 2 schließt den Stapel, vier gleiche hintereinander auch. Wer ihn schließt, spielt noch einmal.|Do mais fraco ao mais forte: 3, 4, 5… até ao rei, depois o ás e o 2. Um 2 fecha o monte, e quatro cartas iguais seguidas também. Quem o fecha volta a jogar.
+Le premier sans carte est président (3 points). À la manche suivante, le dernier lui donne ses deux meilleures cartes contre ses deux plus faibles. À trois joueurs, une seule.|The first one out of cards is president (3 points). In the next round, the last player gives them their two best cards for their two weakest. With three players, just one.|El primero sin cartas es presidente (3 puntos). En la ronda siguiente, el último le da sus dos mejores cartas a cambio de las dos más débiles. Con tres jugadores, solo una.|Il primo senza carte è presidente (3 punti). Nella manche successiva, l'ultimo gli dà le sue due carte migliori in cambio delle due più deboli. In tre giocatori, una sola.|Wer zuerst keine Karten mehr hat, ist Präsident (3 Punkte). In der nächsten Runde gibt ihm der Letzte seine zwei besten Karten gegen die zwei schwächsten. Zu dritt nur eine.|O primeiro sem cartas é presidente (3 pontos). Na ronda seguinte, o último dá-lhe as suas duas melhores cartas em troca das duas mais fracas. Com três jogadores, só uma.
+Te débarrasser de toutes tes cartes avant les autres.|Get rid of all your cards before the others.|Deshacerte de todas tus cartas antes que los demás.|Liberarti di tutte le tue carte prima degli altri.|Alle deine Karten vor den anderen loswerden.|Livrares-te de todas as tuas cartas antes dos outros.
+Le jeu de cartes, chacun sa main|The card game, each with their own hand|El juego de cartas, cada uno con su mano|Il gioco di carte, ognuno la sua mano|Das Kartenspiel, jeder mit eigener Hand|O jogo de cartas, cada um com a sua mão
+{0} n'a plus de carte !|{0} is out of cards!|¡{0} se ha quedado sin cartas!|{0} non ha più carte!|{0} hat keine Karten mehr!|{0} já não tem cartas!
+Un 2 ferme le tas. {0} rejoue.|A 2 closes the pile. {0} plays again.|Un 2 cierra el montón. {0} vuelve a jugar.|Un 2 chiude il mazzetto. {0} rigioca.|Eine 2 schließt den Stapel. {0} spielt noch einmal.|Um 2 fecha o monte. {0} volta a jogar.
+Les quatre cartes sont sorties. {0} rejoue.|All four are out. {0} plays again.|Han salido las cuatro. {0} vuelve a jugar.|Sono uscite tutte e quattro. {0} rigioca.|Alle vier sind raus. {0} spielt noch einmal.|Saíram as quatro. {0} volta a jogar.
+Passe|Pass|Pasa|Passa|Passt|Passa
+Posé par {0}|Played by {0}|Jugado por {0}|Giocato da {0}|Gelegt von {0}|Jogado por {0}
+Tas fermé|Pile closed|Montón cerrado|Mazzetto chiuso|Stapel geschlossen|Monte fechado
+Le tas est vide|The pile is empty|El montón está vacío|Il mazzetto è vuoto|Der Stapel ist leer|O monte está vazio
+Les cartes ont parlé !|The cards have spoken!|¡Las cartas han hablado!|Le carte hanno parlato!|Die Karten haben gesprochen!|As cartas falaram!
+{0} gagne la manche|{0} wins the round|{0} gana la ronda|{0} vince la manche|{0} gewinnt die Runde|{0} ganha a ronda
+Échange de cartes|Card swap|Intercambio de cartas|Scambio di carte|Kartentausch|Troca de cartas
+{0} donne {1} à {2}|{0} gives {1} to {2}|{0} da {1} a {2}|{0} dà {1} a {2}|{0} gibt {2} {1}|{0} dá {1} a {2}
+Les plus fortes contre les plus faibles.|The strongest for the weakest.|Las más fuertes por las más débiles.|Le più forti contro le più deboli.|Die stärksten gegen die schwächsten.|As mais fortes pelas mais fracas.
+Échange avec {0}|Swap with {0}|Intercambio con {0}|Scambio con {0}|Tausch mit {0}|Troca com {0}
+Tu donnes|You give|Das|Dai|Du gibst|Dás
+Tu reçois|You get|Recibes|Ricevi|Du bekommst|Recebes
+Rien ne change pour toi.|Nothing changes for you.|Nada cambia para ti.|Per te non cambia nulla.|Für dich ändert sich nichts.|Nada muda para ti.
+La manche va commencer|The round is about to start|La ronda va a empezar|La manche sta per iniziare|Die Runde beginnt gleich|A ronda vai começar
+À toi : pose {0}|Your turn: play {0}|Te toca: juega {0}|Tocca a te: gioca {0}|Du bist dran: Leg {0}|É a tua vez: joga {0}
+Tu n'as rien d'assez fort|You have nothing high enough|No tienes nada lo bastante alto|Non hai niente di abbastanza alto|Du hast nichts, was hoch genug ist|Não tens nada suficientemente alto
+À toi d'ouvrir le tas|You start the pile|Te toca abrir el montón|Tocca a te aprire il mazzetto|Du eröffnest den Stapel|Cabe-te abrir o monte
+C'est à {0}|It's {0}'s turn|Le toca a {0}|Tocca a {0}|{0} ist dran|É a vez de {0}
+Tu joueras à la prochaine partie|You'll play in the next game|Jugarás en la próxima partida|Giocherai nella prossima partita|Du spielst in der nächsten Partie mit|Jogas na próxima partida
+Tu n'as plus de carte, bravo !|You're out of cards, well done!|¡Te has quedado sin cartas, bravo!|Non hai più carte, bravo!|Du hast keine Karten mehr, bravo!|Já não tens cartas, bravo!
+Poser {0}|Play {0}|Jugar {0}|Gioca {0}|{0} legen|Jogar {0}
+Poser {0} × {1}|Play {0} × {1}|Jugar {0} × {1}|Gioca {0} × {1}|{0} × {1} legen|Jogar {0} × {1}
+Touche une carte|Tap a card|Toca una carta|Tocca una carta|Tippe auf eine Karte|Toca numa carta
+Je passe|I pass|Paso|Passo|Ich passe|Passo
+Tu as passé jusqu'à la fin du tas|You've passed until the pile closes|Has pasado hasta que se cierre el montón|Hai passato fino alla chiusura del mazzetto|Du hast gepasst, bis der Stapel geschlossen ist|Passaste até o monte fechar
+Prépare ton coup|Get your move ready|Prepara tu jugada|Prepara la tua mossa|Überleg dir deinen Zug|Prepara a tua jogada
+Écrits par nous|Written by us|Escritos por nosotros|Scritti da noi|Selbst geschrieben|Escritos por nós
+Choisi par {0}|Chosen by {0}|Elegido por {0}|Scelto da {0}|Ausgesucht von {0}|Escolhido por {0}
+Chacun écrit un nom en secret|Everyone secretly writes a name|Cada uno escribe un nombre en secreto|Ognuno scrive un nome in segreto|Jeder schreibt heimlich einen Namen|Cada um escreve um nome em segredo
+Une star, un proche, un personnage : tout est permis.|A star, someone you know, a character: anything goes.|Una estrella, alguien cercano, un personaje: todo vale.|Una star, una persona cara, un personaggio: vale tutto.|Ein Star, jemand aus eurem Umfeld, eine Figur: Alles ist erlaubt.|Uma estrela, alguém próximo, uma personagem: vale tudo.
+Qui sera {0} ?|Who will {0} be?|¿Quién será {0}?|Chi sarà {0}?|Wer soll {0} sein?|Quem será {0}?
+{0} ne verra pas ce nom.|{0} won't see this name.|{0} no verá este nombre.|{0} non vedrà questo nome.|{0} sieht diesen Namen nicht.|{0} não verá este nome.
+Ton choix|Your choice|Tu elección|La tua scelta|Deine Wahl|A tua escolha
+On attend les autres. Tu peux encore changer.|Waiting for the others. You can still change it.|Esperamos a los demás. Aún puedes cambiarlo.|Aspettiamo gli altri. Puoi ancora cambiare.|Wir warten auf die anderen. Du kannst noch ändern.|Esperamos pelos outros. Ainda podes mudar.
+Un nom|A name|Un nombre|Un nome|Ein Name|Um nome
+Une célébrité au hasard|A random celebrity|Un famoso al azar|Una celebrità a caso|Ein zufälliger Promi|Uma celebridade ao acaso
+Nombre de lettres : {0}|Number of letters: {0}|Número de letras: {0}|Numero di lettere: {0}|Anzahl der Buchstaben: {0}|Número de letras: {0}
+{0} a trouvé|{0} got it|{0} ha acertado|{0} ha indovinato|{0} hat es erraten|{0} acertou
