@@ -25,6 +25,8 @@ const app = document.getElementById('app');
 const url = new URLSearchParams(location.search);
 
 // ?joueur=2 : plusieurs joueurs dans le même navigateur, pour les essais.
+// Un choix gardé avant l'arrivée du jeu à boire ne doit pas le faire entrer dans la soirée sans qu'on l'ait demandé.
+const soireeGardee = () => { const s = mem.lire('soiree'); return s?.sans && !s.v ? { ...s, sans: [...s.sans, 'verres'] } : s; };
 const cleMem = k => `soiree:${url.get('joueur') || ''}:${k}`;
 const mem = {
   lire(k) { try { return JSON.parse(localStorage.getItem(cleMem(k))); } catch { return null; } },
@@ -63,7 +65,7 @@ async function creer(jeu) {
     demarrerHote(creerSalon(code, jeu === 'soiree' ? 'intrus' : jeu), id);
     session.moteur.recevoir(id, { t: 'entrer', nom: E.nom, c: mem.lire('creature') ?? -1 });
     envoyer({ t: 'noms', noms: mesNoms() });
-    envoyer({ ...mem.lire('soiree'), t: 'soiree', on: jeu === 'soiree' });
+    envoyer({ ...soireeGardee(), t: 'soiree', on: jeu === 'soiree' });
   });
 }
 // Une fois en partie, le code du lien a servi : on l'oublie, pour qu'un rechargement reprenne bien cette partie.
@@ -219,7 +221,7 @@ async function devenirHote(code, id, meta) {
   demarrerHote(salon, id);
   session.moteur.recevoir(id, { t: 'entrer', nom: E.nom, c: mem.lire('creature') ?? -1 });
   envoyer({ t: 'noms', noms: mesNoms() });
-  envoyer({ ...mem.lire('soiree'), t: 'soiree', on: false });
+  envoyer({ ...soireeGardee(), t: 'soiree', on: false });
   return true;
 }
 // Cet écran devient la télé : il ouvre un salon, ou rejoint celui dont on a tapé le code.
@@ -290,7 +292,7 @@ function recevoirVue(v) {
   const son = sonsDe(E.vue, v, hautParleur(v), !v.tele);
   const av = E.vue;
   E.vue = v; E.ecran = 'salon'; session.attente = false;
-  if (v.hote && v.soiree) mem.ecrire('soiree', { sans: v.soiree.sans, nb: v.soiree.nb, court: v.soiree.court }); // gardé pour la prochaine fois
+  if (v.hote && v.soiree) mem.ecrire('soiree', { sans: v.soiree.sans, nb: v.soiree.nb, court: v.soiree.court, v: 2 }); // gardé pour la prochaine fois
   const J = JEUX[v.jeu];
   const cle = v.phase === 'jeu' ? `${v.manche}-${J.cle(v.g)}` : `${v.phase}${v.soiree?.en ? `-${v.soiree.k}-${v.jeu}-${v.soiree.fini}` : v.phase === 'salon' && !v.hote ? `-${v.soiree ? 'soiree' : v.jeu}` : ''}`;
   let attente = 0;

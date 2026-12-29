@@ -480,7 +480,7 @@ html{font-synthesis:none}h1,h2,h3{letter-spacing:0}.btn,.mini,.carte b,.onglets 
 
 /* Quiz Éclair */
 .q-choix{display:grid;gap:.7rem}.q-choix>*{--q:#ff7f66;display:flex;align-items:center;gap:.8rem;padding:.75rem 1rem;border-radius:1.1rem;background:var(--q);color:var(--encre);text-align:left;font-weight:700}
-.q-choix .q-1{--q:#ffc93c}.q-choix .q-2{--q:#3fd6c4}.q-choix .q-3{--q:#8fb8ff}.q-choix .choix{--f:var(--q);font-size:1.12rem;min-height:3.9rem}.q-choix>*>i{flex:none;display:grid;place-items:center;width:2rem;height:2rem;border-radius:.65rem;background:var(--encre);color:var(--q);font:600 1.15rem/1 var(--titre)}.q-choix b{overflow-wrap:anywhere;min-width:0;flex:1}.q-choix span{display:flex;flex-wrap:wrap;gap:.2rem}
+.q-choix .q-1{--q:#ffc93c}.q-choix .q-2{--q:#3fd6c4}.q-choix .q-3{--q:#8fb8ff}.q-choix .choix{--f:var(--q);font-size:1.12rem;min-height:3.9rem}.q-choix>*>i{flex:none;display:grid;place-items:center;width:2rem;height:2rem;border-radius:.65rem;background:var(--encre);color:var(--q);font:600 1.15rem/1 var(--titre)}.q-choix b{overflow-wrap:break-word;min-width:min-content;flex:1 1 55%}.q-choix span{display:flex;flex-wrap:wrap;justify-content:flex-end;gap:.15rem}.q-choix span:empty{display:none}.q-choix span .jeton{width:1.9rem;height:1.9rem}
 .q-choix .pale{opacity:.42}.q-choix .pris{outline:.25rem solid #fff;outline-offset:-.25rem}.q-choix .choix.pris{background:var(--q);opacity:1}.q-choix .juste{outline:.28rem solid #fff;outline-offset:-.28rem}
 .tele .q-choix{grid-template-columns:1fr 1fr;width:100%}.tele .q-choix>*{font-size:1.35rem}
 /* Les Ombres */
@@ -500,6 +500,16 @@ html{font-synthesis:none}h1,h2,h3{letter-spacing:0}.btn,.mini,.carte b,.onglets 
 .carte b{hyphenate-limit-chars:10 4 4}
 @media (min-width:760px){.p-choix{display:grid;grid-template-columns:repeat(11,2.75rem);gap:.4rem .6rem}}
 .prenom.prenom{display:contents}
+/* Loups-garous et À la tienne ! */
+.j-loups{--ton:#9fc0ff}.j-verres{--ton:#ffb03a}
+.l-partis{display:flex;flex-wrap:wrap;gap:.7rem}.l-partis .revele{flex:1 1 11rem}.revele.l-loup{background:#7a2740;color:#fff}
+.l-moi{display:flex;flex-wrap:wrap;gap:.3rem .5rem;font-size:.9rem}.l-moi>*{padding:.25rem .7rem;border-radius:1rem;background:var(--s1)}.l-moi span{background:#8e2f5c;color:#fff}
+.l-roles li>div{display:grid}.l-roles li b{margin:0;text-align:left}.l-roles small{color:var(--t2);line-height:1.25}
+.v-carte{display:grid;justify-items:center;gap:.45rem;text-align:center;padding:1.4rem 1rem;border-radius:1.5rem;background:var(--ton);color:var(--encre);box-shadow:0 .35rem 0 color-mix(in srgb,var(--ton) 62%,#0c0322)}
+.v-carte b{font:900 1.5rem/1.2 var(--titre);overflow-wrap:anywhere}.v-carte small{font-weight:700}.v-carte i{font-weight:700;font-style:normal}
+.v-boit{display:flex;flex-wrap:wrap;justify-content:center;gap:.7rem}.v-boit span{display:grid;justify-items:center;padding:.7rem 1rem;border-radius:1.2rem;background:var(--s1);min-width:6.5rem}.v-boit small{color:var(--t2);font-weight:600}
+.annonce.v-moi{background:var(--ton);color:var(--encre)}.annonce.v-eau{background:#7fd4ff;color:#06213a}
+.choix.v-vite{--f:var(--ton);background:var(--f);color:var(--encre);min-height:9rem;justify-content:center!important;font:900 1.9rem var(--titre)}
 /* Salon côté invités : le jeu que l'hôte regarde, en direct */
 .vitrine{display:grid;gap:.8rem;justify-items:center;text-align:center;animation:devoile .35s ease-out}.vitrine>.p-dessin{padding:.8rem 2.2rem}.vitrine>.p-dessin svg{width:9rem}.vitrine h1{font-size:2.1rem;color:var(--ton);overflow-wrap:anywhere}
 .vitrine .p-infos{justify-content:center}.vitrine .p-infos .manque{background:var(--or);color:var(--encre)}.vitrine .p-but{min-height:0;font-size:1.1rem}.vitrine .regles{text-align:left;width:100%}

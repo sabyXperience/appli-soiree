@@ -13,7 +13,7 @@ const NUIT = 45;
 const vivants = e => e.roles.flatMap((_, i) => (e.morts.includes(i) ? [] : [i]));
 const campGagnant = e => { const v = vivants(e), o = v.filter(i => e.roles[i] === 'ombre').length; return !o ? 'village' : o * 2 >= v.length ? 'ombre' : null; };
 // Le choix le plus fréquent. À égalité, null, ou un nom au hasard parmi les premiers.
-function tete(voix, hasard) {
+export function tete(voix, hasard) {
   const total = {};
   for (const v of voix) total[v] = (total[v] || 0) + 1;
   const top = Math.max(0, ...Object.values(total)), l = Object.keys(total).filter(k => total[k] === top).map(Number);

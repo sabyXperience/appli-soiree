@@ -1,4 +1,4 @@
-Échappatoire, la soirée : 21 jeux, chacun sur son téléphone, avec un code.
+Échappatoire, la soirée : 23 jeux, chacun sur son téléphone, avec un code.
 
 Essayer sur ce Mac (depuis ce dossier) :
     node outils/serveur.mjs

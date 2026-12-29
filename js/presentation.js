@@ -25,6 +25,8 @@ export const BUTS = {
   president: 'Te débarrasser de toutes tes cartes avant les autres.',
   quiz: 'Trouver la bonne réponse parmi quatre, plus vite que les autres.',
   ombres: 'Démasquer les Ombres avant qu\'elles ne prennent le village… ou gagner avec elles.',
+  loups: 'Survivre aux nuits du village et démasquer les loups-garous… ou dévorer tout le monde.',
+  verres: 'Répondre, voter, avouer : la carte décide qui boit une gorgée. Pour adultes, avec ou sans alcool.',
   fil: 'Faire voyager une phrase de dessin en dessin, et rire du résultat.',
   des: 'Garder tes dés plus longtemps que les autres, en bluffant sans te faire prendre.',
   echecs: 'Mettre le roi adverse échec et mat, à deux, en équipes ou contre l\'ordi.',
@@ -36,6 +38,7 @@ export const ACCROCHES = {
   nez: 'Deviner le bon nombre', idee: 'Écrire le même mot que les autres', reflexe: 'Être le plus rapide', lettre: 'Un petit bac contre la montre',
   blague: 'Le premier qui rit a perdu', mine: 'Guider son équipe sans toucher la mine', qui: 'Une célébrité à retrouver', president: 'Le jeu de cartes, chacun sa main',
   quiz: 'Quatre réponses, une seule est bonne', ombres: 'Un village, des rôles secrets, un vote', fil: 'Une phrase, un dessin, une phrase…', des: 'Bluffer avec des dés cachés',
+  loups: 'Voyante, Sorcière, Chasseur, Cupidon', verres: 'Le jeu à boire, réservé aux adultes',
   echecs: 'Contre un ami ou contre l\'ordi',
 };
 export const NB_JEUX = Object.keys(JEUX).length;

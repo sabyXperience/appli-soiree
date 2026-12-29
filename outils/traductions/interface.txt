@@ -852,3 +852,117 @@ Les dés ont parlé|The dice have spoken|Los dados han hablado|I dadi hanno parl
 {0} dé|{0} die|{0} dado|{0} dado|{0} Würfel|{0} dado
 {0} dés|{0} dice|{0} dados|{0} dadi|{0} Würfel|{0} dados
 Le carnet d'{0}|{0}'s notebook|El cuaderno de {0}|Il taccuino di {0}|Das Heft von {0}|O caderno de {0}
+# Loups-garous
+Loups-garous|Werewolves|Hombres lobo|Lupi mannari|Werwölfe|Lobisomens
+Des loups-garous se cachent au village. Voyante, Sorcière, Chasseur et Cupidon ont chacun leur pouvoir.|Werewolves are hiding in the village. The Seer, Witch, Hunter and Cupid each have a power.|Hay hombres lobo escondidos en el pueblo. Vidente, Bruja, Cazador y Cupido tienen cada uno su poder.|Dei lupi mannari si nascondono nel villaggio. Veggente, Strega, Cacciatore e Cupido hanno ognuno un potere.|Im Dorf verstecken sich Werwölfe. Seherin, Hexe, Jäger und Amor haben jeweils eine Fähigkeit.|Há lobisomens escondidos na aldeia. Vidente, Bruxa, Caçador e Cupido têm cada um o seu poder.
+Chacun reçoit un rôle secret. Personne n'a besoin de fermer les yeux ni de mener le jeu : l'appli s'en charge.|Everyone gets a secret role. Nobody has to close their eyes or run the game: the app does it.|Cada uno recibe un rol secreto. Nadie tiene que cerrar los ojos ni dirigir el juego: lo hace la app.|Ognuno riceve un ruolo segreto. Nessuno deve chiudere gli occhi né guidare il gioco: ci pensa l'app.|Alle bekommen eine geheime Rolle. Niemand muss die Augen schließen oder das Spiel leiten: Das macht die App.|Cada um recebe um papel secreto. Ninguém precisa de fechar os olhos nem de conduzir o jogo: a app trata disso.
+La nuit, tout le monde touche son écran, même sans pouvoir. Garde ton téléphone pour toi !|At night everyone taps their screen, even without a power. Keep your phone to yourself!|De noche, todos tocan su pantalla, incluso sin poder. ¡No enseñes tu móvil!|Di notte tutti toccano lo schermo, anche senza poteri. Non mostrare il telefono!|Nachts tippen alle auf ihr Display, auch ohne Fähigkeit. Zeig dein Handy niemandem!|À noite, todos tocam no ecrã, mesmo sem poder. Não mostres o teu telemóvel!
+Le jour, discutez puis votez pour éliminer quelqu'un. Son rôle est alors révélé.|By day, talk it over, then vote to eliminate someone. Their role is then revealed.|De día, hablad y votad para eliminar a alguien. Entonces se revela su rol.|Di giorno discutete, poi votate per eliminare qualcuno. Il suo ruolo viene svelato.|Tagsüber redet ihr und stimmt ab, wer ausscheidet. Dann wird die Rolle aufgedeckt.|De dia, conversem e votem para eliminar alguém. O seu papel é então revelado.
+Le village gagne s'il élimine tous les loups. Les loups gagnent dès qu'ils sont aussi nombreux que les autres.|The village wins by eliminating every wolf. The wolves win as soon as they equal the others in number.|El pueblo gana si elimina a todos los lobos. Los lobos ganan en cuanto son tantos como los demás.|Il villaggio vince se elimina tutti i lupi. I lupi vincono appena sono tanti quanti gli altri.|Das Dorf gewinnt, wenn alle Wölfe ausgeschieden sind. Die Wölfe gewinnen, sobald sie so viele sind wie die anderen.|A aldeia ganha se eliminar todos os lobos. Os lobos ganham assim que forem tantos como os outros.
+Un loup amoureux de quelqu'un du village ? Ces deux-là ne gagnent que s'ils restent les deux derniers.|A wolf in love with a villager? Those two only win if they are the last two left.|¿Un lobo enamorado de alguien del pueblo? Esos dos solo ganan si quedan los dos últimos.|Un lupo innamorato di qualcuno del villaggio? Quei due vincono solo se restano gli ultimi due.|Ein Wolf ist in jemanden aus dem Dorf verliebt? Die beiden gewinnen nur, wenn sie als Letzte übrig bleiben.|Um lobo apaixonado por alguém da aldeia? Esses dois só ganham se forem os dois últimos.
+Cupidon (dès 6 joueurs)|Cupid (6+ players)|Cupido (desde 6 jugadores)|Cupido (da 6 giocatori)|Amor (ab 6 Spielern)|Cupido (a partir de 6 jogadores)
+Survivre aux nuits du village et démasquer les loups-garous… ou dévorer tout le monde.|Survive the village nights and unmask the werewolves… or devour everyone.|Sobrevivir a las noches del pueblo y desenmascarar a los hombres lobo… o devorar a todos.|Sopravvivere alle notti del villaggio e smascherare i lupi mannari… o divorare tutti.|Die Nächte im Dorf überleben und die Werwölfe entlarven … oder alle verschlingen.|Sobreviver às noites da aldeia e desmascarar os lobisomens… ou devorar toda a gente.
+Voyante, Sorcière, Chasseur, Cupidon|Seer, Witch, Hunter, Cupid|Vidente, Bruja, Cazador, Cupido|Veggente, Strega, Cacciatore, Cupido|Seherin, Hexe, Jäger, Amor|Vidente, Bruxa, Caçador, Cupido
+Loup-garou|Werewolf|Hombre lobo|Lupo mannaro|Werwolf|Lobisomem
+Voyante|Seer|Vidente|Veggente|Seherin|Vidente
+Sorcière|Witch|Bruja|Strega|Hexe|Bruxa
+Chasseur|Hunter|Cazador|Cacciatore|Jäger|Caçador
+Cupidon|Cupid|Cupido|Cupido|Amor|Cupido
+Villageois|Villager|Aldeano|Paesano|Dorfbewohner|Aldeão
+Chaque nuit, choisis une proie avec ta meute. Le jour, fais l'innocent.|Each night, choose prey with your pack. By day, act innocent.|Cada noche, elige una presa con tu manada. De día, hazte el inocente.|Ogni notte scegli una preda con il tuo branco. Di giorno fai finta di niente.|Wähle jede Nacht mit deinem Rudel eine Beute. Spiel tagsüber unschuldig.|Todas as noites, escolhe uma presa com a tua matilha. De dia, faz-te de inocente.
+Chaque nuit, découvre le rôle exact d'une personne.|Each night, find out one person's exact role.|Cada noche, descubre el rol exacto de una persona.|Ogni notte scopri il ruolo esatto di una persona.|Finde jede Nacht die genaue Rolle einer Person heraus.|Todas as noites, descobre o papel exato de uma pessoa.
+Deux potions pour toute la partie : une pour sauver la proie des loups, une pour éliminer quelqu'un.|Two potions for the whole game: one to save the wolves' prey, one to eliminate someone.|Dos pociones para toda la partida: una para salvar a la presa de los lobos, otra para eliminar a alguien.|Due pozioni per tutta la partita: una per salvare la preda dei lupi, una per eliminare qualcuno.|Zwei Tränke fürs ganze Spiel: einer rettet die Beute der Wölfe, einer schaltet jemanden aus.|Duas poções para todo o jogo: uma para salvar a presa dos lobos, outra para eliminar alguém.
+Si tu es éliminé, tu emportes quelqu'un avec toi.|If you are eliminated, you take someone with you.|Si te eliminan, te llevas a alguien contigo.|Se vieni eliminato, porti qualcuno con te.|Wenn du ausscheidest, nimmst du jemanden mit.|Se fores eliminado, levas alguém contigo.
+La première nuit, rends deux personnes amoureuses. Si l'une part, l'autre aussi.|On the first night, make two people fall in love. If one goes, so does the other.|La primera noche, enamora a dos personas. Si una se va, la otra también.|La prima notte fai innamorare due persone. Se una esce, esce anche l'altra.|Mach in der ersten Nacht zwei Personen verliebt. Geht die eine, geht auch die andere.|Na primeira noite, faz duas pessoas apaixonarem-se. Se uma sai, a outra também.
+Pas de pouvoir, mais une voix : observe, discute, et vote juste.|No power, but a vote: watch, talk, and vote wisely.|Sin poder, pero con voto: observa, habla y vota bien.|Nessun potere, ma un voto: osserva, discuti e vota bene.|Keine Fähigkeit, aber eine Stimme: Beobachte, rede mit und stimme klug ab.|Sem poder, mas com voto: observa, conversa e vota bem.
+{0} loups-garous se cachent parmi vous.|{0} werewolves are hiding among you.|{0} hombres lobo se esconden entre vosotros.|{0} lupi mannari si nascondono tra voi.|{0} Werwölfe verstecken sich unter euch.|{0} lobisomens escondem-se entre vocês.
+Un loup-garou se cache parmi vous.|One werewolf is hiding among you.|Un hombre lobo se esconde entre vosotros.|Un lupo mannaro si nasconde tra voi.|Ein Werwolf versteckt sich unter euch.|Um lobisomem esconde-se entre vocês.
+{0} n'a pas survécu à la nuit|{0} did not survive the night|{0} no ha sobrevivido a la noche|{0} non ha superato la notte|{0} hat die Nacht nicht überlebt|{0} não sobreviveu à noite
+Le village élimine {0}|The village eliminates {0}|El pueblo elimina a {0}|Il villaggio elimina {0}|Das Dorf wählt {0} raus|A aldeia elimina {0}
+{0} part aussi, le cœur brisé|{0} leaves too, heartbroken|{0} se va también, con el corazón roto|Anche {0} se ne va, col cuore spezzato|{0} geht mit gebrochenem Herzen mit|{0} também parte, de coração partido
+Le Chasseur emporte {0}|The Hunter takes {0} along|El Cazador se lleva a {0}|Il Cacciatore porta via {0}|Der Jäger nimmt {0} mit|O Caçador leva {0}
+Le village se réveille…|The village wakes up…|El pueblo se despierta…|Il villaggio si sveglia…|Das Dorf erwacht …|A aldeia acorda…
+Personne n'est parti cette nuit !|Nobody was lost last night!|¡Nadie ha caído esta noche!|Nessuno è uscito stanotte!|Heute Nacht ist niemand ausgeschieden!|Ninguém saiu esta noite!
+Personne n'est éliminé|Nobody is eliminated|Nadie queda eliminado|Nessuno viene eliminato|Niemand scheidet aus|Ninguém é eliminado
+Le village a gagné !|The village wins!|¡Gana el pueblo!|Il villaggio ha vinto!|Das Dorf gewinnt!|A aldeia ganhou!
+Les loups-garous ont gagné !|The werewolves win!|¡Ganan los hombres lobo!|I lupi mannari hanno vinto!|Die Werwölfe gewinnen!|Os lobisomens ganharam!
+Les amoureux ont gagné !|The lovers win!|¡Ganan los enamorados!|Gli innamorati hanno vinto!|Die Verliebten gewinnen!|Os apaixonados ganharam!
+Il ne reste personne…|Nobody is left…|No queda nadie…|Non resta nessuno…|Niemand ist mehr übrig …|Não resta ninguém…
+amoureux|in love|flechazo|in coppia|verliebt|em casal
+Cupidon prend son arc|Cupid takes up the bow|Cupido coge su arco|Cupido prende l'arco|Amor greift zum Bogen|Cupido pega no arco
+Tout le monde choisit un duo. Seul celui de Cupidon compte.|Everyone picks a pair. Only Cupid's counts.|Todos eligen una pareja. Solo cuenta la de Cupido.|Tutti scelgono una coppia. Conta solo quella di Cupido.|Alle wählen ein Paar. Nur das von Amor zählt.|Todos escolhem um par. Só conta o do Cupido.
+Le village s'endort|The village falls asleep|El pueblo se duerme|Il villaggio si addormenta|Das Dorf schläft ein|A aldeia adormece
+Les loups-garous rôdent, la Voyante scrute les étoiles.|The werewolves prowl, the Seer reads the stars.|Los hombres lobo acechan, la Vidente escruta las estrellas.|I lupi mannari si aggirano, la Veggente scruta le stelle.|Die Werwölfe streifen umher, die Seherin liest in den Sternen.|Os lobisomens rondam, a Vidente observa as estrelas.
+La Sorcière ouvre ses fioles|The Witch opens her vials|La Bruja abre sus frascos|La Strega apre le sue fiale|Die Hexe öffnet ihre Fläschchen|A Bruxa abre os frascos
+Sauver quelqu'un, éliminer quelqu'un, ou ne rien faire ?|Save someone, eliminate someone, or do nothing?|¿Salvar a alguien, eliminar a alguien o no hacer nada?|Salvare qualcuno, eliminare qualcuno o non fare nulla?|Jemanden retten, jemanden ausschalten oder nichts tun?|Salvar alguém, eliminar alguém ou não fazer nada?
+Le Chasseur a une dernière flèche|The Hunter has one last arrow|Al Cazador le queda una flecha|Al Cacciatore resta una freccia|Der Jäger hat noch einen Pfeil|O Caçador tem uma última flecha
+En couple avec {0}|In love with {0}|En pareja con {0}|In coppia con {0}|Verliebt in {0}|Em casal com {0}
+Ta meute : {0}|Your pack: {0}|Tu manada: {0}|Il tuo branco: {0}|Dein Rudel: {0}|A tua matilha: {0}
+Qui emportes-tu avec toi ?|Who do you take with you?|¿A quién te llevas contigo?|Chi porti con te?|Wen nimmst du mit?|Quem levas contigo?
+Retenez votre souffle…|Hold your breath…|Contened la respiración…|Trattenete il fiato…|Haltet den Atem an …|Sustenham a respiração…
+Qui rends-tu amoureux ?|Who will fall in love?|¿A quién vas a enamorar?|Chi fai innamorare?|Wen machst du verliebt?|Quem vais apaixonar?
+Quel duo irait bien ensemble ?|Which two would make a good pair?|¿Qué dúo pegaría bien?|Quale duo starebbe bene insieme?|Welche zwei würden gut zusammenpassen?|Que dupla ficaria bem junta?
+Choisis deux personnes. Tu peux te choisir.|Choose two people. You can choose yourself.|Elige a dos personas. Puedes elegirte.|Scegli due persone. Puoi scegliere anche te.|Wähle zwei Personen. Du kannst dich selbst wählen.|Escolhe duas pessoas. Podes escolher-te.
+Ton duo : {0}|Your pair: {0}|Tu dúo: {0}|La tua coppia: {0}|Dein Paar: {0}|A tua dupla: {0}
+Qui sera votre proie ?|Who will be your prey?|¿Quién será vuestra presa?|Chi sarà la vostra preda?|Wer wird eure Beute?|Quem será a vossa presa?
+De qui veux-tu voir le rôle ?|Whose role do you want to see?|¿De quién quieres ver el rol?|Di chi vuoi vedere il ruolo?|Wessen Rolle willst du sehen?|De quem queres ver o papel?
+{0} : {1}|{0}: {1}|{0}: {1}|{0}: {1}|{0}: {1}|{0}: {1}
+À qui fais-tu confiance ?|Who do you trust?|¿En quién confías?|Di chi ti fidi?|Wem vertraust du?|Em quem confias?
+Les loups n'ont attaqué personne|The wolves attacked nobody|Los lobos no han atacado a nadie|I lupi non hanno attaccato nessuno|Die Wölfe haben niemanden angegriffen|Os lobos não atacaram ninguém
+Les loups t'ont attaqué !|The wolves attacked you!|¡Los lobos te han atacado!|I lupi hanno attaccato te!|Die Wölfe haben dich angegriffen!|Os lobos atacaram-te!
+Les loups ont attaqué {0}|The wolves attacked {0}|Los lobos han atacado a {0}|I lupi hanno attaccato {0}|Die Wölfe haben {0} angegriffen|Os lobos atacaram {0}
+C'est noté.|Got it.|Anotado.|Fatto.|Notiert.|Registado.
+Utiliser la potion de vie|Use the life potion|Usar la poción de vida|Usa la pozione della vita|Den Lebenstrank benutzen|Usar a poção da vida
+Ne rien faire|Do nothing|No hacer nada|Non fare nulla|Nichts tun|Não fazer nada
+Ou verser le poison à…|Or poison…|O envenenar a…|Oppure avvelena…|Oder vergifte …|Ou envenenar…
+Qui veux-tu éliminer ?|Who do you want to eliminate?|¿A quién quieres eliminar?|Chi vuoi eliminare?|Wer soll ausscheiden?|Quem queres eliminar?
+# À la tienne !
+À la tienne !|Cheers!|¡Chinchín!|Cin cin!|Prost!|Tchim-tchim!
+Adultes, 18 ans et plus|Adults, 18 and over|Adultos, 18 años o más|Adulti, dai 18 anni|Erwachsene ab 18|Adultos, 18 anos ou mais
+Aveux, votes et défis : la carte décide qui boit une gorgée. Se joue aussi sans alcool.|Confessions, votes and challenges: the card decides who takes a sip. Works without alcohol too.|Confesiones, votos y retos: la carta decide quién bebe un trago. También se juega sin alcohol.|Confessioni, voti e sfide: la carta decide chi beve un sorso. Si gioca anche senza alcol.|Geständnisse, Abstimmungen und Aufgaben: Die Karte bestimmt, wer einen Schluck trinkt. Geht auch ohne Alkohol.|Confissões, votos e desafios: a carta decide quem bebe um gole. Também se joga sem álcool.
+Réservé aux adultes. Chacun remplit son verre comme il veut, avec ou sans alcool.|Adults only. Everyone fills their glass as they like, with or without alcohol.|Solo para adultos. Cada uno llena su vaso como quiera, con o sin alcohol.|Solo per adulti. Ognuno riempie il bicchiere come vuole, con o senza alcol.|Nur für Erwachsene. Alle füllen ihr Glas, wie sie wollen, mit oder ohne Alkohol.|Só para adultos. Cada um enche o copo como quiser, com ou sem álcool.
+À chaque carte, tout le monde répond sur son téléphone. L'appli annonce qui boit, et combien de gorgées.|For each card, everyone answers on their phone. The app says who drinks, and how many sips.|En cada carta, todos responden en su móvil. La app dice quién bebe y cuántos tragos.|A ogni carta tutti rispondono sul telefono. L'app dice chi beve e quanti sorsi.|Bei jeder Karte antworten alle auf dem Handy. Die App sagt, wer trinkt und wie viele Schlucke.|Em cada carta, todos respondem no telemóvel. A app diz quem bebe e quantos goles.
+On peut toujours passer son tour : une gorgée ne se force jamais.|You can always skip: nobody is ever forced to drink.|Siempre se puede pasar: nadie está obligado a beber.|Si può sempre passare: nessuno è mai obbligato a bere.|Aussetzen geht immer: Niemand muss trinken.|Pode-se sempre passar: ninguém é obrigado a beber.
+Chaque carte où tu ne bois pas te rapporte 1 point.|Each card where you don't drink earns you 1 point.|Cada carta en la que no bebes te da 1 punto.|Ogni carta in cui non bevi ti dà 1 punto.|Jede Karte, bei der du nicht trinkst, bringt dir 1 Punkt.|Cada carta em que não bebes dá-te 1 ponto.
+Répondre, voter, avouer : la carte décide qui boit une gorgée. Pour adultes, avec ou sans alcool.|Answer, vote, confess: the card decides who takes a sip. For adults, with or without alcohol.|Responder, votar, confesar: la carta decide quién bebe un trago. Para adultos, con o sin alcohol.|Rispondere, votare, confessare: la carta decide chi beve un sorso. Per adulti, con o senza alcol.|Antworten, abstimmen, gestehen: Die Karte bestimmt, wer einen Schluck trinkt. Für Erwachsene, mit oder ohne Alkohol.|Responder, votar, confessar: a carta decide quem bebe um gole. Para adultos, com ou sem álcool.
+Le jeu à boire, réservé aux adultes|The drinking game, adults only|El juego de beber, solo adultos|Il gioco alcolico, solo per adulti|Das Trinkspiel, nur für Erwachsene|O jogo de beber, só para adultos
+6|6|6|6|6|6
+18|18|18|18|18|18
+Santé, et rentrez bien !|Cheers, and get home safe!|¡Salud, y volved bien a casa!|Salute, e buon rientro!|Zum Wohl, und kommt gut heim!|Saúde, e bom regresso a casa!
+{0} gorgée|{0} sip|{0} trago|{0} sorso|{0} Schluck|{0} gole
+{0} gorgées|{0} sips|{0} tragos|{0} sorsi|{0} Schlucke|{0} goles
+Je n'ai jamais|Never have I ever|Yo nunca|Non ho mai|Ich habe noch nie|Eu nunca
+Tu préfères|Would you rather|Qué prefieres|Preferisci|Was wäre dir lieber|O que preferes
+Qui de nous|Which of us|Quién de nosotros|Chi di noi|Wer von uns|Quem de nós
+Le plus lent boit|Slowest one drinks|Bebe quien llegue último|Beve chi arriva ultimo|Wer zuletzt tippt, trinkt|O mais lento bebe
+À toi de servir|Your turn to pour|Te toca servir|Tocca a te servire|Du schenkst ein|É a tua vez de servir
+Vérité ou gorgée|Truth or sip|Verdad o trago|Verità o sorso|Wahrheit oder Schluck|Verdade ou gole
+Ceux qui l'ont déjà fait boivent.|Those who have done it drink.|Beben quienes lo han hecho.|Beve chi l'ha già fatto.|Wer es schon getan hat, trinkt.|Quem já o fez bebe.
+Le camp le moins nombreux boit.|The smaller side drinks.|Bebe el bando menos numeroso.|Beve il gruppo meno numeroso.|Die kleinere Gruppe trinkt.|O lado com menos gente bebe.
+La personne la plus désignée boit.|The most-named person drinks.|Bebe la persona más votada.|Beve la persona più votata.|Wer am häufigsten genannt wird, trinkt.|A pessoa mais votada bebe.
+Touche ton écran avant les autres !|Tap your screen before the others!|¡Toca tu pantalla antes que los demás!|Tocca lo schermo prima degli altri!|Tippe vor den anderen auf dein Display!|Toca no ecrã antes dos outros!
+{0} choisit qui boit deux gorgées.|{0} chooses who takes two sips.|{0} elige quién bebe dos tragos.|{0} sceglie chi beve due sorsi.|{0} bestimmt, wer zwei Schlucke trinkt.|{0} escolhe quem bebe dois goles.
+{0} répond à voix haute, ou boit.|{0} answers out loud, or drinks.|{0} responde en voz alta o bebe.|{0} risponde ad alta voce, o beve.|{0} antwortet laut oder trinkt.|{0} responde em voz alta, ou bebe.
+ou|or|o|o|oder|ou
+À la vôtre !|Cheers, everyone!|¡A vuestra salud!|Alla vostra!|Auf euer Wohl!|À vossa!
+Personne ne boit !|Nobody drinks!|¡Nadie bebe!|Nessuno beve!|Niemand trinkt!|Ninguém bebe!
+Un verre d'eau avant de repartir, et personne ne conduit après avoir bu.|A glass of water before heading home, and nobody drives after drinking.|Un vaso de agua antes de irse, y nadie conduce si ha bebido.|Un bicchiere d'acqua prima di andare, e chi ha bevuto non guida.|Ein Glas Wasser vor dem Heimweg, und wer getrunken hat, fährt nicht.|Um copo de água antes de ir, e quem bebeu não conduz.
+Les verres|The glasses|Los vasos|I bicchieri|Die Gläser|Os copos
+Carte {0} sur {1}|Card {0} of {1}|Carta {0} de {1}|Carta {0} di {1}|Karte {0} von {1}|Carta {0} de {1}
+Remplissez vos verres|Fill your glasses|Llenad los vasos|Riempite i bicchieri|Füllt eure Gläser|Encham os copos
+Avec ou sans alcool : chacun choisit, et personne ne force personne.|With or without alcohol: everyone chooses, and nobody pressures anybody.|Con o sin alcohol: cada uno elige y nadie obliga a nadie.|Con o senza alcol: ognuno sceglie e nessuno obbliga nessuno.|Mit oder ohne Alkohol: Alle entscheiden selbst, und niemand drängt.|Com ou sem álcool: cada um escolhe e ninguém obriga ninguém.
+Dernière carte !|Last card!|¡Última carta!|Ultima carta!|Letzte Karte!|Última carta!
+Qu'y a-t-il dans ton verre ?|What's in your glass?|¿Qué hay en tu vaso?|Cosa c'è nel tuo bicchiere?|Was ist in deinem Glas?|O que há no teu copo?
+Ta réponse reste sur ton téléphone. On peut changer de verre à tout moment.|Your answer stays on your phone. You can switch drinks at any time.|Tu respuesta se queda en tu móvil. Puedes cambiar de bebida cuando quieras.|La tua risposta resta sul telefono. Puoi cambiare bevanda quando vuoi.|Deine Antwort bleibt auf deinem Handy. Du kannst jederzeit das Getränk wechseln.|A tua resposta fica no teu telemóvel. Podes mudar de bebida quando quiseres.
+Sans alcool|No alcohol|Sin alcohol|Senza alcol|Ohne Alkohol|Sem álcool
+Avec alcool, et j'ai 18 ans ou plus|With alcohol, and I'm 18 or over|Con alcohol, y tengo 18 años o más|Con alcol, e ho almeno 18 anni|Mit Alkohol, und ich bin mindestens 18|Com álcool, e tenho 18 anos ou mais
+Tu bois {0}|You take {0}|Bebes {0}|Bevi {0}|Du trinkst {0}|Bebes {0}
+Tu ne bois pas : +1 point|You don't drink: +1 point|No bebes: +1 punto|Non bevi: +1 punto|Du trinkst nicht: +1 Punkt|Não bebes: +1 ponto
+Pause : un grand verre d'eau avant la suite.|Break: a big glass of water before going on.|Pausa: un buen vaso de agua antes de seguir.|Pausa: un bel bicchiere d'acqua prima di continuare.|Pause: ein großes Glas Wasser, bevor es weitergeht.|Pausa: um grande copo de água antes de continuar.
+Carte suivante|Next card|Siguiente carta|Prossima carta|Nächste Karte|Próxima carta
+Déjà fait|I have|Sí, lo he hecho|L'ho fatto|Schon gemacht|Já fiz
+Jamais|Never|Nunca|Mai|Nie|Nunca
+Ouf, tu es à l'abri.|Phew, you're safe.|Uf, estás a salvo.|Uff, salvo per un pelo!|Puh, du bist sicher.|Ufa, estás a salvo.
+Touche ici !|Tap here!|¡Toca aquí!|Tocca qui!|Hier tippen!|Toca aqui!
+J'ai répondu|I answered|He respondido|Ho risposto|Ich habe geantwortet|Já respondi
+Je préfère boire|I'd rather drink|Prefiero beber|Preferisco bere|Ich trinke lieber|Prefiro beber

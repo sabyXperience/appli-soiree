@@ -5,6 +5,7 @@ import { PAIRES, MOTS, DATES, NOMS_CRYPTE } from '../js/contenu.js';
 import { BARATINS, DESSINABLES, NOUS, CURSEURS } from '../js/contenu2.js';
 import { NOMBRES, THEMES, CATEGORIES } from '../js/contenu3.js';
 import { CELEBRITES } from '../js/celebrites.js';
+import { JAMAIS, PREFERES, VERITES } from '../js/contenu4.js';
 import { BLAGUES } from '../js/blagues.js';
 
 const ICI = new URL('./traductions/', import.meta.url), L = ['en', 'es', 'it', 'de', 'pt'], PIECES = { en: 'RQKBN', es: 'TDRAC', it: 'TDRAC', de: 'TDKLS', pt: 'TDRBC' };
@@ -24,7 +25,7 @@ const paires = lire('paires').map(l => l.map(x => x.split('/')));
 if (paires.length !== PAIRES.length) erreurs.push('paires : mauvais nombre de lignes');
 PAIRES.forEach((p, i) => p.forEach((m, k) => { const l = paires[i].map(x => x[k]); if (!T.has(m)) poser('paires', m, l); }));
 suivre('mots', MOTS); suivre('dates', DATES.map(d => d.t)); suivre('blagues', BLAGUES.flat()); suivre('baratins', BARATINS.flat()); suivre('nous', NOUS); suivre('curseurs', CURSEURS.flat());
-suivre('nombres', NOMBRES.map(n => n.q)); suivre('themes', THEMES); suivre('categories', CATEGORIES);
+suivre('nombres', NOMBRES.map(n => n.q)); suivre('jamais', JAMAIS); suivre('preferes', PREFERES.flat()); suivre('verites', VERITES); suivre('themes', THEMES); suivre('categories', CATEGORIES);
 for (const [fr, ...l] of lire('celebrites')) poser('celebrites', fr, l);
 // Le Quiz : tout est dans quiz.txt, qui sert aussi à écrire js/quiz.js.
 const quiz = lire('quiz').map(l => l.map(x => x.split(';')));
