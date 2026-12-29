@@ -193,6 +193,7 @@ export default {
   ", ou l'ordi": ", ou o computador",
   "Lancer la partie": "Começar a partida",
   "L'hôte choisit le jeu et lance la partie": "O anfitrião escolhe o jogo e começa a partida",
+  "{0} regarde ce jeu": "{0} está a ver este jogo",
   "La partie a déjà commencé. Tu joueras à la prochaine.": "A partida já começou. Jogas na próxima.",
   "La partie a déjà commencé. Tu entres à la manche suivante.": "O jogo já começou. Entras na próxima ronda.",
   "Quelqu'un bloque ? Passer": "Alguém está preso? Passar",

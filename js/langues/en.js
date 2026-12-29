@@ -193,6 +193,7 @@ export default {
   ", ou l'ordi": ", or the computer",
   "Lancer la partie": "Start the game",
   "L'hôte choisit le jeu et lance la partie": "The host picks the game and starts it",
+  "{0} regarde ce jeu": "{0} is looking at this game",
   "La partie a déjà commencé. Tu joueras à la prochaine.": "The game has already started. You'll play in the next one.",
   "La partie a déjà commencé. Tu entres à la manche suivante.": "The game has already started. You'll join in the next round.",
   "Quelqu'un bloque ? Passer": "Someone stuck? Skip",

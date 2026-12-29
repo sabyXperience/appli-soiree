@@ -43,6 +43,7 @@ Encore {0}{1}|Waiting for {0}{1}|Falta: {0}{1}|Manca: {0}{1}|Es fehlen: {0}{1}|F
 , ou l'ordi|, or the computer|, o el ordenador|, oppure il computer|, oder der Computer|, ou o computador
 Lancer la partie|Start the game|Empezar la partida|Avvia la partita|Spiel starten|Começar a partida
 L'hôte choisit le jeu et lance la partie|The host picks the game and starts it|El anfitrión elige el juego y empieza la partida|Chi ospita sceglie il gioco e avvia la partita|Der Host wählt das Spiel und startet es|O anfitrião escolhe o jogo e começa a partida
+{0} regarde ce jeu|{0} is looking at this game|{0} está mirando este juego|{0} sta guardando questo gioco|{0} schaut sich dieses Spiel an|{0} está a ver este jogo
 La partie a déjà commencé. Tu joueras à la prochaine.|The game has already started. You'll play in the next one.|La partida ya ha empezado. Jugarás en la próxima.|La partita è già iniziata. Giocherai la prossima.|Das Spiel läuft schon. Du bist beim nächsten dabei.|A partida já começou. Jogas na próxima.
 La partie a déjà commencé. Tu entres à la manche suivante.|The game has already started. You'll join in the next round.|La partida ya ha empezado. Entras en la próxima ronda.|La partita è già iniziata. Entri al prossimo turno.|Das Spiel läuft schon. Du steigst in der nächsten Runde ein.|O jogo já começou. Entras na próxima ronda.
 Quelqu'un bloque ? Passer|Someone stuck? Skip|¿Alguien se atasca? Saltar|Qualcuno è bloccato? Salta|Jemand hängt fest? Überspringen|Alguém está preso? Passar

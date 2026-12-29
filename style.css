@@ -500,3 +500,7 @@ html{font-synthesis:none}h1,h2,h3{letter-spacing:0}.btn,.mini,.carte b,.onglets 
 .carte b{hyphenate-limit-chars:10 4 4}
 @media (min-width:760px){.p-choix{display:grid;grid-template-columns:repeat(11,2.75rem);gap:.4rem .6rem}}
 .prenom.prenom{display:contents}
+/* Salon côté invités : le jeu que l'hôte regarde, en direct */
+.vitrine{display:grid;gap:.8rem;justify-items:center;text-align:center;animation:devoile .35s ease-out}.vitrine>.p-dessin{padding:.8rem 2.2rem}.vitrine>.p-dessin svg{width:9rem}.vitrine h1{font-size:2.1rem;color:var(--ton);overflow-wrap:anywhere}
+.vitrine .p-infos{justify-content:center}.vitrine .p-infos .manque{background:var(--or);color:var(--encre)}.vitrine .p-but{min-height:0;font-size:1.1rem}.vitrine .regles{text-align:left;width:100%}
+.v-qui{display:flex;align-items:center;gap:.5rem;font-weight:700}.v-qui .jeton{width:2.2rem;height:2.2rem}

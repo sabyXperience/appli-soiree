@@ -279,7 +279,7 @@ function recevoirVue(v) {
   E.vue = v; E.ecran = 'salon'; session.attente = false;
   if (v.hote && v.soiree) mem.ecrire('soiree', { sans: v.soiree.sans, nb: v.soiree.nb, court: v.soiree.court }); // gardé pour la prochaine fois
   const J = JEUX[v.jeu];
-  const cle = v.phase === 'jeu' ? `${v.manche}-${J.cle(v.g)}` : `${v.phase}${v.soiree?.en ? `-${v.soiree.k}-${v.jeu}-${v.soiree.fini}` : ''}`;
+  const cle = v.phase === 'jeu' ? `${v.manche}-${J.cle(v.g)}` : `${v.phase}${v.soiree?.en ? `-${v.soiree.k}-${v.jeu}-${v.soiree.fini}` : v.phase === 'salon' && !v.hote ? `-${v.soiree ? 'soiree' : v.jeu}` : ''}`;
   let attente = 0;
   if (cle !== E.cle) {
     E.cle = cle; E.L = {};
@@ -429,15 +429,26 @@ const ranger = n => { const l = Object.entries(JEUX); return n ? [...l.filter(([
 const pourquoi = (k, n) => (assez(k, n) ? '' : n < JEUX[k].min ? tr`dès ${JEUX[k].min}` : tr`${JEUX[k].max} max`);
 const barre = (gauche, v) => `<header class="barre"><span>${gauche}</span><button class="mini" data-a="feuille" data-v="menu">${tr`Salon ${esc(v.code)}`}</button></header>`;
 
+// Pendant que l'hôte parcourt les jeux, les invités voient en direct celui qu'il a sous les yeux, avec toutes ses infos.
+function vitrine(v) {
+  const J = JEUX[v.jeu], titre = `<p class="v-qui">${jeton(v.joueurs[0])}<span>${tr`${esc(v.joueurs[0].nom)} regarde ce jeu`}</span></p>`;
+  if (v.soiree) return choixSoiree(v);
+  const non = pourquoi(v.jeu, v.joueurs.length);
+  return `<section class="vitrine j-${v.jeu}" data-cle="vitrine-${v.jeu}" aria-live="polite">${titre}
+    <div class="p-dessin">${DESSINS[v.jeu]}</div><h1>${nomJeu(v.jeu, v.noms)}</h1><p class="p-infos"><span class="${non ? 'manque' : ''}">${esc(tr(J.joueurs))}</span><span>${esc(tr(J.genre))}</span></p>
+    <p class="p-but"><b>${tr`Le but`}</b>${esc(tr(BUTS[v.jeu]))}</p><div class="regles"><ol>${J.regles.map(r => `<li>${esc(tr(r))}</li>`).join('')}</ol>
+    ${Object.entries(J.reglages).map(([k, r]) => `<div class="reglage"><span>${esc(tr(r.nom))}</span><b>${esc(tr(choisi(r, v.reglages[k])))}</b></div>`).join('')}</div></section>`;
+}
 const choisi = (r, x) => (r.choix.find(c => c[0] === x) || r.choix.find(c => c[0] === r.defaut))[1];
 function salon(v) {
   const J = JEUX[v.jeu], n = v.joueurs.length, s = v.soiree, manque = (s ? 2 : minimum(v.jeu, v.reglages)) - n;
+  const code = `<section class="code"><small>${tr`Code de la partie`}</small>${lettres(v.code)}<button class="btn" data-a="feuille" data-v="inviter">${tr`Inviter`}</button>${v.tele ? `<small class="avec-tele">${tr`Télé connectée`}</small>` : ''}</section>`;
   return `${barre(tr`Salon`, v)}<main class="salon">
-    <section class="code"><small>${tr`Code de la partie`}</small>${lettres(v.code)}<button class="btn" data-a="feuille" data-v="inviter">${tr`Inviter`}</button>${v.tele ? `<small class="avec-tele">${tr`Télé connectée`}</small>` : ''}</section>
+    ${v.hote ? code : vitrine(v)}
     <ul class="joueurs">${v.joueurs.map((j, i) => `<li>${jeton(j, 'xl')}<span>${esc(j.nom)}</span><small>${i === 0 ? tr`hôte` : i === v.moi ? tr`toi` : ''}${j.score ? ` ${j.score} pt` : ''}</small>${v.hote && i ? `<button class="croix" data-a="env" data-v="${attr({ t: 'exclure', i })}" aria-label="${tr`Retirer ${esc(j.nom)}`}">×</button>` : ''}</li>`).join('')}</ul>
     ${v.moi >= 0 ? `<button class="mini changer" data-a="feuille" data-v="creature"><i class="jeton" style="--c:${v.joueurs[v.moi].c}">${visage(v.joueurs[v.moi].c)}</i>${tr`Changer de créature`}</button>` : ''}
     ${v.hote ? `<div class="onglets"><button class="j-soiree ${s ? 'pris' : ''}" data-a="env" data-v="${attr({ t: 'soiree', on: true })}" aria-pressed="${!!s}">${DESSIN_SOIREE}<span>${tr`Mode soirée`}</span></button>${ranger(n).map(([k]) => { const pris = !s && k === v.jeu, non = pourquoi(k, n); return `<button class="j-${k} ${pris ? 'pris' : ''} ${non && !pris ? 'pale' : ''}" data-a="env" data-v="${attr({ t: 'choisir', jeu: k })}" aria-pressed="${pris}">${DESSINS[k]}<span>${nomJeu(k, v.noms)}</span>${non ? `<small>${non}</small>` : ''}</button>`; }).join('')}</div><button class="mini renommer" data-a="feuille" data-v="noms">${tr`Renommer les jeux`}</button>` : ''}
-    ${s ? choixSoiree(v) : `<section class="regles j-${v.jeu}"><h2>${nomJeu(v.jeu, v.noms)}</h2><p class="accroche">${esc(tr(ACCROCHES[v.jeu]))}</p>${v.tele && !E.ici ? '' : `<ol>${J.regles.map(r => `<li>${esc(tr(r))}</li>`).join('')}</ol>`}
+    ${!v.hote ? code : s ? choixSoiree(v) : `<section class="regles j-${v.jeu}"><h2>${nomJeu(v.jeu, v.noms)}</h2><p class="accroche">${esc(tr(ACCROCHES[v.jeu]))}</p>${v.tele && !E.ici ? '' : `<ol>${J.regles.map(r => `<li>${esc(tr(r))}</li>`).join('')}</ol>`}
     ${Object.entries(J.reglages).map(([k, r]) => `<div class="reglage"><span>${esc(tr(r.nom))}</span>${v.hote ? `<div>${r.choix.map(([x, t]) => `<button class="${v.reglages[k] === x ? 'pris' : ''}" aria-pressed="${v.reglages[k] === x}" data-a="env" data-v="${attr({ t: 'regler', k, v: x })}">${esc(tr(t))}</button>`).join('')}</div>` : `<b>${esc(tr(choisi(r, v.reglages[k])))}</b>`}</div>`).join('')}</section>`}${v.hote ? choixMusique(v) : ''}
   </main><footer class="pied">${v.hote ? `<button class="btn" data-a="env" data-v="${attr({ t: 'lancer' })}" ${manque > 0 || (s && !s.total) ? 'disabled' : ''}>${s && manque <= 0 ? s.total ? tr`Lancer la soirée (${jeux(s.total)})` : tr`Choisis au moins un jeu` : manque > 0 ? tr`Encore ${pluriel(manque, 'joueur')}${!s && J.minimum ? tr`, ou l'ordi` : ''}` : tr`Lancer la partie`}</button>` : `<p class="attente">${tr`L'hôte choisit le jeu et lance la partie`}</p>`}</footer>`;
 }
