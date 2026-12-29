@@ -1,6 +1,6 @@
 import { tr } from '../langue.js';
 import { BLAGUES } from '../blagues.js';
-import { melanger, esc, pluriel } from '../outils.js';
+import { melanger, esc, pluriel, glisser } from '../outils.js';
 
 // À chaque manche, un joueur raconte et un autre doit rester de marbre. En un tour, chacun fait les deux.
 function poser(e, { n }) {
@@ -14,11 +14,14 @@ export default {
   resume: 'Raconte des blagues à la personne en face. Si elle rit, elle a perdu.',
   regles: ['Face à face : une personne raconte des blagues, l\'autre n\'a pas le droit de rire, ni même de sourire.', 'Les blagues s\'affichent sur le téléphone de celui qui raconte. Il peut aussi inventer les siennes et faire des grimaces.', 'Les autres surveillent : si la majorité signale un rire, 2 points pour le comique. Sinon, 2 points pour le visage de marbre.'],
   reglages: { tours: { nom: 'Tours', defaut: 1, choix: [[1, '1'], [2, '2'], [3, '3']] }, temps: { nom: 'Temps', defaut: 60, choix: [[30, '30 s'], [60, '60 s'], [90, '90 s']] } },
-  debut(ctx) { const e = { m: 0, ordre: melanger(Array(ctx.n).keys()), pts: Array(ctx.n).fill(0) }; poser(e, ctx); return e; },
+  // Un retardataire entre à la manche suivante : il passe à la fin du tour, et chacun garde le sien.
+  reste: e => e.sur - e.m,
+  entrer(e, p) { const n = e.ordre.length, reste = e.sur - e.m; e.ordre = glisser(e.ordre, e.m, p, (reste - 1) % n + 1); e.sur += Math.ceil(reste / n); },
+  debut(ctx) { const e = { m: 0, sur: ctx.n * ctx.reglages.tours, ordre: melanger(Array(ctx.n).keys()), pts: Array(ctx.n).fill(0) }; poser(e, ctx); return e; },
   action(e, p, a, ctx, hote) {
     const { n, now, reglages, tirer } = ctx;
-    if (hote && a.a === 'suite' && e.phase === 'verdict') { if (e.m >= n * reglages.tours) e.fin = { titre: 'Fini de rire' }; else poser(e, ctx); return; }
-    if (hote && a.a === 'passer' && e.phase === 'duel') { if (e.m >= n * reglages.tours) e.fin = { titre: 'Fini de rire' }; else poser(e, ctx); return; }
+    if (hote && a.a === 'suite' && e.phase === 'verdict') { if (e.m >= e.sur) e.fin = { titre: 'Fini de rire' }; else poser(e, ctx.accueillir(e)); return; }
+    if (hote && a.a === 'passer' && e.phase === 'duel') { if (e.m >= e.sur) e.fin = { titre: 'Fini de rire' }; else poser(e, ctx.accueillir(e)); return; }
     if (hote && a.a === 'passer' && e.phase === 'jeu') return finir(e, false);
     if (p < 0 || a.m !== e.m) return false;
     if (a.a === 'go' && e.phase === 'duel' && p === e.rieur) { e.phase = 'jeu'; [e.blague] = tirer('blagues', BLAGUES); e.passees = 1; e.finA = now + reglages.temps * 1000; }
@@ -32,7 +35,7 @@ export default {
   },
   tic(e, { now }) { if (!e.finA || now < e.finA) return false; finir(e, false); return true; },
   vue(e, p, { reglages, n }) {
-    const v = { phase: e.phase, m: e.m, sur: n * reglages.tours, rieur: e.rieur, marbre: e.marbre, pts: e.pts, finA: e.finA, total: reglages.temps, votes: e.votes, faut: majorite(n) };
+    const v = { phase: e.phase, m: e.m, sur: e.sur, rieur: e.rieur, marbre: e.marbre, pts: e.pts, finA: e.finA, total: reglages.temps, votes: e.votes, faut: majorite(n) };
     if (e.phase === 'verdict') v.ri = e.ri;
     if (e.phase === 'jeu' && p === e.rieur) { v.blague = e.blague; v.k = e.passees; }
     return v;

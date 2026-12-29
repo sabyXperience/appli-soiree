@@ -1,6 +1,6 @@
 import { tr, toutes, versions, langueActuelle } from '../langue.js';
 import { DESSINABLES } from '../contenu2.js';
-import { melanger, esc, norm, pluriel, proche } from '../outils.js';
+import { melanger, esc, norm, pluriel, proche, glisser } from '../outils.js';
 import { toile, valide, ENCRES, MAX_DESSIN } from '../trait.js';
 
 function poser(e, { n, now, tirer }) {
@@ -20,11 +20,14 @@ export default {
   resume: 'Dessine avec le doigt, les autres devinent en direct.',
   regles: ['À tour de rôle, choisis un mot et dessine-le avec le doigt. Ni lettres, ni chiffres !', 'Les autres tapent leurs réponses, autant qu\'ils veulent. Une petite faute de frappe est pardonnée.', 'Trouver en premier rapporte 3 points, ensuite 2. Le dessinateur en gagne jusqu\'à 3.'],
   reglages: { tours: { nom: 'Tours', defaut: 1, choix: [[1, '1'], [2, '2'], [3, '3']] }, temps: { nom: 'Temps', defaut: 80, choix: [[60, '60 s'], [80, '80 s'], [120, '2 min']] } },
-  debut(ctx) { const e = { m: 0, ordre: melanger(Array(ctx.n).keys()), pts: Array(ctx.n).fill(0) }; poser(e, ctx); return e; },
+  // Un retardataire entre à la manche suivante : il passe à la fin du tour, et chacun garde le sien.
+  reste: e => e.sur - e.m,
+  entrer(e, p) { const n = e.ordre.length, reste = e.sur - e.m; e.ordre = glisser(e.ordre, e.m, p, (reste - 1) % n + 1); e.sur += Math.ceil(reste / n); },
+  debut(ctx) { const e = { m: 0, sur: ctx.n * ctx.reglages.tours, ordre: melanger(Array(ctx.n).keys()), pts: Array(ctx.n).fill(0) }; poser(e, ctx); return e; },
   action(e, p, a, ctx, hote) {
     const { n, reglages } = ctx;
     if (hote && a.a === 'passer' && e.phase !== 'verdict') finir(e);
-    else if (hote && a.a === 'suite' && e.phase === 'verdict') { if (e.m >= n * reglages.tours) e.fin = { titre: 'Les crayons sont usés' }; else poser(e, ctx); }
+    else if (hote && a.a === 'suite' && e.phase === 'verdict') { if (e.m >= e.sur) e.fin = { titre: 'Les crayons sont usés' }; else poser(e, ctx.accueillir(e)); }
     else if (p < 0) return false;
     else if (a.a === 'mot' && e.phase === 'choix' && p === e.qui && e.mots[a.k]) dessiner(e, e.mots[a.k], ctx);
     else if (e.phase !== 'dessin' || (a.m !== undefined && a.m !== e.m)) return false;
@@ -45,7 +48,7 @@ export default {
   },
   tic(e, ctx) { if (!e.finA || ctx.now < e.finA) return false; e.phase === 'choix' ? dessiner(e, e.mots[0], ctx) : finir(e); return true; },
   vue(e, p, { n, reglages }) {
-    const v = { phase: e.phase, m: e.m, sur: n * reglages.tours, qui: e.qui, pts: e.pts, finA: e.finA, total: e.total, traits: e.traits, essais: e.essais, trouve: e.trouve };
+    const v = { phase: e.phase, m: e.m, sur: e.sur, qui: e.qui, pts: e.pts, finA: e.finA, total: e.total, traits: e.traits, essais: e.essais, trouve: e.trouve };
     if (e.phase === 'choix' && p === e.qui) v.mots = e.mots;
     if (e.phase === 'dessin') { v.masques = Object.fromEntries(Object.entries(versions(e.mot)).map(([l, m]) => [l, m.replace(/[^\s'’-]/g, '_')])); if (p === e.qui || e.trouve.includes(p)) v.mot = e.mot; }
     if (e.phase === 'verdict') Object.assign(v, { mot: e.mot, gain: e.gain });

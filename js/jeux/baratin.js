@@ -26,11 +26,12 @@ export default {
   resume: 'Une question insolite : invente un mensonge crédible, puis trouve la vraie réponse.',
   regles: ['Une phrase vraie, mais incroyable, apparaît sans sa fin. Invente une fin qui a l\'air vraie.', 'Toutes les réponses s\'affichent, avec la vraie cachée au milieu. Vote pour celle que tu crois vraie.', 'Trouver la vraie rapporte 2 points. Chaque personne qui croit ton mensonge t\'en rapporte 1.'],
   reglages: { questions: { nom: 'Questions', defaut: 5, choix: [[3, '3'], [5, '5'], [8, '8']] }, temps: { nom: 'Écriture', defaut: 60, choix: [[45, '45 s'], [60, '60 s'], [90, '90 s']] } },
+  reste: (e, r) => r.questions - e.m, // un retardataire entre à la manche suivante
   debut(ctx) { const e = { m: 0, pts: Array(ctx.n).fill(0) }; poser(e, ctx); return e; },
   action(e, p, a, ctx, hote) {
     const { n, now, reglages } = ctx;
     if (hote && a.a === 'passer' && e.phase !== 'verdict') e.phase === 'ecrire' ? ouvrirVote(e, now) : reveler(e);
-    else if (hote && a.a === 'suite' && e.phase === 'verdict') { if (e.m >= reglages.questions) e.fin = { titre: 'Fini de baratiner' }; else poser(e, ctx); }
+    else if (hote && a.a === 'suite' && e.phase === 'verdict') { if (e.m >= reglages.questions) e.fin = { titre: 'Fini de baratiner' }; else poser(e, ctx.accueillir(e)); }
     else if (p < 0) return false;
     else if (a.a === 'mentir' && e.phase === 'ecrire') {
       const t = String(a.texte || '').trim().replace(/[.…]+$/, '').slice(0, 40);

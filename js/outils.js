@@ -3,6 +3,13 @@ import { tr, langueActuelle } from './langue.js';
 export const ARTICLE = /^(?:l['’]|d['’]|un['’]|(?:le|la|les|un|une|des|du|the|an?|el|los|las|una|unos|unas|il|lo|gli|i|uno|der|die|das|den|ein|eine|einen|o|os|as|um|uma)\s+)/i;
 export const alea = n => Math.floor(Math.random() * n);
 export const melanger = a => { a = [...a]; for (let i = a.length - 1; i > 0; i--) { const j = alea(i + 1); [a[i], a[j]] = [a[j], a[i]]; } return a; };
+// Un joueur arrivé en cours de jeu prend son tour après les r prochains. m = le nombre de tours déjà joués.
+export function glisser(ordre, m, p, r = ordre.length) {
+  const n = ordre.length, l = ordre.map((_, k) => ordre[(m + k) % n]), o = [];
+  l.splice(r, 0, p);
+  l.forEach((x, k) => { o[(m + k) % (n + 1)] = x; });
+  return o;
+}
 export const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
 export const norm = s => String(s ?? '').normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase().replace(/œ/g, 'oe').replace(/[^a-z0-9]/g, '');
 export const maj = s => s[0].toUpperCase() + s.slice(1);

@@ -17,10 +17,11 @@ export default {
   resume: 'Un thème, un mot : écris la même chose que les autres.',
   regles: ['Un thème apparaît. Écris le premier mot qui te vient, sans parler.', 'Le but n\'est pas d\'être original, mais de penser comme les autres !', 'Tu gagnes 1 point par personne qui a écrit la même chose que toi, jusqu\'à 4.'],
   reglages: { themes: { nom: 'Thèmes', defaut: 8, choix: [[5, '5'], [8, '8'], [12, '12']] } },
+  reste: (e, r) => r.themes - e.m, // un retardataire entre à la manche suivante
   debut(ctx) { const e = { m: 0, pts: Array(ctx.n).fill(0) }; poser(e, ctx); return e; },
   action(e, p, a, ctx, hote) {
     if (hote && a.a === 'passer' && e.phase === 'ecrire') comparer(e);
-    else if (hote && a.a === 'suite' && e.phase === 'verdict') { if (e.m >= ctx.reglages.themes) e.fin = { titre: 'Les grands esprits se rencontrent' }; else poser(e, ctx); }
+    else if (hote && a.a === 'suite' && e.phase === 'verdict') { if (e.m >= ctx.reglages.themes) e.fin = { titre: 'Les grands esprits se rencontrent' }; else poser(e, ctx.accueillir(e)); }
     else if (p >= 0 && a.a === 'mot' && e.phase === 'ecrire' && a.m === e.m) {
       const t = String(a.texte || '').trim().slice(0, 24);
       if (!norm(t)) return false;

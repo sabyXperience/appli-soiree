@@ -35,10 +35,11 @@ export default {
   resume: 'Des mini-épreuves éclair sur ton téléphone : le plus rapide gagne.',
   regles: ['Une consigne s\'affiche, puis l\'épreuve apparaît d\'un coup sur ton téléphone.', 'Tape la bonne réponse le plus vite possible. Une erreur ou un départ trop tôt, et c\'est raté !', 'Le plus rapide gagne 3 points, puis 2, puis 1. Le dernier ne marque rien.'],
   reglages: { epreuves: { nom: 'Épreuves', defaut: 8, choix: [[5, '5'], [8, '8'], [12, '12']] } },
+  reste: (e, r) => r.epreuves - e.m, // un retardataire entre à la manche suivante
   debut(ctx) { const e = { m: 0, pioche: [], pts: Array(ctx.n).fill(0) }; poser(e, ctx); return e; },
   action(e, p, a, ctx, hote) {
     if (hote && a.a === 'passer' && e.phase === 'jouer') classer(e, ctx.n);
-    else if (hote && a.a === 'suite' && e.phase === 'verdict') { if (e.m >= ctx.reglages.epreuves) e.fin = { titre: 'Plus vite que son ombre' }; else poser(e, ctx); }
+    else if (hote && a.a === 'suite' && e.phase === 'verdict') { if (e.m >= ctx.reglages.epreuves) e.fin = { titre: 'Plus vite que son ombre' }; else poser(e, ctx.accueillir(e)); }
     else if (p >= 0 && a.a === 'tape' && e.phase === 'jouer' && a.m === e.m && !(p in e.temps)) {
       const ms = Math.round(Number(a.ms));
       // 0 = raté. Personne ne réagit en moins d'un dixième de seconde.

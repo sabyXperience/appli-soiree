@@ -18,10 +18,11 @@ export default {
   resume: 'Une question, un nombre à deviner : le plus proche gagne.',
   regles: ['Une question apparaît, et la réponse est toujours un nombre. Personne n\'est censé la connaître !', 'Tape ton estimation avant la fin du chrono. Tu peux la changer.', 'Le plus proche gagne 3 points, puis 2, puis 1. Le nombre exact rapporte 2 points de plus.'],
   reglages: { questions: { nom: 'Questions', defaut: 6, choix: [[4, '4'], [6, '6'], [10, '10']] }, temps: { nom: 'Temps', defaut: 40, choix: [[25, '25 s'], [40, '40 s'], [60, '60 s']] } },
+  reste: (e, r) => r.questions - e.m, // un retardataire entre à la manche suivante
   debut(ctx) { const e = { m: 0, pts: Array(ctx.n).fill(0) }; poser(e, ctx); return e; },
   action(e, p, a, ctx, hote) {
     if (hote && a.a === 'passer' && e.phase === 'estimer') reveler(e);
-    else if (hote && a.a === 'suite' && e.phase === 'verdict') { if (e.m >= ctx.reglages.questions) e.fin = { titre: 'Quel flair !' }; else poser(e, ctx); }
+    else if (hote && a.a === 'suite' && e.phase === 'verdict') { if (e.m >= ctx.reglages.questions) e.fin = { titre: 'Quel flair !' }; else poser(e, ctx.accueillir(e)); }
     else if (p >= 0 && a.a === 'nombre' && e.phase === 'estimer' && a.m === e.m) {
       const t = String(a.texte ?? '').replace(/[\s\u00a0\u202f.]/g, '');
       if (!/^\d{1,9}$/.test(t)) return false;

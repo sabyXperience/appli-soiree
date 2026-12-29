@@ -194,6 +194,7 @@ export default {
   "Lancer la partie": "Start the game",
   "L'hôte choisit le jeu et lance la partie": "The host picks the game and starts it",
   "La partie a déjà commencé. Tu joueras à la prochaine.": "The game has already started. You'll play in the next one.",
+  "La partie a déjà commencé. Tu entres à la manche suivante.": "The game has already started. You'll join in the next round.",
   "Quelqu'un bloque ? Passer": "Someone stuck? Skip",
   "Jouer avec la télé": "Play with the TV",
   "Tout afficher sur mon téléphone": "Show everything on my phone",

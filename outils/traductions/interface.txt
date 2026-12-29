@@ -44,6 +44,7 @@ Encore {0}{1}|Waiting for {0}{1}|Falta: {0}{1}|Manca: {0}{1}|Es fehlen: {0}{1}|F
 Lancer la partie|Start the game|Empezar la partida|Avvia la partita|Spiel starten|Começar a partida
 L'hôte choisit le jeu et lance la partie|The host picks the game and starts it|El anfitrión elige el juego y empieza la partida|Chi ospita sceglie il gioco e avvia la partita|Der Host wählt das Spiel und startet es|O anfitrião escolhe o jogo e começa a partida
 La partie a déjà commencé. Tu joueras à la prochaine.|The game has already started. You'll play in the next one.|La partida ya ha empezado. Jugarás en la próxima.|La partita è già iniziata. Giocherai la prossima.|Das Spiel läuft schon. Du bist beim nächsten dabei.|A partida já começou. Jogas na próxima.
+La partie a déjà commencé. Tu entres à la manche suivante.|The game has already started. You'll join in the next round.|La partida ya ha empezado. Entras en la próxima ronda.|La partita è già iniziata. Entri al prossimo turno.|Das Spiel läuft schon. Du steigst in der nächsten Runde ein.|O jogo já começou. Entras na próxima ronda.
 Quelqu'un bloque ? Passer|Someone stuck? Skip|¿Alguien se atasca? Saltar|Qualcuno è bloccato? Salta|Jemand hängt fest? Überspringen|Alguém está preso? Passar
 Jouer avec la télé|Play with the TV|Jugar con la tele|Gioca con la TV|Mit dem Fernseher spielen|Jogar com a TV
 Tout afficher sur mon téléphone|Show everything on my phone|Mostrar todo en mi móvil|Mostra tutto sul mio telefono|Alles auf meinem Handy zeigen|Mostrar tudo no meu telemóvel

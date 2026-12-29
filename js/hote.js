@@ -23,10 +23,18 @@ export function creerHote(salon, maintenant, publier) {
   S.ecrans ||= []; // télés : elles reçoivent la vue d'un spectateur, sans aucun secret
   S.soiree = { ...neuve(), ...S.soiree };
   S.vus ||= {}; // questions déjà passées, jeu par jeu
+  if (S.etat && S.reglages.tours) S.etat.sur ??= S.places.length * S.reglages.tours; // partie commencée avant une mise à jour
   const vues = {}; // dernier passage de chaque joueur
+  const renvois = {}; // dernière vue renvoyée à un téléphone en retard
   for (const id of S.ecrans) vues[id] = maintenant();
   const J = () => JEUX[S.jeu];
-  const ctx = () => ({ n: S.places.length, now: maintenant(), reglages: S.reglages, noms: S.places.map(i => S.joueurs[i].nom), tirer: (nom, liste, k) => tirer(S.vus, nom, liste, k) });
+  const ctx = () => ({ n: S.places.length, now: maintenant(), reglages: S.reglages, accueillir, noms: S.places.map(i => S.joueurs[i].nom), tirer: (nom, liste, k) => tirer(S.vus, nom, liste, k) });
+  const enRetard = () => (S.places.length < J().max ? S.joueurs.map((_, i) => i).filter(i => !S.places.includes(i) && actif(S.joueurs[i])) : []);
+  // Les joueurs arrivés après le lancement entrent au début d'une manche, dans les jeux qui savent les accueillir.
+  function accueillir(e) {
+    for (const i of enRetard()) { if (S.places.length >= J().max) break; const p = S.places.push(i) - 1; e.pts.push(0); J().entrer?.(e, p); }
+    return ctx();
+  }
   const actif = j => maintenant() - (vues[j.id] ?? 0) < ABSENT;
 
   function vue(i) {
@@ -44,6 +52,7 @@ export function creerHote(salon, maintenant, publier) {
       v.p = i < 0 ? -1 : S.places.indexOf(i);
       v.manche = S.n;
     }
+    if (S.phase === 'jeu' && i >= 0 && v.p < 0) v.entre = S.places.length < J().max && J().reste?.(S.etat, S.reglages) > 0;
     if (S.phase === 'jeu') v.g = J().vue(S.etat, v.p, ctx());
     if (S.phase === 'fin') v.fin = S.fin;
     return v;
@@ -105,7 +114,8 @@ export function creerHote(salon, maintenant, publier) {
       if (m.t === 'partir') { S.ecrans = S.ecrans.filter(x => x !== id); diffuser(); }
       return;
     }
-    if (!j) return publier({ [id]: { exclu: true, t: maintenant() } });
+    // Retiré après une longue veille : son téléphone peut revenir tout seul. Pas s'il a été exclu par l'hôte.
+    if (!j) return publier({ [id]: { exclu: true, absent: !S.exclus?.includes(id), t: maintenant() } });
     const hote = S.joueurs[0] === j;
     if (m.t === 'coucou') { if (!j.la) { j.la = true; diffuser(); } return; }
     if (m.t === 'partir' && !hote) {
@@ -115,7 +125,12 @@ export function creerHote(salon, maintenant, publier) {
     if (m.t === 'jeu' && S.phase === 'jeu') {
       const p = S.places.indexOf(S.joueurs.indexOf(j));
       if (p < 0 && !hote) return;
-      if (J().action(S.etat, p, m, ctx(), hote) === false) return;
+      if (J().action(S.etat, p, m, ctx(), hote) === false) {
+        // Réponse refusée : ce téléphone montrait peut-être une ancienne question, on lui renvoie la bonne.
+        const t = maintenant();
+        if (m.a !== 'remplir' && !(t - renvois[id] < 1000)) { renvois[id] = t; publier({ [id]: { ...vue(S.joueurs.indexOf(j)), t } }); }
+        return;
+      }
       verifierFin();
       return diffuser();
     }
@@ -132,7 +147,7 @@ export function creerHote(salon, maintenant, publier) {
     else if (m.t === 'bruits') S.bruits = !!m.v;
     else if (m.t === 'musique' && AMBIANCES.some(a => a[0] === m.v)) S.musique = m.v;
     else if (m.t === 'regler' && S.phase === 'salon' && J().reglages?.[m.k]?.choix.some(c => c[0] === m.v)) S.reglages[m.k] = m.v;
-    else if (m.t === 'exclure' && S.phase === 'salon' && m.i > 0 && S.joueurs[m.i]) { const x = S.joueurs[m.i]; retirer(x); publier({ [x.id]: { exclu: true, t: maintenant() } }); }
+    else if (m.t === 'exclure' && S.phase === 'salon' && m.i > 0 && S.joueurs[m.i]) { const x = S.joueurs[m.i]; retirer(x); S.exclus = [...(S.exclus || []), x.id].slice(-20); publier({ [x.id]: { exclu: true, t: maintenant() } }); }
     else if (m.t === 'salon') { arreter(); purger(); }
     else if (m.t === 'lancer' && S.phase !== 'jeu') {
       if (enSoiree) return;
@@ -153,6 +168,7 @@ export function creerHote(salon, maintenant, publier) {
   const libre = (c, j) => !!COULEURS[c] && !S.joueurs.some(x => x !== j && x.couleur === COULEURS[c]);
   function entrer(id, m, j) {
     const nom = String(m.nom || '').trim().slice(0, 14) || 'Joueur';
+    if (S.exclus?.includes(id)) { if (m.retour) return publier({ [id]: { exclu: true, t: maintenant() } }); S.exclus = S.exclus.filter(x => x !== id); }
     if (!j) {
       if (S.joueurs.length >= MAX) return publier({ [id]: { plein: true, t: maintenant() } });
       const pris = S.joueurs.map(x => x.couleur);

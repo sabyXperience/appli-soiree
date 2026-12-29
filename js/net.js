@@ -34,7 +34,7 @@ export function creerNet(base) {
     },
     // Écoute un chemin. cb(chemin relatif, valeur). Se reconnecte seul.
     ecouter(p, cb) {
-      let es, vu, fini = false;
+      let es, vu, fini = false, tic = Date.now();
       const ouvrir = () => {
         es?.close();
         vu = Date.now();
@@ -51,8 +51,12 @@ export function creerNet(base) {
         es.addEventListener('keep-alive', () => { vu = Date.now(); });
       };
       ouvrir();
-      const garde = setInterval(() => { if (!fini && (es.readyState === 2 || Date.now() - vu > 70000)) ouvrir(); }, 3000);
-      return () => { fini = true; clearInterval(garde); es.close(); };
+      // Après une veille, la connexion paraît ouverte mais ne reçoit plus rien : on la rouvre, et la base renvoie la dernière valeur.
+      const garde = setInterval(() => { const t = Date.now(), veille = t - tic > 10000; tic = t; if (!fini && (veille || es.readyState === 2 || t - vu > 70000)) ouvrir(); }, 3000);
+      const reveil = () => { if (!fini && document.visibilityState === 'visible') { tic = Date.now(); ouvrir(); } };
+      const signaux = [[document, 'visibilitychange'], [window, 'online'], [window, 'pageshow']];
+      for (const [o, n] of signaux) o.addEventListener(n, reveil);
+      return () => { fini = true; clearInterval(garde); for (const [o, n] of signaux) o.removeEventListener(n, reveil); es.close(); };
     },
   };
 }

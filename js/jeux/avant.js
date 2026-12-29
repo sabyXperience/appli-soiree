@@ -13,7 +13,7 @@ function reveler(e, now) {
   let k = e.ligne.findIndex(d => d.a > e.carte.a); if (k < 0) k = e.ligne.length;
   e.ligne.splice(k, 0, e.carte); e.pose = k;
 }
-function suivre(e, ctx) { if (e.i >= ctx.reglages.cartes) e.fin = { titre: tr`L'histoire est écrite` }; else poser(e, ctx); }
+function suivre(e, ctx) { if (e.i >= ctx.reglages.cartes) e.fin = { titre: tr`L'histoire est écrite` }; else poser(e, ctx.accueillir(e)); }
 
 // Les places possibles portent une lettre : la télé les montre, le téléphone les propose.
 const lettre = k => String.fromCharCode(65 + k);
@@ -27,6 +27,7 @@ export default {
     cartes: { nom: 'Événements', defaut: 8, choix: [[5, '5'], [8, '8'], [12, '12']] },
     temps: { nom: 'Temps', defaut: 30, choix: [[20, '20 s'], [30, '30 s'], [45, '45 s']] },
   },
+  reste: (e, r) => r.cartes - e.i, // un retardataire entre à la carte suivante
   debut(ctx) {
     const e = { ligne: ctx.tirer('avant', DATES), i: 0, pts: Array(ctx.n).fill(0) };
     poser(e, ctx); return e;

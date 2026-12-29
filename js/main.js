@@ -165,9 +165,9 @@ async function ceder(code, id) {
   if (session) prevenir(tr`Un autre joueur a pris le relais. Tu gardes ta place et tes points.`);
 }
 // Filet de sécurité : si le flux en direct se tait, on va lire la dernière vue nous-mêmes.
-async function secours() {
+async function secours(reveil = false) {
   const s = session;
-  if (!s || s.hote || s.lecture || (E.vue && net.maintenant() - E.vue.t < 20000)) return;
+  if (!s || s.hote || s.lecture || (!reveil && E.vue && net.maintenant() - E.vue.t < 20000)) return;
   s.lecture = true;
   try {
     const meta = await net.lire(`salons/${s.code}/meta`);
@@ -259,8 +259,14 @@ async function quitter() {
   }
   rendre();
 }
+let retourLe = 0;
 function recevoirVue(v) {
   if (!session) return;
+  // Le téléphone a dormi trop longtemps et l'hôte l'a retiré : il reprend sa place tout seul.
+  if (v.exclu && v.absent && !session.hote && !session.tele && E.nom.trim()) {
+    if (Date.now() - retourLe > 5000) { retourLe = Date.now(); session.envoyer({ t: 'entrer', retour: true, nom: E.nom, c: mem.lire('creature') ?? -1 }).catch(() => { retourLe = 0; }); }
+    return;
+  }
   const raison = v.exclu ? tr`Tu ne fais plus partie de ce salon.` : v.plein ? tr`Ce salon est complet.` : v.ferme ? tr`L'hôte a fermé le salon.` : null;
   if (v.ferme && session.tele) { session.stop(); session = null; E.vue = null; ouvrirTele(); return; } // la télé attend la partie suivante
   if (raison) { session.stop(); session = null; mem.ecrire('session', null); Object.assign(E, { ecran: 'accueil', vue: null, feuille: null, erreur: raison }); return rendre(); }
@@ -314,7 +320,9 @@ document.addEventListener('visibilitychange', () => {
   if (document.visibilityState !== 'visible' || !session) return;
   veiller();
   if (!session.hote && !session.tele) session.envoyer({ t: 'coucou' }).catch(() => {});
+  secours(true);
 });
+addEventListener('online', () => secours(true));
 
 const verifierNom = () => {
   if (E.nom.trim()) return true;
@@ -465,7 +473,7 @@ function partie(v) {
   if (cache) { r.pied = ''; if (x.tele) r.c = `<h2>${tr`Regarde la télé !`}</h2>`; }
   // Avec la télé, l'écran du téléphone est souvent presque vide : ta créature prend la place.
   const calme = x.tele && v.p >= 0 && !/class="(tuile|r-|bac|pret|e-plateau|toile|pile|reponses|grille|clavier|dalles|papier|colonnes|frise|mot|echelle|secret|mines|colonnes|fiches|ouinon|main|q-choix|f-album|d-main)/.test(r.c + r.pied);
-  return `${barre(esc(r.haut), v)}<main class="partie ${calme ? 'calme' : ''} ${cache && !x.tele ? 'suspens' : ''}" data-cle="${esc(E.cle)}">${v.p < 0 ? `<p class="aide">${tr`La partie a déjà commencé. Tu joueras à la prochaine.`}</p>` : ''}${r.c}${calme ? `<div class="moi">${jeton(v.joueurs[v.moi], 'geant', cache ? 'pense' : humeur(v.p))}<b>${esc(v.joueurs[v.moi].nom)}</b></div>` : ''}</main>
+  return `${barre(esc(r.haut), v)}<main class="partie ${calme ? 'calme' : ''} ${cache && !x.tele ? 'suspens' : ''}" data-cle="${esc(E.cle)}">${v.p < 0 ? `<p class="aide">${v.entre ? tr`La partie a déjà commencé. Tu entres à la manche suivante.` : tr`La partie a déjà commencé. Tu joueras à la prochaine.`}</p>` : ''}${r.c}${calme ? `<div class="moi">${jeton(v.joueurs[v.moi], 'geant', cache ? 'pense' : humeur(v.p))}<b>${esc(v.joueurs[v.moi].nom)}</b></div>` : ''}</main>
   <footer class="pied">${r.pied}${v.hote && r.passer ? `<button class="lien" data-a="jeu" data-v="${attr({ a: 'passer' })}">${tr`Quelqu'un bloque ? Passer`}</button>` : ''}${v.tele ? `<button class="lien" data-a="ici">${E.ici ? tr`Jouer avec la télé` : tr`Tout afficher sur mon téléphone`}</button>` : ''}</footer>`;
 }
 function fin(v) {

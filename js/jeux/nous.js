@@ -24,10 +24,11 @@ export default {
   resume: 'Une question sur le groupe, un vote secret : pensez-vous tous à la même personne ?',
   regles: ['Une question apparaît. Vote en secret pour la personne du groupe qui y correspond le mieux.', 'Tu peux voter pour toi. Quand tout le monde a voté, les votes sont révélés.', 'Voter comme la majorité rapporte 2 points, ou 1 point en cas d\'égalité.'],
   reglages: { questions: { nom: 'Questions', defaut: 8, choix: [[5, '5'], [8, '8'], [12, '12']] } },
+  reste: (e, r) => r.questions - e.m, // un retardataire entre à la manche suivante
   debut(ctx) { const e = { m: 0, pts: Array(ctx.n).fill(0) }; poser(e, ctx); return e; },
   action(e, p, a, ctx, hote) {
     if (hote && a.a === 'passer' && e.phase === 'vote') depouiller(e, ctx.n);
-    else if (hote && a.a === 'suite' && e.phase === 'verdict') { if (e.m >= ctx.reglages.questions) e.fin = { titre: 'Vous vous connaissez bien' }; else poser(e, ctx); }
+    else if (hote && a.a === 'suite' && e.phase === 'verdict') { if (e.m >= ctx.reglages.questions) e.fin = { titre: 'Vous vous connaissez bien' }; else poser(e, ctx.accueillir(e)); }
     else if (p >= 0 && a.a === 'vote' && e.phase === 'vote' && a.m === e.m && Number.isInteger(a.v) && a.v >= 0 && a.v < ctx.n) {
       e.votes[p] = a.v; if (Object.keys(e.votes).length === ctx.n) depouiller(e, ctx.n);
     } else return false;

@@ -220,10 +220,66 @@ test('salon : arrivée tardive, départ, exclusion, reprise', () => {
   for (let k = 0; k < 60 && T.vue(0).phase === 'jeu'; k++) { T.joue(0, { a: 'passer' }); T.joue(0, { a: 'suite' }); }
   assert.equal(T.vue(0).phase, 'fin', 'l\'hôte peut tout débloquer');
   T.dit(2, { t: 'partir' }); toutDessiner(T, 2);
-  assert.equal(T.vue(0).fin.pts.length, 2);
+  assert.equal(T.vue(0).fin.pts.length, 3, 'le retardataire est entré à la manche suivante');
   T.dit(0, { t: 'salon' }); T.dit(0, { t: 'exclure', i: 1 });
   assert.ok(T.vue(1).exclu);
   T.dit(0, { t: 'lancer' }); assert.equal(T.vue(0).phase, 'salon', 'pas assez de joueurs');
+});
+
+test('retardataires : ils entrent à la manche suivante, sans rien fausser', () => {
+  const ACCUEIL = Object.keys(JEUX).filter(k => JEUX[k].reste);
+  assert.equal(ACCUEIL.length, 12);
+  for (const jeu of ACCUEIL) for (const tours of JEUX[jeu].reglages.tours ? [1, 2, 3] : [0]) for (const apres of [0, 1, 4]) {
+    const n = 4, T = table(jeu, n, tours ? { tours } : {}), e = () => T.h.salon.etat, m = () => e()?.m ?? e()?.i, tour = {};
+    // Une étape : tout le monde reste muet, l'hôte débloque.
+    const pas = () => { T.t += 1000; T.joue(0, { a: 'passer' }); T.joue(0, { a: 'suite' }); T.joue(0, { a: 'suite' }); };
+    const noter = () => { const q = e() && (e().qui ?? e().rieur); if (tours && q !== undefined && !tour[m()]) tour[m()] = q + 1; };
+    noter();
+    for (let k = 0; k < 40 && m() < 1 + apres && T.vue(0).phase === 'jeu'; k++) { pas(); if (e()) noter(); }
+    if (T.vue(0).phase !== 'jeu' || !(JEUX[jeu].reste(e(), T.h.salon.reglages) > 0)) continue;
+    T.dit(8, { t: 'entrer', nom: 'J8' }); T.dit(9, { t: 'entrer', nom: 'J9' });
+    const avant = m();
+    assert.equal(T.vue(8).p, -1); assert.equal(T.vue(8).entre, true, jeu); dessiner(T.vue(8));
+    for (let k = 0; k < 40 && T.vue(0).phase === 'jeu' && m() === avant; k++) pas();
+    assert.equal(T.vue(0).phase, 'jeu', jeu); noter();
+    assert.equal(T.vue(8).p, n, jeu); assert.equal(T.vue(9).p, n + 1); assert.equal(e().pts.length, n + 2);
+    for (const i of [0, 1, 2, 3, 8, 9]) dessiner(T.vue(i));
+    verifierTele(T); T.recharger();
+    for (let k = 0; k < 200 && T.vue(0).phase === 'jeu'; k++) { pas(); if (e()) { noter(); dessiner(T.vue(8)); } }
+    assert.equal(T.vue(0).phase, 'fin', jeu); assert.equal(T.vue(8).fin.pts.length, n + 2);
+    assert.ok(T.vue(8).fin.pts.every(Number.isFinite), jeu);
+    // Dans les jeux où chacun passe à son tour, personne n'est oublié ni ne passe deux fois de trop.
+    if (tours) { const c = Object.values(tour), combien = i => c.filter(x => x === i + 1).length; for (let i = 0; i < n; i++) assert.equal(combien(i), tours, jeu); for (const i of [n, n + 1]) assert.ok(combien(i) >= 1 && combien(i) <= tours, jeu); }
+  }
+});
+
+test('retardataires : le vote compte, et la limite de joueurs est respectée', () => {
+  const T = table('nous', 3); T.dit(9, { t: 'entrer', nom: 'J8' });
+  T.joue(9, { a: 'vote', v: 0, m: 1 }); assert.deepEqual(T.vue(0).g.faits, []);
+  T.joue(0, { a: 'passer' }); T.joue(0, { a: 'suite' });
+  for (const i of [0, 1, 2]) T.joue(i, { a: 'vote', v: 3, m: 2 });
+  assert.equal(T.vue(0).g.phase, 'vote', 'on attend aussi le retardataire');
+  T.joue(9, { a: 'vote', v: 3, m: 2 }); assert.equal(T.vue(0).g.phase, 'verdict'); assert.deepEqual(T.vue(0).g.pts, [2, 2, 2, 2]);
+  // Un téléphone endormi n'est pas attendu ; il entre à son réveil.
+  T.dit(8, { t: 'entrer', nom: 'Dort' }); T.t += 41000; for (const i of [1, 2, 9]) T.dit(i, { t: 'coucou' });
+  T.joue(0, { a: 'suite' }); assert.equal(T.vue(0).places.length, 4);
+  T.dit(8, { t: 'coucou' }); T.joue(0, { a: 'passer' }); T.joue(0, { a: 'suite' }); assert.equal(T.vue(8).p, 4);
+  const P = table('president', 3); P.dit(9, { t: 'entrer', nom: 'J8' }); assert.equal(P.vue(9).entre, false, 'les jeux de cartes attendent la partie suivante');
+});
+
+test('réveil : une réponse en retard renvoie la bonne question, et un téléphone retiré revient', () => {
+  const T = table('nous', 3); T.joue(0, { a: 'passer' }); T.joue(0, { a: 'suite' });
+  T.vues.id2 = null; T.joue(2, { a: 'vote', v: 0, m: 1 });
+  assert.equal(T.vue(2).g.m, 2); assert.equal(T.vue(2).g.vote, null, 'le vote en retard ne compte pas pour la nouvelle question');
+  T.vues.id2 = null; T.joue(2, { a: 'vote', v: 0, m: 1 }); assert.equal(T.vue(2), null, 'pas de rafale');
+  T.joue(2, { a: 'vote', v: 0, m: 2 }); assert.equal(T.vue(2).g.vote, 0);
+  T.dit(0, { t: 'salon' }); T.t += 41000; T.dit(1, { t: 'coucou' }); T.dit(0, { t: 'salon' });
+  assert.equal(T.vue(0).joueurs.length, 2);
+  T.dit(2, { t: 'coucou' }); assert.equal(T.vue(2).absent, true);
+  T.dit(2, { t: 'entrer', retour: true, nom: 'J2' }); assert.equal(T.vue(0).joueurs.length, 3);
+  T.dit(0, { t: 'exclure', i: 2 }); T.dit(2, { t: 'coucou' }); assert.equal(T.vue(2).absent, false, 'exclu par l\'hôte : pas de retour automatique');
+  T.dit(2, { t: 'entrer', retour: true, nom: 'J2' }); assert.equal(T.vue(0).joueurs.length, 2);
+  T.dit(2, { t: 'entrer', nom: 'J2' }); assert.equal(T.vue(0).joueurs.length, 3, 'mais on peut le réinviter');
 });
 
 test('télé : départ, limite et rôle', () => {

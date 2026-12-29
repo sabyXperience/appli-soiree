@@ -194,6 +194,7 @@ export default {
   "Lancer la partie": "Empezar la partida",
   "L'hôte choisit le jeu et lance la partie": "El anfitrión elige el juego y empieza la partida",
   "La partie a déjà commencé. Tu joueras à la prochaine.": "La partida ya ha empezado. Jugarás en la próxima.",
+  "La partie a déjà commencé. Tu entres à la manche suivante.": "La partida ya ha empezado. Entras en la próxima ronda.",
   "Quelqu'un bloque ? Passer": "¿Alguien se atasca? Saltar",
   "Jouer avec la télé": "Jugar con la tele",
   "Tout afficher sur mon téléphone": "Mostrar todo en mi móvil",

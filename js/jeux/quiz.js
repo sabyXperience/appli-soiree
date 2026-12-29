@@ -20,10 +20,11 @@ export default {
   resume: 'Quatre réponses, une seule est bonne : la vitesse compte.',
   regles: ['Une question s\'affiche avec quatre réponses. Une seule est bonne.', 'Tu as 20 secondes, et ton premier choix est définitif.', 'Une bonne réponse rapporte 2 points, et 3 à la personne la plus rapide.'],
   reglages: { questions: { nom: 'Questions', defaut: 10, choix: [[6, '6'], [10, '10'], [15, '15']] } },
+  reste: (e, r) => r.questions - e.m, // un retardataire entre à la manche suivante
   debut(ctx) { const e = { m: 0, pts: Array(ctx.n).fill(0) }; poser(e, ctx); return e; },
   action(e, p, a, ctx, hote) {
     if (hote && a.a === 'passer' && e.phase === 'jouer') corriger(e);
-    else if (hote && a.a === 'suite' && e.phase === 'verdict') { if (e.m >= ctx.reglages.questions) e.fin = { titre: 'Les cerveaux fument' }; else poser(e, ctx); }
+    else if (hote && a.a === 'suite' && e.phase === 'verdict') { if (e.m >= ctx.reglages.questions) e.fin = { titre: 'Les cerveaux fument' }; else poser(e, ctx.accueillir(e)); }
     else if (p >= 0 && a.a === 'rep' && e.phase === 'jouer' && a.m === e.m && !(p in e.rep) && Number.isInteger(a.k) && a.k >= 0 && a.k < 4) {
       e.rep[p] = a.k; e.ordre.push(p); if (e.ordre.length === ctx.n) corriger(e);
     } else return false;

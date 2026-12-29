@@ -26,6 +26,7 @@ export default {
   resume: 'Tout le monde a le même mot, sauf une personne. Un indice chacun, puis on vote.',
   regles: ['Chacun découvre son mot en secret. Une personne a un mot un peu différent, et elle ne le sait pas.', 'À tour de rôle, donne un indice : assez clair pour rassurer, assez vague pour ne pas aider l\'intrus.', 'Votez. Démasquer l\'intrus rapporte 2 points, passer inaperçu en rapporte 3.'],
   reglages: { manches: { nom: 'Manches', defaut: 3, choix: [[2, '2'], [3, '3'], [5, '5']] } },
+  reste: (e, r) => r.manches - e.m, // un retardataire entre à la manche suivante
   debut(ctx) { const e = { m: 0, pts: Array(ctx.n).fill(0) }; nouvelleManche(e, ctx); return e; },
   action(e, p, a, ctx, hote) {
     const { n, reglages } = ctx;
@@ -35,7 +36,7 @@ export default {
       else if (e.phase === 'vote') depouiller(e, n);
       else return false;
     } else if (a.a === 'suite' && hote && e.phase === 'verdict') {
-      if (e.m >= reglages.manches) e.fin = { titre: 'Les masques tombent' }; else nouvelleManche(e, ctx);
+      if (e.m >= reglages.manches) e.fin = { titre: 'Les masques tombent' }; else nouvelleManche(e, ctx.accueillir(e));
     } else if (p < 0) return false;
     else if (a.a === 'pret' && e.phase === 'mot') { e.pret[p] = 1; if (Object.keys(e.pret).length === n) e.phase = 'indices'; }
     else if (a.a === 'indice' && e.phase === 'indices' && e.ordre[e.indices.length % n] === p) {

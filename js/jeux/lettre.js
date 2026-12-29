@@ -22,6 +22,7 @@ export default {
   resume: 'Une lettre, cinq catégories : remplis tout avant les autres.',
   regles: ['Une lettre et cinq catégories s\'affichent. Trouve un mot qui commence par cette lettre pour chacune.', 'Dès que quelqu\'un a tout rempli et tape « Terminé », les autres n\'ont plus que 15 secondes.', 'On corrige ensemble : touche une réponse pour la refuser. Un mot unique vaut 2 points, un mot en double 1.'],
   reglages: { manches: { nom: 'Lettres', defaut: 2, choix: [[1, '1'], [2, '2'], [4, '4']] }, temps: { nom: 'Temps', defaut: 90, choix: [[60, '60 s'], [90, '90 s'], [120, '2 min']] } },
+  reste: (e, r) => r.manches - e.m, // un retardataire entre à la manche suivante
   debut(ctx) { const e = { m: 0, pts: Array(ctx.n).fill(0) }; poser(e, ctx); return e; },
   action(e, p, a, ctx, hote) {
     const { n, now, reglages } = ctx;
@@ -29,7 +30,7 @@ export default {
     else if (hote && a.a === 'suite' && e.phase === 'corriger' && a.c === undefined) {
       for (const r of reponses(e, n)) { e.pts[r.p] += r.pts; e.bilan[r.p] += r.pts; }
       e.refus = {};
-      if (++e.c >= NB) { if (e.m >= reglages.manches) e.fin = { titre: 'Le dernier mot' }; else poser(e, ctx); }
+      if (++e.c >= NB) { if (e.m >= reglages.manches) e.fin = { titre: 'Le dernier mot' }; else poser(e, ctx.accueillir(e)); }
     } else if (p < 0 || a.m !== e.m) return false;
     else if (a.a === 'remplir' && e.phase === 'ecrire') { lire(e, p, a.l); return false; } // gardé, sans rien renvoyer aux autres
     else if (a.a === 'fini' && e.phase === 'ecrire') {
