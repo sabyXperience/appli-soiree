@@ -147,7 +147,7 @@ export function creerHote(salon, maintenant, publier) {
     else if (m.t === 'bruits') S.bruits = !!m.v;
     else if (m.t === 'musique' && AMBIANCES.some(a => a[0] === m.v)) S.musique = m.v;
     else if (m.t === 'regler' && S.phase === 'salon' && J().reglages?.[m.k]?.choix.some(c => c[0] === m.v)) S.reglages[m.k] = m.v;
-    else if (m.t === 'exclure' && S.phase === 'salon' && m.i > 0 && S.joueurs[m.i]) { const x = S.joueurs[m.i]; retirer(x); S.exclus = [...(S.exclus || []), x.id].slice(-20); publier({ [x.id]: { exclu: true, t: maintenant() } }); }
+    else if (m.t === 'exclure' && S.phase === 'salon' && m.i > 0 && S.joueurs[m.i]) { const x = S.joueurs[m.i]; S.exclus = [...(S.exclus || []), x.id].slice(-20); retirer(x); publier({ [x.id]: { exclu: true, t: maintenant() } }); }
     else if (m.t === 'salon') { arreter(); purger(); }
     else if (m.t === 'lancer' && S.phase !== 'jeu') {
       if (enSoiree) return;
@@ -159,7 +159,7 @@ export function creerHote(salon, maintenant, publier) {
         Object.assign(S.soiree, { en: true, faits: [], passes: [], gardes: {}, bareme: true });
         annoncer();
       } else {
-        if (S.soiree.bareme) { S.soiree.bareme = false; for (const j of S.joueurs) j.score = 0; }
+        if (S.soiree.bareme) { S.soiree.bareme = false; S.soiree.gardes = {}; for (const j of S.joueurs) j.score = 0; }
         if (!commencer()) S.phase = 'salon';
       }
     } else return;
@@ -178,14 +178,14 @@ export function creerHote(salon, maintenant, publier) {
     let unique = nom;
     for (let k = 2; S.joueurs.some(x => x !== j && x.nom.toLowerCase() === unique.toLowerCase()); k++) unique = `${nom} ${k}`;
     j.nom = unique; j.la = true;
-    // De retour pendant la soirée, on retrouve ses points.
+    // De retour après une coupure, on retrouve ses points.
     const g = S.soiree.gardes, c = unique.toLowerCase();
-    if (S.soiree.en && !j.score && Object.hasOwn(g, c)) { j.score = g[c]; delete g[c]; }
+    if (!j.score && Object.hasOwn(g, c)) { j.score = g[c]; delete g[c]; }
     diffuser();
   }
   function retirer(j) {
     const i = S.joueurs.indexOf(j);
-    if (S.soiree.en && j.score) S.soiree.gardes[j.nom.toLowerCase()] = j.score;
+    if (j.score && !S.exclus?.includes(j.id)) S.soiree.gardes[j.nom.toLowerCase()] = j.score;
     S.joueurs.splice(i, 1);
     // Écran de fin : les places doivent suivre les joueurs restants.
     if (S.fin) S.fin.pts = S.fin.pts.filter((_, p) => S.places[p] !== i);

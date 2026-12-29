@@ -77,7 +77,7 @@ function demarrerHote(salon, id, relais = false) {
   const { code } = salon, cle = salon.cle ||= nouvelId();
   if (!relais) salon.vus = mem.lire('vus') || salon.vus || {}; // gardé d'une soirée à l'autre
   const vus = new Set();
-  let file = Promise.resolve(), copieVus = '';
+  let aEnvoyer = null, enCours = false, copieVus = '';
   // Après une coupure ou une mise en veille, on vérifie qu'aucun autre téléphone n'a pris le relais avant de renvoyer quoi que ce soit.
   let doute = false, verif = null, fini = false, tic = Date.now(), controle = Date.now();
   const retenus = [];
@@ -90,18 +90,31 @@ function demarrerHote(salon, id, relais = false) {
     return true;
   }).finally(() => { verif = null; });
   const veille = () => { if (Date.now() - tic > 8000) doute = true; };
+  // Un envoi à la fois, pour qu'une vieille vue n'écrase jamais une récente. Si le réseau est lent, seule la dernière vue de chacun part.
+  async function vider() {
+    if (enCours) return;
+    enCours = true;
+    try {
+      while (aEnvoyer && !fini) {
+        if (doute && !await verifier()) break;
+        const paquet = aEnvoyer; aEnvoyer = null;
+        await net.ecrirePlusieurs(`salons/${code}/sortie`, paquet);
+      }
+    } catch { doute = true; copieVus = ''; }
+    enCours = false;
+  }
   const moteur = creerHote(salon, net.maintenant, vues => {
     if (vues[id]) { recevoirVue(vues[id]); delete vues[id]; }
     mem.ecrire('hote', { salon, id, t: Date.now() });
     mem.ecrire('vus', salon.vus);
-    // Envois à la suite, pour qu'une vieille vue n'écrase jamais une récente.
     if (Object.keys(vues).length) { 
       const paquet = structuredClone(vues), v = JSON.stringify(salon.vus);
       if (salon.joueurs.length > 1) {
         paquet[cle] = structuredClone(sauvegarde(salon, net.maintenant()));
         if (v !== copieVus && v.length < 28000) paquet[cle + 'v'] = JSON.parse(copieVus = v);
       }
-      file = file.then(async () => { if (!fini && (!doute || await verifier())) await net.ecrirePlusieurs(`salons/${code}/sortie`, paquet); }).catch(() => { doute = true; copieVus = ''; });
+      aEnvoyer = { ...aEnvoyer, ...paquet };
+      vider();
     }
   });
   const traiter = (k, brut) => {
@@ -315,6 +328,8 @@ const suspense = () => Date.now() < E.suspens;
 const humeur = i => (E.vue?.phase === 'jeu' && E.delta && E.delta[i] != null && !suspense() ? (E.delta[i] > 0 ? 'content' : 'triste') : '');
 let verrou = null;
 async function veiller() { try { verrou = await navigator.wakeLock?.request('screen'); } catch { /* refusé ou indisponible */ } }
+// L'écran doit rester allumé : si le téléphone a lâché le verrou, on le redemande au premier toucher.
+addEventListener('click', () => { if (session && (!verrou || verrou.released)) veiller(); });
 document.addEventListener('visibilitychange', () => {
   if (document.visibilityState === 'visible') chercherMaj();
   if (document.visibilityState !== 'visible' || !session) return;

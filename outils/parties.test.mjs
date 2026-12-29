@@ -282,6 +282,13 @@ test('réveil : une réponse en retard renvoie la bonne question, et un téléph
   T.dit(2, { t: 'entrer', nom: 'J2' }); assert.equal(T.vue(0).joueurs.length, 3, 'mais on peut le réinviter');
 });
 
+test('coupure : le joueur qui revient retrouve ses points', () => {
+  const T = table('nous', 3); T.h.salon.joueurs[2].score = 7;
+  T.dit(0, { t: 'salon' }); T.t += 41000; T.dit(1, { t: 'coucou' }); T.dit(0, { t: 'salon' }); assert.equal(T.vue(0).joueurs.length, 2);
+  T.dit(2, { t: 'coucou' }); T.dit(2, { t: 'entrer', retour: true, nom: 'J2' }); assert.equal(T.vue(2).joueurs[2].score, 7);
+  T.dit(0, { t: 'exclure', i: 2 }); T.dit(2, { t: 'entrer', nom: 'J2' }); assert.equal(T.vue(2).joueurs[2].score, 0);
+});
+
 test('télé : départ, limite et rôle', () => {
   const T = table('intrus', 3);
   T.h.recevoir('tele', { t: 'jeu', a: 'passer' }); T.h.recevoir('tele', { t: 'salon' });
