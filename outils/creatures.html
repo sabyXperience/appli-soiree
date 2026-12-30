@@ -1,0 +1,7 @@
+<!doctype html><meta charset="utf-8"><title>Les créatures</title>
+<style>body{background:#241452;color:#fff;font:14px system-ui;margin:16px}.g{display:grid;grid-template-columns:repeat(12,1fr);gap:18px 10px;text-align:center}.g svg{width:100%;overflow:visible}.p{display:flex;gap:10px;margin:16px 0}.p svg{overflow:visible}</style>
+<body><script type="module">
+import { visage } from '../js/visages.js'; import { COULEURS, CREATURES } from '../js/couleurs.js';
+const s = ['', 'content', 'triste', 'pense'].map(h => `<div class="g">${COULEURS.map((c, i) => `<div>${visage(c, h)}${h ? '' : CREATURES[i]}</div>`).join('')}</div>`).join('<br>');
+document.body.insertAdjacentHTML('beforeend', s + [48, 32, 22].map(t => `<div class="p">${COULEURS.map(c => visage(c).replace('<svg', `<svg width="${t}"`)).join('')}</div>`).join(''));
+</script>

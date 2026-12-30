@@ -382,7 +382,7 @@ input{border:2px solid var(--bord);font-weight:600}
 .avis{background:#1f6b4a;color:#fff;font-weight:700;padding:.8rem 1rem;border-radius:1rem;text-align:center;margin:.6rem 1rem 0}
 .accroche{font-weight:700;color:var(--creme);margin:.1rem 0 .5rem}.carte em{font-style:normal;font-weight:600;font-size:.86rem;line-height:1.2;color:var(--encre);text-wrap:balance}
 @media (min-width:760px) and (max-height:620px){.cartes .carte em{display:none}}
-.maj{display:grid;gap:.1rem;background:#1f6b4a;color:#fff;text-decoration:none;padding:.8rem 1.1rem;border-radius:1.2rem;font-size:1rem}.maj b{font-weight:800}
+.maj{display:grid;gap:.1rem;background:#1f6b4a;color:#fff;text-decoration:none;padding:.8rem 1.1rem;border-radius:1.2rem;font-size:1rem}.maj b{font-weight:800}button.maj{width:100%;text-align:left;background:linear-gradient(90deg,#2f9a6a var(--n,0%),#1f6b4a var(--n,0%))}
 @media (min-width:760px) and (max-height:620px){.maj{padding:.4rem .8rem;font-size:.85rem;margin:0}.maj~.rejoindre .bande{display:none}.maj~.rejoindre,.maj+.mode-tele+.rejoindre{margin-top:0}}
 
 /* Terrain miné */
@@ -457,7 +457,7 @@ html{font-synthesis:none}h1,h2,h3{letter-spacing:0}.btn,.mini,.carte b,.onglets 
 .secret-garde b{font-size:3.4rem}.tele .revele{min-height:8.4rem;align-content:center}
 .jeton.content:is(.geant,.xl) svg{animation:bond .55s cubic-bezier(.3,1.6,.5,1) 2}
 @keyframes bond{40%{transform:translateY(-14%) scale(1.04)}}
-.jeton.geant .yeux{transform-origin:20px 21px;animation:cligne 4.5s infinite}
+.jeton.geant .yeux{transform-origin:50px 53px;animation:cligne 4.5s infinite}
 @keyframes cligne{0%,94%,100%{transform:none}97%{transform:scaleY(.1)}}
 @media (prefers-reduced-motion:reduce){.suspens .rideau>*,.jeton svg,.jeton .yeux{animation:none!important}}
 

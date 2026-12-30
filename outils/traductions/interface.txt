@@ -931,7 +931,7 @@ Le jeu à boire, réservé aux adultes|The drinking game, adults only|El juego d
 Santé, et rentrez bien !|Cheers, and get home safe!|¡Salud, y volved bien a casa!|Salute, e buon rientro!|Zum Wohl, und kommt gut heim!|Saúde, e bom regresso a casa!
 {0} gorgée|{0} sip|{0} trago|{0} sorso|{0} Schluck|{0} gole
 {0} gorgées|{0} sips|{0} tragos|{0} sorsi|{0} Schlucke|{0} goles
-Je n'ai jamais|Never have I ever|Yo nunca|Non ho mai|Ich habe noch nie|Eu nunca
+Passe aux aveux|Confession time|Hora de confesar|Ora di confessare|Zeit für Geständnisse|Hora de confessar
 Tu préfères|Would you rather|Qué prefieres|Preferisci|Was wäre dir lieber|O que preferes
 Qui de nous|Which of us|Quién de nosotros|Chi di noi|Wer von uns|Quem de nós
 Le plus lent boit|Slowest one drinks|Bebe quien llegue último|Beve chi arriva ultimo|Wer zuletzt tippt, trinkt|O mais lento bebe
@@ -966,3 +966,9 @@ Ouf, tu es à l'abri.|Phew, you're safe.|Uf, estás a salvo.|Uff, salvo per un p
 Touche ici !|Tap here!|¡Toca aquí!|Tocca qui!|Hier tippen!|Toca aqui!
 J'ai répondu|I answered|He respondido|Ho risposto|Ich habe geantwortet|Já respondi
 Je préfère boire|I'd rather drink|Prefiero beber|Preferisco bere|Ich trinke lieber|Prefiro beber
+# Mise à jour dans l'appli
+Mettre à jour maintenant|Update now|Actualizar ahora|Aggiorna ora|Jetzt aktualisieren|Atualizar agora
+Téléchargement : {0} %|Downloading: {0}%|Descargando: {0} %|Download: {0}%|Wird geladen: {0} %|A descarregar: {0} %
+Accepte si Android te le demande. L'appli se ferme à la fin : rouvre-la.|Accept if Android asks. The app closes when done: open it again.|Acepta si Android te lo pide. La app se cierra al terminar: vuelve a abrirla.|Accetta se Android te lo chiede. Alla fine l'app si chiude: riaprila.|Bestätige, falls Android fragt. Die App schließt sich am Ende: Öffne sie wieder.|Aceita se o Android pedir. A app fecha-se no fim: volta a abri-la.
+Installation annulée. Touche pour recommencer.|Installation cancelled. Tap to start again.|Instalación cancelada. Toca para volver a empezar.|Installazione annullata. Tocca per ricominciare.|Installation abgebrochen. Tippe, um neu zu starten.|Instalação cancelada. Toca para recomeçar.
+La mise à jour n'a pas marché. Touche pour réessayer.|The update didn't work. Tap to try again.|La actualización no ha funcionado. Toca para reintentar.|L'aggiornamento non è riuscito. Tocca per riprovare.|Das Update hat nicht geklappt. Tippe, um es noch einmal zu versuchen.|A atualização não funcionou. Toca para tentar de novo.

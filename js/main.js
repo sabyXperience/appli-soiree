@@ -401,7 +401,7 @@ function outilsJeu(v) {
   };
 }
 
-// L'APK ne se met pas à jour seul : il demande au site le numéro de la dernière version.
+// L'APK demande au site le numéro de la dernière version.
 let verifieLe = 0;
 async function chercherMaj() {
   if (!natif() || Date.now() - verifieLe < 3600e3) return;
@@ -411,8 +411,18 @@ async function chercherMaj() {
     if (Number.isInteger(v) && v > VERSION) { E.nouvelle = v; if (E.ecran === 'accueil') rendre(); }
   } catch { verifieLe = 0; /* hors ligne : on redemandera */ }
 }
-const majDispo = () => (!E.nouvelle ? '' : surTele ? `<p class="maj">${tr`La version ${`1.${E.nouvelle}`} est disponible.`}</p>`
-  : `<a class="maj" href="${APK}" target="_blank" rel="noopener"><b>${tr`La version ${`1.${E.nouvelle}`} est disponible.`}</b><span>${tr`Télécharger, puis ouvrir le fichier`}</span></a>`);
+// Le téléchargement et l'installation se font dans l'appli ; E.maj suit les étapes.
+const plugMaj = () => window.Capacitor?.Plugins?.MiseAJour;
+function installerMaj() {
+  if (E.maj?.etape === 'charge') return;
+  const p = plugMaj(), suivre = x => { E.maj = x; if (E.ecran === 'accueil') rendre(); };
+  if (!installerMaj.ecoute) { installerMaj.ecoute = true; p.addListener('etape', suivre); }
+  suivre({ etape: 'charge', n: 0 });
+  p.installer().catch(() => suivre({ etape: 'echec' }));
+}
+const etatMaj = () => ({ charge: tr`Téléchargement : ${E.maj?.n || 0} %`, installe: tr`Accepte si Android te le demande. L'appli se ferme à la fin : rouvre-la.`, annule: tr`Installation annulée. Touche pour recommencer.`, echec: tr`La mise à jour n'a pas marché. Touche pour réessayer.` })[E.maj?.etape] || tr`Mettre à jour maintenant`;
+const majDispo = () => (!E.nouvelle ? '' : !plugMaj() ? `<a class="maj" href="${APK}" target="_blank" rel="noopener"><b>${tr`La version ${`1.${E.nouvelle}`} est disponible.`}</b><span>${tr`Télécharger, puis ouvrir le fichier`}</span></a>`
+  : `<button class="maj" data-a="maj" style="--n:${E.maj?.etape === 'charge' ? E.maj.n : E.maj?.etape === 'installe' ? 100 : 0}%"><b>${tr`La version ${`1.${E.nouvelle}`} est disponible.`}</b><span aria-live="polite">${etatMaj()}</span></button>`);
 const mesNoms = () => trier(mem.lire('noms'));
 function garderNoms(noms) {
   noms = trier(noms);
@@ -661,6 +671,7 @@ app.addEventListener('click', async e => {
   const { a, v } = b.dataset;
   if (a === 'intro') { clearInterval(defile); E.intro = +v; rendre(); }
   else if (a === 'passer-intro') { clearInterval(defile); E.intro = null; rendre(); scrollTo(0, 0); viserTele(); }
+  else if (a === 'maj') installerMaj();
   else if (a === 'creer') creer(v);
   else if (a === 'combien') { E.combien = Math.min(MAX, Math.max(0, E.combien + +v)); rendre(); }
   else if (a === 'ici') { E.ici = !E.ici; rendre(); }

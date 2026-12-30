@@ -1114,7 +1114,7 @@ test('langues : chacun peut répondre dans la sienne', { skip: LANGUE !== 'fr' }
 test('langues : aucun texte oublié', () => {
   if (LANGUE === 'xx') { 
     // Restent en clair : ce que les joueurs tapent, les coups d'échecs et la définition du mot secret, dans la langue de l'hôte.
-    const tape = /^(xyz.*|Zyx|[Zz]zz|Zzz .*|Bip|Zip|Tok|Pix|O [a-hRDTFCx]{1,3}|CAT|Soupe|Dessin|Fraises|Cerise|La .arbre|.mot[a-z]{4}|[RDTFC]? ?[a-hRDTFC]?x?[a-h]{1,2}|[RDTFC][a-hx]{1,3})$/, def = NOMS_CRYPTE.join(' ').replace(/['’]/g, ' ');
+    const tape = /^(xyz.*|Zyx|[Zz]zz|Zzz .*|Bip|Zip|Tok|Pix|O [a-hRDTFCx]{1,3}|CAT|Soupe|Dessin|Fraises|Cerise|La .arbre|.mot[a-z]{4}|[RDTFC]? ?[a-hRDTFC]?x?[a-h]{1,2}|[RDTFC][a-hx]{1,3}|[RDTFC] [RDTFC]x?)$/, def = NOMS_CRYPTE.join(' ').replace(/['’]/g, ' ');
     assert.deepEqual([...oublis].filter(m => !tape.test(m) && !def.includes(m.replace(/['’]/g, ' '))), []);
   }
   else assert.deepEqual([...manques].filter(m => /\p{L}{2}/u.test(m) && !/^(Mensonge \d+|Pareil|Zut)$/.test(m)), []);

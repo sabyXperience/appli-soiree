@@ -1,0 +1,5 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- Toujours la dernière version de l'APK (la même adresse que dans js/config.js). -->
+    <string name="adresse_apk" translatable="false">https://github.com/sabyXperience/appli-soiree/releases/latest/download/echappatoire.apk</string>
+</resources>

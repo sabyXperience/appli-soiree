@@ -33,7 +33,7 @@ function regler(e, n) {
   tous.forEach(i => { if (b[i]) e.bu[i] += b[i]; else e.pts[i]++; });
   e.phase = 'verdict'; delete e.finA;
 }
-const NOMS = { jamais: 'Je n\'ai jamais', camp: 'Tu préfères', nous: 'Qui de nous', vite: 'Le plus lent boit', donne: 'À toi de servir', verite: 'Vérité ou gorgée' };
+const NOMS = { jamais: 'Passe aux aveux', camp: 'Tu préfères', nous: 'Qui de nous', vite: 'Le plus lent boit', donne: 'À toi de servir', verite: 'Vérité ou gorgée' };
 const consigne = (g, x) => ({
   jamais: () => tr`Ceux qui l'ont déjà fait boivent.`, camp: () => tr`Le camp le moins nombreux boit.`, nous: () => tr`La personne la plus désignée boit.`,
   vite: () => tr`Touche ton écran avant les autres !`, donne: () => tr`${x.nom(g.qui)} choisit qui boit deux gorgées.`, verite: () => tr`${x.nom(g.qui)} répond à voix haute, ou boit.`,
@@ -43,12 +43,12 @@ const buveurs = g => Object.keys(g.boit).map(Number);
 const detail = (g, x) => {
   const l = k => Object.keys(g.votes).map(Number).filter(i => g.votes[i] === k);
   if (g.type === 'camp') return `<ul class="reveles">${[0, 1].map(k => `<li><div><b>${tr(g.q[k])}</b></div><span>${l(k).map(i => x.pastille(i)).join('')}</span></li>`).join('')}</ul>`;
-  if (g.type === 'nous') return `<ul class="reveles">${x.J.map((_, i) => i).filter(i => l(i).length).sort((a, b) => l(b).length - l(a).length).map(i => `<li><div>${x.pastille(i)}<b>${x.nom(i)}</b></div><span>${l(i).map(q => x.pastille(q)).join('')}</span></li>`).join('')}</ul>`;
+  if (g.type === 'nous') return `<ul class="reveles">${x.J.map((_, i) => i).filter(i => l(i).length).sort((a, b) => l(b).length - l(a).length).slice(0, 4).map(i => `<li><div>${x.pastille(i)}<b>${x.nom(i)}</b></div><span>${l(i).map(q => x.pastille(q)).join('')}</span></li>`).join('')}</ul>`;
   return '';
 };
 const resultat = (g, x) => {
   const b = buveurs(g);
-  return `<h1>${b.length ? tr`À la vôtre !` : tr`Personne ne boit !`}</h1>${b.length ? `<div class="v-boit">${b.map(i => `<span>${x.pastille(i, 'xl')}<b>${x.nom(i)}</b><small>${pluriel(g.boit[i], 'gorgée')}</small></span>`).join('')}</div>` : ''}${detail(g, x)}`;
+  return `<h1>${b.length ? tr`À la vôtre !` : tr`Personne ne boit !`}</h1>${typeof g.q === 'string' ? `<p>${tr(g.q)}</p>` : ''}${b.length ? `<div class="v-boit">${b.map(i => `<span>${x.pastille(i, 'xl')}<b>${x.nom(i)}</b><small>${pluriel(g.boit[i], 'gorgée')}</small></span>`).join('')}</div>` : ''}${detail(g, x)}`;
 };
 const rappel = () => `<div class="annonce v-rappel">${tr`Un verre d'eau avant de repartir, et personne ne conduit après avoir bu.`}</div>`;
 const compte = (g, x) => `<ul class="t-liste">${x.J.map((_, i) => `<li>${x.pastille(i)}<span>${x.nom(i)}</span><b>${pluriel(g.bu[i], 'gorgée')}</b></li>`).join('')}</ul>`;
