@@ -132,7 +132,7 @@ export default {
     let titre, pied = '';
     if (g.phase === 'verdict') { titre = `<h2 class="${g.gagne === g.mien && g.mien >= 0 ? 'ok' : ''}">${esc(dire(g.titre))}</h2><p>${esc(dire(g.raison))}</p>`; pied = x.hote && g.ordi && g.reprise ? `<div class="e-deux">${x.bouton(tr`Reprendre`, { a: 'annuler', n: g.n }, 'second')}${x.suite(tr`Classement`)}</div>` : x.suite(tr`Voir le classement`); }
     else {
-      titre = `<h2>${g.echec !== null ? tr`Échec ! ` : ''}${actif ? tr`À toi de jouer` : tr`${qui < 0 ? tr`L'ordi` : x.nom(qui)} réfléchit`}</h2>`;
+      titre = g.echec !== null ? `<h2>${tr`Échec !`}</h2>` : '';
       if (g.offre !== null && g.mien === 1 - g.offre) pied = `<p class="attente">${tr`Les ${tr(CAMPS[g.offre])} proposent la nulle.`}</p><div class="e-deux">${x.bouton(tr`Accepter`, { a: 'accepter' })}${x.bouton(tr`Refuser`, { a: 'refuser' }, 'second')}</div>`;
       else if (actif && L.promo != null) pied = `<p class="attente">${tr`Ton pion devient :`}</p><div class="e-promo">${[...'qrbn'].map(c => `<button data-a="promo" data-v="${c}" aria-label="${tr(NOMS[c])}">${piece(g.t ? c : c.toUpperCase())}</button>`).join('')}</div>`;
       else if (actif && L.abandon) pied = `<p class="attente">${tr`Abandonner la partie ?`}</p><div class="e-deux">${x.bouton(tr`Oui, j'abandonne`, { a: 'abandon', n: g.n }, 'danger')}<button class="btn second" data-a="abandon">${tr`Non`}</button></div>`;

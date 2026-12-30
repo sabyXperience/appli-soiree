@@ -972,3 +972,111 @@ Téléchargement : {0} %|Downloading: {0}%|Descargando: {0} %|Download: {0}%|Wir
 Accepte si Android te le demande. L'appli se ferme à la fin : rouvre-la.|Accept if Android asks. The app closes when done: open it again.|Acepta si Android te lo pide. La app se cierra al terminar: vuelve a abrirla.|Accetta se Android te lo chiede. Alla fine l'app si chiude: riaprila.|Bestätige, falls Android fragt. Die App schließt sich am Ende: Öffne sie wieder.|Aceita se o Android pedir. A app fecha-se no fim: volta a abri-la.
 Installation annulée. Touche pour recommencer.|Installation cancelled. Tap to start again.|Instalación cancelada. Toca para volver a empezar.|Installazione annullata. Tocca per ricominciare.|Installation abgebrochen. Tippe, um neu zu starten.|Instalação cancelada. Toca para recomeçar.
 La mise à jour n'a pas marché. Touche pour réessayer.|The update didn't work. Tap to try again.|La actualización no ha funcionado. Toca para reintentar.|L'aggiornamento non è riuscito. Tocca per riprovare.|Das Update hat nicht geklappt. Tippe, um es noch einmal zu versuchen.|A atualização não funcionou. Toca para tentar de novo.
+C'est à l'équipe {0}|Team {0}'s turn|Le toca al equipo {0}|Tocca alla squadra {0}|Team {0} ist dran|É a vez da equipa {0}
+On attend encore {0}|Still waiting for {0}|Faltan {0}|Mancano ancora {0}|Es fehlen noch {0}|Ainda faltam {0}
+On attend {0}|Waiting for {0}|Esperando a {0}|Aspettiamo {0}|Wir warten auf {0}|À espera de {0}
+l'ordi|the computer|el ordenador|il computer|der Computer|o computador
+Regardez ici|Look here|Mirad aquí|Guardate qui|Schaut hierher|Olhem para aqui
+{0} lance la suite sur son téléphone|{0} moves on from their phone|{0} continúa desde su móvil|{0} va avanti dal suo telefono|{0} macht am Handy weiter|{0} continua no telemóvel
+Tout le monde joue|Everyone plays|Juega todo el mundo|Giocano tutti|Alle spielen|Toda a gente joga
+Regarde la télé|Look at the TV|Mira la tele|Guarda la TV|Schau auf den Fernseher|Olha para a TV
+Puis lance la suite ici|Then move on from here|Luego continúa aquí|Poi vai avanti da qui|Dann mach hier weiter|Depois continua aqui
+{0} lance la suite|{0} moves on|{0} continúa|{0} va avanti|{0} macht weiter|{0} continua
+Tu es hors jeu, ne dis rien|You are out, don't say a word|Estás fuera del juego, no digas nada|Non sei più in gioco, non dire nulla|Du bist raus, verrate nichts|Estás fora do jogo, não digas nada
+C'est fait !|Done!|¡Hecho!|Fatto!|Erledigt!|Feito!
+Aux autres de jouer|The others are playing|Les toca a los demás|Tocca agli altri|Die anderen sind dran|É a vez dos outros
+Question sur la télé|Question on the TV|Pregunta en la tele|Domanda sulla TV|Frage auf dem Fernseher|Pergunta na TV
+Lis ton mot en secret|Read your word in secret|Lee tu palabra en secreto|Leggi la tua parola in segreto|Lies dein Wort heimlich|Lê a tua palavra em segredo
+Écris ton indice|Write your clue|Escribe tu pista|Scrivi il tuo indizio|Schreib deinen Hinweis|Escreve a tua pista
+Vote pour démasquer l'intrus|Vote to unmask the impostor|Vota para descubrir al intruso|Vota per smascherare l'intruso|Stimm ab, um den Eindringling zu enttarnen|Vota para desmascarar o intruso
+Touche la bonne réponse|Tap the right answer|Toca la respuesta correcta|Tocca la risposta giusta|Tippe auf die richtige Antwort|Toca na resposta certa
+Choisis quelqu'un, en silence|Pick someone, in silence|Elige a alguien, en silencio|Scegli qualcuno, in silenzio|Wähle jemanden aus, ganz leise|Escolhe alguém, em silêncio
+Discutez ensemble, puis vote ici|Talk together, then vote here|Hablad entre todos y vota aquí|Parlatene insieme, poi vota qui|Redet miteinander, dann stimm hier ab|Conversem e depois vota aqui
+Discutez, puis votez sur votre téléphone|Talk, then vote on your phone|Hablad y votad en vuestro móvil|Parlatene, poi votate sul telefono|Redet, dann stimmt am Handy ab|Conversem e depois votem no telemóvel
+Choisis qui tu emportes|Choose who you take with you|Elige a quién te llevas|Scegli chi portare con te|Wähle, wen du mitnimmst|Escolhe quem levas contigo
+Valide les équipes|Confirm the teams|Confirma los equipos|Conferma le squadre|Bestätige die Teams|Confirma as equipas
+Lance le chrono quand ton équipe est prête|Start the timer when your team is ready|Pon el tiempo cuando tu equipo esté listo|Avvia il tempo quando la tua squadra è pronta|Starte die Zeit, wenn dein Team bereit ist|Inicia o tempo quando a tua equipa estiver pronta
+Prépare-toi à deviner|Get ready to guess|Prepárate para adivinar|Preparati a indovinare|Mach dich bereit zum Raten|Prepara-te para adivinhar
+Surveille les fautes|Watch out for mistakes|Vigila los errores|Controlla gli errori|Achte auf Fehler|Vigia os erros
+Fais deviner la carte à ton équipe|Get your team to guess the card|Haz que tu equipo adivine la carta|Fai indovinare la carta alla tua squadra|Lass dein Team die Karte erraten|Faz a tua equipa adivinhar a carta
+Devine à voix haute|Guess out loud|Adivina en voz alta|Indovina ad alta voce|Rate laut|Adivinha em voz alta
+Son équipe devine à voix haute|Their team guesses out loud|Su equipo adivina en voz alta|La sua squadra indovina ad alta voce|Das Team rät laut|A sua equipa adivinha em voz alta
+Choisis la bonne place|Choose the right spot|Elige el lugar correcto|Scegli il posto giusto|Wähle die richtige Stelle|Escolhe o lugar certo
+Partage tes indices à voix haute|Share your clues out loud|Comparte tus pistas en voz alta|Condividi i tuoi indizi ad alta voce|Teile deine Hinweise laut mit|Partilha as tuas pistas em voz alta
+Chacun a des indices différents sur son téléphone : parlez-vous !|Everyone has different clues on their phone: talk to each other!|Cada móvil tiene pistas distintas: ¡hablad entre vosotros!|Ogni telefono ha indizi diversi: parlatevi!|Jedes Handy zeigt andere Hinweise: redet miteinander!|Cada telemóvel tem pistas diferentes: falem uns com os outros!
+Invente une réponse crédible|Make up a believable answer|Inventa una respuesta creíble|Inventa una risposta credibile|Erfinde eine glaubwürdige Antwort|Inventa uma resposta credível
+Trouve la vraie réponse|Find the real answer|Encuentra la respuesta verdadera|Trova la risposta vera|Finde die echte Antwort|Encontra a resposta verdadeira
+Choisis le mot que tu vas dessiner|Choose the word you will draw|Elige la palabra que vas a dibujar|Scegli la parola da disegnare|Wähle das Wort, das du zeichnest|Escolhe a palavra que vais desenhar
+Dessine ton mot ici|Draw your word here|Dibuja tu palabra aquí|Disegna qui la tua parola|Zeichne dein Wort hier|Desenha aqui a tua palavra
+Regarde le dessin, écris ta réponse|Look at the drawing, type your answer|Mira el dibujo y escribe tu respuesta|Guarda il disegno, scrivi la risposta|Schau auf die Zeichnung und schreib deine Antwort|Olha para o desenho e escreve a tua resposta
+Regardez le dessin, répondez sur votre téléphone|Look at the drawing, answer on your phone|Mirad el dibujo y responded en el móvil|Guardate il disegno, rispondete sul telefono|Schaut auf die Zeichnung, antwortet am Handy|Olhem para o desenho, respondam no telemóvel
+À toi de deviner !|Your turn to guess!|¡Te toca adivinar!|Tocca a te indovinare!|Jetzt rätst du!|É a tua vez de adivinhar!
+Écris ta phrase|Write your sentence|Escribe tu frase|Scrivi la tua frase|Schreib deinen Satz|Escreve a tua frase
+Dessine la phrase|Draw the sentence|Dibuja la frase|Disegna la frase|Zeichne den Satz|Desenha a frase
+Touche ta page préférée|Tap your favourite page|Toca tu página favorita|Tocca la tua pagina preferita|Tippe auf deine Lieblingsseite|Toca na tua página preferida
+Regardez le carnet, puis votez sur votre téléphone|Look at the notebook, then vote on your phone|Mirad el cuaderno y votad en el móvil|Guardate il quaderno, poi votate sul telefono|Schaut das Heft an, dann stimmt am Handy ab|Vejam o caderno e votem no telemóvel
+Vote pour une personne|Vote for someone|Vota por una persona|Vota per una persona|Stimm für eine Person|Vota numa pessoa
+Place le curseur|Set the slider|Coloca el cursor|Posiziona il cursore|Stell den Schieber ein|Coloca o cursor
+Placez le curseur sur votre téléphone|Set the slider on your phone|Colocad el cursor en el móvil|Posizionate il cursore sul telefono|Stellt den Schieber am Handy ein|Coloquem o cursor no telemóvel
+Ne dis rien, laisse-les chercher|Say nothing, let them think|No digas nada, déjales pensar|Non dire nulla, lasciali pensare|Sag nichts, lass sie überlegen|Não digas nada, deixa-os pensar
+Écris ton nombre|Write your number|Escribe tu número|Scrivi il tuo numero|Schreib deine Zahl|Escreve o teu número
+Écris le même mot que les autres|Write the same word as the others|Escribe la misma palabra que los demás|Scrivi la stessa parola degli altri|Schreib dasselbe Wort wie die anderen|Escreve a mesma palavra que os outros
+Garde les yeux ici et sois rapide|Keep your eyes here and be quick|No apartes la vista de aquí y date prisa|Tieni gli occhi qui e fai in fretta|Schau hierher und sei schnell|Olhos aqui e responde depressa
+Remplis toutes les cases|Fill in every box|Rellena todas las casillas|Riempi tutte le caselle|Fülle alle Felder aus|Preenche todas as casas
+Refuse les réponses douteuses|Reject doubtful answers|Rechaza las respuestas dudosas|Rifiuta le risposte dubbie|Lehne zweifelhafte Antworten ab|Recusa as respostas duvidosas
+Discutez, et refusez les mauvaises réponses sur votre téléphone|Talk it over, and reject bad answers on your phone|Hablad y rechazad las malas respuestas en el móvil|Discutete e rifiutate le risposte sbagliate sul telefono|Besprecht euch und lehnt falsche Antworten am Handy ab|Conversem e recusem as más respostas no telemóvel
+Mets-toi en face, puis lance le chrono|Stand face to face, then start the timer|Ponte enfrente y pon el tiempo|Mettiti di fronte, poi avvia il tempo|Setz dich gegenüber, dann starte die Zeit|Põe-te em frente e inicia o tempo
+Mets-toi en face, sans sourire|Stand face to face, no smiling|Ponte enfrente, sin sonreír|Mettiti di fronte, senza sorridere|Setz dich gegenüber, ohne zu lächeln|Põe-te em frente, sem sorrir
+Prépare-toi à surveiller|Get ready to watch closely|Prepárate para vigilar|Preparati a sorvegliare|Mach dich bereit aufzupassen|Prepara-te para vigiar
+Raconte ta blague à voix haute|Tell your joke out loud|Cuenta tu chiste en voz alta|Racconta la barzelletta ad alta voce|Erzähl deinen Witz laut|Conta a tua piada em voz alta
+Écoute, et ne ris pas|Listen, and don't laugh|Escucha y no te rías|Ascolta e non ridere|Hör zu und lach nicht|Ouve e não te rias
+Signale le moindre rire|Report the slightest laugh|Señala la más mínima risa|Segnala la minima risata|Melde jedes Lachen|Assinala o mínimo riso
+Regardez-les : au premier rire, signalez-le|Watch them: report the first laugh|Miradles: a la primera risa, señaladla|Guardateli: alla prima risata, segnalatela|Beobachtet sie: Meldet das erste Lachen|Observem-nos: ao primeiro riso, assinalem
+Écris un indice pour ton équipe|Write a clue for your team|Escribe una pista para tu equipo|Scrivi un indizio per la tua squadra|Schreib einen Hinweis für dein Team|Escreve uma pista para a tua equipa
+Choisis un mot avec ton équipe|Pick a word with your team|Elige una palabra con tu equipo|Scegli una parola con la tua squadra|Wähle mit deinem Team ein Wort|Escolhe uma palavra com a tua equipa
+Les autres attendent leur tour|The others wait for their turn|Los demás esperan su turno|Gli altri aspettano il loro turno|Die anderen warten, bis sie dran sind|Os outros esperam pela sua vez
+Écris un nom en secret|Write a name in secret|Escribe un nombre en secreto|Scrivi un nome in segreto|Schreib heimlich einen Namen|Escreve um nome em segredo
+Pose une question à voix haute|Ask a question out loud|Haz una pregunta en voz alta|Fai una domanda ad alta voce|Stell laut eine Frage|Faz uma pergunta em voz alta
+Écoute sa question, réponds par oui ou non|Listen to the question, answer yes or no|Escucha su pregunta y responde sí o no|Ascolta la domanda, rispondi sì o no|Hör dir die Frage an, antworte mit Ja oder Nein|Ouve a pergunta e responde sim ou não
+Écoutez sa question, répondez par oui ou non|Listen to the question, answer yes or no|Escuchad su pregunta y responded sí o no|Ascoltate la domanda, rispondete sì o no|Hört euch die Frage an, antwortet mit Ja oder Nein|Ouçam a pergunta e respondam sim ou não
+Regarde l'échange, puis lance la manche|Watch the swap, then start the round|Mira el intercambio y empieza la ronda|Guarda lo scambio, poi avvia la manche|Sieh dir den Tausch an, dann starte die Runde|Vê a troca e inicia a ronda
+Pose tes cartes, ou passe|Play your cards, or pass|Juega tus cartas o pasa|Gioca le tue carte o passa|Leg deine Karten oder passe|Joga as tuas cartas ou passa
+Annonce plus haut, ou crie au menteur|Bid higher, or call the bluff|Sube la apuesta o grita mentiroso|Rilancia, o grida al bugiardo|Biete höher oder ruf Lügner|Anuncia mais alto ou grita mentiroso
+Choisis ton verre en secret|Choose your glass in secret|Elige tu vaso en secreto|Scegli il tuo bicchiere in segreto|Wähle heimlich dein Glas|Escolhe o teu copo em segredo
+Réponds à la carte|Answer the card|Responde a la carta|Rispondi alla carta|Beantworte die Karte|Responde à carta
+Joue ton coup|Make your move|Haz tu jugada|Fai la tua mossa|Mach deinen Zug|Faz a tua jogada
+Répondez sur votre téléphone|Answer on your phone|Responded en vuestro móvil|Rispondete sul telefono|Antwortet am Handy|Respondam no telemóvel
+Sur son téléphone|On their phone|En su móvil|Sul suo telefono|Auf dem Handy|No seu telemóvel
+Regarde et patiente|Watch and wait|Mira y espera|Guarda e aspetta|Schau zu und warte|Observa e espera
+Chaud|Hot|Caliente|Caldo|Heiß|Quente
+Sucre|Sugar|Azúcar|Zucchero|Zucker|Açúcar
+Boire|Drink|Beber|Bere|Trinken|Beber
+Noir|Black|Negro|Nero|Schwarz|Preto
+Une chaussette|A sock|Un calcetín|Un calzino|Eine Socke|Uma meia
+Un parapluie|An umbrella|Un paraguas|Un ombrello|Ein Regenschirm|Um guarda-chuva
+Trois pigeons|Three pigeons|Tres palomas|Tre piccioni|Drei Tauben|Três pombos
+Du fromage|Some cheese|Un poco de queso|Del formaggio|Ein Stück Käse|Um queijo
+Vacances|Holidays|Vacaciones|Vacanze|Ferien|Férias
+Qui rit le plus fort ?|Who laughs the loudest?|¿Quién se ríe más fuerte?|Chi ride più forte?|Wer lacht am lautesten?|Quem ri mais alto?
+Revenir à l'accueil|Back to home|Volver al inicio|Torna alla schermata iniziale|Zurück zur Startseite|Voltar ao início
+Quitter l'appli ?|Leave the app?|¿Salir de la aplicación?|Uscire dall'app?|App verlassen?|Sair da aplicação?
+Quitter l'appli|Leave the app|Salir de la aplicación|Esci dall'app|App verlassen|Sair da aplicação
+Rester|Stay|Quedarme|Resta|Bleiben|Ficar
+Rester ici|Stay here|Quedarme aquí|Resta qui|Hier bleiben|Ficar aqui
+Quitter le mode télé ?|Leave TV mode?|¿Salir del modo tele?|Uscire dalla modalità TV?|TV-Modus verlassen?|Sair do modo TV?
+La partie continue sur les téléphones.|The game goes on on the phones.|La partida sigue en los móviles.|La partita continua sui telefoni.|Das Spiel geht auf den Handys weiter.|O jogo continua nos telemóveis.
+Quitter la partie ?|Leave the game?|¿Salir de la partida?|Uscire dalla partita?|Spiel verlassen?|Sair do jogo?
+Quitter la partie|Leave the game|Salir de la partida|Esci dalla partita|Spiel verlassen|Sair do jogo
+Les autres continuent sans toi. Pour revenir, tape le code {0}.|The others carry on without you. To come back, enter the code {0}.|Los demás siguen sin ti. Para volver, escribe el código {0}.|Gli altri continuano senza di te. Per tornare, inserisci il codice {0}.|Die anderen spielen ohne dich weiter. Gib zum Zurückkommen den Code {0} ein.|Os outros continuam sem ti. Para voltar, escreve o código {0}.
+Quitter ce jeu ?|Leave this game?|¿Salir de este juego?|Uscire da questo gioco?|Dieses Spiel verlassen?|Sair deste jogo?
+Revenir à l'accueil ?|Go back to home?|¿Volver al inicio?|Tornare alla schermata iniziale?|Zurück zur Startseite?|Voltar ao início?
+Tu es l'hôte : revenir à l'accueil ferme le salon pour tout le monde.|You are the host: going home closes the room for everyone.|Eres el anfitrión: si vuelves al inicio, la sala se cierra para todos.|Stai ospitando: tornare alla schermata iniziale chiude la stanza per tutti.|Du bist der Host: Zurück zur Startseite schließt den Raum für alle.|És o anfitrião: voltar ao início fecha a sala para todos.
+Continuer à jouer|Keep playing|Seguir jugando|Continua a giocare|Weiterspielen|Continuar a jogar
+Choisir un autre jeu|Choose another game|Elegir otro juego|Scegli un altro gioco|Anderes Spiel wählen|Escolher outro jogo
+Jouer à ce jeu|Play this game|Jugar a este juego|Gioca a questo gioco|Dieses Spiel spielen|Jogar este jogo
+Aperçu du jeu|Game preview|Vista previa del juego|Anteprima del gioco|Vorschau des Spiels|Pré-visualização do jogo
+Télé|TV|Tele|TV|Fernseher|TV
+Téléphone de {0}|{0}'s phone|Móvil de {0}|Telefono di {0}|Handy von {0}|Telemóvel de {0}
+Étape {0} sur {1}|Step {0} of {1}|Paso {0} de {1}|Passo {0} di {1}|Schritt {0} von {1}|Passo {0} de {1}
+La réponse arrive|The answer is coming|La respuesta está llegando|La risposta sta arrivando|Die Antwort kommt gleich|A resposta está a chegar
+Dessin sur la télé|Drawing on the TV|Dibujo en la tele|Disegno sulla TV|Zeichnung auf dem Fernseher|Desenho na TV

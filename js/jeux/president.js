@@ -161,7 +161,7 @@ export default {
       return mien && g.ok.includes(f) ? `<button class="porte ${pris ? 'pris' : ''}" ${x.envoi({ a: 'viser', f, m: g.t })} aria-label="${nomForce(f)} ${SIGNES[c & 3]}">${carte(c)}</button>` : carte(c, mien ? 'non' : '');
     }).join('');
     const c = `${g.finA && (!x.tele || mien) ? x.chrono(g.finA, g.total) : ''}${x.tele ? '' : annonce(g) + tapis(g, x) + `<ul class="places">${g.restes.map((_, i) => `<li class="${i === g.tour ? 'actif' : ''}">${x.pastille(i)}<small>${etat(g, i)}</small></li>`).join('')}</ul>`}
-      <h2>${mien ? (g.pli ? g.ok.length ? tr`À toi : pose ${pluriel(g.pli.nb, 'carte')}` : tr`Tu n'as rien d'assez fort` : tr`À toi d'ouvrir le tas`) : main.length ? tr`C'est à ${nom(g.tour)}` : p < 0 ? tr`Tu joueras à la prochaine partie` : tr`Tu n'as plus de carte, bravo !`}</h2><div class="main">${cartes}</div>`;
+      ${mien || !main.length ? `<h2>${mien ? (g.pli ? g.ok.length ? tr`À toi : pose ${pluriel(g.pli.nb, 'carte')}` : tr`Tu n'as rien d'assez fort` : tr`À toi d'ouvrir le tas`) : p < 0 ? tr`Tu joueras à la prochaine partie` : tr`Tu n'as plus de carte, bravo !`}</h2>` : ''}<div class="main">${cartes}</div>`;
     let pied = '';
     if (mien) {
       const n = g.sel === null ? 0 : combien(main, g.sel), choix = g.pli ? [g.pli.nb] : Array.from({ length: n }, (_, i) => i + 1);

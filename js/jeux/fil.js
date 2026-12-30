@@ -83,7 +83,7 @@ export default {
   monTour: g => g.phase === 'ecrire' || g.phase === 'dessin',
   tele(g, x) {
     if (g.album) return { haut: tr`Carnet ${g.c} sur ${g.n}`, c: `<h1>${titre(g, x)}</h1><ol class="f-album f-${g.album.length} ${g.phase === 'album' ? 'rideau' : ''}">${g.album.map((z, k) => `<li ${g.phase === 'album' ? apres(k, g.album.length) : ''}>${page(g, x, z, k)}</li>`).join('')}</ol>${g.phase === 'album' ? `<p>${x.suspense ? '…' : tr`Votez pour votre page préférée.`}</p>` : ''}` };
-    return { haut: tr`Page ${g.k} sur ${g.pages}`, c: `${x.chrono(g.finA, g.total)}<h1>${g.phase === 'dessin' ? tr`Dessine ce que tu lis` : g.k > 1 ? tr`Écris ce que tu vois` : tr`Écris une phrase à dessiner`}</h1><p>${tr`Les yeux sur ton téléphone !`}</p>${presence(x, g.faits)}` };
+    return { haut: tr`Page ${g.k} sur ${g.pages}`, c: `${x.chrono(g.finA, g.total)}<h1>${g.phase === 'dessin' ? tr`Dessine ce que tu lis` : g.k > 1 ? tr`Écris ce que tu vois` : tr`Écris une phrase à dessiner`}</h1>${presence(x, g.faits)}` };
   },
   ecran(g, x) {
     const { p, L } = x;

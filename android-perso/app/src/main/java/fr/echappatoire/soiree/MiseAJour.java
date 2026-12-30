@@ -35,6 +35,13 @@ public class MiseAJour extends Plugin {
         page = new WeakReference<>(this);
     }
 
+    /** Ferme l'appli, à la demande de la page d'accueil. */
+    @PluginMethod
+    public void quitter(PluginCall appel) {
+        appel.resolve();
+        getActivity().runOnUiThread(() -> getActivity().finish());
+    }
+
     @PluginMethod
     public void installer(PluginCall appel) {
         appel.resolve();

@@ -4,6 +4,7 @@ import { contexte, note, frappe, hz } from './musique.js';
 const suite = (c, s, t, notes, pas, o = {}) => notes.forEach((n, i) => note(c, s, { type: 'triangle', f: hz(n), t: t + i * pas, duree: pas * 2.4, vol: .3, ...o }));
 export const SONS = {
   depart: (c, s, t) => suite(c, s, t, [60, 67, 72], .1),
+  tour: (c, s, t) => suite(c, s, t, [72, 79], .12, { vol: .26 }), // sur le téléphone de la personne qui doit jouer
   tic: (c, s, t) => note(c, s, { type: 'square', f: 880, t, duree: .07, vol: .12, filtre: 2600 }),
   temps: (c, s, t) => { for (const k of [0, .16]) note(c, s, { type: 'sawtooth', f: 196, vers: 150, t: t + k, duree: .2, vol: .2, filtre: 1200 }); },
   revelation: (c, s, t) => { suite(c, s, t, [55, 59, 62, 67], .06, { vol: .2 }); frappe(c, s, t + .24, .12, .4, 5000); },

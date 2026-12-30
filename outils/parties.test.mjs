@@ -25,6 +25,8 @@ import { BLAGUES } from '../js/blagues.js';
 import { tirer, empreinte } from '../js/memoire.js';
 import { sauvegarde, delaiRelais, reprendre } from '../js/relais.js';
 import { ACCROCHES } from '../js/presentation.js';
+import { guide, etats, bandeau } from '../js/guide.js';
+import { fabriquer, SCRIPTS } from '../js/apercu.js';
 import { sonsDe } from '../js/sons.js';
 import { COULEURS, CREATURES } from '../js/couleurs.js';
 import * as R from '../js/echecs.js';
@@ -99,7 +101,19 @@ function verifierTele(T) {
   if (v.jeu === 'lettre' && g.phase === 'ecrire') assert.equal(g.moi, null);
   if (v.jeu === 'crypte') { assert.deepEqual(g.indices, []); assert.ok(!('code' in g) && !('mot' in g)); if (g.type === 'dalles' && !g.aide) assert.deepEqual(g.pieges, []); }
 }
+// À chaque étape, chaque écran dit qui joue et où regarder.
+function verifierGuide(v) {
+  const n = v.places.length, J = v.places.map(i => v.joueurs[i]), h = v.places.indexOf(0), x = { n, h, nom: i => J[i].nom };
+  for (const tele of [true, false]) {
+    const r = guide(v.jeu, v.g, v.p, { ...x, tele }), html = bandeau(r);
+    assert.ok(r || !tele, `${v.jeu} ${v.g.phase} : pas de consigne`);
+    assert.ok(!/undefined|\bnull\b|NaN|\[object|\{\d\}/.test(html), html); enClair(html);
+    if (r && v.p >= 0 && JEUX[v.jeu].monTour(v.g, v.p)) assert.ok(['toi', 'suis', 'fait'].includes(r.genre) || (v.jeu === 'blague' && v.p === v.g.marbre) || (r.genre === 'tele' && v.p === h), `${v.jeu} ${v.g.phase} : ${r.genre} alors que c'est son tour`);
+  }
+  assert.equal(etats(v.jeu, v.g, n, h).length, n);
+}
 const toutDessiner = (T, n) => {
+  if (T.vue(0).phase === 'jeu') for (const v of [T.vues.tele, ...Array.from({ length: n }, (_, i) => T.vue(i))]) if (v.phase === 'jeu' && (v.p >= 0 || v === T.vues.tele)) verifierGuide(v);
   if (T.vue(0).phase === 'jeu') verifierTele(T);
  for (let i = 0; i < n; i++) if (T.vue(i).phase === 'jeu') dessiner(T.vue(i)); };
 
@@ -1111,7 +1125,18 @@ test('langues : chacun peut répondre dans la sienne', { skip: LANGUE !== 'fr' }
   assert.equal(T.vue(0).g.phase, 'verdict'); assert.equal(toutes('Chat').length, 6 - 1); // chat, cat, gato (es et pt), gatto, Katze
   T.dit(0, { t: 'langue', v: 'de' }); assert.equal(T.vue(1).langue, 'de'); T.dit(1, { t: 'langue', v: 'es' }); assert.equal(T.vue(1).langue, 'de');
 });
+test('aperçus : chaque jeu montre au moins deux instants, sans erreur', () => {
+  assert.deepEqual(Object.keys(SCRIPTS).sort(), Object.keys(JEUX).sort());
+  for (const k in JEUX) for (let z = 0; z < 12; z++) {
+    const l = fabriquer(k, () => 1e12);
+    assert.ok(l.length >= 2, `${k} : ${l.length}`);
+    for (const { tele, tel } of l) { assert.equal(tele.p, -1); assert.ok(tel.p >= 0, k); verifierGuide(tele); verifierGuide(tel); dessiner(tel); }
+  }
+});
 test('langues : aucun texte oublié', () => {
+  // Les prénoms inventés des aperçus, et ce que ces joueurs « tapent » (déjà traduit).
+  const inventes = new Set(['Léa', 'Max', 'Zoé', 'Tom', 'Ana', 'Hugo', ...['Une chaussette', 'Un parapluie', 'Trois pigeons', 'Du fromage'].flatMap(toutes)]);
+  for (const m of inventes) { oublis.delete(m); manques.delete(m); }
   if (LANGUE === 'xx') { 
     // Restent en clair : ce que les joueurs tapent, les coups d'échecs et la définition du mot secret, dans la langue de l'hôte.
     const tape = /^(xyz.*|Zyx|[Zz]zz|Zzz .*|Bip|Zip|Tok|Pix|O [a-hRDTFCx]{1,3}|CAT|Soupe|Dessin|Fraises|Cerise|La .arbre|.mot[a-z]{4}|[RDTFC]? ?[a-hRDTFC]?x?[a-h]{1,2}|[RDTFC][a-hx]{1,3}|[RDTFC] [RDTFC]x?)$/, def = NOMS_CRYPTE.join(' ').replace(/['’]/g, ' ');

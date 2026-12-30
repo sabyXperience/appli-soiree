@@ -57,13 +57,13 @@ export default {
   tele(g, x) {
     const haut = tr`Manche ${g.m}`;
     if (g.phase === 'verdict') return { haut, c: `<h1>${x.suspense ? tr`${x.nom(g.res.doute)} crie au mensonge !` : titre(g)}</h1>${mise(g, x)}${etalage(g, x)}${x.suspense ? '' : resultat(g, x)}` };
-    return { haut, c: `${g.finA ? x.chrono(g.finA, g.total) : ''}${mise(g, x)}<h1>${tr`C'est à ${x.nom(g.tour)}`}</h1><p>${tr`${pluriel(g.max, 'dé')} sur la table, les 1 comptent partout.`}</p>${tablee(g, x)}` };
+    return { haut, c: `${g.finA ? x.chrono(g.finA, g.total) : ''}${mise(g, x)}<p>${tr`${pluriel(g.max, 'dé')} sur la table, les 1 comptent partout.`}</p>${tablee(g, x)}` };
   },
   ecran(g, x) {
     const { p, nom } = x, haut = tr`Manche ${g.m}`, mien = g.phase === 'mise' && g.tour === p;
     if (g.phase === 'verdict') return { haut, c: `<h2>${x.suspense ? tr`${nom(g.res.doute)} crie au mensonge !` : titre(g)}</h2>${x.tele ? (g.res.perd === p ? `<p>${tr`Tu perds un dé.`}</p>` : '') : `${mise(g, x)}${etalage(g, x)}${x.suspense ? '' : resultat(g, x)}`}`, pied: x.suite(g.fini !== null ? tr`Voir le classement` : tr`Manche suivante`) };
     const mains = g.mes?.length ? `<div class="d-main">${g.mes.map(d => de(d)).join('')}</div>` : '';
-    let c = `${g.finA && (!x.tele || mien) ? x.chrono(g.finA, g.total) : ''}${x.tele ? '' : mise(g, x)}<h2>${mien ? tr`À toi !` : tr`C'est à ${nom(g.tour)}`}</h2>`, pied = '';
+    let c = `${g.finA && (!x.tele || mien) ? x.chrono(g.finA, g.total) : ''}${x.tele ? '' : mise(g, x)}`, pied = '';
     if (mien) {
       c += mains; // tes dés restent sous les yeux pendant que tu choisis
       const s = g.sel, b = (n, f, t, cl = '', dit = '') => `<button class="${cl}" ${monte(g.mise, n, f, g.max) ? '' : 'disabled'} ${dit ? `aria-label="${dit}"` : ''} ${x.envoi({ a: 'viser', n, f, m: g.t })}>${t}</button>`;

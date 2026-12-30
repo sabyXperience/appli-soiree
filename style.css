@@ -68,9 +68,9 @@ form{display:flex;flex-direction:column;gap:.6rem}
 .onglets .pris{background:color-mix(in srgb,var(--ton) 24%,var(--s1));box-shadow:inset 0 0 0 2px var(--ton)}
 .regles{display:grid;gap:.9rem}
 .regles h2{color:var(--ton)}
-.regles ol,.feuille ol{counter-reset:r;display:grid;gap:.55rem;color:#e4daf8}
-.regles li,.feuille li{counter-increment:r;padding-left:1.7rem;position:relative}
-.regles li::before,.feuille li::before{content:counter(r);position:absolute;left:0;color:var(--ton);font:900 1.1rem var(--titre)}
+.regles>ol,.feuille>ol{counter-reset:r;display:grid;gap:.55rem;color:#e4daf8}
+.regles>ol>li,.feuille>ol>li{counter-increment:r;padding-left:1.7rem;position:relative}
+.regles>ol>li::before,.feuille>ol>li::before{content:counter(r);position:absolute;left:0;color:var(--ton);font:900 1.1rem var(--titre)}
 .reglage{display:flex;justify-content:space-between;align-items:center;gap:.8rem}
 .reglage div{display:flex;gap:.35rem}
 .reglage button{min-height:2.75rem;min-width:2.9rem;padding:.3rem .7rem;border-radius:.8rem;background:var(--s2)}
@@ -182,7 +182,7 @@ form{display:flex;flex-direction:column;gap:.6rem}
 .t-scores span{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 .t-salon{flex:1;min-height:0;display:grid;grid-template-columns:14rem 1fr;gap:2rem;align-items:center;grid-template-rows:minmax(0,1fr)}
 .t-salon section{min-width:0;display:grid;gap:.6rem}.t-salon .qr{width:100%;border-radius:1rem;display:block}
-.t-salon section:first-child p{font-size:.85rem;text-align:center;overflow-wrap:anywhere}
+.t-salon>section:first-child p{font-size:.85rem;text-align:center;overflow-wrap:anywhere}
 .t-salon strong{font:900 4.8rem/1 var(--titre);letter-spacing:.08em;color:var(--or)}
 .t-salon h1{color:var(--ton)}
 .t-jetons{display:flex;flex-wrap:wrap;gap:.6rem 1.1rem}.t-jetons span{display:grid;justify-items:center;font-size:.85rem;font-weight:600}
@@ -352,7 +352,7 @@ input{border:2px solid var(--bord);font-weight:600}
 .p-choix{grid-template-columns:repeat(9,minmax(0,1fr))}.p-choix svg{width:min(2.3rem,85%)}
 @media (min-width:760px){.p-choix{grid-template-columns:repeat(17,minmax(0,1fr))}.cartes{grid-template-columns:repeat(5,minmax(0,1fr))}}
 @media (min-width:760px) and (max-height:620px){.accueil:not(.seul){grid-template-columns:18rem 1fr}.cartes{gap:.55rem}.carte{padding-inline:.25rem}.carte b{font-size:1.05rem}.carte svg{width:4.2rem}}
-.partie>.e-plateau{width:max(14rem,min(100%,calc(100dvh - 22rem)));margin-inline:auto}.j-echecs .partie h2{font-size:1.35rem}.j-echecs .partie{padding-block:.2rem .4rem}.j-echecs .e-deux .btn{padding-inline:.4rem;white-space:nowrap;min-height:2.7rem;padding-block:.4rem;font-size:1rem}
+.partie>.e-plateau{width:max(14rem,min(100%,calc(100dvh - 24.5rem)));margin-inline:auto}.j-echecs .partie h2{font-size:1.35rem}.j-echecs .partie{padding-block:.2rem .4rem}.j-echecs .e-deux .btn{padding-inline:.4rem;white-space:nowrap;min-height:2.7rem;padding-block:.4rem;font-size:1rem}
 .t-camps .e-camp{padding:.6rem .8rem}.t-camps .e-qui{flex:1 0 100%;flex-wrap:wrap}.t-camps .e-camp .chrono b,.t-camps .e-temps{font-size:1.9rem}
 .robot{background:none}.robot svg{width:100%;height:100%}
 
@@ -519,3 +519,67 @@ html{font-synthesis:none}h1,h2,h3{letter-spacing:0}.btn,.mini,.carte b,.onglets 
 @media (min-width:760px) and (max-height:620px){.marque:has(button) img{width:46px;height:46px}.marque:has(button){gap:.55rem}.marque:has(button) h1{font-size:1.5rem}.marque:has(button) p{font-size:.85rem}.marque:has(button)>button{margin-left:auto;flex:none}
   .a-titre .titre{white-space:nowrap;font-size:1.3rem}.a-titre .btn,.a-titre>button{white-space:nowrap;padding-inline:.8rem}.combien span{min-width:0;white-space:nowrap;font-size:.85rem}}
 @media (min-width:760px) and (max-height:620px){.a-titre{flex-wrap:wrap;gap:.4rem .6rem}.a-titre>:last-child:not(button){display:flex;flex-wrap:nowrap;gap:.4rem;margin-left:auto}.a-titre>:last-child button{white-space:nowrap;font-size:.85rem;padding-inline:.7rem}}
+/* ---------- Qui joue, et où regarder ---------- */
+.guide{display:flex;align-items:center;gap:.8rem;margin:.1rem 1rem .2rem;padding:.65rem .9rem;border-radius:1.3rem;background:var(--s1);box-shadow:0 .28rem 0 #150a35;animation:guide-entre .38s cubic-bezier(.3,1.5,.5,1)}
+.guide>i{flex:none;width:2.9rem;height:2.9rem;display:grid;place-items:center;border-radius:1rem;background:var(--s2);color:var(--creme)}.guide>i svg{width:1.8rem;height:1.8rem}.guide>.jeton{width:2.9rem;height:2.9rem;border-radius:0;background:none}
+.guide p{min-width:0;display:grid;line-height:1.22}.guide b{font:600 1.32rem/1.12 var(--titre);overflow-wrap:anywhere}.guide span{font-weight:600;font-size:.98rem;color:var(--t2)}
+.guide em{display:inline-flex;align-items:center;gap:.3rem;font-style:normal;background:var(--encre);color:var(--creme);border-radius:1rem;padding:.1rem .6rem;font-size:.86rem;margin-top:.2rem}.guide em svg{width:1.05rem;height:1.05rem}
+.g-toi,.g-suis{background:var(--or);color:var(--encre);box-shadow:0 .32rem 0 #a97c0c}.g-toi span,.g-suis span{color:#3d2a06}.g-toi>i,.g-suis>i{background:var(--encre);color:var(--or)}.g-toi>i svg{animation:guide-tel 1.6s ease-in-out .5s 3}
+.g-fait>i{background:var(--ok);color:#06331f}.g-fait b{color:var(--ok)}
+.g-tele{background:#2467d6;box-shadow:0 .28rem 0 #143d85}.g-tele>i{background:#fff;color:#1c50a8}.g-tele span{color:#e2ecff}
+@keyframes guide-entre{from{transform:translateY(-.9rem) scale(.94);opacity:0}}
+@keyframes guide-tel{0%,60%,100%{transform:none}70%{transform:rotate(-12deg)}80%{transform:rotate(12deg)}90%{transform:rotate(-6deg)}}
+/* À moi de jouer : le tour de l'écran s'allume. */
+html::after{content:'';position:fixed;inset:0;z-index:4;pointer-events:none;box-shadow:inset 0 0 0 .22rem var(--or);opacity:0;transition:opacity .3s}html.a-toi::after{opacity:1}
+/* Sur la télé */
+.t-barre.en-jeu{gap:.9rem}.t-barre.en-jeu>span{flex:0 1 auto;display:grid;color:#fff;font:600 1.15rem/1.15 var(--titre)}.t-barre.en-jeu>span small{font:600 .8rem/1.3 var(--texte);color:var(--t2);overflow:hidden;text-overflow:ellipsis}
+.t-barre .guide{flex:1 1 0;min-width:55%;margin:0;padding:.45rem .8rem;white-space:normal}.t-barre .guide b{font-size:1.5rem;color:inherit}.t-barre .guide p{color:inherit}.t-barre .guide span{font-size:1rem;color:var(--t2)}.t-barre .g-tele span{color:#e2ecff}
+.t-barre .g-tous{background:var(--or);color:var(--encre);box-shadow:0 .28rem 0 #a97c0c}.t-barre .g-tous span{color:#3d2a06}.t-barre .g-tous>i{background:var(--encre);color:var(--or)}
+.t-barre .g-un{background:var(--creme);color:var(--encre);box-shadow:0 .28rem 0 #a08e68}.t-barre .g-un span{color:#4b3a6e}
+.t-barre .g-voix{background:var(--ok);color:#06331f;box-shadow:0 .28rem 0 #2a9563}.t-barre .g-voix span{color:#0b4229}.t-barre .g-voix>i{background:#06331f;color:var(--ok)}
+.t-scores li{position:relative}.t-scores .joue{outline:.16rem solid var(--or);outline-offset:-.16rem}.t-scores .premier.joue{outline-color:#fff}
+.t-scores .fait .jeton{box-shadow:none}.t-scores .fait .jeton::after{content:'✓';position:absolute;left:1.35rem;bottom:0;width:1.05rem;height:1.05rem;border-radius:50%;background:var(--ok);color:#06331f;font:900 .74rem/1.05rem var(--texte);text-align:center}
+/* ---------- Bouton maison et sortie ---------- */
+.barre{justify-content:flex-start;gap:.7rem}.barre>span{flex:1;min-width:0}
+.maison{flex:none;display:grid;place-items:center;padding:.35rem .6rem!important}.maison svg{width:1.4rem;height:1.4rem;display:block}
+.feuille.quitter{text-align:center;gap:.9rem}.btn.danger{--f:var(--non);color:var(--encre)}
+/* ---------- Fiche d'un jeu et aperçu ---------- */
+.feuille{animation:feuille-monte .28s cubic-bezier(.2,.9,.3,1)}@keyframes feuille-monte{from{transform:translateY(3rem);opacity:0}}
+.fiche-jeu header{display:flex;align-items:center;gap:1rem}.fiche-jeu header .p-dessin{flex:none;padding:.5rem .8rem;border-radius:1.2rem}.fiche-jeu header .p-dessin svg{width:5.2rem}.fiche-jeu header h2{font-size:1.75rem;color:var(--ton);margin-bottom:.4rem;overflow-wrap:anywhere}.fiche-jeu .but{font-weight:600}
+.fiche-pied{display:grid;gap:.6rem}
+.apercu{display:grid;gap:.55rem;min-width:0;width:100%;text-align:left}
+.ap-scene{position:relative;width:100%;aspect-ratio:100/56}.ap-scene>div>div{animation:ap-fondu .45s ease-out}@keyframes ap-fondu{from{opacity:.25}}
+.ap-tele,.ap-tel{position:absolute;overflow:hidden;background:#1c1040;border-style:solid;border-width:.22rem;box-shadow:0 .28rem 0 #0006}
+.ap-tele{left:0;top:0;width:84%;aspect-ratio:16/9;border-radius:.7rem;border-color:#0c0520}
+.ap-tel{right:0;bottom:.3rem;width:27.5%;aspect-ratio:22.5/42;border-radius:1rem;border-color:#f6efff}
+.ap-tele>div,.ap-tel>div{transform-origin:0 0;display:flex;flex-direction:column}
+.ap-tele>div{width:48rem;height:27rem}.ap-tel>div{width:22.5rem;height:42rem;padding-top:.4rem}
+.ap-tele .maison,.ap-tel .maison,.ap-tel .barre .mini,.ap-tel .lien{display:none}.ap-tel .pied{position:static}.ap-tel .partie{overflow:hidden}
+.ap-tele .t-regles{display:none}
+.ap-dit{display:grid;grid-template-columns:1fr 1fr;gap:.5rem;font-size:.9rem;line-height:1.25}.ap-dit span{background:var(--s2);border-radius:.9rem;padding:.4rem .7rem;min-width:0}.ap-dit b{display:block;font-size:.78rem;color:var(--or)}
+.ap-points{display:flex;justify-content:center}.ap-points button{padding:.35rem .3rem}.ap-points i{display:block;width:.7rem;height:.7rem;border-radius:1rem;background:var(--bord);transition:width .25s}.ap-points [aria-current] i{width:1.7rem;background:var(--ton)}
+@media (prefers-reduced-motion:reduce){.guide,.guide svg,.ap-scene>div>div,.feuille{animation:none!important}}
+/* À l'horizontale et sur la télé : la fiche tient en deux colonnes. */
+@media (min-width:760px) and (max-height:800px){.feuille.fiche-jeu{max-width:56rem;grid-template-columns:1fr 1.25fr;grid-template-rows:auto 1fr auto;column-gap:1.6rem;border-radius:1.6rem;margin:auto}.fiche-jeu>.apercu{grid-column:2;grid-row:1/4;align-self:center}.fiche-jeu>:not(.apercu){grid-column:1}.fiche-pied{align-self:end}}
+@media (min-width:760px){.feuille.quitter{margin:auto;border-radius:1.6rem}}
+.ap-tele aside{visibility:hidden}.ap-tele .t-corps{grid-template-columns:1fr 10.6rem!important}
+.t-decouvrir{display:grid;grid-template-columns:1.35fr 1fr;gap:1.3rem;align-items:center}.t-salon .ap-dit{display:none}.t-decouvrir .t-regles{font-size:.95rem}
+.p-texte header{display:flex;align-items:center;gap:1rem}.p-texte header .p-dessin{flex:none;padding:.5rem .8rem!important;border-radius:1.2rem}.p-texte header .p-dessin svg{width:4.6rem!important}.p-texte h2{overflow-wrap:anywhere;min-width:0}
+.p-scene{min-width:0}.p-but{min-height:0}
+@media (min-width:760px){.presente .p-jeu{grid-template-columns:1.25fr 1fr;gap:2rem}.p-texte header .p-dessin svg{width:6rem!important}.p-texte h2{font-size:2.5rem}.p-but{font-size:1.3rem}}
+@media (min-width:760px) and (max-height:620px){.presente .p-jeu{gap:1.6rem}.p-scene .ap-dit{display:none}.p-scene{max-width:31rem}.presente .p-texte h2{font-size:2rem}}
+@media (min-width:760px) and (max-height:420px){.presente .p-scene{max-width:19rem;justify-self:center;width:100%}.presente .p-jeu{grid-template-columns:1fr 1.3fr}.p-but{font-size:1.05rem}}
+@media (max-width:759px) and (max-height:800px){.p-scene .ap-dit{display:none}}
+.p-pied{position:sticky;bottom:0;z-index:2;padding:.6rem 0 .9rem;margin-bottom:-1.2rem;background:linear-gradient(transparent,rgba(21,11,46,.92) 40%)}
+@media (min-width:760px) and (max-height:620px){.presente .p-choix{grid-template-columns:repeat(23,minmax(0,1fr));gap:.3rem;max-width:none;width:100%}.presente .p-choix button{min-height:2.2rem;border-radius:.6rem}.presente .p-choix svg{width:80%}.p-pied{margin-top:-.4rem;padding:.2rem 0 .9rem}.presente .p-scene .ap-points{margin-bottom:-.4rem}}
+@media (min-width:760px) and (max-height:420px){.fiche-jeu .ap-dit{display:none}.fiche-jeu header .p-dessin svg{width:3.6rem}.fiche-jeu header h2{font-size:1.4rem;margin-bottom:.25rem}.feuille.fiche-jeu{padding-block:1rem;row-gap:.5rem}.fiche-jeu .btn{min-height:2.7rem;padding-block:.4rem}.fiche-jeu .p-infos{gap:.3rem}.fiche-jeu .p-infos span{font-size:.82rem;padding:.2rem .6rem}
+  .presente .p-texte header .p-dessin svg{width:3.4rem!important}.p-haut .marque img{width:40px;height:40px}.presente .p-scene{max-width:17rem}.presente .p-choix{display:none}.presente .p-texte{gap:.4rem}.t-decouvrir{grid-template-columns:1fr}}
+@media (min-width:760px){.p-pied{background:none}}
+.t-ajuste:has(.t-decouvrir){grid-template-columns:auto 1fr;column-gap:1.4rem;align-items:center;gap:.5rem 1.4rem}.t-ajuste:has(.t-decouvrir)>*{grid-column:1/-1}.t-ajuste:has(.t-decouvrir)>.t-code{grid-column:1;grid-row:1/3}.t-ajuste:has(.t-decouvrir)>h1,.t-ajuste:has(.t-decouvrir)>.accroche{grid-column:2}.t-ajuste:has(.t-decouvrir)>h1{align-self:end}.t-ajuste:has(.t-decouvrir)>.accroche{align-self:start;margin:0}
+.t-ajuste:has(.t-decouvrir) .t-code .lettres i{font-size:.8em}.t-options::before{content:'· '}.t-options:empty::before{content:none}.t-decouvrir{grid-template-columns:1.7fr 1fr;gap:1rem}
+.t-ajuste:has(.t-decouvrir)>.t-code{zoom:.72}.t-ajuste:has(.t-decouvrir)>h1{overflow-wrap:normal}
+/* Téléphone couché : le bandeau se fait plus fin. */
+@media (max-height:480px){.guide{padding:.3rem .8rem}.guide>i,.guide>.jeton{width:2.1rem;height:2.1rem}.guide b{font-size:1.1rem}.guide span{font-size:.88rem}}
+@media (max-height:480px) and (min-width:600px){.page:not(:has(.t-barre)) .guide p{display:flex;flex-wrap:wrap;align-items:baseline;gap:0 .7rem}}
+.t-barre.en-jeu>span{flex:none;max-width:42%;white-space:normal;text-wrap:balance}.t-barre.en-jeu>span small{white-space:nowrap}.t-barre .guide{min-width:46%}
+.t-barre.en-jeu>.guide{flex:1 1 0!important}
