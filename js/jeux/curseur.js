@@ -1,6 +1,6 @@
 import { tr } from '../langue.js';
 import { CURSEURS } from '../contenu2.js';
-import { alea, melanger, esc, norm, pluriel, presence, apres, glisser } from '../outils.js';
+import { alea, melanger, esc, norm, pluriel, presence, apres, glisser, motDe } from '../outils.js';
 
 const bareme = d => (d <= 4 ? 4 : d <= 9 ? 3 : d <= 16 ? 2 : d <= 24 ? 1 : 0);
 function poser(e, { n, now, tirer }) {
@@ -49,7 +49,7 @@ export default {
   cle: g => `${g.phase}-${g.m}`,
   monTour: (g, p) => (g.phase === 'indice' ? g.guide === p : g.phase === 'viser' && g.guide !== p),
   tele(g, x) {
-    const { nom, pastille, J } = x, bulle = `<div class="evenement">${esc(g.indice || '')}</div>`;
+    const { nom, pastille, J } = x, bulle = `<div class="evenement">${motDe(g.indice || '', J[g.guide]?.l)}</div>`;
     let c;
     if (g.phase === 'indice') c = `${x.chrono(g.finA, g.total)}<h1>${tr`${nom(g.guide)} cherche un indice`}</h1><p>${tr`Il doit correspondre à un endroit précis de la ligne.`}</p>${echelle(g)}`;
     else if (g.phase === 'viser') c = `${x.chrono(g.finA, g.total)}<p>${tr`L'indice de ${nom(g.guide)}`}</p>${bulle}${echelle(g)}${presence(x, [...g.faits, g.guide])}`;
@@ -63,12 +63,12 @@ export default {
       c = moi ? `${chrono}<h2>${tr`Trouve un indice pour la cible`}</h2>${echelle(g, zone(g.cible))}<p class="doux">${tr`Donne un mot ou une chose qui se place juste là. Pas de chiffre !`}</p>` : `${chrono}<h2>${tr`${nom(g.guide)} cherche un indice`}</h2>${x.tele ? '' : echelle(g)}`;
       if (moi) pied = x.formulaire('indice', tr`Ton indice`, tr`Envoyer`, 40);
     } else if (g.phase === 'viser') {
-      c = `${chrono}<p class="doux">${tr`L'indice de ${nom(g.guide)}`}</p><div class="evenement">${esc(g.indice)}</div>`;
+      c = `${chrono}<p class="doux">${tr`L'indice de ${nom(g.guide)}`}</p><div class="evenement">${motDe(g.indice, x.J[g.guide]?.l)}</div>`;
       if (moi) c += `${echelle(g, zone(g.cible))}<p class="doux">${tr`Ne dis rien, laisse-les chercher !`}</p>`;
       else if (p >= 0) pied = x.curseur('viser', g.bouts, g.moi, { m: g.m });
       if (g.moi !== null) c += `<p class="ok">${tr`C'est placé. Tu peux encore changer.`}</p>`;
     } else {
-      c = `<h2 class="${g.gain[p] ? 'ok' : ''}">${p < 0 ? tr`La cible` : g.gain[p] ? `+${pluriel(g.gain[p], 'point')}` : tr`Aucun point cette fois`}</h2>${x.tele ? '' : `${g.indice ? `<div class="evenement">${esc(g.indice)}</div>` : ''}${resultat(g, pastille)}`}`;
+      c = `<h2 class="${g.gain[p] ? 'ok' : ''}">${p < 0 ? tr`La cible` : g.gain[p] ? `+${pluriel(g.gain[p], 'point')}` : tr`Aucun point cette fois`}</h2>${x.tele ? '' : `${g.indice ? `<div class="evenement">${motDe(g.indice, x.J[g.guide]?.l)}</div>` : ''}${resultat(g, pastille)}`}`;
       pied = x.suite(g.m >= g.sur ? tr`Voir le classement` : tr`Manche suivante`);
     }
     return { haut: tr`Manche ${g.m} sur ${g.sur}`, c, pied, passer: g.phase !== 'verdict' };

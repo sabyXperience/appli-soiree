@@ -1,6 +1,6 @@
 import { guide, etats, bandeau } from './guide.js';
 import { fabriquer } from './apercu.js';
-import { tr, dire, LANGUES, choisirLangue, chargerTout, langueActuelle } from './langue.js';
+import { tr, dire, LANGUES, choisirLangue, chargerTout, charger, langueActuelle } from './langue.js';
 import { presentation, NB_JEUX, ACCROCHES, BUTS } from './presentation.js';
 import { BASE, SITE, APK } from './config.js';
 import { creerNet } from './net.js';
@@ -14,8 +14,8 @@ import { DESSINS, DESSIN_SOIREE } from './dessins.js';
 import { visage } from './visages.js';
 import { COULEURS, CREATURES } from './couleurs.js';
 import { bruit, sonsDe } from './sons.js';
-import { musique, AMBIANCES } from './musique.js';
-import { tuilesLangue, boutonLangue, feuilleLangue } from './drapeaux.js';
+import { musique, AMBIANCES, ambiance, couper } from './musique.js';
+import { tuilesLangue, boutonLangue, feuilleLangue, rond } from './drapeaux.js';
 import { peindre } from './dom.js';
 import { nomJeu, feuilleNoms, trier } from './noms.js';
 import { dessinQR } from './qr.js';
@@ -36,7 +36,7 @@ const mem = {
 };
 const nouvelId = () => [...crypto.getRandomValues(new Uint8Array(12))].map(x => x.toString(36).padStart(2, '0')).join('');
 
-const E = { ecran: 'accueil', nom: mem.lire('nom') || '', erreur: '', occupe: false, vue: null, L: {}, cle: '', feuille: null, suspens: 0, delta: null, code: '', intro: null, avis: '', nouvelle: 0, combien: 0 };
+const E = { ecran: 'accueil', nom: mem.lire('nom') || '', erreur: '', occupe: false, vue: null, L: {}, cle: '', feuille: null, suspens: 0, delta: null, code: '', intro: null, avis: '', nouvelle: 0, combien: 0, ici: undefined };
 let session = null; // { code, id, hote, tele, moteur, stop }
 const surTele = url.has('tele') || /Chromecast|Google TV|Android TV|SMART-TV|SmartTV|BRAVIA|AFT[A-Z]/i.test(navigator.userAgent);
 // Dans l'APK, l'adresse de la page est interne au téléphone : on donne celle du site.
@@ -65,7 +65,7 @@ async function creer(jeu) {
     const code = await codeLibre();
     await net.ecrire(`salons/${code}/meta`, { t: net.maintenant(), hote: id });
     demarrerHote(creerSalon(code, jeu === 'soiree' ? 'intrus' : jeu), id);
-    session.moteur.recevoir(id, { t: 'entrer', nom: E.nom, c: mem.lire('creature') ?? -1 });
+    session.moteur.recevoir(id, { t: 'entrer', nom: E.nom, c: mem.lire('creature') ?? -1, l: langueActuelle() });
     envoyer({ t: 'noms', noms: mesNoms() });
     envoyer({ ...soireeGardee(), t: 'soiree', on: jeu === 'soiree' });
   });
@@ -205,11 +205,11 @@ async function rejoindre(code, id = nouvelId()) {
     if (meta.attente && await devenirHote(code, id, meta)) return;
     const envoyer = m => net.ajouter(`salons/${code}/entree`, { ...m, id });
     const stopFlux = net.ecouter(`salons/${code}/sortie/${id}`, (p, v) => { if (v) recevoirVue(JSON.parse(v)); });
-    const battement = setInterval(() => { envoyer({ t: 'coucou' }).catch(() => {}); rendre(); secours(); }, 12000);
+    const battement = setInterval(() => { envoyer({ t: 'coucou' }).catch(() => {}); rendre(); direLangue(); secours(); }, 12000);
     session = { code, id, hote: false, envoyer, stop() { stopFlux(); clearInterval(battement); } };
     E.vue = null; E.ecran = 'attente';
     retenir({ code, id });
-    await envoyer({ t: 'entrer', nom: E.nom, c: mem.lire('creature') ?? -1 });
+    await envoyer({ t: 'entrer', nom: E.nom, c: mem.lire('creature') ?? -1, l: langueActuelle() });
     veiller();
   });
 }
@@ -221,7 +221,7 @@ async function devenirHote(code, id, meta) {
   const salon = creerSalon(code, 'intrus');
   salon.ecrans.push(meta.tele);
   demarrerHote(salon, id);
-  session.moteur.recevoir(id, { t: 'entrer', nom: E.nom, c: mem.lire('creature') ?? -1 });
+  session.moteur.recevoir(id, { t: 'entrer', nom: E.nom, c: mem.lire('creature') ?? -1, l: langueActuelle() });
   envoyer({ t: 'noms', noms: mesNoms() });
   envoyer({ ...soireeGardee(), t: 'soiree', on: false });
   return true;
@@ -245,7 +245,7 @@ async function ouvrirTele(saisi = '', id = nouvelId(), reprise = false) {
     const envoyer = m => net.ajouter(`salons/${code}/entree`, { ...m, id });
     const stopFlux = net.ecouter(`salons/${code}/sortie/${id}`, (p, v) => { if (v) recevoirVue(JSON.parse(v)); });
     let signe = 0;
-    const battement = setInterval(() => { rendre(); secours(); if (session?.id === id && !session.attente && net.maintenant() - signe > 12000) { signe = net.maintenant(); envoyer({ t: 'ecran' }).catch(() => {}); } }, 5000);
+    const battement = setInterval(() => { rendre(); direLangue(); secours(); if (session?.id === id && !session.attente && net.maintenant() - signe > 12000) { signe = net.maintenant(); envoyer({ t: 'ecran' }).catch(() => {}); } }, 5000);
     session = { code, id, tele: true, attente: !!meta.attente, envoyer, stop() { stopFlux(); clearInterval(battement); } };
     E.vue = null; E.ecran = 'attente';
     retenir({ code, id, tele: true });
@@ -276,19 +276,36 @@ async function quitter() {
   }
   rendre();
 }
+const connues = new Set();
+// L'hôte sait dans quelle langue joue chaque téléphone, et la télé.
+let ditLe = 0;
+function direLangue(vite) {
+  const v = E.vue, l = langueActuelle();
+  if (!session || !v || !('lt' in v) || (session.tele ? v.lt : v.joueurs[v.moi]?.l) === l || (!vite && Date.now() - ditLe < 4000)) return;
+  ditLe = Date.now(); envoyer({ t: 'parle', l });
+}
+const melange = v => new Set(v.joueurs.map(j => j.l).filter(Boolean)).size > 1;
+// La télé affiche une seule langue : qui en parle une autre voit tout sur son téléphone, sauf choix contraire.
+const avecTele = v => !!v.tele && !(E.ici ?? (!!v.lt && v.lt !== langueActuelle()));
 let retourLe = 0;
 function recevoirVue(v) {
   if (!session) return;
   // Le téléphone a dormi trop longtemps et l'hôte l'a retiré : il reprend sa place tout seul.
   if (v.exclu && v.absent && !session.hote && !session.tele && E.nom.trim()) {
-    if (Date.now() - retourLe > 5000) { retourLe = Date.now(); session.envoyer({ t: 'entrer', retour: true, nom: E.nom, c: mem.lire('creature') ?? -1 }).catch(() => { retourLe = 0; }); }
+    if (Date.now() - retourLe > 5000) { retourLe = Date.now(); session.envoyer({ t: 'entrer', retour: true, nom: E.nom, c: mem.lire('creature') ?? -1, l: langueActuelle() }).catch(() => { retourLe = 0; }); }
     return;
   }
   const raison = v.exclu ? tr`Tu ne fais plus partie de ce salon.` : v.plein ? tr`Ce salon est complet.` : v.ferme ? tr`L'hôte a fermé le salon.` : null;
   if (v.ferme && session.tele) { session.stop(); session = null; E.vue = null; ouvrirTele(); return; } // la télé attend la partie suivante
   if (raison) { session.stop(); session = null; mem.ecrire('session', null); Object.assign(E, { ecran: 'accueil', vue: null, feuille: null, erreur: raison }); return rendre(); }
-  // Sans choix personnel, on suit la langue de l'hôte.
-  if (!mem.lire('langue') && v.langue && v.langue !== langueActuelle()) choisirLangue(v.langue).then(rendre);
+  // Sans choix personnel, la télé suit la langue de l'hôte. Un téléphone garde la sienne, et la personne confirme une fois.
+  if (!mem.lire('langue') && v.langue && v.langue !== langueActuelle()) {
+    if (session.tele) choisirLangue(v.langue).then(rendre);
+    else if (!E.langueVue && v.moi > 0) { E.langueVue = true; E.feuille ??= 'langue'; }
+  }
+  const table = [...new Set(v.joueurs.map(j => j.l).filter(l => LANGUES[l]))];
+  if (table.length > 1) Promise.all(table.filter(l => !connues.has(l)).map(l => (connues.add(l), charger(l).catch(() => connues.delete(l))))).then(l => l.length && rendre()); // pour traduire les mots des autres
+  setTimeout(direLangue, 0);
   // L'hôte reçoit les objets du moteur, qui continuent de changer : on en garde une copie, comme les autres.
   if (session.hote) v = JSON.parse(JSON.stringify(v));
   const son = sonsDe(E.vue, v, hautParleur(v), !v.tele);
@@ -393,7 +410,7 @@ function outilsJeu(v) {
   return {
     curseur: (a, bouts, val, plus) => `<form data-form="jeu" data-v="${attr({ a, ...plus })}" data-cle="${esc(E.cle)}"><div class="bouts"><b>${esc(bouts[0])}</b><b>${esc(bouts[1])}</b></div><input type="range" name="t" min="0" max="100" value="${val ?? 50}" aria-label="${esc(tr`De ${bouts[0]} à ${bouts[1]}`)}"><button class="btn">${val === null ? tr`Placer ici` : tr`Changer`}</button></form>`,
     bac: (cats, moi, m, fini) => `<form class="bac" data-form="bac" data-v="${m}" data-cle="${esc(E.cle)}">${cats.map((t, i) => `<label>${esc(t)}<input name="c${i}" value="${esc(moi[i])}" maxlength="26" autocomplete="off" enterkeyhint="next"></label>`).join('')}<button class="btn">${fini ? tr`Corriger mes mots` : tr`Terminé`}</button>${E.L.vide ? `<p class="erreur" role="alert">${tr`Remplis les cinq cases pour finir.`}</p>` : ''}</form>`,
-    now: net.maintenant(), p: v.p, J, hote: v.hote, tele: v.force ? v.force === 'tel' : v.tele && !E.ici && !session?.tele, L: E.L, envoi, attente, bouton,
+    now: net.maintenant(), p: v.p, J, hote: v.hote, tele: v.force ? v.force === 'tel' : avecTele(v) && !session?.tele, L: E.L, envoi, attente, bouton,
     nom: i => esc(J[i].nom),
     suspense: suspense(),
     pastille: (i, cl, h) => jeton(J[i], cl, h ?? humeur(i)),
@@ -458,7 +475,7 @@ const ranger = n => { const l = Object.entries(JEUX); return n ? [...l.filter(([
 const pourquoi = (k, n) => (assez(k, n) ? '' : n < JEUX[k].min ? tr`dès ${JEUX[k].min}` : tr`${JEUX[k].max} max`);
 const MAISON = '<svg viewBox="0 0 32 32" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M4 15L16 5l12 10M8 13v14h16V13"/><path d="M13.500 27v-8h5v8"/></svg>';
 const maison = () => `<button class="mini maison" data-a="feuille" data-v="quitter" aria-label="${tr`Revenir à l'accueil`}">${MAISON}</button>`;
-const barre = (gauche, v) => `<header class="barre">${maison()}<span>${gauche}</span><button class="mini" data-a="feuille" data-v="menu">${tr`Salon ${esc(v.code)}`}</button></header>`;
+const barre = (gauche, v) => `<header class="barre">${maison()}${hautParleur(v) && (surTele || v.phase === 'salon') ? boutonSon() : ''}<span>${gauche}</span><button class="mini" data-a="feuille" data-v="menu">${tr`Salon ${esc(v.code)}`}</button></header>`;
 
 // Pendant que l'hôte parcourt les jeux, les invités voient en direct celui qu'il a sous les yeux, avec toutes ses infos.
 function vitrine(v) {
@@ -471,15 +488,19 @@ function vitrine(v) {
     ${Object.entries(J.reglages).map(([k, r]) => `<div class="reglage"><span>${esc(tr(r.nom))}</span><b>${esc(tr(choisi(r, v.reglages[k])))}</b></div>`).join('')}</div></section>`;
 }
 const choisi = (r, x) => (r.choix.find(c => c[0] === x) || r.choix.find(c => c[0] === r.defaut))[1];
+// Les jeux qui marchent même si on ne se comprend pas : tout ce qui compte est traduit sur chaque téléphone.
+const PARTOUT = new Set(['quiz', 'avant', 'baratin', 'gribouille', 'nous', 'nez', 'idee', 'reflexe', 'lettre', 'president', 'des', 'verres', 'echecs']);
+const GLOBE = `<i class="globe"><svg viewBox="0 0 32 32" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2.600"><circle cx="16" cy="16" r="12"/><path d="M4 16h24M16 4c-7 7-7 17 0 24M16 4c7 7 7 17 0 24"/></svg></i>`;
+const polyglotte = v => (!melange(v) ? '' : `<p class="aide polyglotte">${GLOBE}<span><b>${v.soiree ? tr`Plusieurs langues à table` : PARTOUT.has(v.jeu) ? tr`Jouable sans langue commune` : tr`Plusieurs langues à table`}</b> ${!v.soiree && !PARTOUT.has(v.jeu) ? tr`Ce jeu demande de se parler ou de s'écrire : il vaut mieux une langue commune.` : tr`Chacun joue dans la sienne. Les jeux marqués d'un globe marchent sans langue commune.`}</span></p>`);
 function salon(v) {
   const J = JEUX[v.jeu], n = v.joueurs.length, s = v.soiree, manque = (s ? 2 : minimum(v.jeu, v.reglages)) - n;
   const code = `<section class="code"><small>${tr`Code de la partie`}</small>${lettres(v.code)}<button class="btn" data-a="feuille" data-v="inviter">${tr`Inviter`}</button>${v.tele ? `<small class="avec-tele">${tr`Télé connectée`}</small>` : ''}</section>`;
   return `${barre(tr`Salon`, v)}<main class="salon">
     ${v.hote ? code : vitrine(v)}
-    <ul class="joueurs">${v.joueurs.map((j, i) => `<li>${jeton(j, 'xl')}<span>${esc(j.nom)}</span><small>${i === 0 ? tr`hôte` : i === v.moi ? tr`toi` : ''}${j.score ? ` ${j.score} pt` : ''}</small>${v.hote && i ? `<button class="croix" data-a="env" data-v="${attr({ t: 'exclure', i })}" aria-label="${tr`Retirer ${esc(j.nom)}`}">×</button>` : ''}</li>`).join('')}</ul>
-    ${v.moi >= 0 ? `<button class="mini changer" data-a="feuille" data-v="creature"><i class="jeton" style="--c:${v.joueurs[v.moi].c}">${visage(v.joueurs[v.moi].c)}</i>${tr`Changer de créature`}</button>` : ''}
-    ${v.hote ? `<div class="onglets"><button class="j-soiree ${s ? 'pris' : ''}" data-a="env" data-v="${attr({ t: 'soiree', on: true })}" aria-pressed="${!!s}">${DESSIN_SOIREE}<span>${tr`Mode soirée`}</span></button>${ranger(n).map(([k]) => { const pris = !s && k === v.jeu, non = pourquoi(k, n); return `<button class="j-${k} ${pris ? 'pris' : ''} ${non && !pris ? 'pale' : ''}" data-a="env" data-v="${attr({ t: 'choisir', jeu: k })}" aria-pressed="${pris}">${DESSINS[k]}<span>${nomJeu(k, v.noms)}</span>${non ? `<small>${non}</small>` : ''}</button>`; }).join('')}</div><button class="mini renommer" data-a="feuille" data-v="noms">${tr`Renommer les jeux`}</button>` : ''}
-    ${!v.hote ? code : s ? choixSoiree(v) : `<section class="regles j-${v.jeu}"><h2>${nomJeu(v.jeu, v.noms)}</h2><p class="accroche">${esc(tr(ACCROCHES[v.jeu]))}</p>${apercu(v.jeu)}${v.tele && !E.ici ? '' : `<ol>${J.regles.map(r => `<li>${esc(tr(r))}</li>`).join('')}</ol>`}
+    <ul class="joueurs">${v.joueurs.map((j, i) => `<li>${jeton(j, 'xl')}${melange(v) && j.l ? `<i class="parle" title="${LANGUES[j.l]}">${rond(j.l)}</i>` : ''}<span>${esc(j.nom)}</span><small>${i === 0 ? tr`hôte` : i === v.moi ? tr`toi` : ''}${j.score ? ` ${j.score} pt` : ''}</small>${v.hote && i ? `<button class="croix" data-a="env" data-v="${attr({ t: 'exclure', i })}" aria-label="${tr`Retirer ${esc(j.nom)}`}">×</button>` : ''}</li>`).join('')}</ul>
+    ${v.moi >= 0 ? `<button class="mini changer" data-a="feuille" data-v="creature"><i class="jeton" style="--c:${v.joueurs[v.moi].c}">${visage(v.joueurs[v.moi].c)}</i>${tr`Changer de créature`}</button><button class="mini changer drapeau" data-a="feuille" data-v="langue">${rond(langueActuelle())}${tr`Changer de langue`}</button>` : ''}${polyglotte(v)}
+    ${v.hote ? `<div class="onglets"><button class="j-soiree ${s ? 'pris' : ''}" data-a="env" data-v="${attr({ t: 'soiree', on: true })}" aria-pressed="${!!s}">${DESSIN_SOIREE}<span>${tr`Mode soirée`}</span></button>${ranger(n).map(([k]) => { const pris = !s && k === v.jeu, non = pourquoi(k, n); return `<button class="j-${k} ${pris ? 'pris' : ''} ${non && !pris ? 'pale' : ''}" data-a="env" data-v="${attr({ t: 'choisir', jeu: k })}" aria-pressed="${pris}">${DESSINS[k]}<span>${nomJeu(k, v.noms)}</span>${non ? `<small>${non}</small>` : ''}${melange(v) && PARTOUT.has(k) ? GLOBE : ''}</button>`; }).join('')}</div><button class="mini renommer" data-a="feuille" data-v="noms">${tr`Renommer les jeux`}</button>` : ''}
+    ${!v.hote ? code : s ? choixSoiree(v) : `<section class="regles j-${v.jeu}"><h2>${nomJeu(v.jeu, v.noms)}</h2><p class="accroche">${esc(tr(ACCROCHES[v.jeu]))}</p>${apercu(v.jeu)}${avecTele(v) ? '' : `<ol>${J.regles.map(r => `<li>${esc(tr(r))}</li>`).join('')}</ol>`}
     ${Object.entries(J.reglages).map(([k, r]) => `<div class="reglage"><span>${esc(tr(r.nom))}</span>${v.hote ? `<div>${r.choix.map(([x, t]) => `<button class="${v.reglages[k] === x ? 'pris' : ''}" aria-pressed="${v.reglages[k] === x}" data-a="env" data-v="${attr({ t: 'regler', k, v: x })}">${esc(tr(t))}</button>`).join('')}</div>` : `<b>${esc(tr(choisi(r, v.reglages[k])))}</b>`}</div>`).join('')}</section>`}${v.hote ? choixMusique(v) : ''}
   </main><footer class="pied">${v.hote ? `<button class="btn" data-a="env" data-v="${attr({ t: 'lancer' })}" ${manque > 0 || (s && !s.total) ? 'disabled' : ''}>${s && manque <= 0 ? s.total ? tr`Lancer la soirée (${jeux(s.total)})` : tr`Choisis au moins un jeu` : manque > 0 ? tr`Encore ${pluriel(manque, 'joueur')}${!s && J.minimum ? tr`, ou l'ordi` : ''}` : tr`Lancer la partie`}</button>` : `<p class="attente">${tr`L'hôte choisit le jeu et lance la partie`}</p>`}</footer>`;
 }
@@ -507,7 +528,7 @@ const boutonPause = s => `<button class="btn second" data-a="env" data-v="${attr
 function annonce(v) {
   const s = v.soiree, J = JEUX[v.jeu];
   return `${barre(tr`Jeu ${s.k} sur ${s.total}`, v)}<main class="annonce-jeu">${s.finA ? compteur(s.finA, 25) : `<p class="attente">${tr`La soirée est en pause`}</p>`}
-    <div class="p-dessin">${DESSINS[v.jeu]}</div><h1>${nomJeu(v.jeu, v.noms)}</h1><p class="accroche">${esc(tr(BUTS[v.jeu]))}</p>${v.tele && !E.ici ? '' : `<section class="regles"><ol>${J.regles.map(r => `<li>${esc(tr(r))}</li>`).join('')}</ol></section>`}</main>
+    <div class="p-dessin">${DESSINS[v.jeu]}</div><h1>${nomJeu(v.jeu, v.noms)}</h1><p class="accroche">${esc(tr(BUTS[v.jeu]))}</p>${avecTele(v) ? '' : `<section class="regles"><ol>${J.regles.map(r => `<li>${esc(tr(r))}</li>`).join('')}</ol></section>`}</main>
     <footer class="pied">${v.hote ? `<button class="btn" data-a="env" data-v="${attr({ t: 'suivant' })}">${tr`C'est parti`}</button><div class="a-deux">${boutonPause(s)}<button class="btn second" data-a="env" data-v="${attr({ t: 'sauter' })}">${tr`Un autre jeu`}</button></div>` : `<p class="attente">${s.finA ? tr`Le jeu va commencer` : tr`L'hôte lance la suite`}</p>`}</footer>`;
 }
 // Le même bandeau partout : à qui de jouer, et où regarder.
@@ -520,7 +541,7 @@ function partie(v) {
   // Avec la télé, l'écran du téléphone est souvent presque vide : ta créature prend la place.
   const calme = x.tele && v.p >= 0 && !/class="(tuile|r-|bac|pret|e-plateau|toile|pile|reponses|grille|clavier|dalles|papier|colonnes|frise|mot|echelle|secret|mines|colonnes|fiches|ouinon|main|q-choix|f-album|d-main)/.test(r.c + r.pied);
   return `${barre(esc(r.haut), v)}${bandeau(qui, visageGuide(v, qui))}<main class="partie ${calme ? 'calme' : ''} ${cache && !x.tele ? 'suspens' : ''}" data-cle="${esc(E.cle)}">${v.p < 0 ? `<p class="aide">${v.entre ? tr`La partie a déjà commencé. Tu entres à la manche suivante.` : tr`La partie a déjà commencé. Tu joueras à la prochaine.`}</p>` : ''}${r.c}${calme ? `<div class="moi">${jeton(v.joueurs[v.moi], 'geant', cache ? 'pense' : humeur(v.p))}<b>${esc(v.joueurs[v.moi].nom)}</b></div>` : ''}</main>
-  <footer class="pied">${r.pied}${v.hote && r.passer ? `<button class="lien" data-a="jeu" data-v="${attr({ a: 'passer' })}">${tr`Quelqu'un bloque ? Passer`}</button>` : ''}${v.tele && !v.force ? `<button class="lien" data-a="ici">${E.ici ? tr`Jouer avec la télé` : tr`Tout afficher sur mon téléphone`}</button>` : ''}</footer>`;
+  <footer class="pied">${r.pied}${v.hote && r.passer ? `<button class="lien" data-a="jeu" data-v="${attr({ a: 'passer' })}">${tr`Quelqu'un bloque ? Passer`}</button>` : ''}${v.tele && !v.force ? `<button class="lien" data-a="ici">${!avecTele(v) ? tr`Jouer avec la télé` : tr`Tout afficher sur mon téléphone`}</button>` : ''}</footer>`;
 }
 function fin(v) {
   const rang = v.joueurs.map((_, i) => i).sort((a, b) => v.joueurs[b].score - v.joueurs[a].score), cache = suspense();
@@ -538,9 +559,17 @@ const choixCreature = v => `<section class="creatures"><h3>${tr`Ta créature`}</
 const hautParleur = v => !!session?.tele || (v.hote && !v.tele);
 function sonner() {
   const v = E.vue, ici = session && v && E.ecran !== 'accueil' && (session.tele ? net.maintenant() - v.t < 35000 : v.hote && !v.tele);
-  musique(ici ? v.musique : null);
+  musique(ici ? ambiance(v) : null, v?.phase === 'jeu' ? .7 : .95); // plus douce pendant qu'on joue
 }
 setInterval(sonner, 1000);
+// Couper ou remettre le son, sur l'appareil qui le fait entendre.
+let muet = !!mem.lire('muet'); couper(muet);
+const boutonSon = () => `<button class="mini maison" data-a="muet" aria-pressed="${muet}" aria-label="${muet ? tr`Remettre le son` : tr`Couper le son`}"><svg viewBox="0 0 32 32" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12v8h5l7 6V6l-7 6z" fill="currentColor"/>${muet ? '<path d="M22 12l7 8M29 12l-7 8"/>' : '<path d="M22 11q4 5 0 10M26 7q7 9 0 18"/>'}</svg></button>`;
+// Les boutons s'entendent, sauf en jeu sur les téléphones des joueurs.
+const bruitBouton = nom => { const v = E.vue; if (v ? hautParleur(v) && v.bruits !== false : true) bruit(nom); };
+let touche = 0;
+addEventListener('keydown', () => { touche = Date.now(); }, true);
+addEventListener('focusin', () => { if (surTele && Date.now() - touche < 150) bruitBouton('bouge'); });
 // Retour arrière ou bouton maison : on demande toujours avant de partir.
 function feuilleQuitter(v) {
   const rester = t => `<button class="btn" data-a="fermer">${t}</button>`, feuille = (titre, texte, b) => `<div class="voile" data-a="fermer"><section class="feuille quitter" data-cle="quitter" role="dialog" aria-label="${titre}"><h2>${titre}</h2>${texte ? `<p>${texte}</p>` : ''}${b}</section></div>`;
@@ -582,6 +611,7 @@ setInterval(() => {
 function feuille(v) {
   if (!E.feuille) return '';
   if (E.feuille === 'quitter') return feuilleQuitter(v);
+  if (E.feuille === 'langue') return feuilleLangue(tr`Revenir`, `<h2>${tr`Ta langue`}</h2><p>${tr`Tu peux jouer dans ta langue, même si les autres en choisissent une autre.`}</p>`);
   if (E.feuille === 'noms') return v.hote ? feuilleNoms(v.noms, true) : '';
   if (E.feuille === 'creature') return v.moi < 0 ? '' : `<div class="voile" data-a="fermer"><section class="feuille" role="dialog" aria-label="${tr`Ta créature`}">${choixCreature(v)}<button class="btn second" data-a="fermer">${tr`Revenir`}</button></section></div>`;
   if (E.feuille === 'inviter') {
@@ -620,7 +650,7 @@ function coteTele(v, total, titre = tr`Scores`) {
   return `<aside class="${v.phase === 'jeu' ? 'discret' : ''}"><div class="t-tableau"><div class="t-ajuste"><h2>${titre}</h2><ol class="t-scores">${rang.map(i => `<li class="${total(i) && total(i) === total(rang[0]) ? 'premier' : ''} ${etat(i)}">${jeton(v.joueurs[i])}<span>${esc(v.joueurs[i].nom)}</span><b>${total(i)}</b></li>`).join('')}</ol></div></div><div class="t-inviter">${dessinQR(lienPartie(v.code))}<p>${tr`Scanne ou tape`}<strong>${esc(v.code)}</strong></p></div></aside>`;
 }
 function tele(v) {
-  const barreT = (g, r) => `<header class="t-barre ${r ? 'en-jeu' : ''}">${maison()}${r ? '' : `<b>${tr`Échappatoire`}</b>`}<span>${g}</span>${bandeau(r, visageGuide(v, r))}</header>`;
+  const barreT = (g, r) => `<header class="t-barre ${r ? 'en-jeu' : ''}">${maison()}${boutonSon()}${r ? '' : `<b>${tr`Échappatoire`}</b>`}<span>${g}</span>${bandeau(r, visageGuide(v, r))}</header>`;
   if (!v || v.phase === 'salon') return `<div class="tele">${barreT(tr`Mode télé`)}${salonTele(v)}</div>`;
   const s = v.soiree?.en ? v.soiree : null;
   if (v.phase === 'annonce') return `<div class="tele">${barreT(`${tr`Mode soirée`} · ${tr`Jeu ${s.k} sur ${s.total}`}`)}${teleAnnonce(v)}</div>`;
@@ -665,7 +695,7 @@ function rendre() {
   peindre(app, `<div class="page" data-cle="${etat}">${h}</div>`);
   sonner(); retenirRetour();
   if (session?.tele || E.ap) ajusterTele();
-  const moi = v?.phase === 'jeu' && !session?.tele && v.p >= 0 && !suspense() && consigne(v, v.tele && !E.ici);
+  const moi = v?.phase === 'jeu' && !session?.tele && v.p >= 0 && !suspense() && consigne(v, avecTele(v));
   document.documentElement.classList.toggle('a-toi', !!moi && (moi.genre === 'toi' || moi.genre === 'suis'));
   // Le chrono de Réflexe part quand l'épreuve est vraiment à l'écran.
   if (v?.g?.depart && !E.L.top && net.maintenant() >= v.g.depart) { const L = E.L; L.top = performance.now(); requestAnimationFrame(t => { L.top = Math.max(L.top, t); }); }
@@ -744,12 +774,13 @@ app.addEventListener('click', async e => {
   if (!b || b.disabled) return;
   if (b.classList.contains('voile') && e.target !== b) return;
   const { a, v } = b.dataset;
+  if (a !== 'muet') bruitBouton('touche');
   if (a === 'intro') { clearInterval(defile); E.intro = +v; rendre(); }
   else if (a === 'passer-intro') { clearInterval(defile); E.intro = null; rendre(); scrollTo(0, 0); viserTele(); }
   else if (a === 'maj') installerMaj();
   else if (a === 'creer') creer(v);
   else if (a === 'combien') { E.combien = Math.min(MAX, Math.max(0, E.combien + +v)); rendre(); }
-  else if (a === 'ici') { E.ici = !E.ici; rendre(); }
+  else if (a === 'ici') { E.ici = avecTele(E.vue); rendre(); }
   else if (a === 'autre') { oublierLien(); E.code = ''; rendre(); }
   else if (a === 'tele') ouvrirTele(document.getElementById('code').value);
   else if (a === 'env') { E.feuille = null; envoyer(JSON.parse(v)); }
@@ -768,8 +799,9 @@ app.addEventListener('click', async e => {
   }
   else if (a === 'promo') envoyer({ t: 'jeu', a: 'coup', de: E.L.de, vers: E.L.promo, p: v, n: E.vue.g.n });
   else if (a === 'abandon') { E.L.abandon = !E.L.abandon; rendre(); }
-  else if (a === 'langue') { mem.ecrire('langue', v); await choisirLangue(v).catch(() => {}); E.erreur = ''; if (E.feuille === 'langue') E.feuille = null; if (session?.hote) envoyer({ t: 'langue', v }); rendre(); }
+  else if (a === 'langue') { mem.ecrire('langue', v); await choisirLangue(v).catch(() => {}); E.erreur = ''; if (E.feuille === 'langue') E.feuille = null; if (session?.hote) envoyer({ t: 'langue', v }); direLangue(true); rendre(); }
   else if (a === 'creature') { mem.ecrire('creature', +v); E.feuille = null; envoyer({ t: 'creature', c: +v }); }
+  else if (a === 'muet') { muet = !muet; mem.ecrire('muet', muet); couper(muet); rendre(); if (!muet) bruit('depart'); }
   else if (a === 'musique') envoyer({ t: 'musique', v });
   else if (a === 'encre') { E.L.encre = +v; rendre(); }
   else if (a === 'retirer') { if (E.vue?.g?.traits && traitsLocaux().length) { finTrait(); traitsLocaux().pop(); suivre({ t: 'jeu', a: 'retirer', m: E.vue.g.m }); rendre(); } }

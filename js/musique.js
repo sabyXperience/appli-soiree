@@ -14,8 +14,14 @@ const A = { // notes MIDI
     gamme: [72, 74, 76, 79, 81, 84, 86, 88], motifs: ['0.2.3.5.3.2.0...', '5.5.4.3...2.3...', '3...4...5.4.3.2.', '0.0.3.3.4.4.3...', '................'],
     basse: '0.0.1.0.0.0.1.0.', grosse: 'x.......x.......', claire: '....x.......x..x', charley: 'x.x.x.x.x.x.x.x.', arpege: true, son: 'square', nappe: 0, chant: .045 },
 };
-export const AMBIANCES = [['aucune', 'Aucune'], ['detente', 'Détente'], ['fete', 'Fête'], ['mystere', 'Mystère'], ['arcade', 'Arcade']];
+export const AMBIANCES = [['auto', 'Automatique'], ['aucune', 'Aucune'], ['detente', 'Détente'], ['fete', 'Fête'], ['mystere', 'Mystère'], ['arcade', 'Arcade']];
 
+// En automatique, l'ambiance suit le jeu : calme en attendant, mystère pour les jeux de rôles, vive pour les jeux rapides.
+const DU_JEU = { mystere: ['intrus', 'ombres', 'loups', 'crypte', 'curseur'], arcade: ['quiz', 'reflexe', 'lettre', 'mine'], fete: ['baratin', 'nous', 'verres', 'des', 'gribouille', 'fil'] };
+export function ambiance({ musique: m, phase, jeu }) {
+  if (m !== 'auto') return m;
+  return phase === 'fin' ? 'fete' : phase !== 'jeu' ? 'detente' : Object.keys(DU_JEU).find(k => DU_JEU[k].includes(jeu)) || 'detente';
+}
 export const hz = n => 440 * 2 ** ((n - 69) / 12);
 const bruits = new WeakMap();
 function bruit(ctx) {
@@ -58,23 +64,36 @@ export function mesure(ctx, sortie, nom, n, t) {
   return pas * 16;
 }
 
+// Aussi fort que le son d'une vidéo, sans jamais saturer.
+export const FORCE = 2.6;
+export function sortieForte(c) {
+  const g = c.createGain(), l = c.createDynamicsCompressor();
+  g.gain.value = FORCE; l.threshold.value = -14; l.knee.value = 6; l.ratio.value = 14; l.attack.value = .002; l.release.value = .16;
+  const f = c.createGain(); f.gain.value = .8;
+  g.connect(l).connect(f).connect(c.destination);
+  return g;
+}
+let muet = false;
+const regler = () => ctx?.maitre.gain.setTargetAtTime(muet ? 0 : FORCE, ctx.currentTime, .03);
+export function couper(v) { muet = !!v; regler(); }
 let ctx = null, joue = null; // { nom, sortie, n, t, horloge }
 function preparer() {
   if (ctx) return ctx;
   const Audio = window.AudioContext || window.webkitAudioContext;
   if (!Audio) return null;
   ctx = new Audio();
-  ctx.maitre = ctx.createDynamicsCompressor(); ctx.maitre.connect(ctx.destination);
+  ctx.maitre = sortieForte(ctx); regler();
   return ctx;
 }
 export const contexte = () => { const c = preparer(); if (c?.state === 'suspended' && !document.hidden) c.resume().catch(() => {}); return c; };
-export function musique(nom) {
+export function musique(nom, vol = .95) {
   if (!A[nom]) nom = null;
+  if (joue && joue.nom === nom && joue.vol !== vol) { joue.vol = vol; joue.sortie.gain.setTargetAtTime(vol, ctx.currentTime, .5); }
   if ((joue?.nom ?? null) === nom) return;
   if (joue) { const { sortie, horloge } = joue; clearInterval(horloge); sortie.gain.setTargetAtTime(0, ctx.currentTime, .15); setTimeout(() => sortie.disconnect(), 900); joue = null; }
   if (!nom || !preparer()) return;
-  const sortie = ctx.createGain(), j = joue = { nom, sortie, n: 0, t: 0 };
-  sortie.gain.setValueAtTime(0, ctx.currentTime); sortie.gain.setTargetAtTime(.95, ctx.currentTime, .4); sortie.connect(ctx.maitre);
+  const sortie = ctx.createGain(), j = joue = { nom, vol, sortie, n: 0, t: 0 };
+  sortie.gain.setValueAtTime(0, ctx.currentTime); sortie.gain.setTargetAtTime(vol, ctx.currentTime, .4); sortie.connect(ctx.maitre);
   const avancer = () => {
     if (ctx.state !== 'running' || document.hidden) return;
     if (j.t < ctx.currentTime) j.t = ctx.currentTime + .08; // au départ, ou après une pause

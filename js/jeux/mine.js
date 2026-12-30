@@ -1,6 +1,6 @@
 import { tr, dif, dire, toutes } from '../langue.js';
 import { DESSINABLES } from '../contenu2.js';
-import { melanger, esc, norm, alea, pluriel } from '../outils.js';
+import { melanger, esc, norm, alea, pluriel, motDe } from '../outils.js';
 
 // Une grille de 20 mots : 7 pour l'équipe qui commence, 6 pour l'autre, 6 vides et une mine.
 export const CASES = 20;
@@ -55,7 +55,7 @@ function grille(g, x, jouable) {
   }).join('')}</div>`;
 }
 const score = g => `<div class="duel">${[0, 1].map(t => `<div class="eq${t} ${g.phase !== 'verdict' && g.tour === t ? 'actif' : ''}"><span>${signe(t)} ${tr(EQ[t])}</span><b>${g.reste[t]}</b></div>`).join('')}</div>`;
-const consigne = g => `<p class="indice"><b>${esc(g.indice.mot)}</b><i>${g.indice.nb}</i></p>`;
+const consigne = (g, x) => `<p class="indice"><b>${motDe(g.indice.mot, x.J.map(j => j.l))}</b><i>${g.indice.nb}</i></p>`;
 const annonce = g => (g.msg ? `<p class="annonce ${g.msg.ton}" data-cle="m${g.msg.k}">${esc(dire(g.msg.t))}</p>` : '');
 const colonnes = (g, x) => `<div class="colonnes">${[0, 1].map(t => `<div class="eq${t}"><h3>${tr(EQ[t])}</h3>${g.eq[t].map(i => `<p>${x.pastille(i)}${x.nom(i)}</p>`).join('')}</div>`).join('')}</div>`;
 
@@ -126,7 +126,7 @@ export default {
     const chrono = g.finA ? x.chrono(g.finA, g.total) : '';
     const tete = g.phase === 'verdict' ? annonce(g)
       : g.phase === 'indice' ? `${annonce(g)}<p class="appel">${pastille(g.guides[g.tour])}<b>${tr`${nom(g.guides[g.tour])} cherche un indice pour l'équipe ${tr(EQ[g.tour])}`}</b></p>`
-      : `${annonce(g)}<div class="t-indice eq${g.tour}">${consigne(g)}<span>${tr`${pluriel(Math.max(0, g.indice.nb + 1 - g.essais), 'essai')} pour l'équipe ${tr(EQ[g.tour])}`}</span></div>`;
+      : `${annonce(g)}<div class="t-indice eq${g.tour}">${consigne(g, x)}<span>${tr`${pluriel(Math.max(0, g.indice.nb + 1 - g.essais), 'essai')} pour l'équipe ${tr(EQ[g.tour])}`}</span></div>`;
     return { haut: tr`Grille ${g.grille} sur ${g.sur}`, c: `${chrono}${score(g)}${tete}${grille(g, x, false)}` };
   },
   ecran(g, x) {
@@ -143,7 +143,7 @@ export default {
       pied = x.suite(g.grille >= g.sur ? tr`Voir le classement` : tr`Grille suivante`);
     } else if (g.phase === 'indice') {
       if (sien) {
-        c = `${chrono}${tableau}${dit}<h2>${g.indice ? tr`Combien de mots avec « ${esc(g.indice.mot)} » ?` : tr`Trouve un indice pour ton équipe`}</h2>${plan}${grille(g, x, false)}`;
+        c = `${chrono}${tableau}${dit}<h2>${g.indice ? tr`Combien de mots avec « ${motDe(g.indice.mot, x.J.map(j => j.l))} » ?` : tr`Trouve un indice pour ton équipe`}</h2>${plan}${grille(g, x, false)}`;
         pied = g.indice ? `<div class="nombres">${Array.from({ length: Math.min(6, g.reste[g.tour]) }, (_, i) => x.bouton(String(i + 1), { a: 'nombre', nb: i + 1, m: g.t })).join('')}</div>${x.bouton(tr`Changer de mot`, { a: 'autre', m: g.t }, 'second')}`
           : `${g.refus ? `<p class="erreur" role="alert">${tr`Un seul mot, et rien qui ressemble à un mot de la grille.`}</p>` : ''}${x.formulaire('indice', tr`Un seul mot`, tr`Valider`, 20, { m: g.t })}`;
       } else {
@@ -152,7 +152,7 @@ export default {
       }
     } else {
       const vise = g.choix[p], total = Object.values(g.choix).filter(i => i === vise).length;
-      c = `${chrono}${tableau}${dit}${consigne(g)}${plan}${x.tele && !cherche && !g.carte ? `<h2>${tr`Au tour de l'équipe ${tr(EQ[g.tour])}`}</h2>` : grille(g, x, cherche)}`;
+      c = `${chrono}${tableau}${dit}${consigne(g, x)}${plan}${x.tele && !cherche && !g.carte ? `<h2>${tr`Au tour de l'équipe ${tr(EQ[g.tour])}`}</h2>` : grille(g, x, cherche)}`;
       if (cherche) {
         pied = vise === undefined ? x.attente(tr`Touche un mot de la grille`) : total >= g.faut ? x.bouton(tr`Creuser « ${tr(g.mots[vise])} »`, { a: 'creuser', i: vise, m: g.t }) : x.attente(tr`Encore ${pluriel(g.faut - total, 'accord')} pour creuser ici`);
         if (g.essais) pied += x.bouton(tr`On s'arrête là`, { a: 'stop', m: g.t }, 'second');

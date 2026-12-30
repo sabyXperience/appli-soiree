@@ -1080,3 +1080,16 @@ Téléphone de {0}|{0}'s phone|Móvil de {0}|Telefono di {0}|Handy von {0}|Telem
 Étape {0} sur {1}|Step {0} of {1}|Paso {0} de {1}|Passo {0} di {1}|Schritt {0} von {1}|Passo {0} de {1}
 La réponse arrive|The answer is coming|La respuesta está llegando|La risposta sta arrivando|Die Antwort kommt gleich|A resposta está a chegar
 Dessin sur la télé|Drawing on the TV|Dibujo en la tele|Disegno sulla TV|Zeichnung auf dem Fernseher|Desenho na TV
+Automatique|Automatic|Automática|Automatica|Automatisch|Automática
+Couper le son|Mute|Silenciar|Disattiva l'audio|Ton aus|Desligar o som
+Remettre le son|Unmute|Activar el sonido|Riattiva l'audio|Ton an|Ligar o som
+Ta langue|Your language|Tu idioma|La tua lingua|Deine Sprache|A tua língua
+Tu peux jouer dans ta langue, même si les autres en choisissent une autre.|You can play in your own language, even if the others pick another one.|Puedes jugar en tu idioma, aunque los demás elijan otro.|Puoi giocare nella tua lingua, anche se gli altri ne scelgono un'altra.|Du kannst in deiner Sprache spielen, auch wenn die anderen eine andere wählen.|Podes jogar na tua língua, mesmo que os outros escolham outra.
+Changer de langue|Change language|Cambiar de idioma|Cambia lingua|Sprache ändern|Mudar de língua
+Plusieurs langues à table|Several languages at the table|Varios idiomas en la mesa|Più lingue al tavolo|Mehrere Sprachen am Tisch|Várias línguas à mesa
+Chacun joue dans la sienne. Les jeux marqués d'un globe marchent sans langue commune.|Everyone plays in their own. Games marked with a globe work without a shared language.|Cada persona juega en el suyo. Los juegos con un globo funcionan sin un idioma común.|Ognuno gioca nella propria. I giochi con il globo funzionano senza una lingua comune.|Alle spielen in ihrer eigenen. Spiele mit Globus klappen ohne gemeinsame Sprache.|Cada pessoa joga na sua. Os jogos com um globo funcionam sem língua comum.
+Ce jeu demande de se parler ou de s'écrire : il vaut mieux une langue commune.|This game relies on talking or writing: a shared language helps.|En este juego hay que hablar o escribirse: mejor con un idioma común.|In questo gioco si parla o ci si scrive: meglio avere una lingua comune.|Hier wird geredet oder geschrieben: Eine gemeinsame Sprache hilft.|Neste jogo é preciso falar ou escrever: é melhor ter uma língua comum.
+Jouable sans langue commune|Works without a shared language|Se puede jugar sin idioma común|Giocabile senza lingua comune|Ohne gemeinsame Sprache spielbar|Jogável sem língua comum
+Choisis ton mensonge. Chacun le lira dans sa langue.|Pick your lie. Everyone will read it in their own language.|Elige tu mentira. Cada persona la leerá en su idioma.|Scegli la tua bugia. Ognuno la leggerà nella propria lingua.|Wähle deine Lüge. Alle lesen sie in ihrer Sprache.|Escolhe a tua mentira. Cada pessoa vai lê-la na sua língua.
+Choisissez une réponse crédible|Pick a believable answer|Elegid una respuesta creíble|Scegliete una risposta credibile|Wählt eine glaubwürdige Antwort|Escolham uma resposta credível
+Choisis un mensonge crédible|Pick a believable lie|Elige una mentira creíble|Scegli una bugia credibile|Wähle eine glaubwürdige Lüge|Escolhe uma mentira credível

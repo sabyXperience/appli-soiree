@@ -22,13 +22,14 @@ export function creerHote(salon, maintenant, publier) {
   S.reglages = { ...defauts(S.jeu), ...S.reglages }; // un salon ouvert avant une mise à jour
   S.ecrans ||= []; // télés : elles reçoivent la vue d'un spectateur, sans aucun secret
   S.soiree = { ...neuve(), ...S.soiree };
+  S.parle ||= {}; // la langue de chaque télé
   S.vus ||= {}; // questions déjà passées, jeu par jeu
   if (S.etat && S.reglages.tours) S.etat.sur ??= S.places.length * S.reglages.tours; // partie commencée avant une mise à jour
   const vues = {}; // dernier passage de chaque joueur
   const renvois = {}; // dernière vue renvoyée à un téléphone en retard
   for (const id of S.ecrans) vues[id] = maintenant();
   const J = () => JEUX[S.jeu];
-  const ctx = () => ({ n: S.places.length, now: maintenant(), reglages: S.reglages, accueillir, noms: S.places.map(i => S.joueurs[i].nom), tirer: (nom, liste, k) => tirer(S.vus, nom, liste, k) });
+  const ctx = () => ({ n: S.places.length, now: maintenant(), reglages: S.reglages, accueillir, noms: S.places.map(i => S.joueurs[i].nom), langues: S.places.map(i => S.joueurs[i].l || S.langue || 'fr'), tirer: (nom, liste, k) => tirer(S.vus, nom, liste, k) });
   const enRetard = () => (S.places.length < J().max ? S.joueurs.map((_, i) => i).filter(i => !S.places.includes(i) && actif(S.joueurs[i])) : []);
   // Les joueurs arrivés après le lancement entrent au début d'une manche, dans les jeux qui savent les accueillir.
   function accueillir(e) {
@@ -39,8 +40,8 @@ export function creerHote(salon, maintenant, publier) {
 
   function vue(i) {
     const v = {
-      code: S.code, phase: S.phase, jeu: S.jeu, reglages: S.reglages, moi: i, hote: i === 0, musique: S.musique || 'aucune', bruits: S.bruits !== false, langue: S.langue || 'fr', noms: S.noms || {}, tele: S.ecrans.some(id => maintenant() - (vues[id] ?? 0) < ABSENT),
-      joueurs: S.joueurs.map(p => ({ nom: p.nom, c: p.couleur, score: p.score, la: actif(p) })),
+      code: S.code, phase: S.phase, jeu: S.jeu, reglages: S.reglages, moi: i, hote: i === 0, musique: S.musique || 'auto', bruits: S.bruits !== false, langue: S.langue || S.joueurs[0]?.l || 'fr', lt: Object.values(S.parle)[0] || '', noms: S.noms || {}, tele: S.ecrans.some(id => maintenant() - (vues[id] ?? 0) < ABSENT),
+      joueurs: S.joueurs.map(p => ({ nom: p.nom, c: p.couleur, l: p.l || '', score: p.score, la: actif(p) })),
     };
     if (i > 0) v.cle = S.cle; // pour prendre le relais si l'hôte disparaît (jamais pour la télé)
     if (S.soiree.on) {
@@ -111,12 +112,14 @@ export function creerHote(salon, maintenant, publier) {
     if (m.t === 'ecran' && connu && S.ecrans.includes(id)) return; // simple signe de vie d'une télé
     if (m.t === 'ecran' && !j) { S.ecrans = [...S.ecrans.filter(x => x !== id), id].slice(-3); return diffuser(); }
     if (S.ecrans.includes(id)) {
+      if (m.t === 'parle' && LANGUES[m.l]) { S.parle = { [id]: m.l }; diffuser(); }
       if (m.t === 'partir') { S.ecrans = S.ecrans.filter(x => x !== id); diffuser(); }
       return;
     }
     // Retiré après une longue veille : son téléphone peut revenir tout seul. Pas s'il a été exclu par l'hôte.
     if (!j) return publier({ [id]: { exclu: true, absent: !S.exclus?.includes(id), t: maintenant() } });
     const hote = S.joueurs[0] === j;
+    if (m.t === 'parle') { if (LANGUES[m.l] && j.l !== m.l) { j.l = m.l; if (hote) S.langue = m.l; diffuser(); } return; }
     if (m.t === 'coucou') { if (!j.la) { j.la = true; diffuser(); } return; }
     if (m.t === 'partir' && !hote) {
       if (S.phase === 'jeu') { vues[id] = 0; j.la = false; } else retirer(j);
@@ -177,7 +180,7 @@ export function creerHote(salon, maintenant, publier) {
     }
     let unique = nom;
     for (let k = 2; S.joueurs.some(x => x !== j && x.nom.toLowerCase() === unique.toLowerCase()); k++) unique = `${nom} ${k}`;
-    j.nom = unique; j.la = true;
+    j.nom = unique; j.la = true; if (LANGUES[m.l]) j.l = m.l;
     // De retour après une coupure, on retrouve ses points.
     const g = S.soiree.gardes, c = unique.toLowerCase();
     if (!j.score && Object.hasOwn(g, c)) { j.score = g[c]; delete g[c]; }

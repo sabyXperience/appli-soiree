@@ -33,6 +33,8 @@ for (const [fr, ...l] of quiz) {
   if (fr.length !== 5 || new Set(fr).size !== 5 || l.some(x => ![1, 5].includes(x.length) || new Set(x).size !== x.length)) erreurs.push(`quiz : ${fr[0]}`);
   fr.forEach((t, i) => { const v = l.map(x => (x.length === 1 && i ? t : x[i])); if (i && T.has(t)) { if (T.get(t).some((x, k) => x !== v[k])) erreurs.push(`quiz : « ${t} » est déjà traduit ${T.get(t)} au lieu de ${v}`); } else poser('quiz', t, v); });
 }
+// Mots courants, en plus de ceux des jeux.
+for (const [fr, ...l] of lire('lexique')) if (!T.has(fr)) poser('lexique', fr, l);
 fs.writeFileSync(new URL('../js/quiz.js', import.meta.url), `// Fabriqué par outils/langues.mjs : modifier plutôt outils/traductions/quiz.txt.\n// La question, la bonne réponse, puis trois mauvaises.\nexport const QUIZ = [\n${quiz.map(l => '  ' + JSON.stringify(l[0])).join(',\n')},\n];\n`);
 const absents = [...PAIRES.flat(), ...DESSINABLES, ...NOMBRES.map(n => n.u), ...CELEBRITES.flatMap(c => [c[0], c[2]])].filter(m => !T.has(m)); if (absents.length) erreurs.push('sans traduction : ' + absents.join('|'));
 // La Crypte : chaque langue a ses propres mots, sans accent, avec leur définition.

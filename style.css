@@ -583,3 +583,9 @@ html::after{content:'';position:fixed;inset:0;z-index:4;pointer-events:none;box-
 @media (max-height:480px) and (min-width:600px){.page:not(:has(.t-barre)) .guide p{display:flex;flex-wrap:wrap;align-items:baseline;gap:0 .7rem}}
 .t-barre.en-jeu>span{flex:none;max-width:42%;white-space:normal;text-wrap:balance}.t-barre.en-jeu>span small{white-space:nowrap}.t-barre .guide{min-width:46%}
 .t-barre.en-jeu>.guide{flex:1 1 0!important}
+/* Le son, et les tables à plusieurs langues. */
+.trad{font-style:normal;font-weight:600;opacity:.75}
+.joueurs .parle{position:absolute;top:-.2rem;left:calc(50% + .9rem);width:1.35rem;height:1.35rem;border-radius:50%;overflow:hidden;box-shadow:0 0 0 .14rem var(--encre)}.parle svg,.drapeau svg{display:block;width:100%;height:100%}
+.drapeau svg{width:1.7rem;height:1.7rem;border-radius:50%;flex:none}
+.onglets button{position:relative}.globe{display:inline-grid;color:#fff}.globe svg{width:1.3rem;height:1.3rem}.onglets .globe{position:absolute;top:.35rem;right:.35rem;background:#0c0322b0;border-radius:50%;padding:.12rem}.onglets .globe svg{width:1.05rem;height:1.05rem}
+.polyglotte{display:flex;gap:.6rem;align-items:center;text-align:left}.polyglotte .globe svg{width:1.8rem;height:1.8rem}

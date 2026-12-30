@@ -1,6 +1,6 @@
 import { tr, toutes } from '../langue.js';
 import { PAIRES } from '../contenu.js';
-import { alea, melanger, esc, norm, pluriel, apres } from '../outils.js';
+import { alea, melanger, esc, norm, pluriel, apres, motDe } from '../outils.js';
 
 const TOURS = 2;
 function nouvelleManche(e, { n, tirer }) {
@@ -60,7 +60,7 @@ export default {
   monTour: (g, p) => g.phase === 'vote' || (g.phase === 'indices' && g.tour === p),
   tele(g, x) {
     const { J, nom, pastille } = x;
-    const liste = `<ul class="t-liste">${J.map((_, i) => { const l = g.indices.filter(d => d.p === i); return `<li class="${g.tour === i ? 'actif' : ''}">${pastille(i)}<span>${nom(i)}</span><b>${l.map(d => (d.t === null ? '—' : esc(d.t))).join(' · ')}</b></li>`; }).join('')}</ul>`;
+    const liste = `<ul class="t-liste">${J.map((_, i) => { const l = g.indices.filter(d => d.p === i); return `<li class="${g.tour === i ? 'actif' : ''}">${pastille(i)}<span>${nom(i)}</span><b>${l.map(d => (d.t === null ? '—' : motDe(d.t, J[i]?.l))).join(' · ')}</b></li>`; }).join('')}</ul>`;
     const faits = l => `<div class="t-jetons">${J.map((_, i) => `<span class="${l.includes(i) ? '' : 'attend'}">${pastille(i, 'xl', l.includes(i) ? 'content' : 'pense')}</span>`).join('')}</div>`;
     let c;
     if (g.phase === 'mot') c = `<h1>${tr`Regardez votre mot, en secret`}</h1><p>${tr`Une personne a un mot différent. Elle ne le sait pas.`}</p>${faits(g.prets)}`;
@@ -72,7 +72,7 @@ export default {
   ecran(g, x) {
     const { p, J, nom, pastille } = x;
     const carteMot = g.mot === null ? '' : `<button class="secret ${x.L.voir ? 'ouvert' : ''}" data-a="voir"><small>${x.L.voir ? tr`Ton mot` : tr`Ton mot est caché`}</small><b>${x.L.voir ? esc(tr(g.mot)) : tr`Touche pour voir`}</b></button>`;
-    const liste = g.indices.length && !x.tele ? `<ul class="indices">${J.map((j, i) => { const l = g.indices.filter(d => d.p === i); return l.length ? `<li>${pastille(i)}<span>${nom(i)}</span><b>${l.map(d => (d.t === null ? '—' : esc(d.t))).join(' · ')}</b></li>` : ''; }).join('')}</ul>` : '';
+    const liste = g.indices.length && !x.tele ? `<ul class="indices">${J.map((j, i) => { const l = g.indices.filter(d => d.p === i); return l.length ? `<li>${pastille(i)}<span>${nom(i)}</span><b>${l.map(d => (d.t === null ? '—' : motDe(d.t, J[i]?.l))).join(' · ')}</b></li>` : ''; }).join('')}</ul>` : '';
     let c = '', pied = '';
     if (g.phase === 'mot') {
       c = `<h2>${tr`Mémorise ton mot`}</h2>${carteMot}<p class="doux">${tr`Ne le montre à personne. ${pluriel(g.prets.length, 'prêt')} sur ${J.length}.`}</p>`;

@@ -17,7 +17,7 @@ const ETAPES = {
     jeu: { a: [g.qui, ...g.eq[g.tour].filter(i => i !== g.qui)], qui: g.qui, t: p === g.qui ? 'Fais deviner la carte à ton équipe' : 'Devine à voix haute', tv: 'Son équipe devine à voix haute', autre: 'Surveille les fautes', voix: true } })[g.phase],
   avant: (g, n) => g.phase === 'placer' && { a: tous(n), f: g.rep, t: 'Choisis la bonne place', lire: 'Question sur la télé' },
   crypte: (g, n) => ({ a: tous(n), t: 'Partage tes indices à voix haute', tv: 'Chacun a des indices différents sur son téléphone : parlez-vous !', voix: true }),
-  baratin: (g, n) => ({ ecrire: { a: tous(n), f: g.faits, t: 'Invente une réponse crédible' }, voter: { a: tous(n), f: g.faits, t: 'Trouve la vraie réponse', lire: 'Question sur la télé' } })[g.phase],
+  baratin: (g, n) => ({ ecrire: { a: tous(n), f: g.faits, t: g.offres ? 'Choisis un mensonge crédible' : 'Invente une réponse crédible' }, voter: { a: tous(n), f: g.faits, t: 'Trouve la vraie réponse', lire: 'Question sur la télé' } })[g.phase],
   gribouille: (g, n, h, p) => ({ choix: seul(g.qui, 'Choisis le mot que tu vas dessiner'), dessin: { a: tous(n), f: g.trouve, qui: g.qui, t: p === g.qui ? 'Dessine ton mot ici' : 'Regarde le dessin, écris ta réponse', tv: 'Regardez le dessin, répondez sur votre téléphone', suite: p !== g.qui, titre: 'À toi de deviner !', lire: p !== g.qui && 'Dessin sur la télé' } })[g.phase],
   fil: (g, n) => ({ ecrire: { a: tous(n), f: g.faits, t: 'Écris ta phrase' }, dessin: { a: tous(n), f: g.faits, t: 'Dessine la phrase' }, album: { a: tous(n), f: g.faits, t: 'Touche ta page préférée', tv: 'Regardez le carnet, puis votez sur votre téléphone' } })[g.phase],
   nous: (g, n) => g.phase === 'vote' && { a: tous(n), f: g.faits, t: 'Vote pour une personne' },

@@ -21,6 +21,18 @@ export async function choisirLangue(l) {
 export const chargerTout = () => Promise.all(Object.keys(LANGUES).map(l => charger(l).catch(() => {})));
 export const toutes = fr => [...new Set([fr, ...Object.values(DICO).map(d => d.textes[fr]).filter(Boolean)])];
 export const versions = fr => Object.fromEntries(Object.entries(DICO).map(([l, d]) => [l, d.textes[fr] ?? fr]));
+// Les textes courts d'une langue, retrouvés par leur forme simplifiée : « manzana » mène à « Pomme ».
+const INDEX = {};
+export function sens(l, forme, simple) {
+  if (!DICO[l]) return [];
+  if (!INDEX[l] || INDEX[l].de !== DICO[l]) {
+    const m = new Map(), textes = l === 'fr' ? Object.keys(Object.values(DICO).find(d => Object.keys(d.textes).length)?.textes || {}).map(k => [k, k]) : Object.entries(DICO[l].textes);
+    for (const [fr, t] of textes) if (t.length < 26 && !/[{!?:.…]/.test(t)) { const k = simple(t); if (k) m.has(k) ? m.get(k).push(fr) : m.set(k, [fr]); }
+    if (!m.size) return [];
+    INDEX[l] = { de: DICO[l], m };
+  }
+  return INDEX[l].m.get(forme) || [];
+}
 export const motCrypte = (mot, def) => DICO[langue].crypte[mot] || [mot, def];
 
 const cle = s => s.reduce((a, b, i) => `${a}{${i - 1}}${b}`);

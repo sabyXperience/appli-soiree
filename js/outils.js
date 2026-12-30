@@ -1,4 +1,4 @@
-import { tr, langueActuelle } from './langue.js';
+import { tr, langueActuelle, sens } from './langue.js';
 // Articles des six langues, ignorés quand on compare deux réponses.
 export const ARTICLE = /^(?:l['’]|d['’]|un['’]|(?:le|la|les|un|une|des|du|the|an?|el|los|las|una|unos|unas|il|lo|gli|i|uno|der|die|das|den|ein|eine|einen|o|os|as|um|uma)\s+)/i;
 export const alea = n => Math.floor(Math.random() * n);
@@ -23,6 +23,20 @@ export function proche(a, b) {
   let i = 0; while (i < a.length && a[i] === b[i]) i++;
   const s = (x, n) => x.slice(i + n);
   return s(a, 1) === s(b, 1) || s(a, 1) === s(b, 0) || s(a, 0) === s(b, 1) || (a[i] === b[i + 1] && a[i + 1] === b[i] && s(a, 2) === s(b, 2));
+}
+// Table à plusieurs langues : ce mot, écrit dans la langue l, veut-il dire la même chose que cet autre ?
+const simple = x => norm(String(x ?? '').trim().replace(ARTICLE, ''));
+export const sensDe = (t, l) => sens(l || 'fr', simple(t), simple);
+export const memeSens = (a, la, b, lb) => la !== lb && sensDe(a, la).some(x => sensDe(b, lb).includes(x));
+// Un mot écrit par quelqu'un, suivi de sa traduction quand l'appli le connaît.
+export function motDe(t, langues) {
+  const moi = langueActuelle();
+  for (const l of [langues].flat()) {
+    if (!l || l === moi) continue;
+    const fr = sensDe(t, l)[0], x = fr && tr(fr);
+    if (x && simple(x) !== simple(t)) return `${esc(t)} <i class="trad" lang="${moi}">(${esc(x)})</i>`;
+  }
+  return esc(t);
 }
 // Les pastilles de tous les joueurs ; ceux qui n'ont pas encore répondu restent pâles.
 export const presence = (x, liste) => `<div class="t-jetons">${x.J.map((_, i) => `<span class="${liste.includes(i) ? '' : 'attend'}">${x.pastille(i, 'xl', liste.includes(i) ? 'content' : 'pense')}</span>`).join('')}</div>`;

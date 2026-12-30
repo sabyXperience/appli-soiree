@@ -2,8 +2,11 @@ import { tr, toutes } from '../langue.js';
 import { BARATINS } from '../contenu2.js';
 import { alea, melanger, esc, norm, maj, pluriel, proche, presence, apres } from '../outils.js';
 
-function poser(e, { n, now, reglages, tirer }) {
+function poser(e, { n, now, reglages, tirer, langues = [] }) {
   const [[q, r]] = tirer('baratin', BARATINS);
+  // À plusieurs langues, un mensonge écrit se repérerait tout de suite : on en choisit un, affiché dans la langue de chacun.
+  delete e.offres;
+  if (new Set(langues).size > 1) { const l = melanger([...new Set(BARATINS.map(b => b[1]))].filter(t => norm(t) !== norm(r))); e.offres = Array.from({ length: n }, (_, p) => Array.from({ length: 5 }, (_, k) => l[(p * 5 + k) % l.length])); }
   Object.assign(e, { m: e.m + 1, phase: 'ecrire', q, r, textes: {}, refus: {}, choix: [], votes: {}, gain: Array(n).fill(0), finA: now + reglages.temps * 1000, total: reglages.temps });
 }
 function ouvrirVote(e, now) {
@@ -33,7 +36,11 @@ export default {
     if (hote && a.a === 'passer' && e.phase !== 'verdict') e.phase === 'ecrire' ? ouvrirVote(e, now) : reveler(e);
     else if (hote && a.a === 'suite' && e.phase === 'verdict') { if (e.m >= reglages.questions) e.fin = { titre: 'Fini de baratiner' }; else poser(e, ctx.accueillir(e)); }
     else if (p < 0) return false;
-    else if (a.a === 'mentir' && e.phase === 'ecrire') {
+    else if (a.a === 'mentir' && e.phase === 'ecrire' && e.offres) {
+      const t = a.m === e.m && e.offres[p]?.[a.k];
+      if (!t) return false;
+      e.textes[p] = t; if (Object.keys(e.textes).length === n) ouvrirVote(e, now);
+    } else if (a.a === 'mentir' && e.phase === 'ecrire') {
       const t = String(a.texte || '').trim().replace(/[.…]+$/, '').slice(0, 40);
       if (!norm(t)) return false;
       if (toutes(e.r).some(r => proche(t, r))) { e.refus[p] = 1; return; }
@@ -46,7 +53,7 @@ export default {
   tic(e, { now }) { if (!e.finA || now < e.finA) return false; e.phase === 'ecrire' ? ouvrirVote(e, now) : reveler(e); return true; },
   vue(e, p, { reglages }) {
     const v = { phase: e.phase, m: e.m, sur: reglages.questions, q: e.q, pts: e.pts, finA: e.finA, total: e.total };
-    if (e.phase === 'ecrire') Object.assign(v, { faits: Object.keys(e.textes).map(Number), moi: e.textes[p] ?? null, refus: !!e.refus[p] });
+    if (e.phase === 'ecrire') Object.assign(v, { faits: Object.keys(e.textes).map(Number), moi: e.textes[p] ?? null, refus: !!e.refus[p], ...(e.offres && { offres: e.offres[p] || [] }) });
     else if (e.phase === 'voter') Object.assign(v, { faits: Object.keys(e.votes).map(Number), choix: e.choix.map(c => ({ t: c.t, mien: c.q.includes(p) })), vote: e.votes[p] ?? null });
     else Object.assign(v, { gain: e.gain, choix: e.choix.map((c, k) => ({ ...c, v: Object.keys(e.votes).filter(q => e.votes[q] === k).map(Number) })) });
     return v;
@@ -57,7 +64,7 @@ export default {
   tele(g, x) {
     const { nom, pastille } = x, q = `<div class="evenement">${esc(tr(g.q))}</div>`;
     let c;
-    if (g.phase === 'ecrire') c = `${x.chrono(g.finA, g.total)}${q}<h1>${tr`Inventez une réponse crédible`}</h1>${presence(x, g.faits)}`;
+    if (g.phase === 'ecrire') c = `${x.chrono(g.finA, g.total)}${q}<h1>${g.offres ? tr`Choisissez une réponse crédible` : tr`Inventez une réponse crédible`}</h1>${presence(x, g.faits)}`;
     else if (g.phase === 'voter') c = `${x.chrono(g.finA, g.total)}${q}<ul class="t-choix">${g.choix.map(z => `<li>${esc(tr(z.t))}</li>`).join('')}</ul>${presence(x, g.faits)}`;
     else c = `${q}${revele(g, nom, pastille)}`;
     return { haut: tr`Question ${g.m} sur ${g.sur}`, c };
@@ -66,7 +73,9 @@ export default {
     const { p, nom, pastille } = x;
     const q = `<div class="evenement">${esc(tr(g.q))}</div>`, chrono = x.tele ? '' : x.chrono(g.finA, g.total);
     let c, pied = '';
-    if (g.phase === 'ecrire') {
+    if (g.phase === 'ecrire' && g.offres) {
+      c = `${chrono}${q}<p>${tr`Choisis ton mensonge. Chacun le lira dans sa langue.`}</p><div class="pile">${g.offres.map((t, k) => `<button class="choix ${g.moi === t ? 'pris' : ''}" ${x.envoi({ a: 'mentir', k, m: g.m })}><span>${esc(tr(t))}</span></button>`).join('')}</div>`;
+    } else if (g.phase === 'ecrire') {
       c = `${chrono}${q}${g.refus ? `<p class="annonce non">${tr`C'est la vraie réponse ! Invente autre chose.`}</p>` : ''}${g.moi ? `<p>${tr`Ton mensonge :`} <b>${esc(g.moi)}</b></p>` : `<p>${tr`Invente une fin qui a l'air vraie.`}</p>`}`;
       if (p >= 0) pied = x.formulaire('mentir', g.moi ? tr`Changer ma réponse` : tr`Ton mensonge`, g.moi ? tr`Changer` : tr`Envoyer`, 40);
     } else if (g.phase === 'voter') {

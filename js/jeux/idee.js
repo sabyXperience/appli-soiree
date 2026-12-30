@@ -1,17 +1,19 @@
 import { tr } from '../langue.js';
 import { THEMES } from '../contenu3.js';
-import { melanger, esc, norm, maj, pluriel, proche, presence, apres } from '../outils.js';
+import { melanger, esc, norm, maj, pluriel, proche, presence, apres, memeSens, motDe } from '../outils.js';
 
-function poser(e, { tirer, n, now }) {
-  Object.assign(e, { m: e.m + 1, phase: 'ecrire', q: tirer('idee', THEMES)[0], textes: {}, groupes: [], gain: Array(n).fill(0), finA: now + 35000 });
+// Ce thème n'a de sens que dans une seule langue.
+const RIME = 'Un mot qui rime avec chat';
+function poser(e, { tirer, n, now, langues = [] }) {
+  Object.assign(e, { m: e.m + 1, phase: 'ecrire', q: tirer('idee', new Set(langues).size > 1 ? THEMES.filter(t => t !== RIME) : THEMES)[0], textes: {}, groupes: [], gain: Array(n).fill(0), finA: now + 35000 });
 }
-function comparer(e) {
+function comparer(e, { langues = [] }) {
   e.phase = 'verdict'; delete e.finA;
-  for (const [p, t] of Object.entries(e.textes)) { const g = e.groupes.find(x => proche(t, x.t) || proche(x.t, t)); if (g) g.q.push(+p); else e.groupes.push({ t, q: [+p] }); }
+  for (const [p, t] of Object.entries(e.textes)) { const g = e.groupes.find(x => proche(t, x.t) || proche(x.t, t) || x.q.some(q => memeSens(t, langues[p], e.textes[q], langues[q]))); if (g) g.q.push(+p); else e.groupes.push({ t, q: [+p] }); }
   e.groupes.sort((a, b) => b.q.length - a.q.length);
   for (const g of e.groupes) for (const p of g.q) { e.gain[p] = Math.min(4, g.q.length - 1); e.pts[p] += e.gain[p]; }
 }
-const groupes = (g, x) => `<ul class="reveles rideau">${g.groupes.map((z, k, l) => `<li class="${z.q.length > 1 ? 'juste' : ''}" ${apres(l.length - 1 - k, l.length)}><div><b>${esc(z.t)}</b><small>${z.q.length > 1 ? tr`+${Math.min(4, z.q.length - 1)} chacun` : tr`réponse unique`}</small></div><span>${z.q.map(i => x.pastille(i)).join('')}</span></li>`).join('')}</ul>`;
+const groupes = (g, x) => `<ul class="reveles rideau">${g.groupes.map((z, k, l) => `<li class="${z.q.length > 1 ? 'juste' : ''}" ${apres(l.length - 1 - k, l.length)}><div><b>${motDe(z.t, x.J[z.q[0]]?.l)}</b><small>${z.q.length > 1 ? tr`+${Math.min(4, z.q.length - 1)} chacun` : tr`réponse unique`}</small></div><span>${z.q.map(i => x.pastille(i)).join('')}</span></li>`).join('')}</ul>`;
 export default {
   nom: 'Même idée', min: 3, max: 12, joueurs: '3 à 12 joueurs', genre: 'Télépathie',
   resume: 'Un thème, un mot : écris la même chose que les autres.',
@@ -20,15 +22,15 @@ export default {
   reste: (e, r) => r.themes - e.m, // un retardataire entre à la manche suivante
   debut(ctx) { const e = { m: 0, pts: Array(ctx.n).fill(0) }; poser(e, ctx); return e; },
   action(e, p, a, ctx, hote) {
-    if (hote && a.a === 'passer' && e.phase === 'ecrire') comparer(e);
+    if (hote && a.a === 'passer' && e.phase === 'ecrire') comparer(e, ctx);
     else if (hote && a.a === 'suite' && e.phase === 'verdict') { if (e.m >= ctx.reglages.themes) e.fin = { titre: 'Les grands esprits se rencontrent' }; else poser(e, ctx.accueillir(e)); }
     else if (p >= 0 && a.a === 'mot' && e.phase === 'ecrire' && a.m === e.m) {
       const t = String(a.texte || '').trim().slice(0, 24);
       if (!norm(t)) return false;
-      e.textes[p] = maj(t); if (Object.keys(e.textes).length === ctx.n) comparer(e);
+      e.textes[p] = maj(t); if (Object.keys(e.textes).length === ctx.n) comparer(e, ctx);
     } else return false;
   },
-  tic(e, { now }) { if (!e.finA || now < e.finA) return false; comparer(e); return true; },
+  tic(e, ctx) { if (!e.finA || ctx.now < e.finA) return false; comparer(e, ctx); return true; },
   vue(e, p, { reglages }) {
     const v = { phase: e.phase, m: e.m, sur: reglages.themes, q: e.q, pts: e.pts, finA: e.finA, total: 35 };
     return e.phase === 'ecrire' ? { ...v, faits: Object.keys(e.textes).map(Number), moi: e.textes[p] ?? null } : { ...v, groupes: e.groupes, gain: e.gain };

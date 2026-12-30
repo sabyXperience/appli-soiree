@@ -20,17 +20,18 @@ import { juste } from '../js/jeux/avant.js';
 import { PAIRES, MOTS, DATES, NOMS_CRYPTE } from '../js/contenu.js';
 import { BARATINS, DESSINABLES, NOUS, CURSEURS } from '../js/contenu2.js';
 import { NOMBRES, THEMES, CATEGORIES } from '../js/contenu3.js';
-import { LANGUES, ajouterLangue, choisirLangue, chargerTout, manques, toutes } from '../js/langue.js';
+import { LANGUES, ajouterLangue, choisirLangue, chargerTout, manques, toutes, langueActuelle, tr } from '../js/langue.js';
 import { BLAGUES } from '../js/blagues.js';
 import { tirer, empreinte } from '../js/memoire.js';
 import { sauvegarde, delaiRelais, reprendre } from '../js/relais.js';
 import { ACCROCHES } from '../js/presentation.js';
 import { guide, etats, bandeau } from '../js/guide.js';
 import { fabriquer, SCRIPTS } from '../js/apercu.js';
+import { ambiance, AMBIANCES } from '../js/musique.js';
 import { sonsDe } from '../js/sons.js';
 import { COULEURS, CREATURES } from '../js/couleurs.js';
 import * as R from '../js/echecs.js';
-import { proche } from '../js/outils.js';
+import { proche, motDe } from '../js/outils.js';
 import { point, chemin as trace } from '../js/trait.js';
 
 // LANGUE=de rejoue tout en allemand ; LANGUE=xx remplace chaque texte traduit par des signes, pour repérer le français oublié.
@@ -570,9 +571,11 @@ test('échecs contre l\'ordi, 1 à 12 joueurs', () => {
 });
 
 test('musique : choisie par l\'hôte, gardée d\'un jeu à l\'autre', () => {
-  const T = table('idee', 3); assert.equal(T.vue(0).musique, 'aucune');
-  T.dit(1, { t: 'musique', v: 'fete' }); assert.equal(T.vue(0).musique, 'aucune', 'réservé à l\'hôte');
-  T.dit(0, { t: 'musique', v: 'nimporte' }); assert.equal(T.vue(0).musique, 'aucune');
+  const T = table('idee', 3); assert.equal(T.vue(0).musique, 'auto');
+  for (const jeu in JEUX) for (const phase of ['salon', 'annonce', 'jeu', 'fin']) assert.ok(AMBIANCES.slice(2).some(a => a[0] === ambiance({ musique: 'auto', phase, jeu })), jeu);
+  assert.equal(ambiance({ musique: 'aucune', phase: 'jeu', jeu: 'quiz' }), 'aucune');
+  T.dit(1, { t: 'musique', v: 'fete' }); assert.equal(T.vue(0).musique, 'auto', 'réservé à l\'hôte');
+  T.dit(0, { t: 'musique', v: 'nimporte' }); assert.equal(T.vue(0).musique, 'auto');
   T.dit(0, { t: 'musique', v: 'fete' }); assert.equal(T.vues.tele.musique, 'fete'); assert.equal(T.vue(0).phase, 'jeu');
   T.dit(0, { t: 'salon' }); T.dit(0, { t: 'choisir', jeu: 'nez' }); T.recharger(); T.h.diffuser(); assert.equal(T.vue(2).musique, 'fete');
 });
@@ -1143,4 +1146,28 @@ test('langues : aucun texte oublié', () => {
     assert.deepEqual([...oublis].filter(m => !tape.test(m) && !def.includes(m.replace(/['’]/g, ' '))), []);
   }
   else assert.deepEqual([...manques].filter(m => /\p{L}{2}/u.test(m) && !/^(Mensonge \d+|Pareil|Zut)$/.test(m)), []);
+});
+
+test('plusieurs langues : chacun joue dans la sienne', async () => {
+  await chargerTout();
+  const T = table('idee', 3); T.dit(0, { t: 'salon' });
+  T.dit(0, { t: 'parle', l: 'fr' }); T.dit(1, { t: 'parle', l: 'es' }); T.dit(2, { t: 'parle', l: 'nimporte' });
+  assert.deepEqual(T.vue(0).joueurs.map(j => j.l), ['fr', 'es', '']);
+  T.h.recevoir('tele', { t: 'parle', l: 'en' }); assert.equal(T.vue(1).lt, 'en');
+  T.recharger(); T.h.diffuser(); assert.equal(T.vue(1).joueurs[1].l, 'es');
+  T.dit(0, { t: 'langue', v: 'fr' }); T.dit(0, { t: 'lancer' });
+  // La même idée, écrite en deux langues, rapporte des points.
+  T.joue(0, { a: 'mot', m: 1, texte: 'une pomme' }); T.joue(1, { a: 'mot', m: 1, texte: 'Manzana' }); T.joue(2, { a: 'mot', m: 1, texte: 'poire' });
+  assert.deepEqual(T.vue(0).g.gain, [1, 1, 0]);
+  assert.equal(motDe('manzana', 'es'), langueActuelle() === 'es' ? 'manzana' : `manzana <i class="trad" lang="${langueActuelle()}">(${tr('Pomme')})</i>`); assert.equal(motDe('manzana', langueActuelle()), 'manzana'); assert.equal(motDe('<b>', 'es'), '&lt;b&gt;');
+  // Au Baratin, on choisit un mensonge que chacun lira dans sa langue.
+  T.dit(0, { t: 'salon' }); T.dit(0, { t: 'choisir', jeu: 'baratin' }); T.dit(0, { t: 'lancer' });
+  for (let i = 0; i < 3; i++) { const g = T.vue(i).g; assert.equal(g.offres.length, 5); dessiner(T.vue(i)); assert.ok(!g.offres.includes(T.h.salon.etat.r)); }
+  assert.equal(new Set([0, 1, 2].flatMap(i => T.vue(i).g.offres)).size, 15); assert.equal(T.vues.tele.g.offres.length, 0);
+  T.joue(1, { a: 'mentir', texte: 'Una mentira' }); assert.equal(T.vue(1).g.moi, null);
+  for (let i = 0; i < 3; i++) T.joue(i, { a: 'mentir', k: i, m: 1 });
+  assert.equal(T.vue(0).g.phase, 'voter'); assert.equal(T.vue(0).g.choix.length, 4);
+  for (const c of T.vue(0).g.choix) assert.ok(BARATINS.some(b => b[1] === c.t));
+  // Tout le monde dans la même langue : on écrit, comme avant.
+  T.dit(1, { t: 'parle', l: 'fr' }); T.dit(0, { t: 'salon' }); T.dit(0, { t: 'lancer' }); assert.equal(T.vue(0).g.offres, undefined);
 });
