@@ -677,7 +677,14 @@ function ajusterTele() {
   }
   reduire(); // la place a pu changer
 }
-addEventListener('resize', () => { if (session?.tele || E.ap) ajusterTele(); });
+// À la télécommande, on défile mal : l'écran de jeu rétrécit, sans devenir illisible, jusqu'à tenir en entier.
+function ajusterSolo(oui) {
+  const h = document.documentElement; h.style.fontSize = '';
+  if (!oui) return;
+  const base = parseFloat(getComputedStyle(h).fontSize);
+  for (let z = .95; z > .69 && h.scrollHeight > innerHeight + 2; z -= .05) h.style.fontSize = `${base * z}px`;
+}
+addEventListener('resize', () => { if (document.documentElement.classList.contains('solo-t')) rendre(); if (session?.tele || E.ap) ajusterTele(); });
 function rendre() {
   const v = E.vue;
   let h;
@@ -694,6 +701,10 @@ function rendre() {
   app.className = v ? `j-${v.soiree && (v.phase === 'salon' || v.soiree.fini) ? 'soiree' : v.jeu}` : '';
   peindre(app, `<div class="page" data-cle="${etat}">${h}</div>`);
   sonner(); retenirRetour();
+  // Sur une télé où l'on joue directement, l'écran prend toute la largeur ; en partie, le fond s'assombrit partout.
+  const html = document.documentElement, solo = surTele && !!session && !session.tele && !!v;
+  html.classList.toggle('solo-t', solo); html.classList.toggle('en-partie', !!v && v.phase !== 'salon');
+  ajusterSolo(solo && v.phase !== 'salon');
   if (session?.tele || E.ap) ajusterTele();
   const moi = v?.phase === 'jeu' && !session?.tele && v.p >= 0 && !suspense() && consigne(v, avecTele(v));
   document.documentElement.classList.toggle('a-toi', !!moi && (moi.genre === 'toi' || moi.genre === 'suis'));
