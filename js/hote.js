@@ -10,6 +10,7 @@ import { neuve, regler, piocher, total, bareme, COURT, PAUSE_FIN, PAUSE_ANNONCE 
 import { dif } from './langue.js';
 import { sauvegarde, reprendre } from './relais.js';
 import { compter, titres } from './bilan.js';
+import { REACTIONS, GARDE, REPOS } from './reactions.js';
 
 export const MAX = 12;
 const ABSENT = 40000;
@@ -29,10 +30,11 @@ export function creerHote(salon, maintenant, publier) {
   S.vus ||= {}; // questions déjà passées, jeu par jeu
   if (S.etat && S.reglages.tours) S.etat.sur ??= S.places.length * S.reglages.tours; // partie commencée avant une mise à jour
   const vues = {}; // dernier passage de chaque joueur
+  let reac = []; // les dernières réactions, pour la télé seulement
   const renvois = {}; // dernière vue renvoyée à un téléphone en retard
   for (const id of S.ecrans) vues[id] = maintenant();
   const J = () => JEUX[S.jeu];
-  const ctx = () => ({ n: S.places.length, now: maintenant(), reglages: S.reglages, accueillir, noms: S.places.map(i => S.joueurs[i].nom), langues: S.places.map(i => S.joueurs[i].l || S.langue || 'fr'), tirer: (nom, liste, k) => tirer(S.vus, nom, liste, k) });
+  const ctx = () => ({ n: S.places.length, now: maintenant(), reglages: S.reglages, accueillir, noms: S.places.map(i => S.joueurs[i].nom), langues: S.places.map(i => S.joueurs[i].l || S.langue || 'fr'), tirer: (nom, liste, k, garde) => tirer(S.vus, nom, liste, k, garde) });
   const enRetard = () => (S.places.length < J().max ? S.joueurs.map((_, i) => i).filter(i => !S.places.includes(i) && actif(S.joueurs[i])) : []);
   // Les joueurs arrivés après le lancement entrent au début d'une manche, dans les jeux qui savent les accueillir.
   function accueillir(e) {
@@ -63,9 +65,10 @@ export function creerHote(salon, maintenant, publier) {
   }
   const diffuser = () => {
     const t = maintenant(), envois = Object.fromEntries(S.joueurs.map((j, i) => [j.id, { ...vue(i), t }]));
-    for (const id of S.ecrans) envois[id] = { ...vue(-1), t };
+    Object.assign(envois, auxTeles(t));
     publier(envois);
   };
+  const auxTeles = t => { reac = reac.filter(x => t - x.t < GARDE); return Object.fromEntries(S.ecrans.map(id => [id, { ...vue(-1), t, ...(reac.length ? { reac } : {}) }])); };
 
   function verifierFin() {
     if (S.phase !== 'jeu' || !S.etat.fin) return;
@@ -139,6 +142,12 @@ export function creerHote(salon, maintenant, publier) {
     const hote = S.joueurs[0] === j;
     if (m.t === 'parle') { if (LANGUES[m.l] && j.l !== m.l) { j.l = m.l; if (hote) S.langue = m.l; diffuser(); } return; }
     if (m.t === 'coucou') { if (!j.la) { j.la = true; diffuser(); } return; }
+    if (m.t === 'reac') {
+      const t = maintenant(), i = S.joueurs.indexOf(j);
+      if (S.phase === 'salon' || !S.ecrans.length || !Number.isInteger(m.k) || !REACTIONS[m.k] || reac.some(x => x.i === i && t - x.t < REPOS)) return;
+      reac = [...reac, { t, i, k: m.k }].slice(-10);
+      return publier(auxTeles(t)); // les téléphones n'ont rien à redessiner
+    }
     if (m.t === 'partir' && !hote) {
       if (S.phase === 'jeu') { vues[id] = 0; j.la = false; } else retirer(j);
       return diffuser();

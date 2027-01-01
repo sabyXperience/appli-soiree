@@ -25,6 +25,7 @@ import { alea, melanger, esc, pluriel, pas, apres } from './outils.js';
 import { noter, idSoir, propre, vide, enTete, titresGagnes } from './palmares.js';
 import { dessiner as photo, partager as envoyerPhoto, envoyable } from './souvenir.js';
 import { verifier, LONG_Q, LONG_R } from './jeux/bande.js';
+import { REACTIONS, REPOS, montrer as montrerReactions } from './reactions.js';
 
 const net = creerNet(BASE);
 const app = document.getElementById('app');
@@ -350,6 +351,7 @@ function recevoirVue(v) {
   const son = sonsDe(E.vue, v, hautParleur(v), !v.tele);
   const av = E.vue;
   E.vue = v; E.ecran = 'salon'; session.attente = false;
+  if (session.tele) montrerReactions(v, net.maintenant(), jeton, esc);
   if (v.hote && v.soiree) mem.ecrire('soiree', { sans: v.soiree.sans, nb: v.soiree.nb, court: v.soiree.court, v: 2 }); // gardé pour la prochaine fois
   if (v.hote) { const r = { v: v.voix, peu: v.voixPeu, debit: v.debit }; if (JSON.stringify(r) !== JSON.stringify(voixGardee())) mem.ecrire('voix', r); }
   if (av && (v.debit || 0) !== (av.debit || 0)) setTimeout(() => { if (aVoix(E.vue) && E.vue.voix !== false && !muet) lireTexte(tr`Voilà, je parle à cette vitesse.`, langueActuelle(), sonner, DEBITS[E.vue.debit || 0]); }, 100);
@@ -540,7 +542,16 @@ const ranger = n => { const l = Object.entries(JEUX); return n ? [...l.filter(([
 const pourquoi = (k, n) => (assez(k, n) ? '' : n < JEUX[k].min ? tr`dès ${JEUX[k].min}` : tr`${JEUX[k].max} max`);
 const MAISON = '<svg viewBox="0 0 32 32" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M4 15L16 5l12 10M8 13v14h16V13"/><path d="M13.500 27v-8h5v8"/></svg>';
 const maison = () => `<button class="mini maison" data-a="feuille" data-v="quitter" aria-label="${tr`Revenir à l'accueil`}">${MAISON}</button>`;
-const barre = (gauche, v) => `<header class="barre">${maison()}${hautParleur(v) && (surTele || v.phase === 'salon') ? boutonSon() : ''}${v.phase === 'jeu' ? '' : boutonVoix(v)}<span>${gauche}</span><button class="mini" data-a="feuille" data-v="menu">${tr`Salon ${esc(v.code)}`}</button></header>`;
+const barre = (gauche, v) => `<header class="barre">${maison()}${hautParleur(v) && (surTele || v.phase === 'salon') ? boutonSon() : ''}${v.phase === 'jeu' ? '' : boutonVoix(v)}<span>${gauche}</span>${reagit(v) ? `<button class="mini maison reagir" data-a="reagir" aria-expanded="${!!E.reagir}" aria-label="${tr`Réagir sur la télé`}">${REACTIONS[0][0]}</button>` : ''}<button class="mini" data-a="feuille" data-v="menu">${tr`Salon ${esc(v.code)}`}</button></header>${reagit(v) && E.reagir ? `<div class="reactions" role="group" aria-label="${tr`Réagir sur la télé`}">${REACTIONS.map(([e, n], k) => `<button data-a="reac" data-v="${k}" aria-label="${esc(dire(n))}">${e}</button>`).join('')}</div>` : ''}`;
+// Avec une télé, chacun peut réagir depuis son téléphone pendant la partie.
+const reagit = v => !!v.tele && !v.force && v.moi >= 0 && v.phase !== 'salon' && !session?.tele;
+let reagiLe = 0;
+function reagir(b, k) {
+  if (Date.now() - reagiLe < REPOS + 50) return;
+  reagiLe = Date.now(); navigator.vibrate?.(15);
+  if (!matchMedia('(prefers-reduced-motion:reduce)').matches) b.animate?.([{ transform: 'none' }, { transform: 'translateY(-.5rem) scale(1.35)' }, { transform: 'none' }], 350);
+  if (session.hote) envoyer({ t: 'reac', k }); else session.envoyer({ t: 'reac', k }).catch(() => {}); // une réaction perdue n'est pas grave
+}
 
 // Pendant que l'hôte parcourt les jeux, les invités voient en direct celui qu'il a sous les yeux, avec toutes ses infos.
 function vitrine(v) {
@@ -916,12 +927,14 @@ app.addEventListener('click', async e => {
   if (!b || b.disabled) return;
   if (b.classList.contains('voile') && e.target !== b) return;
   const { a, v } = b.dataset;
-  if (a !== 'muet') bruitBouton('touche');
+  if (a !== 'muet' && a !== 'reac') bruitBouton('touche');
   if (a === 'intro') { clearInterval(defile); E.intro = +v; rendre(); }
   else if (a === 'passer-intro') { clearInterval(defile); E.intro = null; rendre(); scrollTo(0, 0); viserTele(); }
   else if (a === 'maj') installerMaj();
   else if (a === 'creer') creer(v);
   else if (a === 'combien') { E.combien = Math.min(MAX, Math.max(0, E.combien + +v)); rendre(); }
+  else if (a === 'reagir') { E.reagir = !E.reagir; rendre(); }
+  else if (a === 'reac') reagir(b, +v);
   else if (a === 'ici') { E.ici = avecTele(E.vue); rendre(); }
   else if (a === 'autre') { oublierLien(); E.code = ''; rendre(); }
   else if (a === 'tele') ouvrirTele(document.getElementById('code').value);

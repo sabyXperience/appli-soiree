@@ -38,3 +38,115 @@ Food always too salty|Comer siempre demasiado salado|Mangiare sempre troppo sala
 Food always too sweet|Comer siempre demasiado dulce|Mangiare sempre troppo dolce|Immer zu süß essen|Comer sempre doce demais
 Fight a hundred ducks|Luchar contra cien patos|Combattere cento anatre|Gegen hundert Enten kämpfen|Lutar contra cem patos
 Fight one giant ostrich|Luchar contra un avestruz gigante|Combattere uno struzzo gigante|Gegen einen Riesenstrauß kämpfen|Lutar contra uma avestruz gigante
+Speak in rhyme|Hablar en rima|Parlare in rima|In Reimen sprechen|Falar em rima
+Only ever whisper|Hablar en susurros|Parlare sottovoce|Nur noch flüstern|Falar a sussurrar
+A pet dragon|Un dragón de mascota|Un drago domestico|Ein Drache als Haustier|Um dragão de estimação
+A pet unicorn|Un unicornio de mascota|Un unicorno domestico|Ein Einhorn als Haustier|Um unicórnio de estimação
+Never wash the dishes again|No fregar los platos nunca más|Mai più lavare i piatti|Nie wieder abwaschen|Nunca mais lavar a loiça
+Never queue again|No hacer cola nunca más|Mai più fare la fila|Nie wieder Schlange stehen|Nunca mais estar na fila
+Eat the same dish for life|Comer lo mismo toda la vida|Mangiare lo stesso piatto per sempre|Ein Leben lang dasselbe essen|Comer o mesmo toda a vida
+Never eat the same dish twice|No repetir nunca un plato|Non mangiare mai due volte lo stesso piatto|Nie zweimal dasselbe essen|Nunca repetir um prato
+Live in a treehouse|Vivir en una casa en un árbol|Vivere in una casa sull'albero|In einem Baumhaus leben|Viver numa casa na árvore
+Live on a boat|Vivir en un barco|Vivere su una barca|Auf einem Boot leben|Viver num barco
+Have a butler|Tener mayordomo|Avere un maggiordomo|Einen Butler haben|Ter um mordomo
+Have a personal chef|Tener cocinero|Avere un cuoco|Einen Privatkoch haben|Ter um cozinheiro
+Wear swimwear in winter|Llevar bañador en invierno|Portare il costume d'inverno|Im Winter Badekleidung tragen|Usar fato de banho no inverno
+Wear a coat in summer|Llevar abrigo en verano|Portare il cappotto d'estate|Im Sommer einen Mantel tragen|Usar casaco no verão
+Know every secret|Conocer todos los secretos|Conoscere tutti i segreti|Alle Geheimnisse kennen|Conhecer todos os segredos
+Have no secrets at all|No tener ningún secreto|Non avere nessun segreto|Keine Geheimnisse haben|Não ter nenhum segredo
+Free coffee for life|Café gratis de por vida|Caffè gratis a vita|Lebenslang gratis Kaffee|Café grátis para sempre
+A free restaurant meal every month|Un restaurante gratis al mes|Un ristorante gratis al mese|Einmal im Monat gratis essen gehen|Um restaurante grátis por mês
+Laugh like a pig|Reír como un cerdo|Ridere come un maiale|Wie ein Schwein lachen|Rir como um porco
+Sneeze like an elephant|Estornudar como un elefante|Starnutire come un elefante|Wie ein Elefant niesen|Espirrar como um elefante
+Sleep standing up|Dormir de pie|Dormire in piedi|Im Stehen schlafen|Dormir de pé
+Eat standing up|Comer de pie|Mangiare in piedi|Im Stehen essen|Comer de pé
+Relive yesterday|Volver a vivir el día de ayer|Rivivere la giornata di ieri|Den gestrigen Tag noch einmal erleben|Reviver o dia de ontem
+Skip straight to tomorrow|Saltar directamente a mañana|Saltare direttamente a domani|Direkt zu morgen springen|Saltar diretamente para amanhã
+Be the star of a terrible team|Brillar en un equipo malísimo|Brillare in una squadra pessima|Der Star eines miesen Teams sein|Brilhar numa equipa péssima
+Be the worst in a winning team|Ser lo peor de un equipo campeón|Essere il punto debole dei campioni|Im Siegerteam am schlechtesten sein|Ser o ponto fraco dos campeões
+Have hands instead of feet|Tener manos en vez de pies|Avere mani al posto dei piedi|Hände statt Füße haben|Ter mãos em vez de pés
+Have feet instead of hands|Tener pies en vez de manos|Avere piedi al posto delle mani|Füße statt Hände haben|Ter pés em vez de mãos
+A machine that stops time|Una máquina para parar el tiempo|Una macchina che ferma il tempo|Eine Maschine, die die Zeit anhält|Uma máquina de parar o tempo
+A teleportation machine|Una máquina de teletransporte|Una macchina per il teletrasporto|Eine Maschine zum Teleportieren|Uma máquina de teletransporte
+A year on an island all alone|Un año en una isla sin nadie|Un anno su un'isola senza nessuno|Ein Jahr allein auf einer Insel|Um ano numa ilha sem ninguém
+A year without a minute alone|Un año sin un minuto a solas|Un anno senza un minuto per te|Ein Jahr ohne eine Minute allein|Um ano sem um minuto de sossego
+A film that never ends|Una película que no acaba nunca|Un film che non finisce mai|Ein Film, der nie endet|Um filme que nunca acaba
+A film with the ending missing|Una película sin el final|Un film senza il finale|Ein Film ohne Ende|Um filme sem o final
+Only eat with your fingers|Comer solo con los dedos|Mangiare solo con le mani|Nur mit den Fingern essen|Comer só com os dedos
+Only eat with chopsticks|Comer solo con palillos|Mangiare solo con le bacchette|Nur mit Stäbchen essen|Comer só com pauzinhos
+A shower of sweets|Una lluvia de caramelos|Una pioggia di caramelle|Ein Regen aus Bonbons|Uma chuva de rebuçados
+A shower of chips|Una lluvia de patatas fritas|Una pioggia di patatine|Ein Regen aus Pommes|Uma chuva de batatas fritas
+Your boss reads your messages|Que tu jefe lea tus mensajes|Il tuo capo legge i tuoi messaggi|Dein Chef liest deine Nachrichten|O teu chefe lê as tuas mensagens
+Your mum reads your messages|Que tu madre lea tus mensajes|Tua madre legge i tuoi messaggi|Deine Mutter liest deine Nachrichten|A tua mãe lê as tuas mensagens
+Work four long days|Trabajar cuatro días largos|Lavorare quattro giorni lunghi|Vier lange Tage arbeiten|Trabalhar quatro dias longos
+Work six short mornings|Trabajar seis mañanas cortas|Lavorare sei mattine corte|Sechs kurze Vormittage arbeiten|Trabalhar seis manhãs curtas
+Live in the age of knights|Vivir en tiempos de los caballeros|Vivere al tempo dei cavalieri|In der Ritterzeit leben|Viver no tempo dos cavaleiros
+Live in the age of dinosaurs|Vivir en tiempos de los dinosaurios|Vivere al tempo dei dinosauri|In der Zeit der Dinosaurier leben|Viver no tempo dos dinossauros
+A tattoo chosen by your friends|Un tatuaje elegido por tus amigos|Un tatuaggio scelto dagli amici|Ein Tattoo, das deine Freunde aussuchen|Uma tatuagem escolhida pelos amigos
+A haircut chosen by your friends|Un peinado elegido por tus amigos|Un taglio scelto dagli amici|Eine Frisur, die deine Freunde aussuchen|Um penteado escolhido pelos amigos
+Forget every name|Olvidar todos los nombres|Dimenticare tutti i nomi|Alle Namen vergessen|Esquecer todos os nomes
+Forget every face|Olvidar todas las caras|Dimenticare tutti i volti|Alle Gesichter vergessen|Esquecer todas as caras
+Always a freezing shower|La ducha siempre helada|La doccia sempre gelata|Immer eiskalt duschen|O duche sempre gelado
+Always cold coffee|El café siempre frío|Il caffè sempre freddo|Immer kalten Kaffee trinken|O café sempre frio
+Win the lottery once|Ganar la lotería una vez|Vincere alla lotteria una volta|Einmal im Lotto gewinnen|Ganhar a lotaria uma vez
+Find ten euros every day|Encontrar diez euros cada día|Trovare dieci euro ogni giorno|Jeden Tag zehn Euro finden|Encontrar dez euros todos os dias
+A talking cat|Un gato que habla|Un gatto che parla|Eine Katze, die spricht|Um gato que fala
+A dog that cooks|Un perro que cocina|Un cane che cucina|Ein Hund, der kocht|Um cão que cozinha
+Spend a night in a museum|Pasar la noche en un museo|Passare la notte in un museo|Eine Nacht im Museum verbringen|Passar a noite num museu
+Spend a night in a zoo|Pasar la noche en un zoo|Passare la notte in uno zoo|Eine Nacht im Zoo verbringen|Passar a noite num jardim zoológico
+A lifelong green thumb|Tener siempre mano con las plantas|Il pollice verde per sempre|Für immer einen grünen Daumen|Ter sempre jeito para as plantas
+A lifelong ear for music|Tener siempre buen oído musical|Un orecchio musicale per sempre|Für immer ein musikalisches Gehör|Ter sempre bom ouvido para a música
+Be unable to lie|No poder mentir nunca más|Non poter più mentire|Nicht mehr lügen können|Nunca mais poder mentir
+Believe everything you're told|Creer todo lo que te dicen|Credere a tutto quello che ti dicono|Alles glauben, was man dir sagt|Acreditar em tudo o que te dizem
+A holiday with no suitcase|Vacaciones sin maleta|Una vacanza senza valigia|Urlaub ohne Koffer|Férias sem mala
+A holiday with no photos|Vacaciones sin fotos|Una vacanza senza foto|Urlaub ohne Fotos|Férias sem fotografias
+Dinner with your idol|Una cena con tu ídolo|Una cena con il tuo idolo|Ein Essen mit deinem Idol|Um jantar com o teu ídolo
+Dinner with your great-grandmother|Una cena con tu bisabuela|Una cena con la tua bisnonna|Ein Essen mit deiner Urgroßmutter|Um jantar com a tua bisavó
+Always get up at five|Madrugar siempre a las cinco|Svegliarti sempre alle cinque|Immer um fünf aufstehen|Levantar sempre às cinco
+Always go to bed at eight|Ir siempre a la cama a las ocho|Andare sempre a letto alle otto|Immer um acht ins Bett gehen|Ir sempre para a cama às oito
+Have a robot voice|Tener voz de robot|Avere la voce da robot|Eine Roboterstimme haben|Ter voz de robô
+Have a duck voice|Tener voz de pato|Avere la voce da papera|Eine Entenstimme haben|Ter voz de pato
+A fridge that's always full|La nevera siempre llena|Il frigo sempre pieno|Ein immer voller Kühlschrank|O frigorífico sempre cheio
+A tank that's always full|El depósito siempre lleno|Il serbatoio sempre pieno|Ein immer voller Tank|O depósito sempre cheio
+Play every instrument|Tocar todos los instrumentos|Suonare tutti gli strumenti|Jedes Instrument spielen können|Tocar todos os instrumentos
+Cook every dish|Cocinar todos los platos|Cucinare tutti i piatti|Jedes Gericht kochen können|Cozinhar todos os pratos
+A month without sugar|Un mes sin azúcar|Un mese senza zucchero|Ein Monat ohne Zucker|Um mês sem açúcar
+A month without TV series|Un mes sin series|Un mese senza serie|Ein Monat ohne Serien|Um mês sem séries
+Walk backwards|Caminar hacia atrás|Camminare all'indietro|Rückwärts gehen|Andar para trás
+Hop everywhere on one foot|Ir siempre a la pata coja|Saltellare sempre su un piede|Immer auf einem Bein hüpfen|Andar sempre ao pé-coxinho
+Be friends with a ghost|Tener amistad con un fantasma|Fare amicizia con un fantasma|Mit einem Gespenst befreundet sein|Ter amizade com um fantasma
+Be friends with an alien|Tener amistad con un extraterrestre|Fare amicizia con un extraterrestre|Mit einem Alien befreundet sein|Ter amizade com um extraterrestre
+A summer heatwave|Un verano de ola de calor|Un'estate di caldo torrido|Ein Sommer mit Hitzewelle|Um verão de onda de calor
+A summer of rain|Un verano de lluvia|Un'estate di pioggia|Ein Sommer voller Regen|Um verão de chuva
+Always win at cards|Ganar siempre a las cartas|Vincere sempre a carte|Immer beim Kartenspielen gewinnen|Ganhar sempre às cartas
+Always find a parking space|Encontrar siempre aparcamiento|Trovare sempre parcheggio|Immer einen Parkplatz finden|Encontrar sempre estacionamento
+A permanent red nose|La nariz siempre roja|Il naso sempre rosso|Ständig eine rote Nase|O nariz sempre vermelho
+Permanently green hair|El pelo siempre verde|I capelli sempre verdi|Ständig grüne Haare|O cabelo sempre verde
+Repeat a year of school|Repetir un año de colegio|Ripetere un anno di scuola|Ein Schuljahr wiederholen|Repetir um ano de escola
+Retake your driving test|Repetir el examen de conducir|Rifare l'esame della patente|Die Fahrprüfung wiederholen|Repetir o exame de condução
+A parachute jump|Un salto en paracaídas|Un lancio con il paracadute|Ein Fallschirmsprung|Um salto de paraquedas
+A dive with sharks|Una inmersión con tiburones|Un'immersione con gli squali|Ein Tauchgang mit Haien|Um mergulho com tubarões
+Eat a whole chilli|Comerte una guindilla entera|Mangiare un peperoncino intero|Eine ganze Chili essen|Comer uma malagueta inteira
+Eat a whole lemon|Comerte un limón entero|Mangiare un limone intero|Eine ganze Zitrone essen|Comer um limão inteiro
+Live without mirrors|Vivir sin espejos|Vivere senza specchi|Ohne Spiegel leben|Viver sem espelhos
+Live without clocks|Vivir sin relojes|Vivere senza orologi|Ohne Uhren leben|Viver sem relógios
+A pool at home|Una piscina en casa|Una piscina a casa|Ein Pool zu Hause|Uma piscina em casa
+A cinema at home|Un cine en casa|Un cinema a casa|Ein Kino zu Hause|Um cinema em casa
+Go round the world on foot|Dar la vuelta al mundo a pie|Fare il giro del mondo a piedi|Zu Fuß um die Welt reisen|Dar a volta ao mundo a pé
+Go round the world by tractor|Dar la vuelta al mundo en tractor|Fare il giro del mondo in trattore|Mit dem Traktor um die Welt reisen|Dar a volta ao mundo de trator
+Always have hiccups|Tener siempre hipo|Avere sempre il singhiozzo|Immer Schluckauf haben|Ter sempre soluços
+Always be about to sneeze|Tener siempre ganas de estornudar|Avere sempre voglia di starnutire|Immer fast niesen müssen|Ter sempre vontade de espirrar
+Star in a horror film|Protagonizar una película de terror|Essere protagonista di un film horror|Die Hauptrolle im Horrorfilm spielen|Ser protagonista de um filme de terror
+Be a cartoon villain|Hacer de malo en unos dibujos animados|Fare il cattivo in un cartone animato|Den Bösewicht im Zeichentrickfilm spielen|Fazer de vilão num desenho animado
+Drink only water|Beber solo agua|Bere solo acqua|Nur Wasser trinken|Beber só água
+Eat only soup|Comer solo sopa|Mangiare solo zuppa|Nur Suppe essen|Comer só sopa
+Talk to your ten-year-old self|Hablar con tu yo de diez años|Parlare con te a dieci anni|Mit deinem zehnjährigen Ich sprechen|Falar contigo aos dez anos
+Talk to your eighty-year-old self|Hablar con tu yo de ochenta años|Parlare con te a ottant'anni|Mit deinem achtzigjährigen Ich sprechen|Falar contigo aos oitenta anos
+A song stuck in your head|Una canción pegada en la cabeza|Una canzone fissa in testa|Ein Ohrwurm für immer|Uma música presa na cabeça
+A stone stuck in your shoe|Una piedra metida en el zapato|Un sassolino fisso nella scarpa|Ein Stein im Schuh für immer|Uma pedra presa no sapato
+A wedding with no music|Una boda sin música|Un matrimonio senza musica|Eine Hochzeit ohne Musik|Um casamento sem música
+A wedding with no cake|Una boda sin tarta|Un matrimonio senza torta|Eine Hochzeit ohne Torte|Um casamento sem bolo
+Shrink to a tiny size|Volverte diminuto de tamaño|Ridurti a una taglia minuscola|Winzig klein werden|Encolher até ao mínimo
+Grow to a giant size|Crecer hasta un tamaño gigante|Crescere fino a una taglia gigante|Riesengroß werden|Crescer até ao máximo
+Write a bestseller|Escribir un libro de éxito|Scrivere un libro di successo|Einen Bestseller schreiben|Escrever um livro de sucesso
+Write the hit of the summer|Componer la canción del verano|Comporre il tormentone dell'estate|Den Sommerhit komponieren|Compor o êxito do verão

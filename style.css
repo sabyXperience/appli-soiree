@@ -701,3 +701,10 @@ html:not(.solo-t) .fin:has(.bilan)>.marches{display:none}html:not(.solo-t) .fin:
 .tele .t-bilan .podium.bilan.n2:not(:has(>:nth-child(5))){grid-template-columns:minmax(0,1fr)}
 .tele .t-bilan .podium.bilan.n2:has(>:nth-child(5)):not(:has(>:nth-child(7))){grid-template-columns:minmax(0,1fr);gap:.4rem}.tele .t-bilan .podium.bilan.n2:has(>:nth-child(5)):not(:has(>:nth-child(7))) li{padding-block:.2rem}.tele .t-bilan .podium.bilan.n2:has(>:nth-child(5)):not(:has(>:nth-child(7))) .jeton{width:2.7rem;height:2.7rem}
 .t-bilan .podium.bilan em{overflow-wrap:anywhere;hyphens:auto}
+/* Réactions en direct */
+.barre .reagir{font-size:1.25rem;line-height:1}.barre .reagir[aria-expanded=true]{background:var(--or)}
+.reactions{display:grid;grid-template-columns:repeat(5,1fr);gap:.4rem;padding:0 1.15rem .6rem}.reactions button{min-height:2.9rem;border-radius:.9rem;background:rgba(255,255,255,.12);font-size:1.5rem;line-height:1}
+#reactions{position:fixed;inset:0;overflow:hidden;pointer-events:none;z-index:4}
+#reactions>div{position:absolute;bottom:2vh;display:grid;justify-items:center;animation:reagit 3.4s ease-out forwards}#reactions b{font-size:2.7rem;line-height:1;margin-bottom:-.5rem;z-index:1}#reactions .jeton{width:3.8rem;height:3.8rem}#reactions span{font:700 1rem var(--texte);background:rgba(21,11,46,.85);color:#fff;border-radius:1rem;padding:.1rem .7rem}
+@keyframes reagit{0%{transform:translateY(40%) scale(.3);opacity:0}12%{transform:translateY(0) scale(1.12);opacity:1}20%{transform:translateY(-1vh) scale(1)}75%{opacity:1}100%{transform:translateY(-16vh);opacity:0}}
+@media (max-width:420px){.barre:has(.reagir){gap:.45rem}.barre:has(.reagir)>span{font-size:.85rem;line-height:1.15;text-wrap:balance}.barre:has(.reagir) .mini:last-child{font-size:.82rem;padding-inline:.65rem}}

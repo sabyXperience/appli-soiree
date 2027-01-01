@@ -1210,3 +1210,16 @@ La télé ne parle pas.|The TV does not speak.|La tele no habla.|La TV non parla
 Elle lit les questions, sans les consignes ni les résultats.|It reads the questions, without instructions or results.|Lee las preguntas, sin las instrucciones ni los resultados.|Legge le domande, senza istruzioni né risultati.|Er liest die Fragen vor, ohne Anweisungen und Ergebnisse.|Lê as perguntas, sem instruções nem resultados.
 Voilà, je parle à cette vitesse.|There, I speak at this speed.|Así, hablo a esta velocidad.|Ecco, parlo a questa velocità.|So, ich spreche in diesem Tempo.|Pronto, falo a esta velocidade.
 Plus rapide|Faster|Más rápida|Più veloce|Schneller|Mais rápida
+Thème|Theme|Tema|Tema|Thema|Tema
+Un peu de tout|A bit of everything|Un poco de todo|Un po' di tutto|Von allem etwas|Um pouco de tudo
+Géographie|Geography|Geografía|Geografia|Erdkunde|Geografia
+Histoire et arts|History and art|Historia y arte|Storia e arte|Geschichte und Kunst|História e arte
+Sciences et nature|Science and nature|Ciencia y naturaleza|Scienza e natura|Wissen und Natur|Ciência e natureza
+Cinéma et livres|Films and books|Cine y libros|Cinema e libri|Filme und Bücher|Cinema e livros
+Mélangée|Mixed|Mezclada|Mista|Gemischt|Misturada
+Réagir sur la télé|React on the TV|Reaccionar en la tele|Reagisci sulla TV|Auf dem Fernseher reagieren|Reagir na TV
+Je ris|Laugh|Me río|Rido|Ich lache|Estou a rir
+Bravo|Well done|Bravo|Bravissimo|Bravo|Muito bem
+Oh là là|Oh my|Madre mía|Mamma mia|Oh je|Ai ai ai
+J'adore|Love it|Me encanta|Adoro|Großartig|Adoro
+Une tomate|A tomato|Un tomate|Un pomodoro|Eine Tomate|Um tomate

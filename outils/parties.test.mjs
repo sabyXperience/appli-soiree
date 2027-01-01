@@ -6,7 +6,7 @@ import { bonNom } from '../js/jeux/qui.js';
 import { role, possibles, force, choixOrdi } from '../js/jeux/president.js';
 import { TYPES, COURT, bareme, candidats, neuve } from '../js/soiree.js';
 import { nomJeu, LONG } from '../js/noms.js';
-import { QUIZ } from '../js/quiz.js';
+import { QUIZ, GENRES } from '../js/quiz.js';
 import { nbLoups } from '../js/jeux/loups.js';
 import { PAUSE_EAU } from '../js/jeux/verres.js';
 import { JAMAIS, PREFERES, VERITES } from '../js/contenu4.js';
@@ -874,6 +874,35 @@ test('Quiz Éclair, 2 à 12 joueurs', () => {
     });
     assert.equal(T.vue(0).phase, 'fin');
   }
+});
+test('Quiz Éclair : le thème et le niveau choisis sont respectés', () => {
+  assert.equal(GENRES.length, QUIZ.length); const G = new Map(QUIZ.map((q, i) => [q[0], GENRES[i]]));
+  const { theme, niveau } = JEUX.quiz.reglages;
+  for (const [t] of theme.choix) for (const [n] of niveau.choix) {
+    const T = table('quiz', 2, { theme: t, niveau: n, questions: 15 }), vues = new Set(), bon = q => (t === 'tout' || G.get(q)[0] === t) && (n === 'tous' || G.get(q)[1] === n);
+    assert.ok([...G.keys()].filter(bon).length >= 15, `${t} ${n}`);
+    for (let p = 0; p < 2; p++) { // la deuxième partie repasse les mêmes questions sans se bloquer
+      vues.clear();
+      while (T.vue(0).phase === 'jeu') { const g = T.vue(0).g; if (g.phase === 'jouer') { assert.ok(bon(g.q), g.q); vues.add(g.q); T.joue(0, { a: 'passer' }); } T.joue(0, { a: 'suite' }); if (vues.size === 4) T.recharger(); }
+      if (!p) assert.equal(vues.size, 15, 'aucune répétition dans une partie');
+      T.dit(0, { t: 'lancer' });
+    }
+  }
+  // Une question vue dans un thème compte aussi comme vue dans « Un peu de tout ».
+  const T = table('quiz', 2, { theme: 'm', questions: 6 }); while (T.vue(0).phase === 'jeu') { T.joue(0, { a: 'passer' }); T.joue(0, { a: 'suite' }); }
+  const vu = new Set(T.h.salon.vus.quiz); assert.equal(vu.size, 6);
+  T.dit(0, { t: 'salon' }); T.dit(0, { t: 'regler', k: 'theme', v: 'tout' }); T.dit(0, { t: 'regler', k: 'questions', v: 15 }); T.dit(0, { t: 'lancer' });
+  while (T.vue(0).phase === 'jeu') { assert.ok(!vu.has(empreinte(QUIZ.find(q => q[0] === T.vue(0).g.q)))); T.joue(0, { a: 'passer' }); T.joue(0, { a: 'suite' }); }
+});
+test('les réactions ne vont qu\'à la télé, une à la fois', () => {
+  const T = table('quiz', 3), avant = JSON.stringify([0, 1, 2].map(T.vue)), r = () => T.vues.tele.reac || [];
+  T.dit(1, { t: 'reac', k: 2 }); assert.deepEqual(r().map(x => [x.i, x.k]), [[1, 2]]); assert.equal(JSON.stringify([0, 1, 2].map(T.vue)), avant);
+  T.dit(1, { t: 'reac', k: 0 }); assert.equal(r().length, 1, 'trop vite'); T.dit(0, { t: 'reac', k: 4 }); assert.equal(r().length, 2);
+  for (const k of [-1, 9, 1.5, 'x', null, 'length']) T.dit(2, { t: 'reac', k }); assert.equal(r().length, 2); T.h.recevoir('inconnu', { t: 'reac', k: 1 }); assert.equal(r().length, 2);
+  for (let n = 0; n < 30; n++) { T.t += 710; T.dit(2, { t: 'reac', k: 1 }); } assert.ok(r().length <= 10);
+  T.h.diffuser(); assert.ok(r().length, 'gardées dans l\'envoi suivant'); assert.ok(!('reac' in T.vue(1))); assert.ok(!('reac' in T.h.salon), 'rien dans la sauvegarde');
+  T.passe(6000); T.h.diffuser(); assert.deepEqual(r(), []);
+  T.dit(0, { t: 'salon' }); T.dit(1, { t: 'reac', k: 1 }); assert.deepEqual(r(), []);
 });
 test('Les Ombres, 5 à 12 joueurs', () => {
   const gagne = {}; let sauves = 0, blancs = 0;

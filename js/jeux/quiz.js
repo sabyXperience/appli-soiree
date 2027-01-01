@@ -1,10 +1,12 @@
 import { tr } from '../langue.js';
-import { QUIZ } from '../quiz.js';
+import { QUIZ, GENRES } from '../quiz.js';
 import { melanger, esc, pluriel, presence } from '../outils.js';
 
-const TEMPS = 20;
-function poser(e, { n, now, tirer }) {
-  const [q, bonne, ...autres] = tirer('quiz', QUIZ)[0], choix = melanger([bonne, ...autres]);
+const TEMPS = 20, GENRE = new Map(QUIZ.map((q, i) => [q, GENRES[i]]));
+// La question est-elle du thème et du niveau demandés ?
+const convient = ({ theme, niveau }) => q => { const [t, n] = GENRE.get(q); return (theme === 'tout' || t === theme) && (niveau === 'tous' || n === niveau); };
+function poser(e, { n, now, tirer, reglages }) {
+  const [q, bonne, ...autres] = tirer('quiz', QUIZ, 1, convient(reglages))[0], choix = melanger([bonne, ...autres]);
   Object.assign(e, { m: e.m + 1, phase: 'jouer', q, choix, bon: choix.indexOf(bonne), rep: {}, ordre: [], gain: Array(n).fill(0), finA: now + TEMPS * 1000 });
 }
 function corriger(e) {
@@ -22,7 +24,11 @@ export default {
   nom: 'Quiz Éclair', min: 2, max: 12, joueurs: '2 à 12 joueurs', genre: 'Culture',
   resume: 'Quatre réponses, une seule est bonne : la vitesse compte.',
   regles: ['Une question s\'affiche avec quatre réponses. Une seule est bonne.', 'Tu as 20 secondes, et ton premier choix est définitif.', 'Une bonne réponse rapporte 2 points, et 3 à la personne la plus rapide.'],
-  reglages: { questions: { nom: 'Questions', defaut: 10, choix: [[6, '6'], [10, '10'], [15, '15']] } },
+  reglages: {
+    theme: { nom: 'Thème', defaut: 'tout', choix: [['tout', 'Un peu de tout'], ['g', 'Géographie'], ['h', 'Histoire et arts'], ['s', 'Sciences et nature'], ['c', 'Cinéma et livres'], ['m', 'Musique'], ['p', 'Sport']] },
+    niveau: { nom: 'Difficulté', defaut: 'tous', choix: [['tous', 'Mélangée'], ['1', 'Facile'], ['2', 'Difficile']] },
+    questions: { nom: 'Questions', defaut: 10, choix: [[6, '6'], [10, '10'], [15, '15']] },
+  },
   reste: (e, r) => r.questions - e.m, // un retardataire entre à la manche suivante
   debut(ctx) { const e = { m: 0, pts: Array(ctx.n).fill(0) }; poser(e, ctx); return e; },
   action(e, p, a, ctx, hote) {
