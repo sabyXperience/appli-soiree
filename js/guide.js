@@ -10,6 +10,7 @@ const seul = (i, t, plus) => ({ a: [i], qui: i, t, ...plus });
 const ETAPES = {
   intrus: (g, n) => ({ mot: { a: tous(n), f: g.prets, t: 'Lis ton mot en secret' }, indices: seul(g.tour, 'Écris ton indice'), vote: { a: tous(n), f: g.votants, t: 'Vote pour démasquer l\'intrus' } })[g.phase],
   quiz: (g, n) => g.phase === 'jouer' && { a: tous(n), f: g.faits, t: 'Touche la bonne réponse', lire: 'Question sur la télé' },
+  bande: (g, n) => ({ ecrire: { a: tous(n), f: g.faits, t: 'Écris ta question en secret' }, jouer: { a: tous(n).filter(i => i !== g.auteur), f: g.faits, t: 'Touche la bonne réponse', lire: 'Question sur la télé', autre: 'C\'est ta question, ne dis rien' } })[g.phase],
   ombres: (g, n) => ({ role: { a: tous(n), f: g.faits, t: 'Découvre ton rôle en secret' }, nuit: { a: vifs(g, n), f: g.faits, t: 'Choisis quelqu\'un, en silence' }, jour: { a: vifs(g, n), f: g.faits, t: 'Discutez ensemble, puis vote ici', tv: 'Discutez, puis votez sur votre téléphone' } })[g.phase],
   loups: (g, n) => ['amour', 'nuit', 'potion'].includes(g.phase) ? { a: vifs(g, n), f: g.faits, t: 'Choisis quelqu\'un, en silence' }
     : ({ role: { a: tous(n), f: g.faits, t: 'Découvre ton rôle en secret' }, tir: seul(+(Object.entries(g.connus).find(([, r]) => r === 'chasseur') || [-1])[0], 'Choisis qui tu emportes'), jour: { a: vifs(g, n), f: g.faits, t: 'Discutez ensemble, puis vote ici', tv: 'Discutez, puis votez sur votre téléphone' } })[g.phase],

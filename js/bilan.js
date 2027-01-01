@@ -6,7 +6,7 @@ const TALENTS = [
   ['mots', ['mine', 'lettre', 'qui', 'manches'], 'Jamais à court de mots'],
   ['dessin', ['gribouille', 'fil'], 'L\'artiste de la soirée'],
   ['rire', ['blague'], 'Le rire sous contrôle'],
-  ['ame', ['nous', 'idee', 'curseur'], 'Le sixième sens'],
+  ['ame', ['nous', 'idee', 'curseur', 'bande'], 'Le sixième sens'],
   ['plan', ['president', 'echecs'], 'Toujours un coup d\'avance'],
   ['verre', ['verres'], 'Le verre le plus plein'],
 ];

@@ -6,13 +6,15 @@ import { JEUX } from './jeux/index.js';
 // Ces moments changent trop vite, ou demandent le silence.
 const MUETS = { president: ['jeu'], des: ['mise'], echecs: ['jeu'], reflexe: ['jouer'] };
 const LUS = 'h1,.evenement,.v-carte,.t-indice,.appel,.revele,.nombre,.q-choix li,.t-choix li,.v-boit>span';
+const QUESTIONS = '.evenement,.v-carte,.t-indice,.q-choix li,.t-choix li', RESULTATS = /verdict|bilan|album/;
+export const DEBITS = { '-1': .8, 0: 1, 1: 1.25 };
 const clair = t => t.replace(/\s+/g, ' ').replace(/[«»"]/g, '').replace(/ +([,.])/g, '$1').trim();
 const texteDe = e => clair([...e.childNodes].map(n => (n.nodeType === 3 ? n.nodeValue : n.nodeType === 1 && !/^(svg|i|img)$/i.test(n.tagName) ? texteDe(n) : n.tagName === 'I' && e.closest('.v-carte,.t-indice') ? n.textContent : '')).filter(t => t.trim()).join(e.matches('.nombre') ? ' ' : ', '));
-// Les phrases à lire sur un écran de jeu, dans l'ordre. rendu : le contenu que la télé affiche.
-export function phrases(jeu, g, rendu) {
-  if (MUETS[jeu]?.includes(g.phase)) return [];
+// Les phrases à lire sur un écran de jeu, dans l'ordre. rendu : le contenu que la télé affiche. peu : les questions, sans les consignes ni les résultats.
+export function phrases(jeu, g, rendu, peu) {
+  if (MUETS[jeu]?.includes(g.phase) || (peu && RESULTATS.test(g.phase))) return [];
   const b = document.createElement('template'); b.innerHTML = rendu;
-  const l = [...b.content.querySelectorAll(LUS)].filter(e => !e.parentElement?.closest(LUS));
+  const l = [...b.content.querySelectorAll(peu ? QUESTIONS : LUS)].filter(e => !e.parentElement?.closest(LUS));
   const choix = l.filter(e => e.matches('li')), autres = l.filter(e => !e.matches('li')).map(texteDe);
   if (choix.length) {
     const juste = choix.find(e => e.matches('.juste'));
@@ -36,16 +38,16 @@ export function taire() {
   const p = plug();
   if (p) p.taire().catch(() => {}); else window.speechSynthesis?.cancel();
 }
-export function lire(texte, langue, change = () => {}) {
+export function lire(texte, langue, change = () => {}, debit = 1) {
   taire();
   if (!texte || !possible() || document.hidden) return;
   const k = rang, fin = () => { if (k === rang) { actif = 0; change(); } };
   dits.push(texte); if (dits.length > 40) dits.shift();
-  actif = Date.now() + 3000 + texte.length * 110; // au pire, si la fin n'est jamais annoncée
+  actif = Date.now() + 3000 + texte.length * 110 / debit; // au pire, si la fin n'est jamais annoncée
   change();
   const p = plug();
-  if (p) { p.dire({ texte, langue }).then(fin, fin); return; }
+  if (p) { p.dire({ texte, langue, debit }).then(fin, fin); return; }
   const s = new SpeechSynthesisUtterance(texte);
-  s.lang = langue === 'pt' ? 'pt-PT' : langue; s.onend = s.onerror = fin;
+  s.lang = { pt: 'pt-PT', es: 'es-ES' }[langue] || langue; s.rate = debit; s.onend = s.onerror = fin;
   speechSynthesis.cancel(); speechSynthesis.speak(s);
 }

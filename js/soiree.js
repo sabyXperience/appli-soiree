@@ -7,13 +7,13 @@ export const TYPES = [
   ['Bluff et votes', ['intrus', 'baratin', 'nous', 'ombres', 'loups', 'des']],
   ['Mots et devinettes', ['qui', 'mine', 'idee', 'lettre', 'curseur']],
   ['Mime, dessin et rire', ['manches', 'gribouille', 'fil', 'blague', 'verres']],
-  ['Quiz et rapidité', ['quiz', 'avant', 'nez', 'reflexe']],
+  ['Quiz et rapidité', ['quiz', 'bande', 'avant', 'nez', 'reflexe']],
   ['Cartes et énigmes', ['president', 'crypte', 'echecs']],
 ];
 // Les réglages des parties courtes ; le reste garde sa valeur habituelle.
 export const COURT = {
   intrus: { manches: 2 }, manches: { cartes: 12, temps: 30 }, avant: { cartes: 5 }, crypte: { minutes: 8, niveau: 0 }, baratin: { questions: 3 }, gribouille: { tours: 1 }, nous: { questions: 5 },
-  curseur: { manches: 4 }, nez: { questions: 4 }, idee: { themes: 5 }, reflexe: { epreuves: 5 }, lettre: { manches: 1 }, blague: { tours: 1 }, mine: { grilles: 1 }, qui: { manches: 1 }, president: { manches: 1 }, echecs: { temps: 5 }, quiz: { questions: 6 }, ombres: { debat: 60 }, fil: { pages: 3, temps: 60 }, des: { des: 2 }, loups: { debat: 60 }, verres: { cartes: 6 },
+  curseur: { manches: 4 }, nez: { questions: 4 }, idee: { themes: 5 }, reflexe: { epreuves: 5 }, lettre: { manches: 1 }, blague: { tours: 1 }, mine: { grilles: 1 }, qui: { manches: 1 }, president: { manches: 1 }, echecs: { temps: 5 }, quiz: { questions: 6 }, bande: { par: 1 }, ombres: { debat: 60 }, fil: { pages: 3, temps: 60 }, des: { des: 2 }, loups: { debat: 60 }, verres: { cartes: 6 },
 };
 export const NOMBRES = [3, 5, 8, 0]; // 0 : tous
 export const PAUSE_FIN = 15000, PAUSE_ANNONCE = 25000;

@@ -23,6 +23,7 @@ export const BUTS = {
   mine: 'Trouver tous les mots de ton équipe grâce aux indices du guide, sans toucher la mine.',
   qui: 'Découvrir quelle célébrité tu es, en posant des questions aux autres.',
   president: 'Te débarrasser de toutes tes cartes avant les autres.',
+  bande: 'Écrire une question sur le groupe, et deviner celles des autres.',
   quiz: 'Trouver la bonne réponse parmi quatre, plus vite que les autres.',
   ombres: 'Démasquer les Ombres avant qu\'elles ne prennent le village… ou gagner avec elles.',
   loups: 'Survivre aux nuits du village et démasquer les loups-garous… ou dévorer tout le monde.',
@@ -37,7 +38,7 @@ export const ACCROCHES = {
   baratin: 'Inventer un mensonge crédible', gribouille: 'Dessiner et faire deviner', nous: 'Voter pour quelqu\'un du groupe', curseur: 'Situer un mot entre deux extrêmes',
   nez: 'Deviner le bon nombre', idee: 'Écrire le même mot que les autres', reflexe: 'Être le plus rapide', lettre: 'Un petit bac contre la montre',
   blague: 'Le premier qui rit a perdu', mine: 'Guider son équipe sans toucher la mine', qui: 'Une célébrité à retrouver', president: 'Le jeu de cartes, chacun sa main',
-  quiz: 'Quatre réponses, une seule est bonne', ombres: 'Un village, des rôles secrets, un vote', fil: 'Une phrase, un dessin, une phrase…', des: 'Bluffer avec des dés cachés',
+  quiz: 'Quatre réponses, une seule est bonne', bande: 'Vos questions, sur vous', ombres: 'Un village, des rôles secrets, un vote', fil: 'Une phrase, un dessin, une phrase…', des: 'Bluffer avec des dés cachés',
   loups: 'Voyante, Sorcière, Chasseur, Cupidon', verres: 'Le jeu à boire, réservé aux adultes',
   echecs: 'Contre un ami ou contre l\'ordi',
 };

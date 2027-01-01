@@ -24,6 +24,7 @@ export function creerHote(salon, maintenant, publier) {
   S.reglages = { ...defauts(S.jeu), ...S.reglages }; // un salon ouvert avant une mise à jour
   S.ecrans ||= []; // télés : elles reçoivent la vue d'un spectateur, sans aucun secret
   S.soiree = { ...neuve(), ...S.soiree };
+  S.soir ||= maintenant(); // distingue cette soirée des précédentes dans le palmarès de chacun
   S.parle ||= {}; // la langue de chaque télé
   S.vus ||= {}; // questions déjà passées, jeu par jeu
   if (S.etat && S.reglages.tours) S.etat.sur ??= S.places.length * S.reglages.tours; // partie commencée avant une mise à jour
@@ -42,7 +43,7 @@ export function creerHote(salon, maintenant, publier) {
 
   function vue(i) {
     const v = {
-      code: S.code, phase: S.phase, jeu: S.jeu, reglages: S.reglages, moi: i, hote: i === 0, musique: S.musique || 'auto', bruits: S.bruits !== false, voix: S.voix !== false, parties: S.parties || 0, langue: S.langue || S.joueurs[0]?.l || 'fr', lt: Object.values(S.parle)[0] || '', noms: S.noms || {}, tele: S.ecrans.some(id => maintenant() - (vues[id] ?? 0) < ABSENT),
+      code: S.code, phase: S.phase, jeu: S.jeu, reglages: S.reglages, moi: i, hote: i === 0, musique: S.musique || 'auto', bruits: S.bruits !== false, voix: S.voix !== false, voixPeu: !!S.voixPeu, debit: S.debit || 0, parties: S.parties || 0, soir: S.soir, langue: S.langue || S.joueurs[0]?.l || 'fr', lt: Object.values(S.parle)[0] || '', noms: S.noms || {}, tele: S.ecrans.some(id => maintenant() - (vues[id] ?? 0) < ABSENT),
       joueurs: S.joueurs.map(p => ({ nom: p.nom, c: p.couleur, l: p.l || '', score: p.score, la: actif(p) })),
     };
     if (i > 0) v.cle = S.cle; // pour prendre le relais si l'hôte disparaît (jamais pour la télé)
@@ -101,7 +102,7 @@ export function creerHote(salon, maintenant, publier) {
     S.soiree.fini = !!S.soiree.en; S.phase = 'fin'; S.places = S.joueurs.map((_, i) => i);
     S.fin = { titre: l.length === 1 ? dif`${{ brut: l[0].nom }} remporte la soirée !` : 'Égalité en tête !', pts: S.joueurs.map(() => 0), bilan: titres(S.joueurs) };
   }
-  const aZero = () => { S.parties = 0; for (const j of S.joueurs) { j.score = 0; delete j.st; } };
+  const aZero = () => { S.parties = 0; S.soir = maintenant(); for (const j of S.joueurs) { j.score = 0; delete j.st; } };
   // Cet appareil devient la télé : la partie passe au premier téléphone présent. Rend ce qu'il faut lui envoyer, ou null s'il n'y en a pas.
   function passer() {
     arreter(); purger();
@@ -165,7 +166,11 @@ export function creerHote(salon, maintenant, publier) {
     else if (m.t === 'langue' && LANGUES[m.v]) S.langue = m.v;
     else if (m.t === 'noms') S.noms = trier(m.noms);
     else if (m.t === 'bruits') S.bruits = !!m.v;
-    else if (m.t === 'voix') S.voix = !!m.v;
+    else if (m.t === 'voix') {
+      if (typeof m.v === 'boolean') S.voix = m.v;
+      if (typeof m.peu === 'boolean') S.voixPeu = m.peu; // seulement les questions
+      if ([-1, 0, 1].includes(m.debit)) S.debit = m.debit;
+    }
     else if (m.t === 'bilan' && !enSoiree && S.phase !== 'jeu' && S.parties > 1) { arreter(); conclure(); }
     else if (m.t === 'musique' && AMBIANCES.some(a => a[0] === m.v)) S.musique = m.v;
     else if (m.t === 'regler' && S.phase === 'salon' && J().reglages?.[m.k]?.choix.some(c => c[0] === m.v)) S.reglages[m.k] = m.v;

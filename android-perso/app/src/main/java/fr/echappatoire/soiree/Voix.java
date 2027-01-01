@@ -12,7 +12,7 @@ import java.util.Locale;
 
 /**
  * Lit un texte à voix haute avec la voix de l'appareil : la page web d'une appli Android n'en a pas.
- * dire({ texte, langue }) répond { ok } quand la lecture est finie, coupée ou impossible.
+ * dire({ texte, langue, debit }) répond { ok } quand la lecture est finie, coupée ou impossible.
  */
 @CapacitorPlugin(name = "Voix")
 public class Voix extends Plugin {
@@ -71,11 +71,12 @@ public class Voix extends Plugin {
     private void lire() {
         String texte = enCours.getString("texte", "");
         String langue = enCours.getString("langue", "fr");
-        Locale voix = "pt".equals(langue) ? new Locale("pt", "PT") : new Locale(langue);
+        Locale voix = "pt".equals(langue) ? new Locale("pt", "PT") : "es".equals(langue) ? new Locale("es", "ES") : new Locale(langue);
         if (texte == null || texte.isEmpty() || moteur.setLanguage(voix) < TextToSpeech.LANG_AVAILABLE) {
             finir(false);
             return;
         }
+        moteur.setSpeechRate((float) enCours.getData().optDouble("debit", 1));
         if (moteur.speak(texte, TextToSpeech.QUEUE_FLUSH, new Bundle(), String.valueOf(numero)) != TextToSpeech.SUCCESS) finir(false);
     }
 

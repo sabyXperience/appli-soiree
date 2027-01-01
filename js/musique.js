@@ -17,7 +17,7 @@ const A = { // notes MIDI
 export const AMBIANCES = [['auto', 'Automatique'], ['aucune', 'Aucune'], ['detente', 'Détente'], ['fete', 'Fête'], ['mystere', 'Mystère'], ['arcade', 'Arcade']];
 
 // En automatique, l'ambiance suit le jeu : calme en attendant, mystère pour les jeux de rôles, vive pour les jeux rapides.
-const DU_JEU = { mystere: ['intrus', 'ombres', 'loups', 'crypte', 'curseur'], arcade: ['quiz', 'reflexe', 'lettre', 'mine'], fete: ['baratin', 'nous', 'verres', 'des', 'gribouille', 'fil'] };
+const DU_JEU = { mystere: ['intrus', 'ombres', 'loups', 'crypte', 'curseur'], arcade: ['quiz', 'reflexe', 'lettre', 'mine'], fete: ['baratin', 'nous', 'bande', 'verres', 'des', 'gribouille', 'fil'] };
 export function ambiance({ musique: m, phase, jeu }) {
   if (m !== 'auto') return m;
   return phase === 'fin' ? 'fete' : phase !== 'jeu' ? 'detente' : Object.keys(DU_JEU).find(k => DU_JEU[k].includes(jeu)) || 'detente';

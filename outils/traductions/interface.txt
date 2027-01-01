@@ -1133,3 +1133,80 @@ Le talent caché, bien caché|Hidden talent, well hidden|El talento oculto, muy 
 La chance viendra demain|Luck will come tomorrow|La suerte llegará mañana|La fortuna arriverà domani|Das Glück kommt morgen|A sorte vem amanhã
 Une stratégie très personnelle|A very personal strategy|Una estrategia muy personal|Una strategia molto personale|Eine ganz eigene Strategie|Uma estratégia muito pessoal
 Le plus beau sourire de défaite|The best losing smile|La mejor sonrisa de derrota|Il più bel sorriso nella sconfitta|Das schönste Verliererlächeln|O mais belo sorriso de derrota
+# Le Quiz de la Bande
+Le Quiz de la Bande|The Gang Quiz|El quiz de la pandilla|Il quiz della banda|Das Cliquen-Quiz|O quiz do grupo
+Vos questions|Your questions|Vuestras preguntas|Le vostre domande|Eure Fragen|As vossas perguntas
+Vos questions, sur vous|Your questions, about you|Vuestras preguntas, sobre vosotros|Le vostre domande, su di voi|Eure Fragen, über euch|As vossas perguntas, sobre vocês
+Chacun écrit une question sur le groupe, l'appli en fait un quiz.|Everyone writes a question about the group, and the app turns them into a quiz.|Cada cual escribe una pregunta sobre el grupo y la app hace un quiz.|Ognuno scrive una domanda sul gruppo e l'app ne fa un quiz.|Alle schreiben eine Frage über die Gruppe, die App macht ein Quiz daraus.|Cada pessoa escreve uma pergunta sobre o grupo e a app faz um quiz.
+Écrire une question sur le groupe, et deviner celles des autres.|Write a question about the group, and answer everyone else's.|Escribir una pregunta sobre el grupo y acertar las de los demás.|Scrivere una domanda sul gruppo e indovinare quelle degli altri.|Eine Frage über die Gruppe schreiben und die der anderen lösen.|Escrever uma pergunta sobre o grupo e acertar nas dos outros.
+Écris en secret une question sur le groupe, avec la bonne réponse et des fausses.|Secretly write a question about the group, with the right answer and some wrong ones.|Escribe en secreto una pregunta sobre el grupo, con la respuesta correcta y varias falsas.|Scrivi in segreto una domanda sul gruppo, con la risposta giusta e alcune false.|Schreib heimlich eine Frage über die Gruppe, mit der richtigen und ein paar falschen Antworten.|Escreve em segredo uma pergunta sobre o grupo, com a resposta certa e algumas falsas.
+Les questions sont mélangées. Tout le monde répond, sauf la personne qui l'a écrite.|The questions are shuffled. Everyone answers, except the person who wrote it.|Las preguntas se mezclan. Responde todo el mundo, menos quien la ha escrito.|Le domande vengono mescolate. Rispondono tutti, tranne chi l'ha scritta.|Die Fragen werden gemischt. Alle antworten, außer der Person, die sie geschrieben hat.|As perguntas são baralhadas. Todos respondem, menos quem a escreveu.
+Une bonne réponse rapporte 2 points, 3 à la plus rapide. Ta question te rapporte 2 points si certains trouvent et d'autres non.|A right answer earns 2 points, 3 for the fastest. Your question earns you 2 points if some get it and others don't.|Una respuesta correcta da 2 puntos, 3 a la más rápida. Tu pregunta te da 2 puntos si hay quien acierta y quien falla.|Una risposta giusta vale 2 punti, 3 per la più veloce. La tua domanda ti dà 2 punti se qualcuno indovina e qualcuno no.|Eine richtige Antwort bringt 2 Punkte, die schnellste 3. Deine Frage bringt dir 2 Punkte, wenn manche richtig liegen und andere nicht.|Uma resposta certa vale 2 pontos, 3 para a mais rápida. A tua pergunta dá-te 2 pontos se uns acertarem e outros não.
+Questions par personne|Questions per person|Preguntas por persona|Domande a testa|Fragen pro Person|Perguntas por pessoa
+Aucune question cette fois|No questions this time|Esta vez no hay preguntas|Nessuna domanda stavolta|Diesmal keine Fragen|Desta vez não há perguntas
+Vous n'avez plus de secrets|No secrets left between you|Ya no tenéis secretos|Non avete più segreti|Ihr habt keine Geheimnisse mehr|Já não têm segredos
+Une question de {0}|A question from {0}|Una pregunta de {0}|Una domanda di {0}|Eine Frage von {0}|Uma pergunta de {0}
+Bien vu : la question de {0} a partagé la table, +2|Nicely done: {0}'s question split the table, +2|Bien pensado: la pregunta de {0} ha dividido la mesa, +2|Ben fatto: la domanda di {0} ha diviso il tavolo, +2|Gut gemacht: Die Frage von {0} hat die Runde gespalten, +2|Bem pensado: a pergunta de {0} dividiu a mesa, +2
+Écrivez vos questions sur le groupe|Write your questions about the group|Escribid vuestras preguntas sobre el grupo|Scrivete le vostre domande sul gruppo|Schreibt eure Fragen über die Gruppe|Escrevam as vossas perguntas sobre o grupo
+Un souvenir, une manie, un petit secret que tout le monde peut entendre.|A memory, a habit, a little secret everyone may hear.|Un recuerdo, una manía, un secretillo que todo el mundo puede oír.|Un ricordo, una mania, un piccolo segreto che tutti possono sentire.|Eine Erinnerung, eine Marotte, ein kleines Geheimnis, das alle hören dürfen.|Uma recordação, uma mania, um segredinho que todos podem ouvir.
+Réponse : {0}|Answer: {0}|Respuesta: {0}|Risposta: {0}|Antwort: {0}|Resposta: {0}
+Corriger|Edit|Corregir|Correggi|Ändern|Corrigir
+Tes questions sont prêtes|Your questions are ready|Tus preguntas están listas|Le tue domande sono pronte|Deine Fragen sind fertig|As tuas perguntas estão prontas
+C'est ta question : garde la réponse pour toi.|This is your question: keep the answer to yourself.|Es tu pregunta: guárdate la respuesta.|È la tua domanda: tieni la risposta per te.|Das ist deine Frage: Behalt die Antwort für dich.|É a tua pergunta: guarda a resposta para ti.
+C'est ta question, ne dis rien|It's your question, say nothing|Es tu pregunta, no digas nada|È la tua domanda, non dire nulla|Das ist deine Frage, sag nichts|É a tua pergunta, não digas nada
+Ta question n'a pas partagé la table|Your question didn't split the table|Tu pregunta no ha dividido la mesa|La tua domanda non ha diviso il tavolo|Deine Frage hat die Runde nicht gespalten|A tua pergunta não dividiu a mesa
+Écris ta question en secret|Write your question in secret|Escribe tu pregunta en secreto|Scrivi la tua domanda in segreto|Schreib deine Frage heimlich|Escreve a tua pergunta em segredo
+Ta question {0} sur {1}|Your question {0} of {1}|Tu pregunta {0} de {1}|La tua domanda {0} di {1}|Deine Frage {0} von {1}|A tua pergunta {0} de {1}
+Ta question|Your question|Tu pregunta|La tua domanda|Deine Frage|A tua pergunta
+La bonne réponse|The right answer|La correcta|La risposta giusta|Die richtige|A resposta certa
+Une fausse|A wrong one|Una falsa|Una falsa|Eine falsche|Uma falsa
+Une autre fausse|Another wrong one|Otra falsa|Un'altra falsa|Noch eine falsche|Outra falsa
+Une de plus, si tu veux|One more, if you like|Una más, si quieres|Un'altra, se vuoi|Noch eine, wenn du magst|Mais uma, se quiseres
+Compléter avec des prénoms du groupe|Fill in with names from the group|Completar con nombres del grupo|Completa con nomi del gruppo|Mit Namen aus der Gruppe ergänzen|Completar com nomes do grupo
+La garder sur ce téléphone pour une autre soirée|Keep it on this phone for another night|Guardarla en este teléfono para otra noche|Tienila su questo telefono per un'altra serata|Auf diesem Handy für einen anderen Abend behalten|Guardá-la neste telemóvel para outra noite
+Envoyer ma question|Send my question|Enviar mi pregunta|Invia la mia domanda|Meine Frage abschicken|Enviar a minha pergunta
+Mes questions gardées|My saved questions|Mis preguntas guardadas|Le mie domande salvate|Meine gespeicherten Fragen|As minhas perguntas guardadas
+Effacer {0}|Delete {0}|Borrar {0}|Elimina {0}|{0} löschen|Apagar {0}
+Tout effacer|Delete all|Borrar todo|Elimina tutto|Alles löschen|Apagar tudo
+Toucher encore pour tout effacer|Tap again to delete everything|Toca otra vez para borrarlo todo|Tocca ancora per eliminare tutto|Noch einmal tippen, um alles zu löschen|Toca outra vez para apagar tudo
+Écris la question et sa bonne réponse.|Write the question and its right answer.|Escribe la pregunta y su respuesta correcta.|Scrivi la domanda e la risposta giusta.|Schreib die Frage und die richtige Antwort.|Escreve a pergunta e a resposta certa.
+Il faut au moins deux fausses réponses.|You need at least two wrong answers.|Hacen falta al menos dos respuestas falsas.|Servono almeno due risposte false.|Du brauchst mindestens zwei falsche Antworten.|São precisas pelo menos duas respostas falsas.
+Deux réponses sont identiques.|Two answers are the same.|Hay dos respuestas iguales.|Due risposte sono uguali.|Zwei Antworten sind gleich.|Há duas respostas iguais.
+Qui a raté son permis trois fois ?|Who failed their driving test three times?|¿Quién suspendió el carné tres veces?|Chi è stato bocciato tre volte alla patente?|Wer ist dreimal durch die Fahrprüfung gefallen?|Quem chumbou três vezes na carta?
+Où sommes-nous partis tous ensemble ?|Where did we all go together?|¿Adónde fuimos todos juntos?|Dove siamo andati tutti insieme?|Wohin sind wir alle zusammen gefahren?|Onde fomos todos juntos?
+Qui cuisine le plus mal ?|Who is the worst cook?|¿Quién cocina peor?|Chi cucina peggio?|Wer kocht am schlechtesten?|Quem cozinha pior?
+Qui a peur des araignées ?|Who is afraid of spiders?|¿A quién le dan miedo las arañas?|Chi ha paura dei ragni?|Wer hat Angst vor Spinnen?|Quem tem medo de aranhas?
+Où s'est-on rencontrés ?|Where did we meet?|¿Dónde nos conocimos?|Dove ci siamo conosciuti?|Wo haben wir uns kennengelernt?|Onde nos conhecemos?
+Qui arrive toujours en retard ?|Who is always late?|¿Quién llega siempre tarde?|Chi arriva sempre in ritardo?|Wer kommt immer zu spät?|Quem chega sempre atrasado?
+Qui chante le plus faux ?|Who sings the most off-key?|¿Quién desafina más?|Chi stona di più?|Wer singt am schiefsten?|Quem desafina mais?
+Qui a peur des pigeons ?|Who is afraid of pigeons?|¿A quién le dan miedo las palomas?|Chi ha paura dei piccioni?|Wer hat Angst vor Tauben?|Quem tem medo de pombos?
+Qui a mangé tout le gâteau ?|Who ate the whole cake?|¿Quién se comió todo el pastel?|Chi ha mangiato tutta la torta?|Wer hat den ganzen Kuchen gegessen?|Quem comeu o bolo todo?
+# Photo souvenir et palmarès
+Photo souvenir|Souvenir photo|Foto de recuerdo|Foto ricordo|Erinnerungsfoto|Foto de recordação
+Le bilan de la soirée en image|The night's results as a picture|El balance de la noche en una imagen|Il bilancio della serata in un'immagine|Der Abend als Bild|O balanço da noite em imagem
+La photo se développe|Developing the photo|Revelando la foto|La foto si sta sviluppando|Das Foto wird entwickelt|A foto está a ser revelada
+La photo n'a pas pu être faite.|The photo could not be made.|No se ha podido hacer la foto.|Non è stato possibile fare la foto.|Das Foto konnte nicht erstellt werden.|Não foi possível fazer a foto.
+L'envoi n'a pas marché. Réessaie.|Sending didn't work. Try again.|No se ha podido enviar. Inténtalo otra vez.|L'invio non ha funzionato. Riprova.|Senden hat nicht geklappt. Versuch es noch einmal.|O envio não funcionou. Tenta outra vez.
+Envoyer au groupe|Send to the group|Enviar al grupo|Invia al gruppo|An die Gruppe senden|Enviar ao grupo
+Enregistrer l'image|Save the picture|Guardar la imagen|Salva l'immagine|Bild speichern|Guardar a imagem
+Mon palmarès|My records|Mi palmarés|Il mio palmarès|Meine Erfolge|O meu palmarés
+Rien à montrer pour l'instant : joue une partie !|Nothing to show yet: play a game!|Nada que mostrar todavía: ¡juega una partida!|Ancora niente da mostrare: gioca una partita!|Noch nichts zu zeigen: Spiel eine Partie!|Ainda não há nada para mostrar: joga uma partida!
+Parties jouées|Games played|Partidas jugadas|Partite giocate|Gespielte Partien|Partidas jogadas
+Parties gagnées|Games won|Partidas ganadas|Partite vinte|Gewonnene Partien|Partidas ganhas
+Soirées gagnées|Nights won|Noches ganadas|Serate vinte|Gewonnene Abende|Noites ganhas
+Meilleur réflexe|Best reflex|Mejor reflejo|Miglior riflesso|Schnellster Reflex|Melhor reflexo
+Titres gagnés|Titles won|Títulos ganados|Titoli vinti|Gewonnene Titel|Títulos ganhos
+Soirées passées|Past nights|Noches anteriores|Serate passate|Vergangene Abende|Noites anteriores
+Gardé seulement sur ce téléphone.|Kept only on this phone.|Guardado solo en este teléfono.|Salvato solo su questo telefono.|Nur auf diesem Handy gespeichert.|Guardado só neste telemóvel.
+Effacer mon palmarès|Delete my records|Borrar mi palmarés|Elimina il mio palmarès|Meine Erfolge löschen|Apagar o meu palmarés
+# Voix réglable
+Tout|Everything|Todo|Tutto|Alles|Tudo
+Questions seulement|Questions only|Solo preguntas|Solo le domande|Nur Fragen|Só perguntas
+Rien|Nothing|Nada|Niente|Nichts|Nada
+Vitesse de la voix|Voice speed|Velocidad de la voz|Velocità della voce|Sprechtempo|Velocidade da voz
+Plus lente|Slower|Más lenta|Più lenta|Langsamer|Mais lenta
+Normale|Normal|Normal|Normale|Normal|Normal
+La télé ne parle pas.|The TV does not speak.|La tele no habla.|La TV non parla.|Der Fernseher spricht nicht.|A TV não fala.
+Elle lit les questions, sans les consignes ni les résultats.|It reads the questions, without instructions or results.|Lee las preguntas, sin las instrucciones ni los resultados.|Legge le domande, senza istruzioni né risultati.|Er liest die Fragen vor, ohne Anweisungen und Ergebnisse.|Lê as perguntas, sem instruções nem resultados.
+Voilà, je parle à cette vitesse.|There, I speak at this speed.|Así, hablo a esta velocidad.|Ecco, parlo a questa velocità.|So, ich spreche in diesem Tempo.|Pronto, falo a esta velocidade.
+Plus rapide|Faster|Más rápida|Più veloce|Schneller|Mais rápida

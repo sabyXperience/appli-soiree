@@ -428,7 +428,7 @@ input{border:2px solid var(--bord);font-weight:600}
 .fiches.cible{justify-items:center}.fiches.cible .jeton{width:6rem;height:6rem}
 .reglage{flex-wrap:wrap}.reglage>div{flex-wrap:wrap;justify-content:flex-end;max-width:100%}.reglage button{white-space:nowrap}
 /* Tri par nombre de joueurs, mode soirée */
-.j-soiree{--ton:#ffc93c}.j-quiz{--ton:#7fc4ff}.j-ombres{--ton:#a99bff}.j-fil{--ton:#ffb86b}.j-des{--ton:#ff9d8a}
+.j-soiree{--ton:#ffc93c}.j-quiz{--ton:#7fc4ff}.j-bande{--ton:#7fe3d2}.j-ombres{--ton:#a99bff}.j-fil{--ton:#ffb86b}.j-des{--ton:#ff9d8a}
 .combien{display:flex;align-items:center;gap:.5rem;font-weight:700;margin-left:auto}.combien span{min-width:6.5rem;text-align:center;line-height:1.15}.combien .mini{min-width:2.75rem;padding-inline:.6rem;font-size:1.25rem;line-height:1}.combien .mini:disabled{opacity:.4}
 .carte.pale,.onglets .pale{filter:saturate(.45) brightness(.62)}.onglets small{font-weight:700;font-size:.74rem}
 @media (max-width:759px){.a-titre{flex-wrap:wrap}.combien{order:3;width:100%;justify-content:space-between;background:var(--s1);border-radius:1.1rem;padding:.5rem .6rem .7rem}}
@@ -672,7 +672,7 @@ html::after{content:'';position:fixed;inset:0;z-index:-1;background:#120926;opac
 /* Le bilan de la soirée : un titre pour chacun. */
 .podium.bilan span{display:grid;line-height:1.15;min-width:0}.podium.bilan em{font-style:normal;font-weight:600;font-size:.92rem;color:var(--or);text-wrap:balance}.podium.bilan .premier em{color:#3d2a06}
 .t-bilan{grid-template-columns:1fr!important}.t-bilan .t-ajuste{display:grid;grid-template-columns:20rem minmax(0,1fr);gap:.8rem 2.2rem;align-items:center}.t-bilan header{grid-column:1/-1;display:flex;align-items:baseline;justify-content:space-between;gap:2rem}.t-bilan .t-fin{font-size:2.6rem!important}
-.t-bilan .podium{gap:.5rem .7rem;grid-template-columns:1fr 1fr}.t-bilan .podium.n3{grid-template-columns:repeat(3,minmax(0,1fr))}.t-bilan .podium li{padding:.5rem .8rem}.t-bilan .podium b{margin-left:auto}.t-bilan .podium em{font-size:1.02rem}.t-bilan .marches{align-self:end}
+.t-bilan .podium{gap:.5rem .7rem;grid-template-columns:repeat(2,minmax(0,1fr))}.t-bilan .podium.n3{grid-template-columns:repeat(3,minmax(0,1fr))}.t-bilan .podium li{padding:.5rem .8rem}.t-bilan .podium b{margin-left:auto}.t-bilan .podium em{font-size:1.02rem}.t-bilan .marches{align-self:end}
 .aide.nu{display:grid;gap:.7rem;text-align:left}.aide.nu p{margin:0}.solo-t .aide.nu{grid-template-columns:1fr auto;align-items:center;gap:1.2rem}.solo-t .aide.nu .btn{width:auto}
 .solo-t .fin .podium.bilan:has(>:nth-child(7)) li{padding-block:0}.solo-t .podium.bilan em{font-size:.85rem}
 .t-bilan .podium.n3{grid-column:1/-1}.t-bilan .podium.n3 li{padding-block:.8rem}
@@ -684,3 +684,20 @@ html::after{content:'';position:fixed;inset:0;z-index:-1;background:#120926;opac
 .solo-t .reveles:has(>:nth-child(4)){display:grid;grid-template-columns:1fr 1fr;gap:.4rem .7rem}.solo-t .j-baratin .reveles li{padding-block:.35rem}
 /* Sur un téléphone, les titres doivent tenir sur la photo : pas de marches, et les boutons sur une ligne. */
 html:not(.solo-t) .fin:has(.bilan)>.marches{display:none}html:not(.solo-t) .fin:has(.bilan) h1{font-size:2rem;margin-top:0}.fin:has(.bilan)~.pied{display:flex;gap:.6rem}.fin:has(.bilan)~.pied .btn{margin:0;font-size:1rem}
+
+/* Le Quiz de la Bande : la page où chacun écrit sa question */
+.question{text-align:left}.question .large{grid-template-columns:1fr;gap:.3rem}.question .garder{display:flex;grid-template-columns:none;align-items:center;gap:.6rem;font-weight:600}.question .garder input{width:1.5rem;height:1.5rem;min-height:0;flex:none;accent-color:var(--ton)}
+.question .lien{justify-self:start;padding-inline:0}.q-de{display:flex;align-items:center;justify-content:center;gap:.5rem;font-weight:700;margin:0}.q-de .jeton{flex:none}
+.gardees{text-align:left;display:grid;gap:.5rem}.gardees h3{margin:.6rem 0 0}.gardees .fiche>button:first-child{flex:1;min-width:0;text-align:left;font:inherit;font-weight:700;color:inherit;background:none;border:0;padding:.2rem 0;overflow-wrap:anywhere}
+.solo-t .j-bande .partie{gap:.5rem}.solo-t .j-bande .partie:has(h2) .q-de{display:none}.solo-t .j-bande .partie:has(h2) .q-choix{gap:.5rem}.solo-t .j-bande .partie:has(h2) .q-choix>*{min-height:3.6rem;padding-block:.4rem}
+
+/* Photo souvenir et palmarès */
+.btn:is(.photo,.palmares){display:flex;align-items:center;justify-content:center;gap:.6rem}.btn:is(.photo,.palmares) svg{width:1.6rem;height:1.6rem;flex:none}
+.feuille.photo{text-align:center}.feuille.photo img{display:block;max-width:100%;max-height:56vh;margin:auto;border-radius:1rem}
+.records dl{display:grid;grid-template-columns:1fr 1fr;gap:.6rem;margin:0}.records dl>div{background:var(--s2);border-radius:1.1rem;padding:.7rem .9rem;display:grid}.records dd{margin:0;font:900 1.9rem/1.1 var(--titre);color:var(--or)}.records dt{font-size:.9rem;font-weight:600}
+.records h3{margin:.5rem 0 0}.titres{list-style:none;padding:0;margin:0;display:flex;flex-wrap:wrap;gap:.45rem}.titres li{background:#ffffff1c;border-radius:2rem;padding:.35rem .8rem;font-weight:700;font-size:.92rem}.titres b{color:var(--or)}
+.records .fiche{background:#ffffff14}.records .fiche .mini svg{width:1.5rem;height:1.5rem;display:block}.records>small{color:var(--t2)}
+.btn.photo{margin-top:1rem;width:100%}
+.tele .t-bilan .podium.bilan.n2:not(:has(>:nth-child(5))){grid-template-columns:minmax(0,1fr)}
+.tele .t-bilan .podium.bilan.n2:has(>:nth-child(5)):not(:has(>:nth-child(7))){grid-template-columns:minmax(0,1fr);gap:.4rem}.tele .t-bilan .podium.bilan.n2:has(>:nth-child(5)):not(:has(>:nth-child(7))) li{padding-block:.2rem}.tele .t-bilan .podium.bilan.n2:has(>:nth-child(5)):not(:has(>:nth-child(7))) .jeton{width:2.7rem;height:2.7rem}
+.t-bilan .podium.bilan em{overflow-wrap:anywhere;hyphens:auto}

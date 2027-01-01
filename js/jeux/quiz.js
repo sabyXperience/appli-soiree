@@ -13,7 +13,10 @@ function corriger(e) {
   justes.forEach((p, k) => { e.gain[p] = k ? 2 : 3; e.pts[p] += e.gain[p]; });
 }
 const LETTRES = 'ABCD';
-const cases = (g, x) => `<ul class="q-choix">${g.choix.map((t, k) => `<li class="q-${k} ${g.phase === 'verdict' ? (k === g.bon ? 'juste' : 'pale') : ''}"><i>${LETTRES[k]}</i><b>${esc(tr(t))}</b>${g.phase === 'verdict' ? `<span>${x.J.map((_, i) => i).filter(i => g.rep[i] === k).map(i => x.pastille(i)).join('')}</span>` : ''}</li>`).join('')}</ul>`;
+// Les textes écrits par les joueurs (libre) ne passent pas par la traduction.
+const mot = (g, t) => esc(g.libre ? t : tr(t));
+export const cases = (g, x) => `<ul class="q-choix">${g.choix.map((t, k) => `<li class="q-${k} ${g.phase === 'verdict' ? (k === g.bon ? 'juste' : 'pale') : ''}"><i>${LETTRES[k]}</i><b>${mot(g, t)}</b>${g.phase === 'verdict' ? `<span>${x.J.map((_, i) => i).filter(i => g.rep[i] === k).map(i => x.pastille(i)).join('')}</span>` : ''}</li>`).join('')}</ul>`;
+export const boutons = (g, x) => `<div class="q-choix">${g.choix.map((t, k) => `<button class="choix q-${k} ${g.moi === k ? 'pris' : g.moi !== null ? 'pale' : ''}" ${x.p < 0 || g.moi !== null ? 'disabled' : ''} ${x.envoi({ a: 'rep', k, m: g.m })}><i>${LETTRES[k]}</i><b>${mot(g, t)}</b></button>`).join('')}</div>`;
 const eclair = (g, x) => { const p = g.gain.indexOf(3); return p < 0 ? tr`Personne n'a trouvé` : tr`${x.nom(p)} a été plus rapide que tout le monde`; };
 export default {
   nom: 'Quiz Éclair', min: 2, max: 12, joueurs: '2 à 12 joueurs', genre: 'Culture',
@@ -45,7 +48,7 @@ export default {
     const { p } = x, q = x.tele ? '' : `<div class="evenement">${esc(tr(g.q))}</div>`;
     let c, pied = '';
     if (g.phase === 'jouer') {
-      c = `${x.tele ? '' : x.chrono(g.finA, g.total)}${q}<div class="q-choix">${g.choix.map((t, k) => `<button class="choix q-${k} ${g.moi === k ? 'pris' : g.moi !== null ? 'pale' : ''}" ${p < 0 || g.moi !== null ? 'disabled' : ''} ${x.envoi({ a: 'rep', k, m: g.m })}><i>${LETTRES[k]}</i><b>${esc(tr(t))}</b></button>`).join('')}</div>`;
+      c = `${x.tele ? '' : x.chrono(g.finA, g.total)}${q}${boutons(g, x)}`;
       if (g.moi !== null) pied = x.attente(tr`Réponse envoyée`);
     } else {
       const gain = g.gain[p];

@@ -27,6 +27,10 @@ const JOUER = {
     s(0); t.forEach(q => j(q, { a: 'vote', v: q === e().intrus ? (q + 1) % t.length : e().intrus })); s(0);
   },
   quiz({ s, j, e, t }) { s(1); t.forEach(q => j(q, { a: 'rep', m: 1, k: q === 2 ? (e().bon + 1) % 4 : e().bon })); s(1); },
+  bande({ s, j, e, t }) {
+    s(1); const Q = [['Qui chante le plus faux ?', 'Hugo', 'Léa', 'Max', 'Ana'], ['Qui arrive toujours en retard ?', 'Max', 'Zoé', 'Tom', 'Léa'], ['Qui a peur des pigeons ?', 'Tom', 'Zoé', 'Ana', 'Max'], ['Qui a mangé tout le gâteau ?', 'Zoé', 'Léa', 'Tom', 'Hugo']]; t.forEach(p => [0, 1].forEach(k => j(p, { a: 'question', k, q: tr(Q[p % 4][0]), r: Q[p % 4].slice(1) })));
+    const l = t.filter(q => q !== e().auteur), faux = (e().bon + 1) % 4; s(l[0]); l.forEach((q, k) => j(q, { a: 'rep', m: 1, k: k === 2 ? faux : e().bon })); s(l[0]);
+  },
   ombres({ s, j, e, t }) {
     t.forEach(q => j(q, { a: 'pret' })); s(e().roles.indexOf('oeil'));
     const vise = q => t.find(v => v !== q && e().roles[v] === 'village');
