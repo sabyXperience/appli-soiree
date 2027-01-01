@@ -636,3 +636,51 @@ html::after{content:'';position:fixed;inset:0;z-index:-1;background:#120926;opac
 .solo-t .guide{padding-block:.25rem}.solo-t .guide span{font-size:.86rem}
 .solo-t .fin .podium li{padding-block:.1rem;min-height:0}.solo-t .fin .podium .jeton{width:2.1rem;height:2.1rem}.solo-t .fin{padding-block:0}
 .solo-t .fin~.pied{position:sticky;bottom:0;background:#120926}
+/* Sur la télé, tout se joue sur une seule hauteur d'écran : les boutons du bas tiennent sur une ligne, les listes en colonnes. */
+.solo-t .partie~.pied{display:flex;flex-wrap:wrap;align-items:center;justify-content:center;gap:.5rem .8rem}
+.solo-t .partie~.pied>.btn{flex:1 1 12rem;width:auto;margin-bottom:.2rem}.solo-t .partie~.pied>.attente{flex:1 1 14rem;margin:0}.solo-t .partie~.pied>.grille{flex:1 1 100%}
+.solo-t .partie~.pied>.lien{flex:0 1 auto;width:auto;font-size:.95rem;max-width:12rem;line-height:1.15}
+.solo-t .pied form[data-form=jeu]:not(:has([type=range])){display:flex;flex-direction:row;gap:.8rem;flex:1 1 30rem;align-items:center}.solo-t .pied form:not(:has([type=range]))>input{flex:1;min-width:0}.solo-t .pied form:not(:has([type=range]))>.btn{flex:0 0 13rem;width:auto}
+.solo-t .pied form:has([type=range]){flex:1 1 100%}
+.solo-t .indices{grid-template-columns:1fr 1fr;gap:.35rem 1.6rem}
+.solo-t .pied .grille,.solo-t .reponses:has(>:nth-child(3)){grid-template-columns:repeat(3,minmax(0,1fr));gap:.6rem}.solo-t .pied .grille:has(>:nth-child(7)),.solo-t .reponses:has(>:nth-child(9)){grid-template-columns:repeat(4,minmax(0,1fr))}
+.solo-t .reponses .choix{min-height:3.4rem}.solo-t .pied .grille .choix{min-height:2.8rem;padding-block:.35rem}
+.solo-t .revele{display:grid;grid-template-columns:auto 1fr;justify-items:start;align-items:center;text-align:left;gap:0 1.1rem;padding:.6rem 1.2rem}.solo-t .revele>.jeton{grid-row:1/3}.solo-t .revele>b:only-child{grid-column:1/-1;justify-self:center}
+.solo-t .toile{max-height:46vh}.solo-t .j-gribouille .partie:has(.encres),.solo-t .j-fil .partie:has(.encres){display:grid;grid-template-columns:minmax(0,1fr) 16rem;grid-auto-rows:min-content;gap:.6rem 1.2rem}
+.solo-t .partie:has(.encres)>*{grid-column:2}.solo-t .partie:has(.encres)>.chrono{grid-column:1/-1}.solo-t .partie:has(.encres)>.toile{grid-column:1;grid-row:2/9;max-height:60vh}.solo-t .encres{flex-wrap:wrap}.solo-t .encres .mini{margin-left:0}
+.solo-t .f-album{grid-template-columns:repeat(3,minmax(0,1fr));gap:.6rem}.solo-t .f-album .toile{max-height:17vh}.solo-t .f-album li>button{padding:.45rem}.solo-t .f-texte{font-size:1.15rem;padding:.6rem .8rem}.solo-t .f-album:has(>:nth-child(7)){grid-template-columns:repeat(4,minmax(0,1fr))}.solo-t .f-album:has(>:nth-child(7)) .toile{max-height:15vh}
+.solo-t .mines{grid-template-columns:repeat(5,minmax(0,1fr));gap:.45rem}.solo-t .mines .case{min-height:2.7rem;font-size:1.02rem}.solo-t .mines .signe{font-size:.95em}
+.solo-t .j-mine .partie,.solo-t .j-des .partie,.solo-t .j-president .partie,.solo-t .j-verres .partie{gap:.5rem}
+.solo-t .d-tous{grid-template-columns:1fr 1fr}.solo-t .d-tous li{padding:.25rem .8rem}
+.solo-t .d-annonce{display:flex;align-items:center;justify-content:space-between;padding:.5rem 1.2rem}.solo-t .d-faces{gap:.8rem}.solo-t .d-main .de{width:3.1rem;height:3.1rem}.solo-t .d-mise{padding:.4rem 1rem}
+.solo-t .tapis{min-height:6.4rem;padding:.5rem}
+.solo-t .partie~.pied>div:not(.grille){flex:1 1 20rem;margin:0}
+.solo-t .places li{font-size:1rem;padding:.2rem .5rem}.solo-t .partie:has(.mines):has(.annonce){gap:.35rem}.solo-t .partie:has(.annonce) .mines .case{min-height:2.3rem}
+.solo-t .j-verres .tablee>div{display:flex;align-items:center;gap:.7rem;padding:.3rem .9rem}.solo-t .j-verres .partie{gap:.4rem}
+.solo-t .partie .reponses:has(>:nth-child(7)){grid-template-columns:repeat(4,minmax(0,1fr))}.solo-t .partie:has(.reponses>:nth-child(6)){gap:.45rem}.solo-t .partie:has(.reponses>:nth-child(6)) .choix{min-height:2.7rem;padding-block:.3rem}
+.solo-t .partie .pile:has(>:nth-child(7)){grid-template-columns:repeat(3,minmax(0,1fr))}.solo-t .partie .pile:has(>:nth-child(7)) .choix{padding:.5rem .8rem}
+.solo-t .fiches:has(>:nth-child(6)){grid-template-columns:repeat(3,minmax(0,1fr))}.solo-t .fiches:has(>:nth-child(6)) .fiche{padding:.4rem .6rem}
+.solo-t .tablee{gap:.3rem}.solo-t .tablee>div{padding:.25rem .6rem;min-width:5.4rem}.solo-t .tablee .jeton{width:2.6rem;height:2.6rem}.solo-t .tablee:has(>:nth-child(8)){flex-wrap:nowrap}.solo-t .tablee:has(>:nth-child(8))>div{min-width:0;flex:1;padding-inline:.2rem}.solo-t .tablee:has(>:nth-child(8)) b{max-width:100%;overflow:hidden;text-overflow:ellipsis}
+.solo-t .f-album .toile{max-height:16vh}.solo-t .j-gribouille .partie>.toile{max-height:43vh}
+.solo-t .partie .reponses:has(>:nth-child(7)) .choix{font-size:1rem}
+/* Mode télé : moins haut, pour ne pas devoir rétrécir les textes. */
+.mode-t .tapis{min-height:8.4rem;padding:.6rem}.mode-t .tapis small{font-size:1.1rem}.mode-t .tapis .jc{width:4.4rem;height:6.2rem}.mode-t .tapis .jc b{font-size:2.1rem}.mode-t .tapis .jc i{font-size:1.9rem}
+.mode-t .tablee:has(>:nth-child(6)){flex-wrap:nowrap;gap:.25rem}.mode-t .tablee:has(>:nth-child(6))>div{min-width:0;flex:1;padding:.35rem .15rem}.mode-t .tablee:has(>:nth-child(6)) b{max-width:100%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.mode-t .tablee:has(>:nth-child(6)) .jeton{width:3rem;height:3rem}.mode-t .tablee:has(>:nth-child(6)) small{font-size:.9rem;white-space:nowrap}
+.mode-t .f-album .toile{max-height:7.6rem}.mode-t .f-album{gap:.4rem .9rem}.mode-t .f-album small{font-size:1.05rem}.mode-t .f-texte{font-size:1.25rem;padding:.6rem .8rem}
+.mode-t .t-ajuste:has(.mines):has(.annonce) .case{min-height:2.7rem}.mode-t .t-ajuste:has(.mines) .annonce{padding:.45rem 1rem}
+.mode-t .tablee:has(>:nth-child(7)){gap:0}.mode-t .tablee:has(>:nth-child(7)) b{font-size:.92rem;letter-spacing:-.02em}.mode-t .tablee:has(>:nth-child(7)) small{font-size:.85rem}.mode-t .tablee:has(>:nth-child(7))>div{padding-inline:0}
+/* Le bilan de la soirée : un titre pour chacun. */
+.podium.bilan span{display:grid;line-height:1.15;min-width:0}.podium.bilan em{font-style:normal;font-weight:600;font-size:.92rem;color:var(--or);text-wrap:balance}.podium.bilan .premier em{color:#3d2a06}
+.t-bilan{grid-template-columns:1fr!important}.t-bilan .t-ajuste{display:grid;grid-template-columns:20rem minmax(0,1fr);gap:.8rem 2.2rem;align-items:center}.t-bilan header{grid-column:1/-1;display:flex;align-items:baseline;justify-content:space-between;gap:2rem}.t-bilan .t-fin{font-size:2.6rem!important}
+.t-bilan .podium{gap:.5rem .7rem;grid-template-columns:1fr 1fr}.t-bilan .podium.n3{grid-template-columns:repeat(3,minmax(0,1fr))}.t-bilan .podium li{padding:.5rem .8rem}.t-bilan .podium b{margin-left:auto}.t-bilan .podium em{font-size:1.02rem}.t-bilan .marches{align-self:end}
+.aide.nu{display:grid;gap:.7rem;text-align:left}.aide.nu p{margin:0}.solo-t .aide.nu{grid-template-columns:1fr auto;align-items:center;gap:1.2rem}.solo-t .aide.nu .btn{width:auto}
+.solo-t .fin .podium.bilan:has(>:nth-child(7)) li{padding-block:0}.solo-t .podium.bilan em{font-size:.85rem}
+.t-bilan .podium.n3{grid-column:1/-1}.t-bilan .podium.n3 li{padding-block:.8rem}
+.solo-t .barre>span{white-space:nowrap}.solo-t .barre .guide{min-width:0}
+.solo-t .fin .podium.bilan:has(>:nth-child(6)) span{display:flex;flex-wrap:wrap;align-items:baseline;gap:0 .7rem}.solo-t .fin .podium.bilan:has(>:nth-child(6)) .jeton{width:1.9rem;height:1.9rem}.solo-t .fin .podium.bilan:has(>:nth-child(6)){gap:.25rem}
+.solo-t .fin .podium.bilan:has(>:nth-child(9)){grid-column:1/-1;grid-template-columns:1fr 1fr;gap:.6rem}.solo-t .fin .podium.bilan:has(>:nth-child(9)) li{padding-block:.3rem}.solo-t .fin:has(.bilan>:nth-child(9))>.titre{grid-column:1/-1}
+.solo-t .v-boit span{padding-block:.3rem}.solo-t .j-verres .reveles li{padding-block:.25rem}
+.solo-t .barre>span{white-space:normal;text-wrap:balance;font-size:.95rem;line-height:1.15}
+.solo-t .reveles:has(>:nth-child(4)){display:grid;grid-template-columns:1fr 1fr;gap:.4rem .7rem}.solo-t .j-baratin .reveles li{padding-block:.35rem}
+/* Sur un téléphone, les titres doivent tenir sur la photo : pas de marches, et les boutons sur une ligne. */
+html:not(.solo-t) .fin:has(.bilan)>.marches{display:none}html:not(.solo-t) .fin:has(.bilan) h1{font-size:2rem;margin-top:0}.fin:has(.bilan)~.pied{display:flex;gap:.6rem}.fin:has(.bilan)~.pied .btn{margin:0;font-size:1rem}

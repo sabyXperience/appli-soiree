@@ -33,7 +33,7 @@ export function bruit(nom) {
 export function sonsDe(av, v, haut, seul) {
   if (!av || av.code !== v.code || v.bruits === false) return null;
   if (av.phase === 'jeu' && v.phase === 'fin') return haut ? (v.fin.perdu ? 'defaite' : 'victoire') : null;
-  if (v.soiree?.fini && !av.soiree?.fini && v.phase === 'fin') return haut ? 'victoire' : null;
+  if (v.fin?.bilan && !av.fin?.bilan) return haut ? 'victoire' : null;
   if (av.phase !== 'jeu' && v.phase === 'jeu') return haut ? 'depart' : null;
   if (av.phase !== 'jeu' || v.phase !== 'jeu' || av.manche !== v.manche) return null;
   const a = av.g, b = v.g;

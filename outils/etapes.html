@@ -1,0 +1,69 @@
+<!doctype html><meta charset="utf-8"><title>Étapes des jeux sur la télé</title>
+<!-- Montre chaque étape de chaque jeu à la taille d'une télé, et signale ce qui dépasse.
+     ?mode=solo (on joue sur la télé) ou tele (mode télé), &n=6 joueurs, &l=de, &jeux=quiz,avant -->
+<style>body{margin:0;background:#333;color:#fff;font:14px sans-serif}#vif{position:absolute;left:0;top:0;width:960px;height:540px;border:0;z-index:2}.cadre{position:relative;width:426px;height:240px;overflow:hidden;float:left;outline:1px solid #888}.cadre iframe{width:960px;height:540px;border:0;transform:scale(.44375);transform-origin:0 0}.cadre b{position:absolute;right:0;bottom:0;background:#000c;padding:2px 6px}</style>
+<div id="grille"></div>
+<script type="module">
+import { SCRIPTS } from '../js/apercu.js';
+import { creerHote, creerSalon } from '../js/hote.js';
+import { creerNet } from '../js/net.js';
+import { BASE } from '../js/config.js';
+import { JEUX } from '../js/jeux/index.js';
+import { compter } from '../js/bilan.js';
+import { choisirLangue } from '../js/langue.js';
+const u = new URLSearchParams(location.search), mode = u.get('mode') || 'solo', langue = u.get('l') || 'fr', N = +(u.get('n') || 0);
+const GENS = ['Maximilien', 'Léa', 'Marguerite', 'Tom', 'Anastasia', 'Hugo', 'Christophe', 'Zoé', 'Jo', 'Ana', 'Ben', 'Lou'], MINI = { ombres: 6, loups: 6, echecs: 2, crypte: 3 };
+const net = creerNet(BASE), pause = ms => new Promise(r => setTimeout(r, ms)), id = 'vif';
+await choisirLangue(langue); await net.caler(id);
+function etapes(jeu) {
+  const fini = jeu === 'bilan'; if (fini) jeu = 'quiz'; // le mot « bilan » montre l'écran de fin de soirée
+  const n = Math.min(JEUX[jeu].max, N || MINI[jeu] || 4), vues = {}, l = []; let ecart = 0;
+  const salon = creerSalon('ESSA', jeu), h = creerHote(salon, () => net.maintenant() + ecart, v => Object.assign(vues, JSON.parse(JSON.stringify(v))));
+  for (let q = 0; q < n; q++) h.recevoir('j' + q, { t: 'entrer', nom: GENS[q], c: -1 });
+  if (mode === 'tele') h.recevoir('tele', { t: 'ecran' });
+  const garder = q => { h.diffuser(); const v = mode === 'tele' ? vues.tele : { ...vues['j' + q], hote: true }; if (v) l.push(JSON.parse(JSON.stringify(v))); };
+  if (fini) { const P = ['baratin', 'quiz', 'reflexe', 'gribouille', 'nous', 'president']; salon.parties = 6; salon.joueurs.forEach((x, p) => { x.score = 28 - p * 2; P.forEach((k, r) => { x.st = compter(x.st, k, salon.joueurs.map((_, q) => (q * 5 + r * 3) % n), p); }); }); h.recevoir('j0', { t: 'bilan' }); garder(0); return l; }
+  h.recevoir('j0', { t: 'lancer' });
+  try {
+    SCRIPTS[jeu]({ t: [...Array(n).keys()], e: () => salon.etat, j: (q, a) => { if (salon.etat) h.recevoir('j' + q, { t: 'jeu', ...a }); }, hote: a => h.recevoir('j0', { t: 'jeu', a }), vue: q => vues['j' + q], attendre: ms => { ecart += ms; h.battre(); }, s(q) { if (salon.phase === 'jeu') garder(q); } });
+  } catch (e) { console.error(jeu, e.message); }
+  return l;
+}
+const cle = k => `soiree:E:${k}`;
+localStorage.setItem(cle('nom'), '"Maximilien"'); localStorage.setItem(cle('langue'), JSON.stringify(langue)); localStorage.setItem(cle('muet'), 'true');
+localStorage.setItem(cle('session'), JSON.stringify({ code: 'ESSA', id, tele: mode === 'tele' }));
+await net.ecrire('salons/ESSA/meta', { t: net.maintenant(), hote: 'j0' });
+const vif = document.createElement('iframe'); vif.id = 'vif'; vif.src = '/index.html?joueur=E&tele'; document.body.append(vif);
+await pause(2500);
+let manche = 0;
+window.rapport = [];
+// Joue les étapes des jeux demandés et en garde une copie figée dans la grille.
+window.montrer = async jeux => {
+  const grille = document.getElementById('grille'); grille.innerHTML = ''; const faits = [];
+  for (const jeu of jeux) {
+    for (const [k, v] of etapes(jeu).entries()) {
+      const t = net.maintenant();
+      Object.assign(v, { t, manche: ++manche, lt: langue });
+      if (v.g?.finA) v.g.finA = t + (v.g.total || 30) * 700; if (v.g?.depart) v.g.depart = t - 3000;
+      await net.ecrirePlusieurs('salons/ESSA/sortie', { [id]: v }); await pause(420);
+      const d = vif.contentDocument, H = d.documentElement, notes = [], vu = e => e.getBoundingClientRect(), dehors = [];
+      if (H.scrollHeight > 543) notes.push('haut ' + H.scrollHeight);
+      for (const e of d.querySelectorAll('main *, .pied *, .guide *, .barre *')) {
+        const r = vu(e); if (!r.width || e.closest('.confettis') || e.closest('svg')) continue;
+        if (r.right > 962 || r.left < -2) dehors.push(e.className || e.tagName);
+        if (e.scrollWidth > e.clientWidth + 3 && e.clientWidth && getComputedStyle(e).display !== 'inline' && e.textContent.trim() && !e.children.length) notes.push('coupé ' + e.textContent.slice(0, 18));
+      }
+      if (dehors.length) notes.push('dehors ' + [...new Set(dehors)].slice(0, 3).join(' '));
+      const z = [...d.querySelectorAll('.t-ajuste')].map(e => +e.style.zoom || 1); if (Math.min(1, ...z) < .7) notes.push('zoom ' + Math.min(...z).toFixed(2));
+      const petits = [...d.querySelectorAll('main *')].filter(e => !e.closest('svg') && [...e.childNodes].some(x => x.nodeType === 3 && x.textContent.trim()) && parseFloat(getComputedStyle(e).fontSize) * (mode === 'tele' ? z[0] : 1) < 12.5);
+      if (petits.length) notes.push('petit ' + petits[0].textContent.trim().slice(0, 14));
+      const nom = `${jeu} ${k + 1} ${v.phase === 'jeu' ? v.g.phase || '' : v.phase}`; faits.push(`${nom} ${H.style.fontSize} ${notes.join(', ')}`);
+      const c = document.createElement('div'); c.className = 'cadre'; c.innerHTML = `<iframe></iframe><b>${nom}</b>`;
+      const copie = H.cloneNode(true); copie.querySelectorAll('script').forEach(s => s.remove());
+      c.firstChild.srcdoc = `<!doctype html><base href="${location.origin}/">` + copie.outerHTML.replace('<head>', '<head><style>*{animation-duration:.01s!important;animation-delay:0s!important}.confettis{display:none}</style>'); grille.append(c);
+    }
+  }
+  vif.style.opacity = 0; vif.style.pointerEvents = 'none'; window.rapport.push(...faits); return faits;
+};
+window.pret = true;
+</script>

@@ -13,6 +13,7 @@ public class MainActivity extends BridgeActivity {
     @Override
     protected void onCreate(Bundle savedInstanceState) {
         registerPlugin(MiseAJour.class);
+        registerPlugin(Voix.class);
         super.onCreate(savedInstanceState);
         // Barres du téléphone en clair sur fond sombre.
         EdgeToEdge.enable(this, SystemBarStyle.dark(Color.TRANSPARENT), SystemBarStyle.dark(Color.TRANSPARENT));

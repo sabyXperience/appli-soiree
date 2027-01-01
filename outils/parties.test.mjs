@@ -23,6 +23,7 @@ import { NOMBRES, THEMES, CATEGORIES } from '../js/contenu3.js';
 import { LANGUES, ajouterLangue, choisirLangue, chargerTout, manques, toutes, langueActuelle, tr } from '../js/langue.js';
 import { BLAGUES } from '../js/blagues.js';
 import { tirer, empreinte } from '../js/memoire.js';
+import { compter as noter, titres, TOUS as TITRES_BILAN } from '../js/bilan.js';
 import { sauvegarde, delaiRelais, reprendre } from '../js/relais.js';
 import { ACCROCHES } from '../js/presentation.js';
 import { guide, etats, bandeau } from '../js/guide.js';
@@ -1170,4 +1171,43 @@ test('plusieurs langues : chacun joue dans la sienne', async () => {
   for (const c of T.vue(0).g.choix) assert.ok(BARATINS.some(b => b[1] === c.t));
   // Tout le monde dans la même langue : on écrit, comme avant.
   T.dit(1, { t: 'parle', l: 'fr' }); T.dit(0, { t: 'salon' }); T.dit(0, { t: 'lancer' }); assert.equal(T.vue(0).g.offres, undefined);
+});
+
+test('bilan : un titre différent pour chacun, et jamais les fiches des joueurs', () => {
+  for (let n = 2; n <= 12; n++) for (let f = 0; f < 30; f++) {
+    const js = Array.from({ length: n }, () => ({}));
+    for (const k of Object.keys(JEUX)) { const pts = js.map(() => Math.floor(Math.random() * 6)); js.forEach((j, p) => { j.st = noter(j.st, k, pts, p, k === 'crypte'); }); }
+    const l = titres(js);
+    assert.equal(new Set(l).size, n); assert.ok(l.every(t => TITRES_BILAN.includes(t) && tr(t)));
+  }
+  assert.equal(new Set(titres(Array.from({ length: 12 }, () => ({})))).size, 12); // personne n'a encore joué
+});
+test('bilan : demandé après deux jeux, il suit les départs et laisse rejouer', () => {
+  const T = table('quiz', 4), S = T.h.salon;
+  T.dit(0, { t: 'bilan' }); assert.equal(S.phase, 'jeu');
+  terminerSur(T, [3, 1, 0, 0]); T.dit(0, { t: 'bilan' }); assert.equal(T.vue(0).fin.bilan, undefined); // un seul jeu : rien à raconter
+  T.dit(0, { t: 'lancer' }); terminerSur(T, [3, 1, 0, 0]);
+  T.dit(1, { t: 'bilan' }); assert.equal(T.vue(0).fin.bilan, undefined); // réservé à l'hôte
+  T.dit(0, { t: 'bilan' });
+  const v = T.vue(1);
+  assert.equal(v.fin.bilan.length, 4); assert.equal(v.fin.bilan[0], 'Le cerveau de la bande'); assert.ok(!v.soiree); assert.ok(!JSON.stringify(v.joueurs).includes('"st"'));
+  T.dit(1, { t: 'partir' }); assert.equal(T.vue(0).fin.bilan.length, 3); assert.equal(T.vue(0).fin.bilan[0], 'Le cerveau de la bande');
+  T.dit(0, { t: 'lancer' }); assert.equal(S.phase, 'jeu');
+});
+test('la télé où l\'on jouait devient l\'écran : la partie passe à un téléphone', () => {
+  const T = table('intrus', 4); T.dit(0, { t: 'salon' });
+  T.h.salon.joueurs[2].score = 7;
+  const { id, vue } = T.h.passer(), S = JSON.parse(JSON.stringify(vue.prendre.salon));
+  assert.equal(id, 'id1'); assert.equal(S.joueurs[0].id, 'id1'); assert.deepEqual(S.joueurs.map(j => j.id), ['id1', 'id2', 'id3']); assert.equal(S.joueurs[1].score, 7);
+  assert.equal(S.phase, 'salon'); assert.equal(S.etat, null); assert.equal(S.parti, undefined);
+  const vues = {}, h = creerHote(S, () => T.t, v => Object.assign(vues, JSON.parse(JSON.stringify(v))));
+  h.recevoir('tv', { t: 'ecran' }); assert.ok(vues.id1.hote && vues.id1.tele && !vues.tv.hote);
+  h.recevoir('id1', { t: 'lancer' }); assert.equal(vues.tv.phase, 'jeu'); assert.equal(vues.tv.g.mot, null);
+  const seul = table('quiz', 2); seul.dit(0, { t: 'salon' }); seul.t += 60000; assert.equal(seul.h.passer(), null);
+});
+test('voix : l\'hôte ou la télé la coupe', () => {
+  const T = table('quiz', 2);
+  assert.equal(T.vue(0).voix, true); T.dit(1, { t: 'voix', v: false }); assert.equal(T.vue(0).voix, true);
+  T.h.recevoir('tv', { t: 'ecran' }); T.h.recevoir('tv', { t: 'voix', v: false }); assert.equal(T.vue(0).voix, false);
+  T.dit(0, { t: 'voix', v: true }); assert.equal(T.vue(0).voix, true);
 });

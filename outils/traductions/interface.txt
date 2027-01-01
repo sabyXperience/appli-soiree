@@ -1093,3 +1093,43 @@ Jouable sans langue commune|Works without a shared language|Se puede jugar sin i
 Choisis ton mensonge. Chacun le lira dans sa langue.|Pick your lie. Everyone will read it in their own language.|Elige tu mentira. Cada persona la leerá en su idioma.|Scegli la tua bugia. Ognuno la leggerà nella propria lingua.|Wähle deine Lüge. Alle lesen sie in ihrer Sprache.|Escolhe a tua mentira. Cada pessoa vai lê-la na sua língua.
 Choisissez une réponse crédible|Pick a believable answer|Elegid una respuesta creíble|Scegliete una risposta credibile|Wählt eine glaubwürdige Antwort|Escolham uma resposta credível
 Choisis un mensonge crédible|Pick a believable lie|Elige una mentira creíble|Scegli una bugia credibile|Wähle eine glaubwürdige Lüge|Escolhe uma mentira credível
+Cette télé montrerait tes secrets|This TV would show your secrets|Esta tele mostraría tus secretos|Questa TV mostrerebbe i tuoi segreti|Dieser Fernseher würde deine Geheimnisse zeigen|Esta TV mostraria os teus segredos
+Dans plusieurs de ces jeux, chacun cache un mot, un rôle ou des cartes, ou dessine du doigt. Ici, tout le monde verrait les tiens.|In several of these games, everyone hides a word, a role or cards, or draws with a finger. Here, everyone would see yours.|En varios de estos juegos, cada uno esconde una palabra, un papel o cartas, o dibuja con el dedo. Aquí, todos verían los tuyos.|In molti di questi giochi ognuno nasconde una parola, un ruolo o delle carte, oppure disegna con il dito. Qui tutti vedrebbero i tuoi.|In mehreren dieser Spiele versteckt jeder ein Wort, eine Rolle oder Karten oder zeichnet mit dem Finger. Hier würden alle deine sehen.|Em vários destes jogos, cada um esconde uma palavra, um papel ou cartas, ou desenha com o dedo. Aqui, todos veriam os teus.
+Dans ce jeu, chacun cache un mot, un rôle ou des cartes, ou dessine du doigt. Ici, tout le monde verrait les tiens.|In this game, everyone hides a word, a role or cards, or draws with a finger. Here, everyone would see yours.|En este juego, cada uno esconde una palabra, un papel o cartas, o dibuja con el dedo. Aquí, todos verían los tuyos.|In questo gioco ognuno nasconde una parola, un ruolo o delle carte, oppure disegna con il dito. Qui tutti vedrebbero i tuoi.|In diesem Spiel versteckt jeder ein Wort, eine Rolle oder Karten oder zeichnet mit dem Finger. Hier würden alle deine sehen.|Neste jogo, cada um esconde uma palavra, um papel ou cartas, ou desenha com o dedo. Aqui, todos veriam os teus.
+En mode télé, le jeu s'affiche ici et chacun répond sur son téléphone. Reviens avec le tien, code {0}.|In TV mode, the game shows here and everyone answers on their phone. Come back with yours, code {0}.|En modo tele, el juego se ve aquí y cada uno responde en su móvil. Vuelve con el tuyo, código {0}.|In modalità TV il gioco appare qui e ognuno risponde sul proprio telefono. Torna con il tuo, codice {0}.|Im TV-Modus läuft das Spiel hier und jeder antwortet am Handy. Komm mit deinem zurück, Code {0}.|No modo TV, o jogo aparece aqui e cada um responde no seu telemóvel. Volta com o teu, código {0}.
+Passer en mode télé|Switch to TV mode|Pasar al modo tele|Passa alla modalità TV|Zum TV-Modus wechseln|Passar ao modo TV
+Jouer ici quand même|Play here anyway|Jugar aquí de todos modos|Gioca qui lo stesso|Trotzdem hier spielen|Jogar aqui mesmo assim
+La télé affiche le jeu. C'est toi l'hôte : tu lances les parties d'ici.|The TV shows the game. You are the host: start the games from here.|La tele muestra el juego. Ahora organizas tú: lanza las partidas desde aquí.|La TV mostra il gioco. Ora ospiti tu: avvia le partite da qui.|Der Fernseher zeigt das Spiel. Du bist jetzt Host: Starte die Spiele von hier.|A TV mostra o jogo. Agora és tu o anfitrião: lança as partidas daqui.
+Remettre la voix|Turn the voice back on|Volver a activar la voz|Riattiva la voce|Stimme wieder einschalten|Voltar a ligar a voz
+Couper la voix|Turn the voice off|Silenciar la voz|Disattiva la voce|Stimme ausschalten|Desligar a voz
+Voix de la télé|TV voice|Voz de la tele|Voce della TV|Stimme des Fernsehers|Voz da TV
+Elle lit les questions et les résultats.|It reads the questions and results aloud.|Lee las preguntas y los resultados.|Legge le domande e i risultati.|Sie liest Fragen und Ergebnisse vor.|Lê as perguntas e os resultados.
+La réponse : {0}|The answer: {0}|La respuesta: {0}|La risposta: {0}|Die Antwort: {0}|A resposta: {0}
+Voir le bilan|See the recap|Ver el resumen|Vedi il riepilogo|Rückblick ansehen|Ver o balanço
+Bilan de la soirée|Recap of the night|Resumen de la noche|Riepilogo della serata|Rückblick des Abends|Balanço da noite
+L'as du bluff|Ace of bluff|As del farol|Asso del bluff|Ass im Bluffen|Ás do bluff
+Plus vite que l'éclair|Faster than lightning|Más rápido que el rayo|Più veloce del fulmine|Schneller als der Blitz|Mais veloz que o relâmpago
+Le cerveau de la bande|The brains of the bunch|El cerebro del grupo|Il cervello del gruppo|Das Hirn der Runde|O cérebro do grupo
+Jamais à court de mots|Never lost for words|Nunca sin palabras|Mai a corto di parole|Nie um ein Wort verlegen|Nunca sem palavras
+L'artiste de la soirée|Artist of the night|Artista de la noche|L'artista della serata|Künstlerseele des Abends|Artista da noite
+Le rire sous contrôle|Laughter under control|La risa bajo control|La risata sotto controllo|Das Lachen im Griff|O riso sob controlo
+Le sixième sens|The sixth sense|El sexto sentido|Il sesto senso|Der sechste Sinn|O sexto sentido
+Toujours un coup d'avance|Always one move ahead|Siempre un paso por delante|Sempre una mossa avanti|Immer einen Zug voraus|Sempre um passo à frente
+Le verre le plus plein|The fullest glass|El vaso más lleno|Il bicchiere più pieno|Das vollste Glas|O copo mais cheio
+La machine à gagner|The winning machine|La máquina de ganar|La macchina da vittorie|Die Siegesmaschine|A máquina de ganhar
+Toujours tout près du sommet|Always so close to the top|Siempre a un paso de la cima|Sempre a un passo dalla vetta|Immer ganz knapp am Gipfel|Sempre pertinho do topo
+La fin de soirée en beauté|A finish in style|Un final por todo lo alto|Un finale in bellezza|Ein glanzvolles Finale|Um final em beleza
+La lanterne rouge au grand cœur|Last place, biggest heart|El farolillo rojo con gran corazón|Il fanalino di coda dal cuore grande|Schlusslicht mit großem Herzen|O lanterna-vermelha de grande coração
+Toujours au milieu, toujours là|Always in the middle, always there|Siempre en medio, siempre ahí|Sempre a metà, sempre presente|Immer in der Mitte, immer dabei|Sempre no meio, sempre presente
+L'âme de la soirée|The soul of the party|El alma de la fiesta|L'anima della festa|Die Seele des Abends|A alma da festa
+Un moral d'acier|Nerves of steel|Un ánimo de acero|Un morale d'acciaio|Ein Gemüt aus Stahl|Um ânimo de aço
+La force tranquille|Quiet strength|La fuerza tranquila|La forza tranquilla|Die Ruhe selbst|A força tranquila
+Le meilleur public|The best audience|El mejor público|Il miglior pubblico|Das beste Publikum|O melhor público
+La meilleure mauvaise foi|The best excuses|Las mejores excusas|Le migliori scuse|Die besten Ausreden|As melhores desculpas
+Presque, à chaque fois|Almost, every time|Casi, cada vez|Quasi, ogni volta|Fast, jedes Mal|Quase, todas as vezes
+La revanche est déjà prévue|Rematch already planned|La revancha ya está prevista|La rivincita è già in programma|Die Revanche ist schon geplant|A desforra já está marcada
+L'important, c'est de participer|It's the taking part that counts|Lo importante es participar|L'importante è partecipare|Dabei sein ist alles|O importante é participar
+Le talent caché, bien caché|Hidden talent, well hidden|El talento oculto, muy oculto|Il talento nascosto, ben nascosto|Verborgenes Talent, gut verborgen|O talento escondido, bem escondido
+La chance viendra demain|Luck will come tomorrow|La suerte llegará mañana|La fortuna arriverà domani|Das Glück kommt morgen|A sorte vem amanhã
+Une stratégie très personnelle|A very personal strategy|Una estrategia muy personal|Una strategia molto personale|Eine ganz eigene Strategie|Uma estratégia muito pessoal
+Le plus beau sourire de défaite|The best losing smile|La mejor sonrisa de derrota|Il più bel sorriso nella sconfitta|Das schönste Verliererlächeln|O mais belo sorriso de derrota
