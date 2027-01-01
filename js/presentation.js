@@ -49,7 +49,7 @@ export function presentation(i, noms, apercu = '') {
     <header class="p-haut"><div class="marque"><img src="icone.png" alt="" width="52" height="52"><div><h1>${tr`Échappatoire`}</h1><p>${tr`${cles.length} jeux pour la soirée`}</p></div></div>${tuilesLangue()}<button class="mini" data-a="passer-intro">${tr`Passer`}</button></header>
     <section class="p-jeu" data-cle="${k}" aria-live="polite"><div class="p-scene">${apercu}</div>
       <div class="p-texte"><header><div class="p-dessin">${DESSINS[k]}</div><h2>${nomJeu(k, noms)}</h2></header><p class="p-but"><b>${tr`Le but`}</b>${esc(tr(BUTS[k]))}</p><p class="p-infos"><span>${esc(tr(j.joueurs))}</span><span>${esc(tr(j.genre))}</span></p></div></section>
-    <nav class="p-choix" aria-label="${tr`Tous les jeux`}">${cles.map((c, n) => `<button class="j-${c}" data-a="intro" data-v="${n}" aria-label="${nomJeu(c, noms)}" ${n === i ? 'aria-current="true"' : ''}>${DESSINS[c]}</button>`).join('')}</nav>
+    <nav class="p-choix" style="--n:${cles.length};--moitie:${Math.ceil(cles.length / 2)}" aria-label="${tr`Tous les jeux`}">${cles.map((c, n) => `<button class="j-${c}" data-a="intro" data-v="${n}" aria-label="${nomJeu(c, noms)}" ${n === i ? 'aria-current="true"' : ''}>${DESSINS[c]}</button>`).join('')}</nav>
     <div class="p-pied"><button class="btn second" data-a="intro" data-v="${i - 1}" ${i ? '' : 'disabled'}>${tr`Précédent`}</button><button class="btn p-suivant" data-a="${fin ? 'passer-intro' : 'intro'}" data-v="${i + 1}">${fin ? tr`On joue !` : tr`Jeu suivant`}</button></div>
   </main>`;
 }
